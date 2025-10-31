@@ -18,6 +18,7 @@ fi
 APP_NAME="${APP_NAME:-grow-alcance}"
 APP_PATH="${APP_PATH:-/home/solarhash/web/learn-web}"
 APP_PORT="${APP_PORT:-3002}"
+NODE_ENV="${NODE_ENV:-production}"
 BRANCH="${1:-main}"
 
 PM2_CMD="${PM2_CMD:-pm2}"
