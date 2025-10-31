@@ -1,3 +1,5 @@
+"use client";
+
 import { Heart } from "lucide-react";
 
 export default function Hero() {
@@ -10,30 +12,48 @@ export default function Hero() {
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
               Learn without limits
             </h1>
-            <p className="text-lg text-gray-600 lg:text-xl">
+            <p className="text-lg lg:text-xl" style={{ color: "#4A4A4A" }}>
               Start, switch, or advance your career with more than 220,000
               courses, Professional Certificates, and degrees from world-class
               universities and companies.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <button
-                className="rounded px-8 py-4 text-base font-medium text-white hover:opacity-90 transition-all"
-                style={{ backgroundColor: "#F57C00" }}
+                className="rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
+                style={{ backgroundColor: "#D84315" }}
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.backgroundColor = "#BF360C")
+                }
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.backgroundColor = "#D84315")
+                }
+                aria-label="Join for free and start learning"
               >
                 Join for Free
               </button>
               <button
-                className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium hover:bg-gray-100 transition-colors"
-                style={{ borderColor: "#F57C00", color: "#F57C00" }}
+                className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
+                style={{ borderColor: "#D84315", color: "#D84315" }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "#FFF3E0";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "transparent";
+                }}
+                aria-label="Support us and help grow our platform"
               >
-                <Heart className="h-5 w-5" />
+                <Heart className="h-5 w-5" aria-hidden="true" />
                 Support Us
               </button>
             </div>
           </div>
 
           {/* Right Image */}
-          <div className="relative hidden lg:block">
+          <div
+            className="relative hidden lg:block"
+            role="img"
+            aria-label="Educational content illustration"
+          >
             <div className="relative h-[400px] w-full rounded-lg overflow-hidden shadow-2xl">
               <div
                 className="absolute inset-0 flex items-center justify-center"
@@ -47,10 +67,12 @@ export default function Hero() {
                     className="mx-auto h-32 w-32"
                     fill="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
                   >
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
                   </svg>
-                  <p className="mt-4 text-2xl font-semibold">
+                  <p className="mt-4 text-2xl font-semibold drop-shadow-lg">
                     Start Learning Today
                   </p>
                 </div>

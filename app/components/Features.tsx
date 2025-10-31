@@ -28,19 +28,23 @@ const features = [
 
 export default function Features() {
   return (
-    <section className="py-16" style={{ backgroundColor: "#F57C00" }}>
+    <section
+      className="py-16"
+      style={{ backgroundColor: "#D84315" }}
+      aria-label="Platform features and statistics"
+    >
       <div className="mx-auto max-w-[1340px] px-6">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
-            <div key={feature.title} className="text-center text-white">
-              <div className="mb-4 flex justify-center">
+            <li key={feature.title} className="text-center text-white">
+              <div className="mb-4 flex justify-center" aria-hidden="true">
                 <feature.icon className="h-12 w-12" />
               </div>
               <h3 className="mb-2 text-xl font-bold">{feature.title}</h3>
-              <p className="text-sm opacity-90">{feature.description}</p>
-            </div>
+              <p className="text-sm">{feature.description}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

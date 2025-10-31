@@ -91,43 +91,89 @@ const featuredCourses = [
 
 export default function FeaturedCourses() {
   return (
-    <section className="bg-white py-16">
+    <section
+      className="bg-white py-16"
+      aria-labelledby="featured-courses-heading"
+    >
       <div className="mx-auto max-w-[1340px] px-6">
-        <h2 className="mb-6 text-3xl font-bold text-gray-900">
+        <h2
+          id="featured-courses-heading"
+          className="mb-6 text-3xl font-bold text-gray-900"
+        >
           A broad selection of courses
         </h2>
-        <p className="mb-8 text-lg text-gray-600">
+        <p className="mb-8 text-lg" style={{ color: "#4A4A4A" }}>
           Choose from over 220,000 online video courses with new additions
           published every month
         </p>
 
         {/* Course Category Tabs */}
-        <div className="mb-8 flex gap-4 overflow-x-auto border-b pb-4">
-          <button className="whitespace-nowrap border-b-2 border-gray-900 pb-2 text-base font-bold text-gray-900">
+        <div
+          className="mb-8 flex gap-4 overflow-x-auto border-b pb-4"
+          role="tablist"
+          aria-label="Course categories"
+        >
+          <button
+            className="whitespace-nowrap border-b-2 border-gray-900 pb-2 text-base font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
+            role="tab"
+            aria-selected="true"
+            aria-controls="course-panel"
+          >
             Python
           </button>
-          <button className="whitespace-nowrap pb-2 text-base font-medium text-gray-600 hover:text-gray-900">
+          <button
+            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
+            role="tab"
+            aria-selected="false"
+            aria-controls="course-panel"
+          >
             Web Development
           </button>
-          <button className="whitespace-nowrap pb-2 text-base font-medium text-gray-600 hover:text-gray-900">
+          <button
+            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
+            role="tab"
+            aria-selected="false"
+            aria-controls="course-panel"
+          >
             Data Science
           </button>
-          <button className="whitespace-nowrap pb-2 text-base font-medium text-gray-600 hover:text-gray-900">
+          <button
+            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
+            role="tab"
+            aria-selected="false"
+            aria-controls="course-panel"
+          >
             AWS
           </button>
-          <button className="whitespace-nowrap pb-2 text-base font-medium text-gray-600 hover:text-gray-900">
+          <button
+            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
+            role="tab"
+            aria-selected="false"
+            aria-controls="course-panel"
+          >
             Drawing
           </button>
         </div>
 
         {/* Course Grid with Navigation */}
-        <div className="relative">
+        <div
+          className="relative"
+          role="tabpanel"
+          id="course-panel"
+          aria-labelledby="featured-courses-heading"
+        >
           {/* Navigation Buttons */}
-          <button className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 lg:flex">
-            <ChevronLeft className="h-6 w-6" />
+          <button
+            className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
+            aria-label="Previous courses"
+          >
+            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
           </button>
-          <button className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 lg:flex">
-            <ChevronRight className="h-6 w-6" />
+          <button
+            className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
+            aria-label="Next courses"
+          >
+            <ChevronRight className="h-6 w-6" aria-hidden="true" />
           </button>
 
           {/* Course Grid */}
@@ -140,7 +186,7 @@ export default function FeaturedCourses() {
 
         {/* Explore Button */}
         <div className="mt-10">
-          <button className="rounded border-2 border-gray-900 px-6 py-3 text-base font-bold text-gray-900 hover:bg-gray-100">
+          <button className="rounded border-2 border-gray-900 px-6 py-3 text-base font-bold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
             Explore Python
           </button>
         </div>
