@@ -232,7 +232,7 @@ export default function FeaturedCourses() {
           {categories.map((category) => (
             <button
               key={category}
-              onClick={() => setSelectedCategory(category)}
+              onClick={() => handleCategoryChange(category)}
               className={`whitespace-nowrap pb-2 text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm ${
                 selectedCategory === category
                   ? "border-b-2 border-gray-900 font-bold text-gray-900"
@@ -255,22 +255,28 @@ export default function FeaturedCourses() {
           aria-labelledby="featured-courses-heading"
         >
           {/* Navigation Buttons */}
-          <button
-            className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
-            aria-label="Previous courses"
-          >
-            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-          </button>
-          <button
-            className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
-            aria-label="Next courses"
-          >
-            <ChevronRight className="h-6 w-6" aria-hidden="true" />
-          </button>
+          {canGoPrevious && (
+            <button
+              onClick={handlePrevious}
+              className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
+              aria-label="Previous courses"
+            >
+              <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+            </button>
+          )}
+          {canGoNext && (
+            <button
+              onClick={handleNext}
+              className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
+              aria-label="Next courses"
+            >
+              <ChevronRight className="h-6 w-6" aria-hidden="true" />
+            </button>
+          )}
 
           {/* Course Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {filteredCourses.slice(0, 8).map((course) => (
+            {displayedCourses.map((course) => (
               <CourseCard key={course.id} {...course} />
             ))}
           </div>
