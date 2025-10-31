@@ -1,4 +1,7 @@
+"use client";
+
 import { Star, LucideIcon } from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
 
 interface CourseCardProps {
   title: string;
@@ -21,9 +24,16 @@ export default function CourseCard({
   icon: Icon,
   badge,
 }: CourseCardProps) {
+  const { openSignup } = useAuth();
+
+  const handleEnroll = (e: React.MouseEvent) => {
+    e.preventDefault();
+    openSignup();
+  };
+
   return (
-    <article className="group cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2">
-      <a href="#" className="block focus:outline-none">
+    <article className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2">
+      <a href="#" className="flex h-full flex-col focus:outline-none">
         {/* Course Image */}
         <div className="relative aspect-video w-full overflow-hidden bg-gray-200">
           <div
@@ -51,7 +61,7 @@ export default function CourseCard({
         </div>
 
         {/* Course Details */}
-        <div className="p-4">
+        <div className="flex flex-1 flex-col p-4">
           <h3 className="mb-2 line-clamp-2 text-base font-bold text-gray-900 group-hover:text-[#D84315]">
             {title}
           </h3>
@@ -90,6 +100,9 @@ export default function CourseCard({
             </span>
           </div>
 
+          {/* Spacer to push content to bottom */}
+          <div className="grow"></div>
+
           {/* Price */}
           <div className="mb-3 flex items-center gap-2">
             <span
@@ -112,10 +125,7 @@ export default function CourseCard({
           {/* CTA Button */}
           <button
             className="w-full rounded bg-[#D84315] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
-            onClick={(e) => {
-              e.preventDefault();
-              // Handle enrollment
-            }}
+            onClick={handleEnroll}
           >
             Enroll Now
           </button>

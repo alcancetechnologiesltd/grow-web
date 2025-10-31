@@ -32,7 +32,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: Globe,
-    badge: "Bestseller",
+    badge: "New",
     category: "Web Development" as CourseCategory,
   },
   {
@@ -44,7 +44,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: Code2,
-    badge: "Bestseller",
+    badge: "New",
     category: "Python" as CourseCategory,
   },
   {
@@ -67,7 +67,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: FileCode,
-    badge: "Bestseller",
+    badge: "New",
     category: "Web Development" as CourseCategory,
   },
   {
@@ -90,7 +90,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: Cloud,
-    badge: "Bestseller",
+    badge: "New",
     category: "AWS" as CourseCategory,
   },
   {
@@ -113,7 +113,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: Smartphone,
-    badge: "Bestseller",
+    badge: "New",
     category: "Web Development" as CourseCategory,
   },
   {
@@ -136,7 +136,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: BarChart3,
-    badge: "Bestseller",
+    badge: "New",
     category: "Data Science" as CourseCategory,
   },
   {
@@ -159,7 +159,7 @@ const allCourses = [
     price: "FREE",
     originalPrice: "$84.99",
     icon: Palette,
-    badge: "Bestseller",
+    badge: "New",
     category: "Drawing" as CourseCategory,
   },
 ];
