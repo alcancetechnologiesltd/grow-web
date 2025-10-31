@@ -91,8 +91,14 @@ export default function CourseCard({
           </div>
 
           {/* Price */}
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-gray-900">{price}</span>
+          <div className="mb-3 flex items-center gap-2">
+            <span
+              className={`text-lg font-bold ${
+                price === "FREE" ? "text-green-600" : "text-gray-900"
+              }`}
+            >
+              {price}
+            </span>
             {originalPrice && (
               <span
                 className="text-sm line-through"
@@ -102,6 +108,17 @@ export default function CourseCard({
               </span>
             )}
           </div>
+
+          {/* CTA Button */}
+          <button
+            className="w-full rounded bg-[#D84315] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+            onClick={(e) => {
+              e.preventDefault();
+              // Handle enrollment
+            }}
+          >
+            Enroll Now
+          </button>
         </div>
       </a>
     </article>
