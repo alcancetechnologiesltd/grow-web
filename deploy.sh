@@ -17,7 +17,7 @@ sudo apt install -y nginx certbot python3-certbot-nginx
 # Build app
 cd "$APP_PATH" || exit
 echo "📦 Installing dependencies..."
-npm ci --omit=dev
+npm install
 echo "🏗️  Building Next.js app..."
 npm run build
 
