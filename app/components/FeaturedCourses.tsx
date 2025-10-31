@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import CourseCard from "./CourseCard";
 import {
   ChevronLeft,
@@ -9,9 +12,17 @@ import {
   BarChart3,
   Cloud,
   Smartphone,
+  Palette,
 } from "lucide-react";
 
-const featuredCourses = [
+type CourseCategory =
+  | "Python"
+  | "Web Development"
+  | "Data Science"
+  | "AWS"
+  | "Drawing";
+
+const allCourses = [
   {
     id: 1,
     title: "The Complete 2024 Web Development Bootcamp",
@@ -22,6 +33,7 @@ const featuredCourses = [
     originalPrice: "$84.99",
     icon: Globe,
     badge: "Bestseller",
+    category: "Web Development" as CourseCategory,
   },
   {
     id: 2,
@@ -33,6 +45,7 @@ const featuredCourses = [
     originalPrice: "$84.99",
     icon: Code2,
     badge: "Bestseller",
+    category: "Python" as CourseCategory,
   },
   {
     id: 3,
@@ -43,6 +56,7 @@ const featuredCourses = [
     price: "$13.99",
     originalPrice: "$84.99",
     icon: Atom,
+    category: "Web Development" as CourseCategory,
   },
   {
     id: 4,
@@ -54,6 +68,7 @@ const featuredCourses = [
     originalPrice: "$84.99",
     icon: FileCode,
     badge: "Bestseller",
+    category: "Web Development" as CourseCategory,
   },
   {
     id: 5,
@@ -64,6 +79,7 @@ const featuredCourses = [
     price: "$13.99",
     originalPrice: "$84.99",
     icon: BarChart3,
+    category: "Data Science" as CourseCategory,
   },
   {
     id: 6,
@@ -75,6 +91,7 @@ const featuredCourses = [
     originalPrice: "$84.99",
     icon: Cloud,
     badge: "Bestseller",
+    category: "AWS" as CourseCategory,
   },
   {
     id: 7,
@@ -85,6 +102,7 @@ const featuredCourses = [
     price: "$13.99",
     originalPrice: "$84.99",
     icon: Smartphone,
+    category: "Web Development" as CourseCategory,
   },
   {
     id: 8,
@@ -96,10 +114,98 @@ const featuredCourses = [
     originalPrice: "$84.99",
     icon: Smartphone,
     badge: "Bestseller",
+    category: "Web Development" as CourseCategory,
+  },
+  {
+    id: 9,
+    title: "Python Programming Masterclass",
+    instructor: "Tim Buchalka",
+    rating: 4.5,
+    reviewCount: 98765,
+    price: "$13.99",
+    originalPrice: "$84.99",
+    icon: Code2,
+    category: "Python" as CourseCategory,
+  },
+  {
+    id: 10,
+    title: "Machine Learning A-Z: AI, Python & R",
+    instructor: "Kirill Eremenko",
+    rating: 4.6,
+    reviewCount: 187234,
+    price: "$13.99",
+    originalPrice: "$84.99",
+    icon: BarChart3,
+    badge: "Bestseller",
+    category: "Data Science" as CourseCategory,
+  },
+  {
+    id: 11,
+    title: "AWS Certified Cloud Practitioner",
+    instructor: "Stephane Maarek",
+    rating: 4.6,
+    reviewCount: 145678,
+    price: "$13.99",
+    originalPrice: "$84.99",
+    icon: Cloud,
+    category: "AWS" as CourseCategory,
+  },
+  {
+    id: 12,
+    title: "Drawing Fundamentals: Complete Course",
+    instructor: "Scott Harris",
+    rating: 4.7,
+    reviewCount: 56789,
+    price: "$13.99",
+    originalPrice: "$84.99",
+    icon: Palette,
+    badge: "Bestseller",
+    category: "Drawing" as CourseCategory,
   },
 ];
 
+const categories: CourseCategory[] = [
+  "Python",
+  "Web Development",
+  "Data Science",
+  "AWS",
+  "Drawing",
+];
+
 export default function FeaturedCourses() {
+  const [selectedCategory, setSelectedCategory] =
+    useState<CourseCategory>("Python");
+  const [currentPage, setCurrentPage] = useState(0);
+
+  const filteredCourses = allCourses.filter(
+    (course) => course.category === selectedCategory
+  );
+
+  const coursesPerPage = 4;
+  const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
+  const startIndex = currentPage * coursesPerPage;
+  const displayedCourses = filteredCourses.slice(
+    startIndex,
+    startIndex + coursesPerPage
+  );
+
+  const handlePrevious = () => {
+    setCurrentPage((prev) => Math.max(0, prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentPage((prev) => Math.min(totalPages - 1, prev + 1));
+  };
+
+  const canGoPrevious = currentPage > 0;
+  const canGoNext = currentPage < totalPages - 1;
+
+  // Reset to first page when category changes
+  const handleCategoryChange = (category: CourseCategory) => {
+    setSelectedCategory(category);
+    setCurrentPage(0);
+  };
+
   return (
     <section
       className="bg-white py-16"
@@ -123,46 +229,22 @@ export default function FeaturedCourses() {
           role="tablist"
           aria-label="Course categories"
         >
-          <button
-            className="whitespace-nowrap border-b-2 border-gray-900 pb-2 text-base font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
-            role="tab"
-            aria-selected="true"
-            aria-controls="course-panel"
-          >
-            Python
-          </button>
-          <button
-            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
-            role="tab"
-            aria-selected="false"
-            aria-controls="course-panel"
-          >
-            Web Development
-          </button>
-          <button
-            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
-            role="tab"
-            aria-selected="false"
-            aria-controls="course-panel"
-          >
-            Data Science
-          </button>
-          <button
-            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
-            role="tab"
-            aria-selected="false"
-            aria-controls="course-panel"
-          >
-            AWS
-          </button>
-          <button
-            className="whitespace-nowrap pb-2 text-base font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm"
-            role="tab"
-            aria-selected="false"
-            aria-controls="course-panel"
-          >
-            Drawing
-          </button>
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`whitespace-nowrap pb-2 text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm ${
+                selectedCategory === category
+                  ? "border-b-2 border-gray-900 font-bold text-gray-900"
+                  : "text-gray-700 hover:text-gray-900"
+              }`}
+              role="tab"
+              aria-selected={selectedCategory === category}
+              aria-controls="course-panel"
+            >
+              {category}
+            </button>
+          ))}
         </div>
 
         {/* Course Grid with Navigation */}
@@ -188,7 +270,7 @@ export default function FeaturedCourses() {
 
           {/* Course Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredCourses.slice(0, 8).map((course) => (
+            {filteredCourses.slice(0, 8).map((course) => (
               <CourseCard key={course.id} {...course} />
             ))}
           </div>
@@ -197,7 +279,7 @@ export default function FeaturedCourses() {
         {/* Explore Button */}
         <div className="mt-10">
           <button className="rounded border-2 border-gray-900 px-6 py-3 text-base font-bold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
-            Explore Python
+            Explore {selectedCategory}
           </button>
         </div>
       </div>
