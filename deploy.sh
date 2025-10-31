@@ -1,21 +1,42 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ------------------------
+# deploy.sh - single-domain (no www)
+# ------------------------
 
 # Load configuration
 if [ -f ./config.env ]; then
+  # shellcheck disable=SC1090
   source ./config.env
 else
   echo "❌ config.env not found!"
   exit 1
 fi
 
+# Basic validation
+if [ -z "${DOMAIN:-}" ]; then
+  echo "❌ DOMAIN is not set in config.env. Aborting."
+  exit 1
+fi
+
+if [ -z "${APP_PATH:-}" ]; then
+  echo "❌ APP_PATH is not set in config.env. Aborting."
+  exit 1
+fi
+
+APP_NAME="${APP_NAME:-grow-alcance}"
+APP_PORT="${APP_PORT:-3002}"
+EMAIL="${EMAIL:-admin@$DOMAIN}"
+
 echo "🚀 Starting deployment for $APP_NAME ($DOMAIN)"
 
-# Ensure dependencies
+# Ensure dependencies (nginx + certbot)
 sudo apt update -y
 sudo apt install -y nginx certbot python3-certbot-nginx
 
 # Build app
-cd "$APP_PATH" || exit
+cd "$APP_PATH" || { echo "❌ APP_PATH ($APP_PATH) not found"; exit 1; }
 echo "📦 Installing dependencies..."
 npm install
 echo "🏗️  Building Next.js app..."
@@ -26,62 +47,58 @@ echo "🔁 Starting app with PM2..."
 pm2 delete "$APP_NAME" 2>/dev/null || true
 pm2 start "npm -- start -- -p $APP_PORT" --name "$APP_NAME"
 pm2 save
-pm2 startup systemd -u $USER --hp $HOME
 
-# Create NGINX config
-echo "⚙️  Generating NGINX config..."
-NGINX_CONF=/etc/nginx/sites-available/$DOMAIN
+# Setup pm2 systemd startup (best-effort)
+sudo env PATH=$PATH:/usr/bin pm2 startup systemd -u "$USER" --hp "$HOME" || true
+
+# Create HTTP-only NGINX config (so nginx can start while certs are not present)
+echo "⚙️  Generating HTTP-only NGINX config..."
+NGINX_CONF="/etc/nginx/sites-available/${DOMAIN}"
 
 sudo bash -c "cat > $NGINX_CONF" <<EOF
-upstream ${APP_NAME}_app {
-    server 127.0.0.1:$APP_PORT;
+upstream ${APP_NAME}_upstream {
+    server 127.0.0.1:${APP_PORT};
 }
 
 server {
     listen 80;
     listen [::]:80;
-    server_name $DOMAIN;
+    server_name ${DOMAIN};
 
+    # allow certbot HTTP challenge
     location /.well-known/acme-challenge/ {
         root /var/www/html;
     }
 
+    # proxy to app
     location / {
-        return 301 https://\$host\$request_uri;
-    }
-}
-
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    server_name $DOMAIN;
-
-    ssl_certificate /etc/letsencrypt/live/$DOMAIN/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/$DOMAIN/privkey.pem;
-    include /etc/letsencrypt/options-ssl-nginx.conf;
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
-
-    location / {
-        proxy_pass http://127.0.0.1:$APP_PORT;
+        proxy_pass http://127.0.0.1:${APP_PORT};
         proxy_http_version 1.1;
         proxy_set_header Upgrade \$http_upgrade;
         proxy_set_header Connection 'upgrade';
         proxy_set_header Host \$host;
-        proxy_cache_bypass \$http_upgrade;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 90;
     }
 }
 EOF
 
-# Enable site
-sudo ln -sf $NGINX_CONF /etc/nginx/sites-enabled/
+# Enable site and reload nginx (HTTP only)
+sudo ln -sf "$NGINX_CONF" /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+
+# Run certbot for single domain
+echo "🔒 Requesting/renewing SSL certificate for $DOMAIN"
+if ! sudo certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos -m "$EMAIL"; then
+  echo "⚠️ Certbot failed. Check DNS/ports and run certbot manually if necessary."
+else
+  echo "🔐 Certbot succeeded; HTTPS should be configured."
+fi
+
+# Final nginx test & reload
 sudo nginx -t && sudo systemctl reload nginx
 
-# Issue or renew SSL cert
-echo "🔒 Setting up SSL with Certbot..."
-sudo certbot --nginx -d $DOMAIN -d  --non-interactive --agree-tos -m $EMAIL || true
-
-# Reload NGINX again after certbot changes
-sudo nginx -t && sudo systemctl reload nginx
-
-echo "✅ Deployment completed successfully!"
-echo "🌐 Visit: https://$DOMAIN"
+echo "✅ Deployment finished. Visit: https://$DOMAIN"
