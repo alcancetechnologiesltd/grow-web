@@ -54,8 +54,7 @@ echo "📦 Installing dependencies (npm ci --omit=dev)..."
 npm install
 
 # Build
-echo "🏗️  Building app (NODE_ENV=$NODE_ENV)..."
-export NODE_ENV="$NODE_ENV"
+echo "🏗️  Building app..."
 if ! npm run build; then
   echo "❌ Build failed. Rolling back to $PREV_COMMIT"
   git reset --hard "$PREV_COMMIT"
