@@ -62,7 +62,7 @@ if ! npm run build; then
   if $PM2_CMD describe "$APP_NAME" &>/dev/null; then
     $PM2_CMD restart "$APP_NAME" || true
   else
-    $PM2_CMD start "npm -- start -- -p $APP_PORT" --name "$APP_NAME"
+    PORT=$APP_PORT $PM2_CMD start npm --name "$APP_NAME" -- start
   fi
   exit 1
 fi
@@ -74,7 +74,7 @@ if $PM2_CMD describe "$APP_NAME" &>/dev/null; then
   $PM2_CMD restart "$APP_NAME"
 else
   echo "▶️  PM2 process $APP_NAME not found — starting it..."
-  $PM2_CMD start "npm -- start -- -p $APP_PORT" --name "$APP_NAME"
+  PORT=$APP_PORT $PM2_CMD start npm --name "$APP_NAME" -- start
 fi
 
 # Save PM2 list
@@ -104,7 +104,7 @@ if [ "$n" -ge "$HEALTH_ATTEMPTS" ]; then
   if $PM2_CMD describe "$APP_NAME" &>/dev/null; then
     $PM2_CMD restart "$APP_NAME" || true
   else
-    $PM2_CMD start "npm -- start -- -p $APP_PORT" --name "$APP_NAME"
+    PORT=$APP_PORT $PM2_CMD start npm --name "$APP_NAME" -- start
   fi
   $PM2_CMD save
   exit 1
