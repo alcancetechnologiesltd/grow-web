@@ -25,7 +25,7 @@ HEALTH_PATH="${HEALTH_PATH:-/}"        # path to check on localhost (e.g. /api/h
 HEALTH_ATTEMPTS="${HEALTH_ATTEMPTS:-5}"
 HEALTH_DELAY="${HEALTH_DELAY:-2}"      # seconds between attempts
 
-echo "🔄 Updating $APP_NAME from $GIT_REMOTE/$BRANCH"
+echo "🔄 Updating $APP_NAME from branch $BRANCH"
 cd "$APP_PATH" || { echo "❌ Cannot cd to $APP_PATH"; exit 1; }
 
 # Ensure it's a git repo
