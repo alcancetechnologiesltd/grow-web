@@ -1,5 +1,15 @@
 import CourseCard from "./CourseCard";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  Code2,
+  Atom,
+  FileCode,
+  BarChart3,
+  Cloud,
+  Smartphone,
+} from "lucide-react";
 
 const featuredCourses = [
   {
@@ -10,7 +20,7 @@ const featuredCourses = [
     reviewCount: 398420,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "🌐",
+    icon: Globe,
     badge: "Bestseller",
   },
   {
@@ -21,7 +31,7 @@ const featuredCourses = [
     reviewCount: 156892,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "🐍",
+    icon: Code2,
     badge: "Bestseller",
   },
   {
@@ -32,7 +42,7 @@ const featuredCourses = [
     reviewCount: 203445,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "⚛️",
+    icon: Atom,
   },
   {
     id: 4,
@@ -42,7 +52,7 @@ const featuredCourses = [
     reviewCount: 178234,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "📜",
+    icon: FileCode,
     badge: "Bestseller",
   },
   {
@@ -53,7 +63,7 @@ const featuredCourses = [
     reviewCount: 123456,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "📊",
+    icon: BarChart3,
   },
   {
     id: 6,
@@ -63,7 +73,7 @@ const featuredCourses = [
     reviewCount: 234567,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "☁️",
+    icon: Cloud,
     badge: "Bestseller",
   },
   {
@@ -74,7 +84,7 @@ const featuredCourses = [
     reviewCount: 89234,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "📱",
+    icon: Smartphone,
   },
   {
     id: 8,
@@ -84,7 +94,7 @@ const featuredCourses = [
     reviewCount: 112345,
     price: "$13.99",
     originalPrice: "$84.99",
-    image: "📱",
+    icon: Smartphone,
     badge: "Bestseller",
   },
 ];

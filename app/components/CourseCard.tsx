@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star, LucideIcon } from "lucide-react";
 
 interface CourseCardProps {
   title: string;
@@ -7,7 +7,7 @@ interface CourseCardProps {
   reviewCount: number;
   price: string;
   originalPrice?: string;
-  image: string;
+  icon: LucideIcon;
   badge?: string;
 }
 
@@ -18,7 +18,7 @@ export default function CourseCard({
   reviewCount,
   price,
   originalPrice,
-  image,
+  icon: Icon,
   badge,
 }: CourseCardProps) {
   return (
@@ -32,14 +32,13 @@ export default function CourseCard({
               background: "linear-gradient(to bottom right, #FFB700, #F57C00)",
             }}
             role="img"
-            aria-label={`Course thumbnail: ${image}`}
+            aria-label={`Course thumbnail: ${title}`}
           >
-            <span
-              className="text-lg font-semibold text-white"
+            <Icon
+              className="h-16 w-16 text-white"
+              strokeWidth={1.5}
               aria-hidden="true"
-            >
-              {image}
-            </span>
+            />
           </div>
           {badge && (
             <div
