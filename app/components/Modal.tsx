@@ -1,6 +1,5 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useEffect } from "react";
 
 interface ModalProps {
@@ -38,7 +37,6 @@ export default function Modal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4"
-      onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? "modal-title" : undefined}
@@ -50,10 +48,10 @@ export default function Modal({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+          className="absolute right-4 top-4 rounded px-3 py-1 text-sm font-medium text-[#D84315] hover:text-[#BF360C] hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
           aria-label="Close modal"
         >
-          <X className="h-5 w-5" />
+          Back
         </button>
 
         {/* Title */}
