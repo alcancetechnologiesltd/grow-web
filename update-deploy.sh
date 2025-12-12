@@ -1,1 +1,1 @@
-pm2 stop grow-alcance && pm2 delete grow-alcance && pm2 start npm --name "grow-alcance" -- start && pm2 save
+pm2 stop grow-alcance && pm2 delete grow-alcance && pm2 start pnpm --name "grow-alcance" -- start && pm2 save
