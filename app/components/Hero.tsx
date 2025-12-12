@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
 import { Heart } from "lucide-react";
 
 /**
@@ -10,6 +11,7 @@ import { Heart } from "lucide-react";
  * @returns {JSX.Element} The hero section.
  */
 export default function Hero() {
+  const { openSignup } = useAuth();
   return (
     <section className="relative bg-gray-50 overflow-hidden">
       <div className="mx-auto max-w-335 px-6 py-16 lg:py-20">
@@ -26,6 +28,7 @@ export default function Hero() {
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <button
+                onClick={() => openSignup()}
                 className="rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ backgroundColor: "#D84315" }}
                 onMouseEnter={(e) =>
