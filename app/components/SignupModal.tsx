@@ -6,6 +6,7 @@ import GoogleIcon from "./GoogleIcon";
 import { useAuth } from "../contexts/AuthContext";
 
 interface SignupModalProps {
+  onClose: () => void;
   onSwitchToLogin: () => void;
 }
 

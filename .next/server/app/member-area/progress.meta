@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/member-area/layout,_N_T_/member-area/progress/layout,_N_T_/member-area/progress/page,_N_T_/member-area/progress"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/member-area/progress/__PAGE__",
+    "/member-area/progress",
+    "/member-area",
+    "/_index"
+  ]
+}

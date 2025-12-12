@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/member-area/courses/page": "/member-area/courses",
+  "/member-area/page": "/member-area",
+  "/member-area/profile/page": "/member-area/profile",
+  "/member-area/progress/page": "/member-area/progress",
+  "/member-area/settings/page": "/member-area/settings",
+  "/page": "/"
+}

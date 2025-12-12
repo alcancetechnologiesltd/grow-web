@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/member-area/courses/page": "app/member-area/courses/page.js",
+  "/member-area/page": "app/member-area/page.js",
+  "/member-area/profile/page": "app/member-area/profile/page.js",
+  "/member-area/progress/page": "app/member-area/progress/page.js",
+  "/member-area/settings/page": "app/member-area/settings/page.js",
+  "/page": "app/page.js"
+}
