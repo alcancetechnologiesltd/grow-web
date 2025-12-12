@@ -54,6 +54,7 @@ export default function Modal({
       >
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
           className="absolute right-4 top-4 rounded px-3 py-1 text-sm font-medium text-[#D84315] hover:text-[#BF360C] hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
           aria-label="Close modal"

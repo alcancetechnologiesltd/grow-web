@@ -112,7 +112,10 @@ export default function MyCourses() {
             Track your learning progress and continue where you left off
           </p>
         </div>
-        <button className="px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors">
+        <button
+          type="button"
+          className="px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors"
+        >
           Browse More Courses
         </button>
       </div>
@@ -207,7 +210,10 @@ export default function MyCourses() {
               </div>
 
               {/* Action Button */}
-              <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors">
+              <button
+                type="button"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors"
+              >
                 <Play className="h-4 w-4" />
                 {course.status === "completed"
                   ? "Review Course"

@@ -221,7 +221,10 @@ export default function SettingsPage() {
                 </p>
               </div>
             </div>
-            <button className="px-4 py-2 text-[#D84315] border border-[#D84315] rounded-lg hover:bg-[#D84315] hover:text-white transition-colors">
+            <button
+              type="button"
+              className="px-4 py-2 text-[#D84315] border border-[#D84315] rounded-lg hover:bg-[#D84315] hover:text-white transition-colors"
+            >
               Change
             </button>
           </div>
@@ -238,7 +241,10 @@ export default function SettingsPage() {
                 </p>
               </div>
             </div>
-            <button className="px-4 py-2 text-[#D84315] border border-[#D84315] rounded-lg hover:bg-[#D84315] hover:text-white transition-colors">
+            <button
+              type="button"
+              className="px-4 py-2 text-[#D84315] border border-[#D84315] rounded-lg hover:bg-[#D84315] hover:text-white transition-colors"
+            >
               Enable
             </button>
           </div>
@@ -261,7 +267,10 @@ export default function SettingsPage() {
                 Permanently delete your account and all data
               </p>
             </div>
-            <button className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+            <button
+              type="button"
+              className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            >
               Delete Account
             </button>
           </div>

@@ -132,6 +132,7 @@ export default function CourseCard({
 
           {/* CTA Button */}
           <button
+            type="button"
             className="w-full rounded bg-[#D84315] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
             onClick={handleEnroll}
           >

@@ -61,6 +61,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
               <span className="text-sm text-gray-600">Member</span>
             </Link>
             <button
+              type="button"
               onClick={() => setSidebarOpen(false)}
               className="lg:hidden p-1 rounded-md text-gray-400 hover:text-gray-600"
             >
@@ -92,7 +93,10 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
 
           {/* Logout */}
           <div className="p-4 border-t border-gray-200">
-            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+            <button
+              type="button"
+              className="flex items-center gap-3 w-full px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+            >
               <LogOut className="h-5 w-5" />
               Logout
             </button>
@@ -106,6 +110,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
         <div className="sticky top-0 z-30 bg-white border-b border-gray-200">
           <div className="flex items-center justify-between h-16 px-4 sm:px-6">
             <button
+              type="button"
               onClick={() => setSidebarOpen(true)}
               className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100"
             >

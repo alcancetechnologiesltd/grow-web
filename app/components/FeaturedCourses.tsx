@@ -237,6 +237,7 @@ export default function FeaturedCourses() {
         >
           {categories.map((category) => (
             <button
+              type="button"
               key={category}
               onClick={() => handleCategoryChange(category)}
               className={`whitespace-nowrap pb-2 text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded-sm ${
@@ -263,6 +264,7 @@ export default function FeaturedCourses() {
           {/* Navigation Buttons */}
           {canGoPrevious && (
             <button
+              type="button"
               onClick={handlePrevious}
               className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
               aria-label="Previous courses"
@@ -272,6 +274,7 @@ export default function FeaturedCourses() {
           )}
           {canGoNext && (
             <button
+              type="button"
               onClick={handleNext}
               className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 lg:flex"
               aria-label="Next courses"
@@ -290,7 +293,10 @@ export default function FeaturedCourses() {
 
         {/* Explore Button */}
         <div className="mt-10">
-          <button className="rounded border-2 border-gray-900 px-6 py-3 text-base font-bold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
+          <button
+            type="button"
+            className="rounded border-2 border-gray-900 px-6 py-3 text-base font-bold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+          >
             Explore {selectedCategory}
           </button>
         </div>

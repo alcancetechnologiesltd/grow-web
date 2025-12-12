@@ -189,6 +189,7 @@ export default function Footer() {
             {/* Language Selector */}
             <div className="flex items-center gap-6">
               <button
+                type="button"
                 className="flex items-center gap-2 rounded border border-gray-600 px-3 py-2 text-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900"
                 aria-label="Change language"
               >

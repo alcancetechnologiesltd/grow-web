@@ -46,6 +46,7 @@ export default function ProfilePage() {
         </div>
         {!isEditing ? (
           <button
+            type="button"
             onClick={() => setIsEditing(true)}
             className="flex items-center gap-2 px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors"
           >
@@ -55,6 +56,7 @@ export default function ProfilePage() {
         ) : (
           <div className="flex gap-2">
             <button
+              type="button"
               onClick={handleSave}
               className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
             >
@@ -62,6 +64,7 @@ export default function ProfilePage() {
               Save
             </button>
             <button
+              type="button"
               onClick={handleCancel}
               className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white text-sm font-medium rounded-lg hover:bg-gray-700 transition-colors"
             >

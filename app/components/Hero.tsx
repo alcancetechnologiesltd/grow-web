@@ -28,6 +28,7 @@ export default function Hero() {
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <button
+                type="button"
                 onClick={() => openSignup()}
                 className="rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ backgroundColor: "#D84315" }}
@@ -42,6 +43,7 @@ export default function Hero() {
                 Join for Free
               </button>
               <button
+                type="button"
                 className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ borderColor: "#D84315", color: "#D84315" }}
                 onMouseEnter={(e) => {

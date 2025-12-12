@@ -158,3 +158,12 @@ It can also happen if the client has a browser extension installed which messes 
                   ...
 
 [00:11:28.519] Server  LOG      ✓ Compiled in 2.1s
+[00:17:55.989] Server  LOG      ✓ Compiled in 306ms
+[00:19:32.889] Server  LOG      ✓ Compiled in 1087ms
+[00:19:51.015] Server  LOG      ✓ Compiled in 1349ms
+[00:19:57.348] Server  LOG      ✓ Compiled in 903ms
+[00:20:14.584] Server  LOG      ✓ Compiled in 2.2s
+[00:20:20.002] Server  LOG      ✓ Compiled in 1088ms
+[00:20:27.578] Server  LOG      ✓ Compiled in 1450ms
+[00:27:16.882] Server  LOG      ✓ Compiled in 1192ms
+[00:27:38.414] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

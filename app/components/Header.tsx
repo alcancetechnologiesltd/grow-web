@@ -91,12 +91,14 @@ export default function Header() {
             My Learning
           </Link>
           <button
+            type="button"
             onClick={handleOpenLogin}
             className="hidden md:block rounded border-2 border-gray-900 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
           >
             Log in
           </button>
           <button
+            type="button"
             onClick={handleOpenSignup}
             className="hidden md:block rounded px-4 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2"
             style={{ backgroundColor: "#D84315" }}
@@ -118,6 +120,7 @@ export default function Header() {
           </button>
           */}
           <button
+            type="button"
             className="md:hidden p-2 text-gray-700 hover:text-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
@@ -182,12 +185,14 @@ export default function Header() {
             {/* Mobile Actions */}
             <div className="flex flex-col gap-3 pt-4 border-t">
               <button
+                type="button"
                 onClick={handleOpenLogin}
                 className="w-full rounded border-2 border-gray-900 px-4 py-3 text-base font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
               >
                 Log in
               </button>
               <button
+                type="button"
                 onClick={handleOpenSignup}
                 className="w-full rounded px-4 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ backgroundColor: "#D84315" }}
