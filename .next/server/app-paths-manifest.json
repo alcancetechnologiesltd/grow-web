@@ -1,6 +1,7 @@
 {
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
+  "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/member-area/courses/page": "app/member-area/courses/page.js",
   "/member-area/page": "app/member-area/page.js",

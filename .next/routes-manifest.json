@@ -40,6 +40,12 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/api/cloudinary/hero",
+      "regex": "^/api/cloudinary/hero(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cloudinary/hero(?:/)?$"
+    },
+    {
       "page": "/favicon.ico",
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},
