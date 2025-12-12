@@ -26,6 +26,12 @@ const features = [
   },
 ];
 
+/**
+ * `Features` — presentational section showing platform highlights.
+ * Pure UI component; avoid side-effects here.
+ *
+ * @returns {JSX.Element} The features/metrics section.
+ */
 export default function Features() {
   return (
     <section

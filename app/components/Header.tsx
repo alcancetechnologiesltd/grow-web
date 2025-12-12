@@ -7,6 +7,12 @@ import Image from "next/image";
 import { useAuth } from "../contexts/AuthContext";
 
 export default function Header() {
+  /**
+   * `Header` — top navigation bar containing logo, search and auth actions.
+   * Keep rendering lightweight; avoid heavy computations during render.
+   *
+   * @returns {JSX.Element} The site header.
+   */
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { openLogin, openSignup } = useAuth();
 

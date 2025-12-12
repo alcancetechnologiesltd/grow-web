@@ -2,6 +2,12 @@
 
 import { Heart } from "lucide-react";
 
+/**
+ * `Hero` — primary landing section with main marketing message and CTAs.
+ * Keep content presentational and free of heavy logic.
+ *
+ * @returns {JSX.Element} The hero section.
+ */
 export default function Hero() {
   return (
     <section className="relative bg-gray-50 overflow-hidden">

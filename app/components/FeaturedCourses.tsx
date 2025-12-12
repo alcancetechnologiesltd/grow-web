@@ -172,6 +172,12 @@ const categories: CourseCategory[] = [
   "Drawing",
 ];
 
+/**
+ * `FeaturedCourses` — displays a paginated grid of highlighted courses by category.
+ * Keeps state minimal and avoids expensive computations during render.
+ *
+ * @returns {JSX.Element} The featured courses section.
+ */
 export default function FeaturedCourses() {
   const [selectedCategory, setSelectedCategory] =
     useState<CourseCategory>("Python");

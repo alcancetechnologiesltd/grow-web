@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { Bell, Shield, Palette, Globe, Key, Trash2 } from "lucide-react";
 
+/**
+ * `SettingsPage` — user settings and preferences UI (notifications, appearance, security).
+ * Keep persistence and side-effects in services or hooks.
+ *
+ * @returns {JSX.Element} The settings page UI.
+ */
 export default function SettingsPage() {
   const [settings, setSettings] = useState({
     emailNotifications: true,
@@ -11,11 +17,11 @@ export default function SettingsPage() {
     weeklyDigest: true,
     theme: "light",
     language: "en",
-    timezone: "UTC-8"
+    timezone: "UTC-8",
   });
 
   const handleSettingChange = (key: string, value: string | boolean) => {
-    setSettings(prev => ({ ...prev, [key]: value }));
+    setSettings((prev) => ({ ...prev, [key]: value }));
   };
 
   return (
@@ -23,7 +29,9 @@ export default function SettingsPage() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-        <p className="text-gray-600">Manage your account preferences and privacy settings</p>
+        <p className="text-gray-600">
+          Manage your account preferences and privacy settings
+        </p>
       </div>
 
       {/* Notification Settings */}
@@ -38,13 +46,17 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium text-gray-900">Email Notifications</h3>
-              <p className="text-sm text-gray-600">Receive notifications via email</p>
+              <p className="text-sm text-gray-600">
+                Receive notifications via email
+              </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.emailNotifications}
-                onChange={(e) => handleSettingChange('emailNotifications', e.target.checked)}
+                onChange={(e) =>
+                  handleSettingChange("emailNotifications", e.target.checked)
+                }
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#D84315]/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D84315]"></div>
@@ -54,13 +66,17 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium text-gray-900">Push Notifications</h3>
-              <p className="text-sm text-gray-600">Receive push notifications in your browser</p>
+              <p className="text-sm text-gray-600">
+                Receive push notifications in your browser
+              </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.pushNotifications}
-                onChange={(e) => handleSettingChange('pushNotifications', e.target.checked)}
+                onChange={(e) =>
+                  handleSettingChange("pushNotifications", e.target.checked)
+                }
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#D84315]/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D84315]"></div>
@@ -70,13 +86,17 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium text-gray-900">Course Reminders</h3>
-              <p className="text-sm text-gray-600">Get reminded about upcoming deadlines</p>
+              <p className="text-sm text-gray-600">
+                Get reminded about upcoming deadlines
+              </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.courseReminders}
-                onChange={(e) => handleSettingChange('courseReminders', e.target.checked)}
+                onChange={(e) =>
+                  handleSettingChange("courseReminders", e.target.checked)
+                }
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#D84315]/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D84315]"></div>
@@ -86,13 +106,17 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium text-gray-900">Weekly Digest</h3>
-              <p className="text-sm text-gray-600">Receive weekly learning summary</p>
+              <p className="text-sm text-gray-600">
+                Receive weekly learning summary
+              </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.weeklyDigest}
-                onChange={(e) => handleSettingChange('weeklyDigest', e.target.checked)}
+                onChange={(e) =>
+                  handleSettingChange("weeklyDigest", e.target.checked)
+                }
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#D84315]/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D84315]"></div>
@@ -116,7 +140,7 @@ export default function SettingsPage() {
             </label>
             <select
               value={settings.theme}
-              onChange={(e) => handleSettingChange('theme', e.target.value)}
+              onChange={(e) => handleSettingChange("theme", e.target.value)}
               className="w-full md:w-48 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
             >
               <option value="light">Light</option>
@@ -132,7 +156,9 @@ export default function SettingsPage() {
         <div className="p-6 border-b border-gray-200">
           <div className="flex items-center gap-3">
             <Globe className="h-6 w-6 text-[#D84315]" />
-            <h2 className="text-xl font-bold text-gray-900">Language & Region</h2>
+            <h2 className="text-xl font-bold text-gray-900">
+              Language & Region
+            </h2>
           </div>
         </div>
         <div className="p-6 space-y-4">
@@ -143,7 +169,9 @@ export default function SettingsPage() {
               </label>
               <select
                 value={settings.language}
-                onChange={(e) => handleSettingChange('language', e.target.value)}
+                onChange={(e) =>
+                  handleSettingChange("language", e.target.value)
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
               >
                 <option value="en">English</option>
@@ -159,7 +187,9 @@ export default function SettingsPage() {
               </label>
               <select
                 value={settings.timezone}
-                onChange={(e) => handleSettingChange('timezone', e.target.value)}
+                onChange={(e) =>
+                  handleSettingChange("timezone", e.target.value)
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
               >
                 <option value="UTC-8">Pacific Time (UTC-8)</option>
@@ -186,7 +216,9 @@ export default function SettingsPage() {
               <Key className="h-5 w-5 text-gray-400" />
               <div>
                 <h3 className="font-medium text-gray-900">Change Password</h3>
-                <p className="text-sm text-gray-600">Update your account password</p>
+                <p className="text-sm text-gray-600">
+                  Update your account password
+                </p>
               </div>
             </div>
             <button className="px-4 py-2 text-[#D84315] border border-[#D84315] rounded-lg hover:bg-[#D84315] hover:text-white transition-colors">
@@ -198,8 +230,12 @@ export default function SettingsPage() {
             <div className="flex items-center gap-3">
               <Shield className="h-5 w-5 text-gray-400" />
               <div>
-                <h3 className="font-medium text-gray-900">Two-Factor Authentication</h3>
-                <p className="text-sm text-gray-600">Add an extra layer of security</p>
+                <h3 className="font-medium text-gray-900">
+                  Two-Factor Authentication
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Add an extra layer of security
+                </p>
               </div>
             </div>
             <button className="px-4 py-2 text-[#D84315] border border-[#D84315] rounded-lg hover:bg-[#D84315] hover:text-white transition-colors">
@@ -221,7 +257,9 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium text-gray-900">Delete Account</h3>
-              <p className="text-sm text-gray-600">Permanently delete your account and all data</p>
+              <p className="text-sm text-gray-600">
+                Permanently delete your account and all data
+              </p>
             </div>
             <button className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
               Delete Account

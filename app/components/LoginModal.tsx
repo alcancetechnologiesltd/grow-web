@@ -14,6 +14,13 @@ export default function LoginModal({
   onClose,
   onSwitchToSignup,
 }: LoginModalProps) {
+  /**
+   * `LoginModal` — handles user login UI and basic validation state.
+   * This is a client component; keep logic limited to form state and calls.
+   *
+   * @param props - LoginModalProps containing callbacks for close and switching flows.
+   * @returns {JSX.Element} The login form UI.
+   */
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);

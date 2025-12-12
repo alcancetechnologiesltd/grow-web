@@ -10,6 +10,13 @@ interface ForgotPasswordModalProps {
 export default function ForgotPasswordModal({
   onClose,
 }: ForgotPasswordModalProps) {
+  /**
+   * `ForgotPasswordModal` — UI for requesting a password reset link.
+   * Client-side component that manages form state and submission state.
+   *
+   * @param props - ForgotPasswordModalProps with `onClose` callback.
+   * @returns {JSX.Element} The forgot-password form UI.
+   */
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [sent, setSent] = useState(false);

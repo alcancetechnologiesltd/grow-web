@@ -13,6 +13,13 @@ export default function EmailVerificationModal({
   onVerify,
   onClose,
 }: EmailVerificationModalProps) {
+  /**
+   * `EmailVerificationModal` — collects and validates a 6-digit verification code.
+   * Client component that manages verification input state.
+   *
+   * @param props - EmailVerificationModalProps with email and callbacks.
+   * @returns {JSX.Element} The email verification UI.
+   */
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");

@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { User, Mail, Phone, MapPin, Edit3, Save, X } from "lucide-react";
 
+/**
+ * `ProfilePage` — user profile view for viewing and editing account information.
+ * Keep data persistence to services or hooks; component handles UI state only.
+ *
+ * @returns {JSX.Element} The profile management page.
+ */
 export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState({
@@ -15,7 +21,7 @@ export default function ProfilePage() {
     joinDate: "2023-12-01",
     totalCourses: 12,
     completedCourses: 3,
-    totalHours: 147
+    totalHours: 147,
   });
 
   const handleSave = () => {
@@ -34,7 +40,9 @@ export default function ProfilePage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Profile</h1>
-          <p className="text-gray-600">Manage your account information and preferences</p>
+          <p className="text-gray-600">
+            Manage your account information and preferences
+          </p>
         </div>
         {!isEditing ? (
           <button
@@ -71,7 +79,8 @@ export default function ProfilePage() {
             <div className="text-center">
               <div className="w-24 h-24 bg-[#D84315] rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-white text-2xl font-bold">
-                  {profile.firstName[0]}{profile.lastName[0]}
+                  {profile.firstName[0]}
+                  {profile.lastName[0]}
                 </span>
               </div>
               <h2 className="text-xl font-bold text-gray-900">
@@ -84,22 +93,28 @@ export default function ProfilePage() {
             <div className="mt-6 space-y-4">
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-sm text-gray-600">Total Courses</span>
-                <span className="font-semibold text-gray-900">{profile.totalCourses}</span>
+                <span className="font-semibold text-gray-900">
+                  {profile.totalCourses}
+                </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-sm text-gray-600">Completed</span>
-                <span className="font-semibold text-gray-900">{profile.completedCourses}</span>
+                <span className="font-semibold text-gray-900">
+                  {profile.completedCourses}
+                </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-sm text-gray-600">Hours Learned</span>
-                <span className="font-semibold text-gray-900">{profile.totalHours}h</span>
+                <span className="font-semibold text-gray-900">
+                  {profile.totalHours}h
+                </span>
               </div>
               <div className="flex justify-between items-center py-2">
                 <span className="text-sm text-gray-600">Member Since</span>
                 <span className="font-semibold text-gray-900">
-                  {new Date(profile.joinDate).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short'
+                  {new Date(profile.joinDate).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
                   })}
                 </span>
               </div>
@@ -110,7 +125,9 @@ export default function ProfilePage() {
         {/* Profile Form */}
         <div className="lg:col-span-2">
           <div className="bg-white rounded-lg shadow-sm p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-6">Personal Information</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-6">
+              Personal Information
+            </h3>
 
             <div className="space-y-6">
               {/* Name Fields */}
@@ -123,7 +140,9 @@ export default function ProfilePage() {
                     <input
                       type="text"
                       value={profile.firstName}
-                      onChange={(e) => setProfile({...profile, firstName: e.target.value})}
+                      onChange={(e) =>
+                        setProfile({ ...profile, firstName: e.target.value })
+                      }
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
                     />
                   ) : (
@@ -142,7 +161,9 @@ export default function ProfilePage() {
                     <input
                       type="text"
                       value={profile.lastName}
-                      onChange={(e) => setProfile({...profile, lastName: e.target.value})}
+                      onChange={(e) =>
+                        setProfile({ ...profile, lastName: e.target.value })
+                      }
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
                     />
                   ) : (
@@ -163,7 +184,9 @@ export default function ProfilePage() {
                   <input
                     type="email"
                     value={profile.email}
-                    onChange={(e) => setProfile({...profile, email: e.target.value})}
+                    onChange={(e) =>
+                      setProfile({ ...profile, email: e.target.value })
+                    }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
                   />
                 ) : (
@@ -183,7 +206,9 @@ export default function ProfilePage() {
                   <input
                     type="tel"
                     value={profile.phone}
-                    onChange={(e) => setProfile({...profile, phone: e.target.value})}
+                    onChange={(e) =>
+                      setProfile({ ...profile, phone: e.target.value })
+                    }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
                   />
                 ) : (
@@ -203,7 +228,9 @@ export default function ProfilePage() {
                   <input
                     type="text"
                     value={profile.location}
-                    onChange={(e) => setProfile({...profile, location: e.target.value})}
+                    onChange={(e) =>
+                      setProfile({ ...profile, location: e.target.value })
+                    }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
                   />
                 ) : (
@@ -222,7 +249,9 @@ export default function ProfilePage() {
                 {isEditing ? (
                   <textarea
                     value={profile.bio}
-                    onChange={(e) => setProfile({...profile, bio: e.target.value})}
+                    onChange={(e) =>
+                      setProfile({ ...profile, bio: e.target.value })
+                    }
                     rows={4}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
                     placeholder="Tell us about yourself..."

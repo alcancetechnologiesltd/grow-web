@@ -14,6 +14,10 @@ import ForgotPasswordModal from "./components/ForgotPasswordModal";
 import EmailVerificationModal from "./components/EmailVerificationModal";
 import { useAuth } from "./contexts/AuthContext";
 
+/**
+ * `HomeContent` — main page content used inside `AuthProvider`.
+ * Renders header, hero, and key sections plus auth modals.
+ */
 function HomeContent() {
   const {
     showLoginModal,
@@ -64,6 +68,12 @@ function HomeContent() {
 }
 
 export default function Home() {
+  /**
+   * `Home` — default page exporting the authenticated page wrapper.
+   * Wraps `HomeContent` with `AuthProvider` for modal state access.
+   *
+   * @returns {JSX.Element} The home page component.
+   */
   return (
     <AuthProvider>
       <HomeContent />

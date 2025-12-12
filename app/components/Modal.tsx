@@ -15,6 +15,13 @@ export default function Modal({
   children,
   title,
 }: ModalProps) {
+  /**
+   * `Modal` — accessible modal wrapper handling Escape to close and scroll lock.
+   * Use for small dialogs; avoid placing heavy logic inside modal content.
+   *
+   * @param props - ModalProps controlling visibility and callbacks.
+   * @returns {JSX.Element | null} The modal or null when closed.
+   */
   // Close modal on Escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {

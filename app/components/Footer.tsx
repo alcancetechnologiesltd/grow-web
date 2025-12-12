@@ -67,6 +67,12 @@ const footerLinks = {
 };
 
 export default function Footer() {
+  /**
+   * `Footer` — site footer with navigation links and social icons.
+   * Presentational component; do not include network calls here.
+   *
+   * @returns {JSX.Element} The site footer.
+   */
   return (
     <footer className="bg-gray-900" style={{ color: "#B0B0B0" }}>
       <div className="mx-auto max-w-[1340px] px-6 py-12">

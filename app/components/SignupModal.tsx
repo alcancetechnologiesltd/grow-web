@@ -11,6 +11,13 @@ interface SignupModalProps {
 }
 
 export default function SignupModal(props: SignupModalProps) {
+  /**
+   * `SignupModal` — handles user registration UI and basic client-side validation.
+   * Client component: manage form fields, validation and callbacks only.
+   *
+   * @param props - SignupModalProps with callbacks for closing and switching.
+   * @returns {JSX.Element} The signup form UI.
+   */
   const { onSwitchToLogin } = props;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

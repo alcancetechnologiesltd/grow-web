@@ -46,6 +46,12 @@ const categories = [
 ];
 
 export default function Categories() {
+  /**
+   * `Categories` — lists course categories as navigation tiles.
+   * Purely presentational; avoid embedding data-fetching here.
+   *
+   * @returns {JSX.Element} The categories section.
+   */
   return (
     <section className="bg-gray-50 py-16" aria-labelledby="categories-heading">
       <div className="mx-auto max-w-[1340px] px-6">

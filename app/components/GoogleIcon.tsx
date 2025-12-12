@@ -1,3 +1,10 @@
+/**
+ * `GoogleIcon` — SVG icon used for Google sign-in buttons.
+ * Keep this as a presentational component (no side-effects).
+ *
+ * @param props - Optional className to style the SVG
+ * @returns {JSX.Element} The Google logo SVG element.
+ */
 export default function GoogleIcon({
   className = "h-5 w-5",
 }: {

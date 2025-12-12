@@ -3,6 +3,12 @@
 import { Search, Play, Clock, BookOpen } from "lucide-react";
 import { useState } from "react";
 
+/**
+ * `MyCourses` — displays the user's enrolled courses with search and filters.
+ * Keep business logic minimal; fetch data via hooks or server actions when needed.
+ *
+ * @returns {JSX.Element} The my-courses view.
+ */
 export default function MyCourses() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filter, setFilter] = useState("all");
@@ -19,7 +25,7 @@ export default function MyCourses() {
       enrolledDate: "2024-01-15",
       status: "in-progress",
       thumbnail: "/images/course-thumbnails/react.jpg",
-      category: "Frontend"
+      category: "Frontend",
     },
     {
       id: 2,
@@ -32,7 +38,7 @@ export default function MyCourses() {
       enrolledDate: "2024-01-10",
       status: "in-progress",
       thumbnail: "/images/course-thumbnails/js.jpg",
-      category: "Programming"
+      category: "Programming",
     },
     {
       id: 3,
@@ -45,7 +51,7 @@ export default function MyCourses() {
       enrolledDate: "2023-12-20",
       status: "completed",
       thumbnail: "/images/course-thumbnails/uiux.jpg",
-      category: "Design"
+      category: "Design",
     },
     {
       id: 4,
@@ -58,32 +64,41 @@ export default function MyCourses() {
       enrolledDate: "2024-01-20",
       status: "not-started",
       thumbnail: "/images/course-thumbnails/nodejs.jpg",
-      category: "Backend"
-    }
+      category: "Backend",
+    },
   ];
 
-  const filteredCourses = courses.filter(course => {
-    const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
+  const filteredCourses = courses.filter((course) => {
+    const matchesSearch =
+      course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesFilter = filter === "all" || course.status === filter;
     return matchesSearch && matchesFilter;
   });
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "completed": return "text-green-600 bg-green-100";
-      case "in-progress": return "text-blue-600 bg-blue-100";
-      case "not-started": return "text-gray-600 bg-gray-100";
-      default: return "text-gray-600 bg-gray-100";
+      case "completed":
+        return "text-green-600 bg-green-100";
+      case "in-progress":
+        return "text-blue-600 bg-blue-100";
+      case "not-started":
+        return "text-gray-600 bg-gray-100";
+      default:
+        return "text-gray-600 bg-gray-100";
     }
   };
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case "completed": return "Completed";
-      case "in-progress": return "In Progress";
-      case "not-started": return "Not Started";
-      default: return "Unknown";
+      case "completed":
+        return "Completed";
+      case "in-progress":
+        return "In Progress";
+      case "not-started":
+        return "Not Started";
+      default:
+        return "Unknown";
     }
   };
 
@@ -93,7 +108,9 @@ export default function MyCourses() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">My Courses</h1>
-          <p className="text-gray-600">Track your learning progress and continue where you left off</p>
+          <p className="text-gray-600">
+            Track your learning progress and continue where you left off
+          </p>
         </div>
         <button className="px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors">
           Browse More Courses
@@ -129,13 +146,20 @@ export default function MyCourses() {
       {/* Courses Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredCourses.map((course) => (
-          <div key={course.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+          <div
+            key={course.id}
+            className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+          >
             {/* Course Thumbnail */}
             <div className="aspect-video bg-gray-200 relative">
               <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3">
                 <div className="flex items-center justify-between text-white text-sm">
-                  <span className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(course.status)}`}>
+                  <span
+                    className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(
+                      course.status
+                    )}`}
+                  >
                     {getStatusText(course.status)}
                   </span>
                   <span>{course.progress}%</span>
@@ -146,15 +170,21 @@ export default function MyCourses() {
             {/* Course Content */}
             <div className="p-4">
               <div className="flex items-start justify-between mb-2">
-                <h3 className="font-semibold text-gray-900 line-clamp-2">{course.title}</h3>
+                <h3 className="font-semibold text-gray-900 line-clamp-2">
+                  {course.title}
+                </h3>
               </div>
 
-              <p className="text-sm text-gray-600 mb-3">by {course.instructor}</p>
+              <p className="text-sm text-gray-600 mb-3">
+                by {course.instructor}
+              </p>
 
               {/* Progress Bar */}
               <div className="mb-3">
                 <div className="flex justify-between text-xs text-gray-600 mb-1">
-                  <span>{course.completedLessons}/{course.totalLessons} lessons</span>
+                  <span>
+                    {course.completedLessons}/{course.totalLessons} lessons
+                  </span>
                   <span>{course.progress}%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
@@ -171,14 +201,19 @@ export default function MyCourses() {
                   <Clock className="h-4 w-4" />
                   <span>{course.duration}</span>
                 </div>
-                <span>Enrolled {new Date(course.enrolledDate).toLocaleDateString()}</span>
+                <span>
+                  Enrolled {new Date(course.enrolledDate).toLocaleDateString()}
+                </span>
               </div>
 
               {/* Action Button */}
               <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors">
                 <Play className="h-4 w-4" />
-                {course.status === "completed" ? "Review Course" :
-                 course.status === "not-started" ? "Start Learning" : "Continue Learning"}
+                {course.status === "completed"
+                  ? "Review Course"
+                  : course.status === "not-started"
+                  ? "Start Learning"
+                  : "Continue Learning"}
               </button>
             </div>
           </div>
@@ -188,8 +223,12 @@ export default function MyCourses() {
       {filteredCourses.length === 0 && (
         <div className="text-center py-12">
           <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No courses found</h3>
-          <p className="text-gray-600">Try adjusting your search or filter criteria</p>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">
+            No courses found
+          </h3>
+          <p className="text-gray-600">
+            Try adjusting your search or filter criteria
+          </p>
         </div>
       )}
     </div>

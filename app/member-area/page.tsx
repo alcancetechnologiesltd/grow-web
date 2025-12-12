@@ -2,6 +2,12 @@
 
 import { BookOpen, Clock, Trophy, TrendingUp } from "lucide-react";
 
+/**
+ * `MemberDashboard` — main dashboard for authenticated users showing stats and progress.
+ * Keep this component presentational; fetch data upstream or via hooks.
+ *
+ * @returns {JSX.Element} The member dashboard UI.
+ */
 export default function MemberDashboard() {
   const stats = [
     {
@@ -9,29 +15,29 @@ export default function MemberDashboard() {
       value: "12",
       icon: BookOpen,
       color: "text-blue-600",
-      bgColor: "bg-blue-100"
+      bgColor: "bg-blue-100",
     },
     {
       title: "Hours Learned",
       value: "48",
       icon: Clock,
       color: "text-green-600",
-      bgColor: "bg-green-100"
+      bgColor: "bg-green-100",
     },
     {
       title: "Certificates Earned",
       value: "3",
       icon: Trophy,
       color: "text-yellow-600",
-      bgColor: "bg-yellow-100"
+      bgColor: "bg-yellow-100",
     },
     {
       title: "Current Streak",
       value: "7 days",
       icon: TrendingUp,
       color: "text-purple-600",
-      bgColor: "bg-purple-100"
-    }
+      bgColor: "bg-purple-100",
+    },
   ];
 
   const recentCourses = [
@@ -39,28 +45,32 @@ export default function MemberDashboard() {
       title: "React Fundamentals",
       progress: 75,
       lastAccessed: "2 hours ago",
-      instructor: "Sarah Johnson"
+      instructor: "Sarah Johnson",
     },
     {
       title: "Advanced JavaScript",
       progress: 45,
       lastAccessed: "1 day ago",
-      instructor: "Mike Chen"
+      instructor: "Mike Chen",
     },
     {
       title: "UI/UX Design Principles",
       progress: 90,
       lastAccessed: "3 days ago",
-      instructor: "Emma Davis"
-    }
+      instructor: "Emma Davis",
+    },
   ];
 
   return (
     <div className="space-y-6">
       {/* Welcome Section */}
       <div className="bg-white rounded-lg shadow-sm p-6">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome back, John!</h1>
-        <p className="text-gray-600">Continue your learning journey. You have 3 courses in progress.</p>
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          Welcome back, John!
+        </h1>
+        <p className="text-gray-600">
+          Continue your learning journey. You have 3 courses in progress.
+        </p>
       </div>
 
       {/* Stats Grid */}
@@ -69,8 +79,12 @@ export default function MemberDashboard() {
           <div key={index} className="bg-white rounded-lg shadow-sm p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</p>
+                <p className="text-sm font-medium text-gray-600">
+                  {stat.title}
+                </p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">
+                  {stat.value}
+                </p>
               </div>
               <div className={`p-3 rounded-lg ${stat.bgColor}`}>
                 <stat.icon className={`h-6 w-6 ${stat.color}`} />
@@ -82,18 +96,27 @@ export default function MemberDashboard() {
 
       {/* Recent Courses */}
       <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Continue Learning</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-4">
+          Continue Learning
+        </h2>
         <div className="space-y-4">
           {recentCourses.map((course, index) => (
-            <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+            <div
+              key={index}
+              className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            >
               <div className="flex-1">
                 <h3 className="font-semibold text-gray-900">{course.title}</h3>
                 <p className="text-sm text-gray-600">by {course.instructor}</p>
-                <p className="text-xs text-gray-500 mt-1">Last accessed {course.lastAccessed}</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  Last accessed {course.lastAccessed}
+                </p>
               </div>
               <div className="flex items-center gap-4">
                 <div className="text-right">
-                  <div className="text-sm font-medium text-gray-900">{course.progress}%</div>
+                  <div className="text-sm font-medium text-gray-900">
+                    {course.progress}%
+                  </div>
                   <div className="w-24 bg-gray-200 rounded-full h-2 mt-1">
                     <div
                       className="bg-[#D84315] h-2 rounded-full transition-all duration-300"
@@ -117,7 +140,9 @@ export default function MemberDashboard() {
           <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
             <BookOpen className="h-8 w-8 text-[#D84315] mb-2" />
             <h3 className="font-semibold text-gray-900">Browse Courses</h3>
-            <p className="text-sm text-gray-600">Discover new learning opportunities</p>
+            <p className="text-sm text-gray-600">
+              Discover new learning opportunities
+            </p>
           </button>
           <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
             <Trophy className="h-8 w-8 text-[#D84315] mb-2" />
@@ -127,7 +152,9 @@ export default function MemberDashboard() {
           <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
             <TrendingUp className="h-8 w-8 text-[#D84315] mb-2" />
             <h3 className="font-semibold text-gray-900">Learning Goals</h3>
-            <p className="text-sm text-gray-600">Set and track your objectives</p>
+            <p className="text-sm text-gray-600">
+              Set and track your objectives
+            </p>
           </button>
         </div>
       </div>

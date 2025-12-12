@@ -9,7 +9,7 @@ import {
   Settings,
   LogOut,
   Menu,
-  X
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,6 +27,13 @@ const navigation = [
 ];
 
 export default function MemberLayout({ children }: MemberLayoutProps) {
+  /**
+   * `MemberLayout` — layout for authenticated member area with sidebar navigation.
+   * Keep layout responsibilities limited to structure and accessibility.
+   *
+   * @param props - MemberLayoutProps with `children`.
+   * @returns {JSX.Element} The member-area layout.
+   */
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
 
@@ -41,9 +48,11 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
       )}
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
-        sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-      }`}>
+      <div
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         <div className="flex flex-col h-full">
           {/* Logo */}
           <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200">
@@ -69,8 +78,8 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                   href={item.href}
                   className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#D84315] text-white'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? "bg-[#D84315] text-white"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
                   onClick={() => setSidebarOpen(false)}
                 >
@@ -108,16 +117,16 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                 <div className="w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center">
                   <span className="text-white text-sm font-medium">JD</span>
                 </div>
-                <span className="text-sm font-medium text-gray-700">John Doe</span>
+                <span className="text-sm font-medium text-gray-700">
+                  John Doe
+                </span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Page content */}
-        <main className="p-4 sm:p-6">
-          {children}
-        </main>
+        <main className="p-4 sm:p-6">{children}</main>
       </div>
     </div>
   );

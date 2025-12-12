@@ -24,6 +24,14 @@ export default function CourseCard({
   icon: Icon,
   badge,
 }: CourseCardProps) {
+  /**
+   * CourseCard component displays course information including title, instructor,
+   * rating, review count, and pricing details. It also provides an option to enroll
+   * in the course.
+   *
+   * @param {CourseCardProps} props - The properties for the CourseCard component.
+   * @returns {JSX.Element} The rendered CourseCard component.
+   */
   const { openSignup } = useAuth();
 
   const handleEnroll = (e: React.MouseEvent) => {

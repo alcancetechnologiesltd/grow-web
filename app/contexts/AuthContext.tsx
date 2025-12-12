@@ -18,6 +18,13 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  /**
+   * `AuthProvider` — provides modal visibility and authentication-related UI state.
+   * Use `useAuth` hook to access modal controls and state throughout the app.
+   *
+   * @param props - { children: ReactNode }
+   * @returns {JSX.Element} The context provider wrapping children.
+   */
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
@@ -83,6 +90,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export function useAuth() {
+  /**
+   * `useAuth` — convenience hook to access authentication UI state from context.
+   * Throws if used outside `AuthProvider`.
+   *
+   * @returns {AuthContextType} The auth context value.
+   */
   const context = useContext(AuthContext);
   if (context === undefined) {
     throw new Error("useAuth must be used within an AuthProvider");

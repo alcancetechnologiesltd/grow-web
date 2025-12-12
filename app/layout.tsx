@@ -23,6 +23,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  /**
+   * `RootLayout` — application root layout setting fonts and base HTML structure.
+   * Keep lightweight; avoid placing data fetching here for client-rendered parts.
+   *
+   * @param props - children React nodes to render inside the layout.
+   * @returns {JSX.Element} The root HTML layout.
+   */
   return (
     <html lang="en">
       <body
