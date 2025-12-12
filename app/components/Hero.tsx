@@ -12,7 +12,7 @@ import { Heart } from "lucide-react";
 export default function Hero() {
   return (
     <section className="relative bg-gray-50 overflow-hidden">
-      <div className="mx-auto max-w-[1340px] px-6 py-16 lg:py-20">
+      <div className="mx-auto max-w-335 px-6 py-16 lg:py-20">
         <div className="relative z-10 grid items-center gap-8 lg:grid-cols-2">
           {/* Left Content */}
           <div className="space-y-6">
@@ -61,7 +61,7 @@ export default function Hero() {
             role="img"
             aria-label="Educational content illustration"
           >
-            <div className="relative h-[400px] w-full rounded-lg overflow-hidden shadow-2xl bg-gray-100">
+            <div className="relative h-100 w-full rounded-lg overflow-hidden shadow-2xl bg-gray-100">
               <HeroVideoPlaceholder />
             </div>
           </div>

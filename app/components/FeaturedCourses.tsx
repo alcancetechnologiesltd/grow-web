@@ -217,7 +217,7 @@ export default function FeaturedCourses() {
       className="bg-white py-16"
       aria-labelledby="featured-courses-heading"
     >
-      <div className="mx-auto max-w-[1340px] px-6">
+      <div className="mx-auto max-w-335 px-6">
         <h2
           id="featured-courses-heading"
           className="mb-6 text-3xl font-bold text-gray-900"

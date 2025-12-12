@@ -39,7 +39,7 @@ export default function Features() {
       style={{ backgroundColor: "#D84315" }}
       aria-label="Platform features and statistics"
     >
-      <div className="mx-auto max-w-[1340px] px-6">
+      <div className="mx-auto max-w-335 px-6">
         <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <li key={feature.title} className="text-center text-white">

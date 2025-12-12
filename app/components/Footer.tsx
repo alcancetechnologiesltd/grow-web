@@ -75,7 +75,7 @@ export default function Footer() {
    */
   return (
     <footer className="bg-gray-900" style={{ color: "#B0B0B0" }}>
-      <div className="mx-auto max-w-[1340px] px-6 py-12">
+      <div className="mx-auto max-w-335 px-6 py-12">
         {/* Top Section */}
         <nav aria-label="Footer navigation">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-4">

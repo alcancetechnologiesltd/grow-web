@@ -28,7 +28,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white shadow-sm">
-      <div className="mx-auto flex h-[72px] max-w-[1340px] items-center justify-between px-6">
+      <div className="mx-auto flex h-18 max-w-335 items-center justify-between px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 sm:gap-3">
           <Image
@@ -61,7 +61,7 @@ export default function Header() {
         </button> */}
 
         {/* Search Bar */}
-        <div className="hidden md:flex flex-1 max-w-[750px] items-center mx-8">
+        <div className="hidden md:flex flex-1 max-w-187.5 items-center mx-8">
           <div className="relative w-full">
             <Search
               className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
@@ -139,7 +139,7 @@ export default function Header() {
           role="navigation"
           aria-label="Mobile navigation"
         >
-          <div className="mx-auto max-w-[1340px] px-6 py-4 space-y-4">
+          <div className="mx-auto max-w-335 px-6 py-4 space-y-4">
             {/* Mobile Search */}
             <div className="relative w-full">
               <Search

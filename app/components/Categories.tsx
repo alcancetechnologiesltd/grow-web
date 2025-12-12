@@ -54,7 +54,7 @@ export default function Categories() {
    */
   return (
     <section className="bg-gray-50 py-16" aria-labelledby="categories-heading">
-      <div className="mx-auto max-w-[1340px] px-6">
+      <div className="mx-auto max-w-335 px-6">
         <h2
           id="categories-heading"
           className="mb-10 text-3xl font-bold text-gray-900"
