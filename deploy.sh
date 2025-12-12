@@ -38,14 +38,14 @@ sudo apt install -y nginx certbot python3-certbot-nginx
 # Build app
 cd "$APP_PATH" || { echo "❌ APP_PATH ($APP_PATH) not found"; exit 1; }
 echo "📦 Installing dependencies..."
-npm install
+pnpm install
 echo "🏗️  Building Next.js app..."
-npm run build
+pnpm run build
 
 # Start or restart PM2 process
 echo "🔁 Starting app with PM2..."
 pm2 delete "$APP_NAME" 2>/dev/null || true
-pm2 start "npm -- start -- -p $APP_PORT" --name "$APP_NAME"
+pm2 start "ppnpm -- start -- -p $APP_PORT" --name "$APP_NAME"
 pm2 save
 
 # Setup pm2 systemd startup (best-effort)
