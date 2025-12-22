@@ -24,7 +24,41 @@ export async function POST(req: Request) {
     });
 
     const text = await res.text();
+    let jsonResponse;
+
+    try {
+      jsonResponse = JSON.parse(text);
+    } catch {
+      jsonResponse = null;
+    }
+
     const contentType = res.headers.get("content-type") || "application/json";
+
+    // If registration was successful and returned a token, set the cookie
+    if (res.ok && jsonResponse) {
+      const token =
+        jsonResponse?.access_token ||
+        jsonResponse?.accessToken ||
+        jsonResponse?.token;
+
+      if (token) {
+        const response = new NextResponse(text, {
+          status: res.status,
+          headers: { "Content-Type": contentType },
+        });
+
+        // Set HTTP-only cookie with the access token
+        response.cookies.set("accessToken", token, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          maxAge: 60 * 60 * 24 * 7, // 7 days
+          path: "/",
+        });
+
+        return response;
+      }
+    }
 
     return new NextResponse(text, {
       status: res.status,

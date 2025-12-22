@@ -71,7 +71,34 @@ async function POST(req) {
             body: JSON.stringify(body)
         });
         const text = await res.text();
+        let jsonResponse;
+        try {
+            jsonResponse = JSON.parse(text);
+        } catch  {
+            jsonResponse = null;
+        }
         const contentType = res.headers.get("content-type") || "application/json";
+        // If login was successful, set the access token as an HTTP-only cookie
+        if (res.ok && jsonResponse) {
+            const token = jsonResponse?.access_token || jsonResponse?.accessToken || jsonResponse?.token;
+            if (token) {
+                const response = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"](text, {
+                    status: res.status,
+                    headers: {
+                        "Content-Type": contentType
+                    }
+                });
+                // Set HTTP-only cookie with the access token
+                response.cookies.set("accessToken", token, {
+                    httpOnly: true,
+                    secure: ("TURBOPACK compile-time value", "development") === "production",
+                    sameSite: "lax",
+                    maxAge: 60 * 60 * 24 * 7,
+                    path: "/"
+                });
+                return response;
+            }
+        }
         return new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"](text, {
             status: res.status,
             headers: {

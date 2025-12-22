@@ -8,6 +8,8 @@
   "/api/auth/reset-password/route": "/api/auth/reset-password",
   "/api/auth/verify-otp/route": "/api/auth/verify-otp",
   "/api/cloudinary/hero/route": "/api/cloudinary/hero",
+  "/api/users/[id]/route": "/api/users/[id]",
+  "/api/users/me/route": "/api/users/me",
   "/auth/forgot-password/page": "/auth/forgot-password",
   "/auth/login/page": "/auth/login",
   "/auth/signup/page": "/auth/signup",

@@ -145,7 +145,10 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
             </button>
 
             <div className="flex items-center gap-4 ml-auto">
-              <div className="flex items-center gap-2">
+              <Link
+                href="/member-area/profile"
+                className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              >
                 <span className="text-sm font-medium text-gray-700">
                   {auth.user?.name ||
                     auth.user?.firstName + " " + auth.user?.lastName ||
@@ -178,7 +181,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                     </span>
                   </div>
                 )}
-              </div>
+              </Link>
             </div>
           </div>
         </div>

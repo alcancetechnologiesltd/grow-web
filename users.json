@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Grow Backend - Users API",
+    "description": "User-related endpoints for the Grow backend application. All endpoints require X-API-Key header and most require JWT Authorization.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "grow-be-users-api",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://grow-api.alcance.ng",
+      "type": "string",
+      "description": "Base URL for the API server (production domain)"
+    },
+    {
+      "key": "apiPrefix",
+      "value": "api/v1",
+      "type": "string",
+      "description": "Global API prefix"
+    },
+    {
+      "key": "apiKey",
+      "value": "aljfdhaoiuyhqwer__123yawrhu210982143kikjrila_jkkrhj832452_unreiudsayr298oi3lu4j2__1itr87lume____v147u3297kjnf",
+      "type": "string",
+      "description": "API Key from environment variable API_KEY"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string",
+      "description": "JWT access token (set after login/register)"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "type": "text",
+                "description": "Required API Key for authentication"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "JWT token from login/register"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "users", "me"]
+            },
+            "description": "Retrieve the authenticated user's profile.\n\n**Authentication:** Requires JWT token in Authorization header.\n\n**Response:** Returns the user object (id, email, name, metadata, roles, createdAt, updatedAt).\n\n**Rate Limit:** 20 requests per minute"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Current User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "type": "text",
+                "description": "Required API Key for authentication"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "JWT token from login/register"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"name\\\": \\\"Jane Doe\\\",\\n  \\\"metadata\\\": { \\\"bio\\\": \\\"Frontend developer\\\" }\\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "users", "me"]
+            },
+            "description": "Update fields on the authenticated user's profile (name, metadata, etc.).\n\n**Validation:** Name 1-100 chars, metadata is an optional JSON object.\n\n**Authentication:** Requires JWT token.\n\n**Response:** Returns updated user object.\n\n**Rate Limit:** 20 requests per minute"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Current User (Delete Account)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "type": "text",
+                "description": "Required API Key for authentication"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "JWT token from login/register"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "users", "me"]
+            },
+            "description": "Delete the authenticated user's account. This action is destructive and may be irreversible depending on retention policy.\n\n**Authentication:** Requires JWT token.\n\n**Response:** Success message (HTTP 200) on completion.\n\n**Rate Limit:** 5 requests per minute"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "type": "text",
+                "description": "Required API Key for authentication"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "users", ":id"]
+            },
+            "description": "Retrieve a user's public profile by their ID. Fields returned depend on privacy settings — sensitive fields (email) are only returned for the authenticated owner or with proper permissions.\n\n**Path Params:** `id` - User UUID or identifier.\n\n**Authentication:** Public read for non-sensitive fields; authenticated requests may return more details.\n\n**Response:** User object (public fields).\n\n**Rate Limit:** 60 requests per minute"
+          },
+          "response": []
+        }
+      ],
+      "description": "User endpoints for retrieving and managing the authenticated user's account and viewing public user profiles. All endpoints require `X-API-Key` header. Protected endpoints require a valid JWT `Authorization: Bearer {token}` header."
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  }
+}

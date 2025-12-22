@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
@@ -16,9 +17,12 @@ export async function POST(req: Request) {
       "X-API-Key": API_KEY,
     };
 
-    // Forward Authorization header if present
-    const auth = req.headers.get("authorization");
-    if (auth) headers["Authorization"] = auth;
+    // Get token from cookie for the logout request
+    const cookieStore = await cookies();
+    const accessToken = cookieStore.get("accessToken")?.value;
+    if (accessToken) {
+      headers["Authorization"] = `Bearer ${accessToken}`;
+    }
 
     const res = await fetch(`${API_BASE}/api/v1/auth/logout`, {
       method: "POST",
@@ -28,10 +32,21 @@ export async function POST(req: Request) {
     const text = await res.text();
     const contentType = res.headers.get("content-type") || "application/json";
 
-    return new NextResponse(text, {
+    // Clear the access token cookie regardless of API response
+    const response = new NextResponse(text, {
       status: res.status,
       headers: { "Content-Type": contentType },
     });
+
+    response.cookies.set("accessToken", "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 0, // Expire immediately
+      path: "/",
+    });
+
+    return response;
   } catch (err: any) {
     console.error("Proxy logout error", err);
     return NextResponse.json(
