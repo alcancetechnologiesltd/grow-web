@@ -89,7 +89,7 @@ export default function LoginModal({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               required
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
             />
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function LoginModal({
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
               required
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
             />
             <button
               type="button"

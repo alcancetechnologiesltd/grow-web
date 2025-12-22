@@ -21,7 +21,8 @@ interface AuthContextType {
   openForgotPassword: () => void;
   openEmailVerification: (email: string) => void;
   login: (token: string, user?: any) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
+  isLoggingOut: boolean;
   closeModals: () => void;
 }
 
@@ -43,6 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [verificationEmail, setVerificationEmail] = useState("");
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<any | null>(null);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   useEffect(() => {
     try {
@@ -73,7 +75,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
+    setIsLoggingOut(true);
+    // Attempt server-side logout; ignore failures but still clear local state
+    try {
+      const headers: Record<string, string> = {};
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+
+      await fetch(`/api/auth/logout`, {
+        method: "POST",
+        headers,
+      });
+    } catch (e) {
+      console.warn("Logout request failed", e);
+    }
+
     setToken(null);
     setUser(null);
     try {
@@ -81,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       console.warn("Failed to remove auth", e);
     }
+    setIsLoggingOut(false);
   };
 
   const openLogin = () => {
@@ -136,6 +153,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         openEmailVerification,
         login,
         logout,
+        isLoggingOut,
         closeModals,
       }}
     >

@@ -12,6 +12,8 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import LogoutModal from "../components/LogoutModal";
+import { useAuth } from "../contexts/AuthContext";
 import { usePathname } from "next/navigation";
 
 interface MemberLayoutProps {
@@ -35,21 +37,23 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
    * @returns {JSX.Element} The member-area layout.
    */
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const auth = useAuth();
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 lg:flex">
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black bg-opacity-50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 lg:inset-auto lg:shadow-none lg:h-screen ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -95,17 +99,19 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
           <div className="p-4 border-t border-gray-200">
             <button
               type="button"
-              className="flex items-center gap-3 w-full px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+              onClick={() => setShowLogoutModal(true)}
+              disabled={auth.isLoggingOut}
+              className="flex items-center gap-3 w-full px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50"
             >
               <LogOut className="h-5 w-5" />
-              Logout
+              {auth.isLoggingOut ? "Logging out..." : "Logout"}
             </button>
           </div>
         </div>
       </div>
 
       {/* Main content */}
-      <div className="lg:pl-64">
+      <div className="flex-1 min-w-0 flex flex-col">
         {/* Top bar */}
         <div className="sticky top-0 z-30 bg-white border-b border-gray-200">
           <div className="flex items-center justify-between h-16 px-4 sm:px-6">
@@ -131,8 +137,12 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
         </div>
 
         {/* Page content */}
-        <main className="p-4 sm:p-6">{children}</main>
+        <main className="p-4 sm:p-6 flex-1 overflow-auto">{children}</main>
       </div>
+      <LogoutModal
+        isOpen={showLogoutModal}
+        onClose={() => setShowLogoutModal(false)}
+      />
     </div>
   );
 }

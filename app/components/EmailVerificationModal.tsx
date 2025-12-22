@@ -120,7 +120,7 @@ export default function EmailVerificationModal({
             onChange={handleChange}
             placeholder="Enter 6-digit code"
             required
-            className="w-full rounded-lg border border-gray-300 py-3 px-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] tracking-[0.5em] text-center"
+            className="w-full rounded-lg border border-gray-300 py-3 px-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] tracking-[0.5em] text-center"
           />
         </div>
         {error && (

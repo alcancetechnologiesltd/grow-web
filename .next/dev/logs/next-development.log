@@ -1,163 +1,114 @@
-[00:00:03.829] Server  LOG      ✓ Ready in 2.7s
-[00:00:12.515] Server  LOG      ○ Compiling / ...
-[00:00:28.424] Server  ERROR    ⨯ ./app/components/LoginModal.tsx:20:9
-Parsing ecmascript source code failed
-  18 |   onSwitchToSignup,
-  19 |   onForgotPassword,
-> 20 |   const auth = useAuth();
-     |         ^^^^
-  21 |   const router = useRouter();
-  22 |   const [error, setError] = useState("");
-  23 | }: LoginModalProps) {
+[00:00:03.153] Server  LOG      ✓ Ready in 2.3s
+[00:00:06.201] Server  LOG      ○ Compiling /member-area ...
+[00:00:22.231] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:23.429] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
-Expected ',', got 'auth'
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
 
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
 
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
+%s%s https://react.dev/link/hydration-mismatch 
 
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/member-area" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en">
+                          <body
++                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
+-                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
+-                           data-new-gr-c-s-check-loaded="14.1267.0"
+-                           data-gr-ext-installed=""
+                          >
+                  ...
 
-[00:00:31.450] Server  LOG      ○ Compiling /_error ...
-[00:00:35.942] Browser ERROR   uncaughtError: Error: ./app/components/LoginModal.tsx:20:9
-Parsing ecmascript source code failed
-  18 |   onSwitchToSignup,
-  19 |   onForgotPassword,
-> 20 |   const auth = useAuth();
-     |         ^^^^
-  21 |   const router = useRouter();
-  22 |   const [error, setError] = useState("");
-  23 | }: LoginModalProps) {
+[00:00:39.516] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:40.109] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
-Expected ',', got 'auth'
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
 
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
 
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
+%s%s https://react.dev/link/hydration-mismatch 
 
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/member-area" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en">
+                          <body
++                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
+-                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
+-                           data-new-gr-c-s-check-loaded="14.1267.0"
+-                           data-gr-ext-installed=""
+                          >
+                  ...
 
-[00:00:36.417] Browser ERROR   ./app/components/LoginModal.tsx:20:9
-Parsing ecmascript source code failed
-  18 |   onSwitchToSignup,
-  19 |   onForgotPassword,
-> 20 |   const auth = useAuth();
-     |         ^^^^
-  21 |   const router = useRouter();
-  22 |   const [error, setError] = useState("");
-  23 | }: LoginModalProps) {
-
-Expected ',', got 'auth'
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:00:36.788] Browser ERROR   ./app/components/LoginModal.tsx:20:9
-Parsing ecmascript source code failed
-  18 |   onSwitchToSignup,
-  19 |   onForgotPassword,
-> 20 |   const auth = useAuth();
-     |         ^^^^
-  21 |   const router = useRouter();
-  22 |   const [error, setError] = useState("");
-  23 | }: LoginModalProps) {
-
-Expected ',', got 'auth'
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:13.216] Browser ERROR   ./app/components/LoginModal.tsx:20:9
-Parsing ecmascript source code failed
-  18 |   onSwitchToSignup,
-  19 |   onForgotPassword,
-> 20 |   const auth = useAuth();
-     |         ^^^^
-  21 |   const router = useRouter();
-  22 |   const [error, setError] = useState("");
-  23 | }: LoginModalProps) {
-
-Expected ',', got 'auth'
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.117] Browser ERROR   ./app/components/LoginModal.tsx
+[00:01:09.616] Server  LOG      ✓ Compiled in 931ms
+[00:01:36.965] Server  LOG      ✓ Compiled in 727ms
+[00:04:00.146] Server  LOG      ✓ Compiled in 635ms
+[00:07:19.335] Server  LOG      ✓ Compiled in 1003ms
+[00:07:32.368] Server  LOG      ✓ Compiled in 264ms
+[00:07:45.276] Server  LOG      ✓ Compiled in 304ms
+[00:07:45.528] Browser ERROR   ./app/member-area/layout.tsx
 Error evaluating Node.js code
-SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/components/LoginModal.tsx: Identifier 'email' has already been declared. (66:9)
+SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/layout.tsx: Identifier 'useState' has already been declared. (15:9)
 
-  64 |    * @returns {JSX.Element} The login form UI.
-  65 |    */
-> 66 |   const [email, setEmail] = useState("");
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
      |          ^
-  67 |   const [password, setPassword] = useState("");
-  68 |   const [showPassword, setShowPassword] = useState(false);
-  69 |   const [isLoading, setIsLoading] = useState(false);
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
     [at constructor (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:137105)]
     [at TypeScriptParserMixin.raise (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:194164)]
-    [at TypeScriptScopeHandler.checkRedeclarationInScope (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:163166)]
-    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:162529)]
-    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:271160)]
+    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:270924)]
     [at TypeScriptParserMixin.declareNameFromIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279226)]
     [at TypeScriptParserMixin.checkIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279152)]
     [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278197)]
-    [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278727)]
-    [at TypeScriptParserMixin.parseVarId (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:403644)]
-    [at TypeScriptParserMixin.parseVarId (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:329902)]
-    [at TypeScriptParserMixin.parseVar (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:402884)]
-    [at TypeScriptParserMixin.parseVarStatement (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:399366)]
-    [at TypeScriptParserMixin.parseVarStatement (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:323322)]
-    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391398)]
-    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
-    [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
-    [at TypeScriptParserMixin.parseStatementListItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389120)]
-    [at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401423)]
-    [at TypeScriptParserMixin.parseBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401223)]
-    [at TypeScriptParserMixin.parseBlock (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:400923)]
-    [at TypeScriptParserMixin.parseFunctionBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:378053)]
-    [at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:377675)]
-    [at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:318173)]
-    [at /home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:404308]
-    [at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:383677)]
-    [at TypeScriptParserMixin.parseFunction (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:404262)]
-    [at TypeScriptParserMixin.parseExportDefaultExpression (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:414860)]
-    [at TypeScriptParserMixin.parseExportDefaultExpression (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:323209)]
-    [at TypeScriptParserMixin.parseExport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:413097)]
-    [at TypeScriptParserMixin.parseExport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322862)]
-    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391808)]
+    [at TypeScriptParserMixin.finishImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422705)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425882)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:338125)]
+    [at TypeScriptParserMixin.parseNamedImportSpecifiers (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425483)]
+    [at TypeScriptParserMixin.parseImportSpecifiersAndAfter (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422062)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:421803)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322073)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391781)]
     [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
     [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
     [at TypeScriptParserMixin.parseModuleItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389055)]
@@ -176,258 +127,403 @@ SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/components/L
     [at transform (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/transform.js:89:44)]
     [at async (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:108)]
     at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+    [at async nextBabelLoader (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:63)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
 
 Import traces:
   Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
 
   Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.117] Browser ERROR   ./app/components/LoginModal.tsx:66:10
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:07:45.529] Browser ERROR   ./app/member-area/layout.tsx:15:10
 Ecmascript file had an error
-  64 |    * @returns {JSX.Element} The login form UI.
-  65 |    */
-> 66 |   const [email, setEmail] = useState("");
-     |          ^^^^^
-  67 |   const [password, setPassword] = useState("");
-  68 |   const [showPassword, setShowPassword] = useState(false);
-  69 |   const [isLoading, setIsLoading] = useState(false);
-
-the name `email` is defined multiple times
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:71:9
-Ecmascript file had an error
-  69 |   const [isLoading, setIsLoading] = useState(false);
-  70 |
-> 71 |   const handleSubmit = async (e: React.FormEvent) => {
-     |         ^^^^^^^^^^^^
-  72 |     e.preventDefault();
-  73 |     setIsLoading(true);
-  74 |
-
-the name `handleSubmit` is defined multiple times
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:69:10
-Ecmascript file had an error
-  67 |   const [password, setPassword] = useState("");
-  68 |   const [showPassword, setShowPassword] = useState(false);
-> 69 |   const [isLoading, setIsLoading] = useState(false);
-     |          ^^^^^^^^^
-  70 |
-  71 |   const handleSubmit = async (e: React.FormEvent) => {
-  72 |     e.preventDefault();
-
-the name `isLoading` is defined multiple times
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:67:10
-Ecmascript file had an error
-  65 |    */
-  66 |   const [email, setEmail] = useState("");
-> 67 |   const [password, setPassword] = useState("");
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
      |          ^^^^^^^^
-  68 |   const [showPassword, setShowPassword] = useState(false);
-  69 |   const [isLoading, setIsLoading] = useState(false);
-  70 |
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
 
-the name `password` is defined multiple times
+the name `useState` is defined multiple times
 
 Import traces:
   Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
 
   Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:66:17
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:07:58.631] Server  ERROR    ⨯ ./app/member-area/layout.tsx
+Error evaluating Node.js code
+SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/layout.tsx: Identifier 'useState' has already been declared. (15:9)
+
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
+    [at constructor (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:137105)]
+    [at TypeScriptParserMixin.raise (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:194164)]
+    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:270924)]
+    [at TypeScriptParserMixin.declareNameFromIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279226)]
+    [at TypeScriptParserMixin.checkIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279152)]
+    [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278197)]
+    [at TypeScriptParserMixin.finishImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422705)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425882)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:338125)]
+    [at TypeScriptParserMixin.parseNamedImportSpecifiers (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425483)]
+    [at TypeScriptParserMixin.parseImportSpecifiersAndAfter (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422062)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:421803)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322073)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391781)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
+    [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
+    [at TypeScriptParserMixin.parseModuleItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389055)]
+    [at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401400)]
+    [at TypeScriptParserMixin.parseBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401223)]
+    [at TypeScriptParserMixin.parseProgram (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386857)]
+    [at TypeScriptParserMixin.parseTopLevel (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386575)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:426834)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:337631)]
+    [at parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:427092)]
+    [at parser (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:1:142018)]
+    [at <anonymous>]
+    [at normalizeFile (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:13:13275)]
+    [at <anonymous>]
+    [at consumeIterator (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/util.js:13:38)]
+    [at transform (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/transform.js:89:44)]
+    [at async (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:108)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+    [at async nextBabelLoader (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:63)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+
+
+
+./app/member-area/layout.tsx:15:10
 Ecmascript file had an error
-  64 |    * @returns {JSX.Element} The login form UI.
-  65 |    */
-> 66 |   const [email, setEmail] = useState("");
-     |                 ^^^^^^^^
-  67 |   const [password, setPassword] = useState("");
-  68 |   const [showPassword, setShowPassword] = useState(false);
-  69 |   const [isLoading, setIsLoading] = useState(false);
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^^^^^^^^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
 
-the name `setEmail` is defined multiple times
+the name `useState` is defined multiple times
 
 Import traces:
   Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
 
   Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:69:21
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+
+
+[00:07:58.783] Browser ERROR   ./app/member-area/layout.tsx
+Error evaluating Node.js code
+SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/layout.tsx: Identifier 'useState' has already been declared. (15:9)
+
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
+    [at constructor (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:137105)]
+    [at TypeScriptParserMixin.raise (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:194164)]
+    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:270924)]
+    [at TypeScriptParserMixin.declareNameFromIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279226)]
+    [at TypeScriptParserMixin.checkIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279152)]
+    [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278197)]
+    [at TypeScriptParserMixin.finishImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422705)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425882)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:338125)]
+    [at TypeScriptParserMixin.parseNamedImportSpecifiers (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425483)]
+    [at TypeScriptParserMixin.parseImportSpecifiersAndAfter (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422062)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:421803)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322073)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391781)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
+    [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
+    [at TypeScriptParserMixin.parseModuleItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389055)]
+    [at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401400)]
+    [at TypeScriptParserMixin.parseBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401223)]
+    [at TypeScriptParserMixin.parseProgram (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386857)]
+    [at TypeScriptParserMixin.parseTopLevel (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386575)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:426834)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:337631)]
+    [at parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:427092)]
+    [at parser (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:1:142018)]
+    [at <anonymous>]
+    [at normalizeFile (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:13:13275)]
+    [at <anonymous>]
+    [at consumeIterator (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/util.js:13:38)]
+    [at transform (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/transform.js:89:44)]
+    [at async (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:108)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+    [at async nextBabelLoader (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:63)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:07:58.784] Browser ERROR   ./app/member-area/layout.tsx:15:10
 Ecmascript file had an error
-  67 |   const [password, setPassword] = useState("");
-  68 |   const [showPassword, setShowPassword] = useState(false);
-> 69 |   const [isLoading, setIsLoading] = useState(false);
-     |                     ^^^^^^^^^^^^
-  70 |
-  71 |   const handleSubmit = async (e: React.FormEvent) => {
-  72 |     e.preventDefault();
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^^^^^^^^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
 
-the name `setIsLoading` is defined multiple times
+the name `useState` is defined multiple times
 
 Import traces:
   Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
 
   Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:67:20
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:08:01.655] Server  LOG      ○ Compiling /_error ...
+[00:08:08.697] Browser ERROR   uncaughtError: Error: ./app/member-area/layout.tsx
+Error evaluating Node.js code
+SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/layout.tsx: Identifier 'useState' has already been declared. (15:9)
+
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
+    [at constructor (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:137105)]
+    [at TypeScriptParserMixin.raise (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:194164)]
+    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:270924)]
+    [at TypeScriptParserMixin.declareNameFromIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279226)]
+    [at TypeScriptParserMixin.checkIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279152)]
+    [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278197)]
+    [at TypeScriptParserMixin.finishImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422705)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425882)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:338125)]
+    [at TypeScriptParserMixin.parseNamedImportSpecifiers (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425483)]
+    [at TypeScriptParserMixin.parseImportSpecifiersAndAfter (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422062)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:421803)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322073)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391781)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
+    [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
+    [at TypeScriptParserMixin.parseModuleItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389055)]
+    [at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401400)]
+    [at TypeScriptParserMixin.parseBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401223)]
+    [at TypeScriptParserMixin.parseProgram (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386857)]
+    [at TypeScriptParserMixin.parseTopLevel (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386575)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:426834)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:337631)]
+    [at parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:427092)]
+    [at parser (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:1:142018)]
+    [at <anonymous>]
+    [at normalizeFile (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:13:13275)]
+    [at <anonymous>]
+    [at consumeIterator (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/util.js:13:38)]
+    [at transform (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/transform.js:89:44)]
+    [at async (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:108)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+    [at async nextBabelLoader (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:63)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+
+
+[00:08:08.930] Browser ERROR   ./app/member-area/layout.tsx
+Error evaluating Node.js code
+SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/layout.tsx: Identifier 'useState' has already been declared. (15:9)
+
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
+    [at constructor (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:137105)]
+    [at TypeScriptParserMixin.raise (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:194164)]
+    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:270924)]
+    [at TypeScriptParserMixin.declareNameFromIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279226)]
+    [at TypeScriptParserMixin.checkIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279152)]
+    [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278197)]
+    [at TypeScriptParserMixin.finishImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422705)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425882)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:338125)]
+    [at TypeScriptParserMixin.parseNamedImportSpecifiers (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425483)]
+    [at TypeScriptParserMixin.parseImportSpecifiersAndAfter (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422062)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:421803)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322073)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391781)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
+    [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
+    [at TypeScriptParserMixin.parseModuleItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389055)]
+    [at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401400)]
+    [at TypeScriptParserMixin.parseBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401223)]
+    [at TypeScriptParserMixin.parseProgram (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386857)]
+    [at TypeScriptParserMixin.parseTopLevel (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386575)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:426834)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:337631)]
+    [at parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:427092)]
+    [at parser (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:1:142018)]
+    [at <anonymous>]
+    [at normalizeFile (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:13:13275)]
+    [at <anonymous>]
+    [at consumeIterator (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/util.js:13:38)]
+    [at transform (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/transform.js:89:44)]
+    [at async (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:108)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+    [at async nextBabelLoader (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:63)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:08:08.930] Browser ERROR   ./app/member-area/layout.tsx:15:10
 Ecmascript file had an error
-  65 |    */
-  66 |   const [email, setEmail] = useState("");
-> 67 |   const [password, setPassword] = useState("");
-     |                    ^^^^^^^^^^^
-  68 |   const [showPassword, setShowPassword] = useState(false);
-  69 |   const [isLoading, setIsLoading] = useState(false);
-  70 |
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^^^^^^^^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
 
-the name `setPassword` is defined multiple times
+the name `useState` is defined multiple times
 
 Import traces:
   Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
 
   Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:68:24
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:08:08.930] Browser ERROR   ./app/member-area/layout.tsx
+Error evaluating Node.js code
+SyntaxError: /home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/layout.tsx: Identifier 'useState' has already been declared. (15:9)
+
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
+    [at constructor (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:137105)]
+    [at TypeScriptParserMixin.raise (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:194164)]
+    [at TypeScriptScopeHandler.declareName (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:270924)]
+    [at TypeScriptParserMixin.declareNameFromIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279226)]
+    [at TypeScriptParserMixin.checkIdentifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:279152)]
+    [at TypeScriptParserMixin.checkLVal (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:278197)]
+    [at TypeScriptParserMixin.finishImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422705)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425882)]
+    [at TypeScriptParserMixin.parseImportSpecifier (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:338125)]
+    [at TypeScriptParserMixin.parseNamedImportSpecifiers (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:425483)]
+    [at TypeScriptParserMixin.parseImportSpecifiersAndAfter (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:422062)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:421803)]
+    [at TypeScriptParserMixin.parseImport (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:322073)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:391781)]
+    [at TypeScriptParserMixin.parseStatementContent (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:324042)]
+    [at TypeScriptParserMixin.parseStatementLike (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389494)]
+    [at TypeScriptParserMixin.parseModuleItem (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:389055)]
+    [at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401400)]
+    [at TypeScriptParserMixin.parseBlockBody (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:401223)]
+    [at TypeScriptParserMixin.parseProgram (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386857)]
+    [at TypeScriptParserMixin.parseTopLevel (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:386575)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:426834)]
+    [at TypeScriptParserMixin.parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:337631)]
+    [at parse (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:191:427092)]
+    [at parser (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:1:142018)]
+    [at <anonymous>]
+    [at normalizeFile (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/babel/bundle.js:13:13275)]
+    [at <anonymous>]
+    [at consumeIterator (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/util.js:13:38)]
+    [at transform (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/transform.js:89:44)]
+    [at async (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:108)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+    [at async nextBabelLoader (/home/hezekiahs-swe/projects/alcance/grow/grow-web/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/build/babel/loader/index.js:36:63)]
+    at async DummySpan.traceAsyncFn (turbopack:///[turbopack-node]/transforms/webpack-loaders.ts:115:12) [/home/hezekiahs-swe/projects/alcance/grow/grow-web/.next/dev/build/chunks/[root-of-the-server]__6e020478._.js:126:16]
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:08:08.930] Browser ERROR   ./app/member-area/layout.tsx:15:10
 Ecmascript file had an error
-  66 |   const [email, setEmail] = useState("");
-  67 |   const [password, setPassword] = useState("");
-> 68 |   const [showPassword, setShowPassword] = useState(false);
-     |                        ^^^^^^^^^^^^^^^
-  69 |   const [isLoading, setIsLoading] = useState(false);
-  70 |
-  71 |   const handleSubmit = async (e: React.FormEvent) => {
+  13 | } from "lucide-react";
+  14 | import Link from "next/link";
+> 15 | import { useState } from "react";
+     |          ^^^^^^^^
+  16 | import LogoutModal from "../components/LogoutModal";
+  17 | import { useAuth } from "../contexts/AuthContext";
+  18 | import { usePathname } from "next/navigation";
 
-the name `setShowPassword` is defined multiple times
-
-Import traces:
-  Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:01:48.118] Browser ERROR   ./app/components/LoginModal.tsx:68:10
-Ecmascript file had an error
-  66 |   const [email, setEmail] = useState("");
-  67 |   const [password, setPassword] = useState("");
-> 68 |   const [showPassword, setShowPassword] = useState(false);
-     |          ^^^^^^^^^^^^
-  69 |   const [isLoading, setIsLoading] = useState(false);
-  70 |
-  71 |   const handleSubmit = async (e: React.FormEvent) => {
-
-the name `showPassword` is defined multiple times
+the name `useState` is defined multiple times
 
 Import traces:
   Client Component Browser:
-    ./app/components/LoginModal.tsx [Client Component Browser]
-    ./app/page.tsx [Client Component Browser]
-    ./app/page.tsx [Server Component]
+    ./app/member-area/layout.tsx [Client Component Browser]
+    ./app/member-area/layout.tsx [Server Component]
 
   Client Component SSR:
-    ./app/components/LoginModal.tsx [Client Component SSR]
-    ./app/page.tsx [Client Component SSR]
-    ./app/page.tsx [Server Component]
-[00:02:09.515] Server  LOG      ✓ Compiled in 658ms
-[00:02:13.405] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:14.138] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
-      <AppDevOverlayErrorBoundary globalError={[...]}>
-        <ReplaySsrOnlyErrors>
-        <DevRootHTTPAccessFallbackBoundary>
-          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
-            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
-              <RedirectBoundary>
-                <RedirectErrorBoundary router={{...}}>
-                  <Head>
-                  <__next_root_layout_boundary__>
-                    <SegmentViewNode type="layout" pagePath="layout.tsx">
-                      <SegmentTrieNode>
-                      <link>
-                      <script>
-                      <RootLayout>
-                        <html lang="en">
-                          <body
-+                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
--                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
--                           data-new-gr-c-s-check-loaded="14.1267.0"
--                           data-gr-ext-installed=""
-                          >
-                  ...
-
-[00:07:01.244] Server  LOG      ✓ Compiled in 326ms
-[00:10:47.272] Server  LOG      ✓ Compiled in 0ms
-[00:10:51.268] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:10:51.702] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+    ./app/member-area/layout.tsx [Client Component SSR]
+    ./app/member-area/layout.tsx [Server Component]
+[00:08:10.899] Server  LOG      ✓ Compiled in 11.8s
+[00:08:11.246] Server  ERROR    ⨯ ReferenceError: useAuth is not defined
+[00:08:12.962] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:08:13.552] Browser ERROR   uncaughtError: ReferenceError: useAuth is not defined
+[00:08:15.636] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:08:15.650] Server  LOG      ✓ Compiled in 798ms
+[00:08:18.081] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:08:18.536] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -465,8 +561,13 @@ It can also happen if the client has a browser extension installed which messes 
                           >
                   ...
 
-[00:21:36.577] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:21:37.461] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[00:08:34.283] Server  LOG      ○ Compiling / ...
+[00:08:44.767] Server  LOG      ✓ Compiled in 920ms
+[00:09:46.329] Server  LOG      ✓ Compiled in 619ms
+[00:09:58.772] Server  LOG      ✓ Compiled in 206ms
+[00:10:13.238] Server  LOG      ✓ Compiled in 771ms
+[00:12:11.488] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:12:11.989] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -484,7 +585,7 @@ It can also happen if the client has a browser extension installed which messes 
         <ReplaySsrOnlyErrors>
         <DevRootHTTPAccessFallbackBoundary>
           <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
-            <HTTPAccessFallbackErrorBoundary pathname="/member-area" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+            <HTTPAccessFallbackErrorBoundary pathname="/member-ar..." notFound={<NotAllowedRootHTTPFallbackError>} ...>
               <RedirectBoundary>
                 <RedirectErrorBoundary router={{...}}>
                   <Head>
@@ -504,83 +605,7 @@ It can also happen if the client has a browser extension installed which messes 
                           >
                   ...
 
-[00:21:45.135] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:21:46.142] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
-      <AppDevOverlayErrorBoundary globalError={[...]}>
-        <ReplaySsrOnlyErrors>
-        <DevRootHTTPAccessFallbackBoundary>
-          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
-            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
-              <RedirectBoundary>
-                <RedirectErrorBoundary router={{...}}>
-                  <Head>
-                  <__next_root_layout_boundary__>
-                    <SegmentViewNode type="layout" pagePath="layout.tsx">
-                      <SegmentTrieNode>
-                      <link>
-                      <script>
-                      <script>
-                      <RootLayout>
-                        <html lang="en">
-                          <body
-+                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
--                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
--                           data-new-gr-c-s-check-loaded="14.1267.0"
--                           data-gr-ext-installed=""
-                          >
-                  ...
-
-[00:21:46.143] Browser WARN    Image with src "/images/icons/alcance-in.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:22:28.420] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:22:29.566] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
-      <AppDevOverlayErrorBoundary globalError={[...]}>
-        <ReplaySsrOnlyErrors>
-        <DevRootHTTPAccessFallbackBoundary>
-          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
-            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
-              <RedirectBoundary>
-                <RedirectErrorBoundary router={{...}}>
-                  <Head>
-                  <__next_root_layout_boundary__>
-                    <SegmentViewNode type="layout" pagePath="layout.tsx">
-                      <SegmentTrieNode>
-                      <link>
-                      <script>
-                      <script>
-                      <RootLayout>
-                        <html lang="en">
-                          <body
-+                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
--                           className="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__var..."
--                           data-new-gr-c-s-check-loaded="14.1267.0"
--                           data-gr-ext-installed=""
-                          >
-                  ...
-
-[00:22:29.566] Browser WARN    Image with src "/images/icons/alcance-in.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:12:14.547] Server  LOG      ✓ Compiled in 651ms
+[00:12:27.241] Server  LOG      ✓ Compiled in 632ms
+[00:12:34.484] Server  LOG      ✓ Compiled in 469ms
+[00:12:40.642] Server  LOG      ✓ Compiled in 175ms

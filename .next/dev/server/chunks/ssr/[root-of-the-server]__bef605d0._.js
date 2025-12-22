@@ -2148,7 +2148,7 @@ function LoginModal({ onClose, onSwitchToSignup, onForgotPassword }) {
                                         onChange: (e)=>setEmail(e.target.value),
                                         placeholder: "Enter your email",
                                         required: true,
-                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/LoginModal.tsx",
                                         lineNumber: 85,
@@ -2195,7 +2195,7 @@ function LoginModal({ onClose, onSwitchToSignup, onForgotPassword }) {
                                         onChange: (e)=>setPassword(e.target.value),
                                         placeholder: "Enter your password",
                                         required: true,
-                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/LoginModal.tsx",
                                         lineNumber: 110,
@@ -2484,7 +2484,7 @@ function SignupModal(props) {
                                         onChange: (e)=>setName(e.target.value),
                                         placeholder: "Enter your full name",
                                         required: true,
-                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/SignupModal.tsx",
                                         lineNumber: 98,
@@ -2531,7 +2531,7 @@ function SignupModal(props) {
                                         onChange: (e)=>setEmail(e.target.value),
                                         placeholder: "Enter your email",
                                         required: true,
-                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/SignupModal.tsx",
                                         lineNumber: 123,
@@ -2579,7 +2579,7 @@ function SignupModal(props) {
                                         placeholder: "Create a password",
                                         required: true,
                                         minLength: 8,
-                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/SignupModal.tsx",
                                         lineNumber: 148,
@@ -2877,7 +2877,7 @@ function ForgotPasswordModal({ onClose }) {
                                         onChange: (e)=>setEmail(e.target.value),
                                         placeholder: "Enter your email",
                                         required: true,
-                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                                        className: "w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/ForgotPasswordModal.tsx",
                                         lineNumber: 63,
@@ -3081,7 +3081,7 @@ function EmailVerificationModal({ email, onVerify, onClose, initialCode, autoSub
                                 onChange: handleChange,
                                 placeholder: "Enter 6-digit code",
                                 required: true,
-                                className: "w-full rounded-lg border border-gray-300 py-3 px-4 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] tracking-[0.5em] text-center"
+                                className: "w-full rounded-lg border border-gray-300 py-3 px-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] tracking-[0.5em] text-center"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/EmailVerificationModal.tsx",
                                 lineNumber: 114,
