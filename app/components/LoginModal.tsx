@@ -10,12 +10,14 @@ interface LoginModalProps {
   onClose: () => void;
   onSwitchToSignup: () => void;
   onForgotPassword?: () => void;
+  isStandalone?: boolean;
 }
 
 export default function LoginModal({
   onClose,
   onSwitchToSignup,
   onForgotPassword,
+  isStandalone = false,
 }: LoginModalProps) {
   const auth = useAuth();
   const router = useRouter();
@@ -43,8 +45,11 @@ export default function LoginModal({
         const user = json?.user || json?.data || null;
         if (token) {
           auth.login(token, user);
+          if (!isStandalone) {
+            onClose();
+          }
+          router.push("/member-area");
         }
-        router.push("/member-area");
       } else {
         const msg =
           json?.message || json?.error || `Login failed (status ${res.status})`;

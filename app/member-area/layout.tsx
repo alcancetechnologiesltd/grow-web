@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useEffect } from "react";
 import {
   Home,
   BookOpen,
@@ -17,7 +16,6 @@ import Image from "next/image";
 import LogoutModal from "../components/LogoutModal";
 import { useAuth } from "../contexts/AuthContext";
 import { usePathname } from "next/navigation";
-import { useRouter } from "next/navigation";
 
 interface MemberLayoutProps {
   children: React.ReactNode;
@@ -43,14 +41,6 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const auth = useAuth();
   const pathname = usePathname();
-  const router = useRouter();
-
-  useEffect(() => {
-    // If there's no token, redirect to login.
-    if (auth.token === null) {
-      router.replace("/auth/login");
-    }
-  }, [auth.token, router]);
 
   return (
     <div className="min-h-screen bg-gray-50 lg:flex">

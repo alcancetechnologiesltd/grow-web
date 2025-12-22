@@ -1,6 +1,5 @@
 "use client";
 
-import { AuthProvider } from "./contexts/AuthContext";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import FeaturedCourses from "./components/FeaturedCourses";
@@ -53,7 +52,7 @@ function HomeContent() {
       </Modal>
 
       <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
-        <ForgotPasswordModal onClose={closeModals} />
+        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
       </Modal>
 
       <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
@@ -69,14 +68,10 @@ function HomeContent() {
 
 export default function Home() {
   /**
-   * `Home` — default page exporting the authenticated page wrapper.
-   * Wraps `HomeContent` with `AuthProvider` for modal state access.
+   * `Home` — default page exporting the home content.
+   * AuthProvider is now handled globally in the Providers component.
    *
    * @returns {JSX.Element} The home page component.
    */
-  return (
-    <AuthProvider>
-      <HomeContent />
-    </AuthProvider>
-  );
+  return <HomeContent />;
 }
