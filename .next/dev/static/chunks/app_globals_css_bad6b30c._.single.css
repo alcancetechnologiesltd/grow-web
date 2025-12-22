@@ -1034,6 +1034,10 @@
     border-color: #d84315;
   }
 
+  .border-black {
+    border-color: var(--color-black);
+  }
+
   .border-gray-100 {
     border-color: var(--color-gray-100);
   }
@@ -1499,6 +1503,14 @@
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .opacity-25 {
+    opacity: .25;
+  }
+
+  .opacity-75 {
+    opacity: .75;
   }
 
   .shadow-2xl {
