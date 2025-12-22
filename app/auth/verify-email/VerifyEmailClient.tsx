@@ -11,8 +11,8 @@ export default function VerifyEmailClient() {
   const otp = searchParams?.get("otp") || "";
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-white p-4 text-gray-900">
+      <div className="w-full max-w-md bg-white rounded-lg shadow-sm p-6">
         <EmailVerificationModal
           email={email}
           initialCode={otp || undefined}

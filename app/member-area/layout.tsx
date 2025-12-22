@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useEffect } from "react";
 import {
   Home,
   BookOpen,
@@ -15,6 +16,7 @@ import Link from "next/link";
 import LogoutModal from "../components/LogoutModal";
 import { useAuth } from "../contexts/AuthContext";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 interface MemberLayoutProps {
   children: React.ReactNode;
@@ -40,6 +42,14 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const auth = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    // If there's no token, redirect to login.
+    if (auth.token === null) {
+      router.replace("/auth/login");
+    }
+  }, [auth.token, router]);
 
   return (
     <div className="min-h-screen bg-gray-50 lg:flex">
@@ -53,11 +63,11 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
 
       {/* Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 lg:inset-auto lg:shadow-none lg:h-screen ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none lg:h-screen ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full overflow-y-auto">
           {/* Logo */}
           <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200">
             <Link href="/" className="flex items-center gap-2">
@@ -137,7 +147,9 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
         </div>
 
         {/* Page content */}
-        <main className="p-4 sm:p-6 flex-1 overflow-auto">{children}</main>
+        <main className="p-4 sm:p-6 flex-1 overflow-auto custom-scrollbar">
+          {children}
+        </main>
       </div>
       <LogoutModal
         isOpen={showLogoutModal}

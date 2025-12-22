@@ -42,25 +42,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [showEmailVerificationModal, setShowEmailVerificationModal] =
     useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
-  const [token, setToken] = useState<string | null>(null);
-  const [user, setUser] = useState<any | null>(null);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-
-  useEffect(() => {
+  const [token, setToken] = useState<string | null>(() => {
     try {
-      const stored =
-        typeof window !== "undefined"
-          ? localStorage.getItem("grow_auth")
-          : null;
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        setToken(parsed.token || null);
-        setUser(parsed.user || null);
-      }
+      if (typeof window === "undefined") return null;
+      const stored = localStorage.getItem("grow_auth");
+      if (!stored) return null;
+      const parsed = JSON.parse(stored);
+      return parsed.token || null;
     } catch (e) {
       console.warn("Failed to read auth from storage", e);
+      return null;
     }
-  }, []);
+  });
+
+  const [user, setUser] = useState<any | null>(() => {
+    try {
+      if (typeof window === "undefined") return null;
+      const stored = localStorage.getItem("grow_auth");
+      if (!stored) return null;
+      const parsed = JSON.parse(stored);
+      return parsed.user || null;
+    } catch (e) {
+      console.warn("Failed to read auth user from storage", e);
+      return null;
+    }
+  });
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const login = (newToken: string, newUser?: any) => {
     setToken(newToken);
