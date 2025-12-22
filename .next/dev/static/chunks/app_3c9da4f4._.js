@@ -308,12 +308,12 @@ const navigation = [
 ];
 function MemberLayout(t0) {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(36);
-    if ($[0] !== "28fafdc6673d322ad70c39702a826538c8789b95c45bf7a20c3111034ec2d688") {
-        for(let $i = 0; $i < 36; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(45);
+    if ($[0] !== "362d85a5eb4ceeeadedd73ee99e838ee9541f6a5b03fd1b3b4fea0cb8da08f99") {
+        for(let $i = 0; $i < 45; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "28fafdc6673d322ad70c39702a826538c8789b95c45bf7a20c3111034ec2d688";
+        $[0] = "362d85a5eb4ceeeadedd73ee99e838ee9541f6a5b03fd1b3b4fea0cb8da08f99";
     }
     const { children } = t0;
     const [sidebarOpen, setSidebarOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -619,9 +619,61 @@ function MemberLayout(t0) {
     } else {
         t17 = $[24];
     }
-    let t18;
-    if ($[25] === Symbol.for("react.memo_cache_sentinel")) {
-        t18 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    const t18 = auth.user?.name || auth.user?.firstName + " " + auth.user?.lastName || "User";
+    let t19;
+    if ($[25] !== t18) {
+        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: "text-sm font-medium text-gray-700",
+            children: t18
+        }, void 0, false, {
+            fileName: "[project]/app/member-area/layout.tsx",
+            lineNumber: 188,
+            columnNumber: 11
+        }, this);
+        $[25] = t18;
+        $[26] = t19;
+    } else {
+        t19 = $[26];
+    }
+    let t20;
+    if ($[27] !== auth.user) {
+        t20 = auth.user?.avatar ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+            src: auth.user.avatar,
+            alt: "Profile",
+            width: 32,
+            height: 32,
+            className: "w-8 h-8 rounded-full object-cover"
+        }, void 0, false, {
+            fileName: "[project]/app/member-area/layout.tsx",
+            lineNumber: 196,
+            columnNumber: 31
+        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "text-white text-sm font-medium",
+                children: (()=>{
+                    const name = auth.user?.name || auth.user?.firstName + " " + auth.user?.lastName || "User";
+                    const initials = name.split(" ").map(_MemberLayoutAnonymousAnonymous).join("").toUpperCase().slice(0, 2);
+                    return initials || "U";
+                })()
+            }, void 0, false, {
+                fileName: "[project]/app/member-area/layout.tsx",
+                lineNumber: 196,
+                columnNumber: 233
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/app/member-area/layout.tsx",
+            lineNumber: 196,
+            columnNumber: 149
+        }, this);
+        $[27] = auth.user;
+        $[28] = t20;
+    } else {
+        t20 = $[28];
+    }
+    let t21;
+    if ($[29] !== t19 || $[30] !== t20) {
+        t21 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "sticky top-0 z-30 bg-white border-b border-gray-200",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "flex items-center h-16 px-4 sm:px-6",
@@ -632,128 +684,118 @@ function MemberLayout(t0) {
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "flex items-center gap-2",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "text-white text-sm font-medium",
-                                        children: "JD"
-                                    }, void 0, false, {
-                                        fileName: "[project]/app/member-area/layout.tsx",
-                                        lineNumber: 187,
-                                        columnNumber: 312
-                                    }, this)
-                                }, void 0, false, {
-                                    fileName: "[project]/app/member-area/layout.tsx",
-                                    lineNumber: 187,
-                                    columnNumber: 228
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "text-sm font-medium text-gray-700",
-                                    children: "John Doe"
-                                }, void 0, false, {
-                                    fileName: "[project]/app/member-area/layout.tsx",
-                                    lineNumber: 187,
-                                    columnNumber: 376
-                                }, this)
+                                t19,
+                                t20
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/member-area/layout.tsx",
-                            lineNumber: 187,
+                            lineNumber: 208,
                             columnNumber: 187
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/member-area/layout.tsx",
-                        lineNumber: 187,
+                        lineNumber: 208,
                         columnNumber: 138
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/member-area/layout.tsx",
-                lineNumber: 187,
+                lineNumber: 208,
                 columnNumber: 80
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 187,
+            lineNumber: 208,
             columnNumber: 11
         }, this);
-        $[25] = t18;
+        $[29] = t19;
+        $[30] = t20;
+        $[31] = t21;
     } else {
-        t18 = $[25];
+        t21 = $[31];
     }
-    let t19;
-    if ($[26] !== children) {
-        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t22;
+    if ($[32] !== children) {
+        t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+            className: "p-4 sm:p-6 flex-1 overflow-auto custom-scrollbar",
+            children: children
+        }, void 0, false, {
+            fileName: "[project]/app/member-area/layout.tsx",
+            lineNumber: 217,
+            columnNumber: 11
+        }, this);
+        $[32] = children;
+        $[33] = t22;
+    } else {
+        t22 = $[33];
+    }
+    let t23;
+    if ($[34] !== t21 || $[35] !== t22) {
+        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex-1 min-w-0 flex flex-col",
             children: [
-                t18,
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
-                    className: "p-4 sm:p-6 flex-1 overflow-auto custom-scrollbar",
-                    children: children
-                }, void 0, false, {
-                    fileName: "[project]/app/member-area/layout.tsx",
-                    lineNumber: 194,
-                    columnNumber: 62
-                }, this)
+                t21,
+                t22
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 194,
+            lineNumber: 225,
             columnNumber: 11
         }, this);
-        $[26] = children;
-        $[27] = t19;
+        $[34] = t21;
+        $[35] = t22;
+        $[36] = t23;
     } else {
-        t19 = $[27];
+        t23 = $[36];
     }
-    let t20;
-    if ($[28] === Symbol.for("react.memo_cache_sentinel")) {
-        t20 = ({
+    let t24;
+    if ($[37] === Symbol.for("react.memo_cache_sentinel")) {
+        t24 = ({
             "MemberLayout[<LogoutModal>.onClose]": ()=>setShowLogoutModal(false)
         })["MemberLayout[<LogoutModal>.onClose]"];
-        $[28] = t20;
+        $[37] = t24;
     } else {
-        t20 = $[28];
+        t24 = $[37];
     }
-    let t21;
-    if ($[29] !== showLogoutModal) {
-        t21 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$LogoutModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+    let t25;
+    if ($[38] !== showLogoutModal) {
+        t25 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$LogoutModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             isOpen: showLogoutModal,
-            onClose: t20
+            onClose: t24
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 211,
+            lineNumber: 243,
             columnNumber: 11
         }, this);
-        $[29] = showLogoutModal;
-        $[30] = t21;
+        $[38] = showLogoutModal;
+        $[39] = t25;
     } else {
-        t21 = $[30];
+        t25 = $[39];
     }
-    let t22;
-    if ($[31] !== t1 || $[32] !== t15 || $[33] !== t19 || $[34] !== t21) {
-        t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t26;
+    if ($[40] !== t1 || $[41] !== t15 || $[42] !== t23 || $[43] !== t25) {
+        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "min-h-screen bg-gray-50 lg:flex",
             children: [
                 t1,
                 t15,
-                t19,
-                t21
+                t23,
+                t25
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 219,
+            lineNumber: 251,
             columnNumber: 11
         }, this);
-        $[31] = t1;
-        $[32] = t15;
-        $[33] = t19;
-        $[34] = t21;
-        $[35] = t22;
+        $[40] = t1;
+        $[41] = t15;
+        $[42] = t23;
+        $[43] = t25;
+        $[44] = t26;
     } else {
-        t22 = $[35];
+        t26 = $[44];
     }
-    return t22;
+    return t26;
 }
 _s(MemberLayout, "QUQdRbsqVoTQHAWazf6Nu9lxbmw=", false, function() {
     return [
@@ -762,6 +804,9 @@ _s(MemberLayout, "QUQdRbsqVoTQHAWazf6Nu9lxbmw=", false, function() {
     ];
 });
 _c = MemberLayout;
+function _MemberLayoutAnonymousAnonymous(n) {
+    return n[0];
+}
 var _c;
 __turbopack_context__.k.register(_c, "MemberLayout");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {

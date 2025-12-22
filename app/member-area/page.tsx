@@ -5,6 +5,7 @@ import { WelcomeSection } from "../components/members-dashboard/WelcomeSection";
 import { StatsGrid } from "../components/members-dashboard/StatsGrid";
 import { RecentCourses } from "../components/members-dashboard/RecentCourses";
 import { QuickActions } from "../components/members-dashboard/QuickActions";
+import { useAuth } from "../contexts/AuthContext";
 
 /**
  * `MemberDashboard` — main dashboard for authenticated users showing stats and progress.
@@ -13,6 +14,9 @@ import { QuickActions } from "../components/members-dashboard/QuickActions";
  * @returns {JSX.Element} The member dashboard UI.
  */
 export default function MemberDashboard() {
+  const auth = useAuth();
+  const firstName =
+    auth.user?.firstName || auth.user?.name?.split(" ")[0] || "User";
   const stats = [
     {
       title: "Courses Enrolled",
@@ -68,7 +72,7 @@ export default function MemberDashboard() {
   return (
     <div className="space-y-6">
       <WelcomeSection
-        userName="John"
+        userName={firstName}
         message="Continue your learning journey. You have 3 courses in progress."
       />
       <StatsGrid stats={stats} />

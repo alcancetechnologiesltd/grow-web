@@ -146,12 +146,38 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
 
             <div className="flex items-center gap-4 ml-auto">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center">
-                  <span className="text-white text-sm font-medium">JD</span>
-                </div>
                 <span className="text-sm font-medium text-gray-700">
-                  John Doe
+                  {auth.user?.name ||
+                    auth.user?.firstName + " " + auth.user?.lastName ||
+                    "User"}
                 </span>
+                {auth.user?.avatar ? (
+                  <Image
+                    src={auth.user.avatar}
+                    alt="Profile"
+                    width={32}
+                    height={32}
+                    className="w-8 h-8 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center">
+                    <span className="text-white text-sm font-medium">
+                      {(() => {
+                        const name: string =
+                          auth.user?.name ||
+                          auth.user?.firstName + " " + auth.user?.lastName ||
+                          "User";
+                        const initials = name
+                          .split(" ")
+                          .map((n: string) => n[0])
+                          .join("")
+                          .toUpperCase()
+                          .slice(0, 2);
+                        return initials || "U";
+                      })()}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -200,3 +200,13 @@ It can also happen if the client has a browser extension installed which messes 
 
 [00:03:02.279] Server  LOG      ✓ Compiled in 388ms
 [00:03:06.014] Server  LOG      ✓ Compiled in 352ms
+[00:07:41.379] Server  LOG      ✓ Compiled in 1128ms
+[00:09:35.326] Server  LOG      ✓ Compiled in 1513ms
+[00:10:06.744] Server  LOG      ✓ Compiled in 848ms
+[00:10:36.554] Server  LOG      ✓ Compiled in 1367ms
+[00:13:33.992] Server  LOG      ✓ Compiled in 1238ms
+[00:15:34.039] Server  LOG      ✓ Compiled in 236ms
+[00:15:37.015] Server  LOG      ✓ Compiled in 589ms
+[00:15:39.390] Server  LOG      ✓ Compiled in 241ms
+[00:17:46.965] Server  LOG      ✓ Compiled in 372ms
+[00:21:29.910] Server  LOG      ✓ Compiled in 509ms
