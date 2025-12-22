@@ -3,7 +3,7 @@
 3:I[87942,["/_next/static/chunks/d7ed611ff7b0a6c0.js","/_next/static/chunks/bf1f0ca8f3b08a3c.js"],"default"]
 6:I[25454,["/_next/static/chunks/94712f17bf7cbe05.js","/_next/static/chunks/a6235ab81f541b15.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"buildId":"WICiBueoOoTgvnCiK0HQv","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/bf1f0ca8f3b08a3c.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"i5w2WyfC-ekrnIKKpf6rF","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/bf1f0ca8f3b08a3c.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
 4:{}
 5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
 8:null

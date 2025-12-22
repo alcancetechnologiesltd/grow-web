@@ -1015,3 +1015,8 @@ It can also happen if the client has a browser extension installed which messes 
                   ...
 
 [00:40:36.119] Server  LOG      ✓ Compiled in 825ms
+[00:55:54.274] Server  LOG      ✓ Compiled in 2ms
+[00:55:55.075] Server  LOG      ✓ Compiled in 679ms
+[00:56:28.427] Server  LOG      ✓ Compiled in 275ms
+[00:56:31.748] Server  LOG      ✓ Compiled in 266ms
+[00:56:54.414] Server  LOG      ✓ Compiled in 472ms
