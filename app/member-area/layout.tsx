@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import LogoutModal from "../components/LogoutModal";
 import { useAuth } from "../contexts/AuthContext";
 import { usePathname } from "next/navigation";
@@ -71,8 +72,28 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
           {/* Logo */}
           <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200">
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-xl font-bold text-[#D84315]">Alcance</span>
-              <span className="text-sm text-gray-600">Member</span>
+              <Image
+                src="/images/icons/alcance-in.png"
+                alt="Alcance Technologies Logo"
+                width={120}
+                height={40}
+                priority
+                className="h-6 w-auto"
+              />
+              <div className="flex flex-col leading-none">
+                <span
+                  className="text-lg font-bold leading-none"
+                  style={{ color: "#D84315" }}
+                >
+                  Grow
+                </span>
+                <span
+                  className="text-xs leading-none"
+                  style={{ color: "#666666" }}
+                >
+                  with AlcanceNG
+                </span>
+              </div>
             </Link>
             <button
               type="button"
@@ -124,7 +145,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top bar */}
         <div className="sticky top-0 z-30 bg-white border-b border-gray-200">
-          <div className="flex items-center justify-between h-16 px-4 sm:px-6">
+          <div className="flex items-center h-16 px-4 sm:px-6">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -133,7 +154,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
               <Menu className="h-6 w-6" />
             </button>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 ml-auto">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center">
                   <span className="text-white text-sm font-medium">JD</span>

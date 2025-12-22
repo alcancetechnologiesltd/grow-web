@@ -309,11 +309,11 @@ const navigation = [
 function MemberLayout(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(38);
-    if ($[0] !== "8b68f8d6b75c444ac1cb2d17ca3a5fdb9cab0409077cfe45de1e84a8df37e8e5") {
+    if ($[0] !== "7bbd09cafb4659a3bb57388f1fc0f0ef885ed83400eda2156dcf35b1b0b5cb0c") {
         for(let $i = 0; $i < 38; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "8b68f8d6b75c444ac1cb2d17ca3a5fdb9cab0409077cfe45de1e84a8df37e8e5";
+        $[0] = "7bbd09cafb4659a3bb57388f1fc0f0ef885ed83400eda2156dcf35b1b0b5cb0c";
     }
     const { children } = t0;
     const [sidebarOpen, setSidebarOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -353,7 +353,7 @@ function MemberLayout(t0) {
             }["MemberLayout[<div>.onClick]"]
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 74,
+            lineNumber: 75,
             columnNumber: 25
         }, this);
         $[5] = sidebarOpen;
@@ -373,7 +373,7 @@ function MemberLayout(t0) {
                     children: "Alcance"
                 }, void 0, false, {
                     fileName: "[project]/app/member-area/layout.tsx",
-                    lineNumber: 85,
+                    lineNumber: 86,
                     columnNumber: 61
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -381,13 +381,13 @@ function MemberLayout(t0) {
                     children: "Member"
                 }, void 0, false, {
                     fileName: "[project]/app/member-area/layout.tsx",
-                    lineNumber: 85,
+                    lineNumber: 86,
                     columnNumber: 126
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 85,
+            lineNumber: 86,
             columnNumber: 10
         }, this);
         $[7] = t5;
@@ -417,18 +417,18 @@ function MemberLayout(t0) {
                         className: "h-6 w-6"
                     }, void 0, false, {
                         fileName: "[project]/app/member-area/layout.tsx",
-                        lineNumber: 101,
+                        lineNumber: 102,
                         columnNumber: 206
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/app/member-area/layout.tsx",
-                    lineNumber: 101,
+                    lineNumber: 102,
                     columnNumber: 100
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 101,
+            lineNumber: 102,
             columnNumber: 10
         }, this);
         $[9] = t7;
@@ -451,14 +451,14 @@ function MemberLayout(t0) {
                             className: "h-5 w-5"
                         }, void 0, false, {
                             fileName: "[project]/app/member-area/layout.tsx",
-                            lineNumber: 113,
+                            lineNumber: 114,
                             columnNumber: 63
                         }, this),
                         item.name
                     ]
                 }, item.name, true, {
                     fileName: "[project]/app/member-area/layout.tsx",
-                    lineNumber: 111,
+                    lineNumber: 112,
                     columnNumber: 16
                 }, this);
             }
@@ -475,7 +475,7 @@ function MemberLayout(t0) {
             children: t8
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 123,
+            lineNumber: 124,
             columnNumber: 10
         }, this);
         $[12] = t8;
@@ -498,7 +498,7 @@ function MemberLayout(t0) {
             className: "h-5 w-5"
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 140,
+            lineNumber: 141,
             columnNumber: 11
         }, this);
         $[15] = t11;
@@ -521,12 +521,12 @@ function MemberLayout(t0) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/member-area/layout.tsx",
-                lineNumber: 148,
+                lineNumber: 149,
                 columnNumber: 57
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 148,
+            lineNumber: 149,
             columnNumber: 11
         }, this);
         $[16] = auth.isLoggingOut;
@@ -546,7 +546,7 @@ function MemberLayout(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 157,
+            lineNumber: 158,
             columnNumber: 11
         }, this);
         $[19] = t13;
@@ -562,7 +562,7 @@ function MemberLayout(t0) {
             children: t14
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 166,
+            lineNumber: 167,
             columnNumber: 11
         }, this);
         $[22] = t14;
@@ -590,12 +590,12 @@ function MemberLayout(t0) {
                 className: "h-6 w-6"
             }, void 0, false, {
                 fileName: "[project]/app/member-area/layout.tsx",
-                lineNumber: 184,
+                lineNumber: 185,
                 columnNumber: 136
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 184,
+            lineNumber: 185,
             columnNumber: 11
         }, this);
         $[26] = t17;
@@ -622,12 +622,12 @@ function MemberLayout(t0) {
                                         children: "JD"
                                     }, void 0, false, {
                                         fileName: "[project]/app/member-area/layout.tsx",
-                                        lineNumber: 191,
+                                        lineNumber: 192,
                                         columnNumber: 320
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/member-area/layout.tsx",
-                                    lineNumber: 191,
+                                    lineNumber: 192,
                                     columnNumber: 236
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -635,29 +635,29 @@ function MemberLayout(t0) {
                                     children: "John Doe"
                                 }, void 0, false, {
                                     fileName: "[project]/app/member-area/layout.tsx",
-                                    lineNumber: 191,
+                                    lineNumber: 192,
                                     columnNumber: 384
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/member-area/layout.tsx",
-                            lineNumber: 191,
+                            lineNumber: 192,
                             columnNumber: 195
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/member-area/layout.tsx",
-                        lineNumber: 191,
+                        lineNumber: 192,
                         columnNumber: 154
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/member-area/layout.tsx",
-                lineNumber: 191,
+                lineNumber: 192,
                 columnNumber: 80
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 191,
+            lineNumber: 192,
             columnNumber: 11
         }, this);
         $[27] = t18;
@@ -675,13 +675,13 @@ function MemberLayout(t0) {
                     children: children
                 }, void 0, false, {
                     fileName: "[project]/app/member-area/layout.tsx",
-                    lineNumber: 198,
+                    lineNumber: 199,
                     columnNumber: 62
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 198,
+            lineNumber: 199,
             columnNumber: 11
         }, this);
         $[28] = children;
@@ -705,7 +705,7 @@ function MemberLayout(t0) {
             onClose: t20
         }, void 0, false, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 215,
+            lineNumber: 216,
             columnNumber: 11
         }, this);
         $[31] = showLogoutModal;
@@ -725,7 +725,7 @@ function MemberLayout(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/member-area/layout.tsx",
-            lineNumber: 223,
+            lineNumber: 224,
             columnNumber: 11
         }, this);
         $[33] = t15;
