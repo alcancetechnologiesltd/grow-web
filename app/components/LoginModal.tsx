@@ -4,43 +4,60 @@ import { useState } from "react";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import GoogleIcon from "./GoogleIcon";
 import { useAuth } from "../contexts/AuthContext";
+import { useRouter } from "next/navigation";
 
 interface LoginModalProps {
   onClose: () => void;
   onSwitchToSignup: () => void;
+  onForgotPassword?: () => void;
 }
 
 export default function LoginModal({
   onClose,
   onSwitchToSignup,
+  onForgotPassword,
 }: LoginModalProps) {
-  /**
-   * `LoginModal` — handles user login UI and basic validation state.
-   * This is a client component; keep logic limited to form state and calls.
-   *
-   * @param props - LoginModalProps containing callbacks for close and switching flows.
-   * @returns {JSX.Element} The login form UI.
-   */
+  const auth = useAuth();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError("");
 
-    // TODO: Implement actual login logic
-    console.log("Login attempt:", { email, password });
+    try {
+      const res = await fetch(`/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    // Simulate API call
-    setTimeout(() => {
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const token = json?.access_token || json?.accessToken || json?.token;
+        const user = json?.user || json?.data || null;
+        if (token) {
+          auth.login(token, user);
+        }
+        router.push("/member-area");
+      } else {
+        const msg =
+          json?.message || json?.error || `Login failed (status ${res.status})`;
+        setError(msg);
+      }
+    } catch (err) {
+      console.error("Login error", err);
+      setError("Login failed — please try again.");
+    } finally {
       setIsLoading(false);
-      onClose();
-    }, 1000);
+    }
   };
-
-  const { openForgotPassword } = useAuth();
+  const { openForgotPassword } = auth;
 
   return (
     <div>
@@ -119,7 +136,9 @@ export default function LoginModal({
           <button
             type="button"
             className="text-sm font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
-            onClick={openForgotPassword}
+            onClick={() =>
+              onForgotPassword ? onForgotPassword() : openForgotPassword()
+            }
           >
             Forgot password?
           </button>

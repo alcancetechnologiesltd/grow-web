@@ -43,7 +43,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/5 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? "modal-title" : undefined}

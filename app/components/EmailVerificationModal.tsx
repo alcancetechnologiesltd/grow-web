@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useAuth } from "../contexts/AuthContext";
 
 interface EmailVerificationModalProps {
   email: string;
   onVerify: () => void;
   onClose: () => void;
+  initialCode?: string;
+  autoSubmit?: boolean;
 }
 
 export default function EmailVerificationModal({
   email,
   onVerify,
   onClose,
+  initialCode,
+  autoSubmit,
 }: EmailVerificationModalProps) {
   /**
    * `EmailVerificationModal` — collects and validates a 6-digit verification code.
@@ -20,9 +25,56 @@ export default function EmailVerificationModal({
    * @param props - EmailVerificationModalProps with email and callbacks.
    * @returns {JSX.Element} The email verification UI.
    */
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(initialCode || "");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const { login } = useAuth();
+
+  // verify function extracted so it can be reused for auto-submission
+  const verifyCode = async (otpCode: string) => {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch(`/api/auth/verify-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, otp: otpCode }),
+      });
+
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const token = json?.access_token || json?.accessToken || json?.token;
+        const user = json?.user || json?.data || null;
+        if (token) {
+          login(token, user);
+        }
+        onVerify();
+      } else {
+        const msg =
+          json?.message ||
+          json?.error ||
+          `Verification failed (status ${res.status})`;
+        setError(msg);
+      }
+    } catch (err) {
+      console.error("Verify error", err);
+      setError("Verification failed — please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (
+      autoSubmit &&
+      initialCode &&
+      initialCode.replace(/[^0-9]/g, "").length === 6
+    ) {
+      void verifyCode(initialCode);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSubmit, initialCode]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, "");
@@ -33,17 +85,11 @@ export default function EmailVerificationModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-    setError("");
-    // TODO: Implement actual verification logic
-    setTimeout(() => {
-      setIsLoading(false);
-      if (code === "123456") {
-        onVerify();
-      } else {
-        setError("Invalid code. Please try again.");
-      }
-    }, 1000);
+    if (code.replace(/[^0-9]/g, "").length !== 6) {
+      setError("Please enter a valid 6-digit code.");
+      return;
+    }
+    await verifyCode(code);
   };
 
   return (

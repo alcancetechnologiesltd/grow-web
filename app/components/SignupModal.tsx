@@ -8,6 +8,7 @@ import { useAuth } from "../contexts/AuthContext";
 interface SignupModalProps {
   onClose: () => void;
   onSwitchToLogin: () => void;
+  onOpenEmailVerification?: (email: string) => void;
 }
 
 export default function SignupModal(props: SignupModalProps) {
@@ -18,7 +19,7 @@ export default function SignupModal(props: SignupModalProps) {
    * @param props - SignupModalProps with callbacks for closing and switching.
    * @returns {JSX.Element} The signup form UI.
    */
-  const { onSwitchToLogin } = props;
+  const { onSwitchToLogin, onOpenEmailVerification } = props;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,14 +39,35 @@ export default function SignupModal(props: SignupModalProps) {
 
     setIsLoading(true);
 
-    // TODO: Implement actual signup logic
-    console.log("Signup attempt:", { name, email, password });
+    try {
+      const res = await fetch(`/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, name, password }),
+      });
 
-    // Simulate API call and send verification code
-    setTimeout(() => {
+      const json = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        // registration accepted — navigate to verification flow
+        if (onOpenEmailVerification) {
+          onOpenEmailVerification(email);
+        } else {
+          openEmailVerification(email);
+        }
+      } else {
+        const msg =
+          json?.message ||
+          json?.error ||
+          `Registration failed (status ${res.status})`;
+        alert(msg);
+      }
+    } catch (err) {
+      console.error("Signup error", err);
+      alert("Signup failed — please try again.");
+    } finally {
       setIsLoading(false);
-      openEmailVerification(email);
-    }, 1000);
+    }
   };
 
   return (

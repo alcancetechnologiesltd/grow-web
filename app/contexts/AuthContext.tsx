@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from "react";
 
 interface AuthContextType {
   showLoginModal: boolean;
@@ -8,10 +14,14 @@ interface AuthContextType {
   showForgotPasswordModal: boolean;
   showEmailVerificationModal: boolean;
   verificationEmail: string;
+  token: string | null;
+  user: any | null;
   openLogin: () => void;
   openSignup: () => void;
   openForgotPassword: () => void;
   openEmailVerification: (email: string) => void;
+  login: (token: string, user?: any) => void;
+  logout: () => void;
   closeModals: () => void;
 }
 
@@ -31,6 +41,47 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [showEmailVerificationModal, setShowEmailVerificationModal] =
     useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
+  const [token, setToken] = useState<string | null>(null);
+  const [user, setUser] = useState<any | null>(null);
+
+  useEffect(() => {
+    try {
+      const stored =
+        typeof window !== "undefined"
+          ? localStorage.getItem("grow_auth")
+          : null;
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        setToken(parsed.token || null);
+        setUser(parsed.user || null);
+      }
+    } catch (e) {
+      console.warn("Failed to read auth from storage", e);
+    }
+  }, []);
+
+  const login = (newToken: string, newUser?: any) => {
+    setToken(newToken);
+    if (newUser) setUser(newUser);
+    try {
+      localStorage.setItem(
+        "grow_auth",
+        JSON.stringify({ token: newToken, user: newUser || null })
+      );
+    } catch (e) {
+      console.warn("Failed to persist auth", e);
+    }
+  };
+
+  const logout = () => {
+    setToken(null);
+    setUser(null);
+    try {
+      localStorage.removeItem("grow_auth");
+    } catch (e) {
+      console.warn("Failed to remove auth", e);
+    }
+  };
 
   const openLogin = () => {
     setShowSignupModal(false);
@@ -77,10 +128,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         showForgotPasswordModal,
         showEmailVerificationModal,
         verificationEmail,
+        token,
+        user,
         openLogin,
         openSignup,
         openForgotPassword,
         openEmailVerification,
+        login,
+        logout,
         closeModals,
       }}
     >

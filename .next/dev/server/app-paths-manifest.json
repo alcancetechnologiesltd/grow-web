@@ -1,4 +1,6 @@
 {
+  "/api/auth/login/route": "app/api/auth/login/route.js",
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
+  "/member-area/page": "app/member-area/page.js",
   "/page": "app/page.js"
 }
