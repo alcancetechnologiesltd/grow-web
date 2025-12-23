@@ -4,6 +4,8 @@ import "./globals.css";
 import Providers from "./Providers";
 import RouteTracker from "./analytics/RouteTracker";
 import Analytics from "./analytics/Analytics";
+import ScrollTracker from "./analytics/ScrollTracker";
+import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
 
 const geistSans = Geist({
@@ -43,6 +45,8 @@ export default function RootLayout({
         <Providers>
           {children}
           <RouteTracker />
+          <ScrollTracker />
+          <InteractionTracker />
           <Analytics />
           <CookieConsent />
         </Providers>
