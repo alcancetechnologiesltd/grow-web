@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Workflow, Search, Video, MessageSquare } from "lucide-react";
+import PathsOverlayClient from "./PathsOverlayClient";
 
 export const metadata = {
   title: "AI Skill Paths — Grow with AlcanceNG",
@@ -49,70 +50,73 @@ const paths = [
 export default function PathsPage() {
   return (
     <main className="bg-white py-16 min-h-screen">
+      <PathsOverlayClient />
       <div className="mx-auto max-w-335 px-6">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h1 className="mb-6 text-3xl font-bold text-gray-900">
-              AI Skill Paths
-            </h1>
-            <p className="mb-8 text-lg" style={{ color: "#4A4A4A" }}>
-              Choose a path that matches your goals and grow step-by-step with
-              practical, project-based learning.
-            </p>
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h1 className="mb-6 text-3xl font-bold text-gray-900">
+                AI Skill Paths
+              </h1>
+              <p className="mb-8 text-lg" style={{ color: "#4A4A4A" }}>
+                Choose a path that matches your goals and grow step-by-step with
+                practical, project-based learning.
+              </p>
+            </div>
+
+            <div className="sm:ml-6">
+              <Link
+                href="/"
+                className="inline-flex items-center rounded px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+              >
+                Home
+              </Link>
+            </div>
           </div>
 
-          <div className="sm:ml-6">
-            <Link
-              href="/"
-              className="inline-flex items-center rounded px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-            >
-              Home
-            </Link>
-          </div>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {paths.map((p) => {
+              const Icon = p.icon;
+              return (
+                <li key={p.id}>
+                  <Link
+                    href={`/paths/${p.id}`}
+                    className="group block rounded-lg bg-white p-4 sm:p-6 shadow-sm transition-transform hover:shadow-lg hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D84315] focus-visible:ring-offset-2"
+                    aria-label={`Explore ${p.title}`}
+                    aria-describedby={`desc-${p.id}`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-md bg-[#FFF3E0] text-[#D84315]">
+                        <Icon
+                          className="h-5 w-5 sm:h-6 sm:w-6"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <h2 className="text-base sm:text-lg font-bold text-gray-900">
+                          {p.title}
+                        </h2>
+                        <p
+                          id={`desc-${p.id}`}
+                          className="mt-2 text-sm text-gray-600"
+                        >
+                          {p.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4">
+                      <span className="text-sm font-semibold text-[#D84315]">
+                        Explore →
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {paths.map((p) => {
-            const Icon = p.icon;
-            return (
-              <li key={p.id}>
-                <Link
-                  href={`/paths/${p.id}`}
-                  className="group block rounded-lg bg-white p-4 sm:p-6 shadow-sm transition-transform hover:shadow-lg hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D84315] focus-visible:ring-offset-2"
-                  aria-label={`Explore ${p.title}`}
-                  aria-describedby={`desc-${p.id}`}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-md bg-[#FFF3E0] text-[#D84315]">
-                      <Icon
-                        className="h-5 w-5 sm:h-6 sm:w-6"
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-bold text-gray-900">
-                        {p.title}
-                      </h2>
-                      <p
-                        id={`desc-${p.id}`}
-                        className="mt-2 text-sm text-gray-600"
-                      >
-                        {p.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4">
-                    <span className="text-sm font-semibold text-[#D84315]">
-                      Explore →
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </main>
   );

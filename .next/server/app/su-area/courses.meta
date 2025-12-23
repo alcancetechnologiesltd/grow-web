@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/su-area/layout,_N_T_/su-area/courses/layout,_N_T_/su-area/courses/page,_N_T_/su-area/courses"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/su-area/courses/__PAGE__",
+    "/su-area/courses",
+    "/su-area",
+    "/_index"
+  ]
+}

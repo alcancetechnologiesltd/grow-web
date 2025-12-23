@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin-area/layout,_N_T_/admin-area/progress/layout,_N_T_/admin-area/progress/page,_N_T_/admin-area/progress"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/admin-area/progress/__PAGE__",
+    "/admin-area/progress",
+    "/admin-area",
+    "/_index"
+  ]
+}

@@ -1,0 +1,77 @@
+"use client";
+
+import { BookOpen, Clock, Trophy, TrendingUp } from "lucide-react";
+import { WelcomeSection } from "../components/admin-area/members-dashboard/WelcomeSection";
+import { StatsGrid } from "../components/admin-area/members-dashboard/StatsGrid";
+import { RecentCourses } from "../components/admin-area/members-dashboard/RecentCourses";
+import { QuickActions } from "../components/admin-area/members-dashboard/QuickActions";
+import { useAuth } from "../contexts/AuthContext";
+
+export default function AdminDashboard() {
+  const auth = useAuth();
+  const firstName =
+    auth.user?.firstName || auth.user?.name?.split(" ")[0] || "User";
+  const stats = [
+    {
+      title: "Courses Enrolled",
+      value: "12",
+      icon: BookOpen,
+      color: "text-blue-600",
+      bgColor: "bg-blue-100",
+    },
+    {
+      title: "Hours Learned",
+      value: "48",
+      icon: Clock,
+      color: "text-green-600",
+      bgColor: "bg-green-100",
+    },
+    {
+      title: "Certificates Earned",
+      value: "3",
+      icon: Trophy,
+      color: "text-yellow-600",
+      bgColor: "bg-yellow-100",
+    },
+    {
+      title: "Current Streak",
+      value: "7 days",
+      icon: TrendingUp,
+      color: "text-purple-600",
+      bgColor: "bg-purple-100",
+    },
+  ];
+
+  const recentCourses = [
+    {
+      title: "React Fundamentals",
+      progress: 75,
+      lastAccessed: "2 hours ago",
+      instructor: "Sarah Johnson",
+    },
+    {
+      title: "Advanced JavaScript",
+      progress: 45,
+      lastAccessed: "1 day ago",
+      instructor: "Mike Chen",
+    },
+    {
+      title: "UI/UX Design Principles",
+      progress: 90,
+      lastAccessed: "3 days ago",
+      instructor: "Emma Davis",
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <WelcomeSection
+        userName={firstName}
+        message="Continue your learning journey. You have 3 courses in progress."
+      />
+      <StatsGrid stats={stats} />
+      <RecentCourses courses={recentCourses} />
+      <QuickActions />
+    </div>
+  );
+}

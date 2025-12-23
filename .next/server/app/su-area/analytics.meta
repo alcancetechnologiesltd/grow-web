@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/su-area/layout,_N_T_/su-area/analytics/layout,_N_T_/su-area/analytics/page,_N_T_/su-area/analytics"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/su-area/analytics/__PAGE__",
+    "/su-area/analytics",
+    "/su-area",
+    "/_index"
+  ]
+}

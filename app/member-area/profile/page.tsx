@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../../contexts/AuthContext";
-import ProfileHeader from "../../components/member-profile/ProfileHeader";
-import ProfileCard from "../../components/member-profile/ProfileCard";
-import ProfileForm from "../../components/member-profile/ProfileForm";
+import ProfileHeader from "../../components/member-area/member-profile/ProfileHeader";
+import ProfileCard from "../../components/member-area/member-profile/ProfileCard";
+import ProfileForm from "../../components/member-area/member-profile/ProfileForm";
 
 /**
  * `ProfilePage` — user profile view for viewing and editing account information.

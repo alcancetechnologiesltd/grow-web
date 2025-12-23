@@ -49,6 +49,42 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/admin-area",
+      "regex": "^/admin\\-area(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-area(?:/)?$"
+    },
+    {
+      "page": "/admin-area/courses",
+      "regex": "^/admin\\-area/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-area/courses(?:/)?$"
+    },
+    {
+      "page": "/admin-area/profile",
+      "regex": "^/admin\\-area/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-area/profile(?:/)?$"
+    },
+    {
+      "page": "/admin-area/progress",
+      "regex": "^/admin\\-area/progress(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-area/progress(?:/)?$"
+    },
+    {
+      "page": "/admin-area/settings",
+      "regex": "^/admin\\-area/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-area/settings(?:/)?$"
+    },
+    {
+      "page": "/api/admin/stats",
+      "regex": "^/api/admin/stats(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/stats(?:/)?$"
+    },
+    {
       "page": "/api/auth/forgot-password",
       "regex": "^/api/auth/forgot\\-password(?:/)?$",
       "routeKeys": {},
@@ -89,6 +125,12 @@
       "regex": "^/api/cloudinary/hero(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/cloudinary/hero(?:/)?$"
+    },
+    {
+      "page": "/api/tutor/courses",
+      "regex": "^/api/tutor/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/tutor/courses(?:/)?$"
     },
     {
       "page": "/api/users/me",
@@ -191,6 +233,78 @@
       "regex": "^/paths/student(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/paths/student(?:/)?$"
+    },
+    {
+      "page": "/su-area",
+      "regex": "^/su\\-area(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/su\\-area(?:/)?$"
+    },
+    {
+      "page": "/su-area/analytics",
+      "regex": "^/su\\-area/analytics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/su\\-area/analytics(?:/)?$"
+    },
+    {
+      "page": "/su-area/courses",
+      "regex": "^/su\\-area/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/su\\-area/courses(?:/)?$"
+    },
+    {
+      "page": "/su-area/profile",
+      "regex": "^/su\\-area/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/su\\-area/profile(?:/)?$"
+    },
+    {
+      "page": "/su-area/settings",
+      "regex": "^/su\\-area/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/su\\-area/settings(?:/)?$"
+    },
+    {
+      "page": "/su-area/users",
+      "regex": "^/su\\-area/users(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/su\\-area/users(?:/)?$"
+    },
+    {
+      "page": "/tutor-area",
+      "regex": "^/tutor\\-area(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tutor\\-area(?:/)?$"
+    },
+    {
+      "page": "/tutor-area/courses",
+      "regex": "^/tutor\\-area/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tutor\\-area/courses(?:/)?$"
+    },
+    {
+      "page": "/tutor-area/profile",
+      "regex": "^/tutor\\-area/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tutor\\-area/profile(?:/)?$"
+    },
+    {
+      "page": "/tutor-area/progress",
+      "regex": "^/tutor\\-area/progress(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tutor\\-area/progress(?:/)?$"
+    },
+    {
+      "page": "/tutor-area/settings",
+      "regex": "^/tutor\\-area/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tutor\\-area/settings(?:/)?$"
+    },
+    {
+      "page": "/unauthorized",
+      "regex": "^/unauthorized(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/unauthorized(?:/)?$"
     }
   ],
   "dataRoutes": [],

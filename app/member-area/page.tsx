@@ -1,10 +1,10 @@
 "use client";
 
 import { BookOpen, Clock, Trophy, TrendingUp } from "lucide-react";
-import { WelcomeSection } from "../components/members-dashboard/WelcomeSection";
-import { StatsGrid } from "../components/members-dashboard/StatsGrid";
-import { RecentCourses } from "../components/members-dashboard/RecentCourses";
-import { QuickActions } from "../components/members-dashboard/QuickActions";
+import { WelcomeSection } from "../components/member-area/members-dashboard/WelcomeSection";
+import { StatsGrid } from "../components/member-area/members-dashboard/StatsGrid";
+import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
 import { useAuth } from "../contexts/AuthContext";
 
 /**
