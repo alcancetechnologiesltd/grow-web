@@ -859,6 +859,20 @@ function InteractionTracker() {
             // Find the closest clickable element (button, a, or elements with onClick)
             const clickableElement = target.closest("button, a, [role='button']");
             if (!clickableElement) return;
+            // If element has explicit GA data attributes, send a named event and skip generic mapping
+            const gaEvent = clickableElement.dataset?.gaEvent;
+            const gaLabel = clickableElement.dataset?.gaLabel;
+            if (gaEvent) {
+                try {
+                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$analytics$2f$eventTracking$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["trackEvent"])(gaEvent, {
+                        label: gaLabel,
+                        element_type: clickableElement.tagName.toLowerCase(),
+                        element_id: clickableElement.id || undefined,
+                        page_location: window.location.href
+                    });
+                } catch (err) {}
+                return;
+            }
             const tagName = clickableElement.tagName.toLowerCase();
             const elementId = clickableElement.id;
             const elementText = clickableElement.textContent?.trim() || "";

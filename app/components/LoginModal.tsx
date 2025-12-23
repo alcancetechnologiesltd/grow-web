@@ -5,6 +5,7 @@ import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import GoogleIcon from "./GoogleIcon";
 import { useAuth } from "../contexts/AuthContext";
 import { useRouter } from "next/navigation";
+import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
 
 interface LoginModalProps {
   onClose: () => void;
@@ -32,6 +33,14 @@ export default function LoginModal({
     setIsLoading(true);
     setError("");
 
+    // Track login attempt
+    try {
+      trackEvent("login_attempt", {
+        method: "password",
+        email_provided: !!email,
+      });
+    } catch (err) {}
+
     try {
       const res = await fetch(`/api/auth/login`, {
         method: "POST",
@@ -45,6 +54,9 @@ export default function LoginModal({
         const user = json?.user || json?.data || null;
         if (token) {
           auth.login(token, user);
+          try {
+            trackEvent("login_success", { method: "password" });
+          } catch (err) {}
           if (!isStandalone) {
             onClose();
           }
@@ -54,10 +66,16 @@ export default function LoginModal({
         const msg =
           json?.message || json?.error || `Login failed (status ${res.status})`;
         setError(msg);
+        try {
+          trackEvent("login_failure", { error: msg });
+        } catch (err) {}
       }
     } catch (err) {
       console.error("Login error", err);
       setError("Login failed — please try again.");
+      try {
+        trackEvent("login_failure", { error: "exception" });
+      } catch (err) {}
     } finally {
       setIsLoading(false);
     }
@@ -141,9 +159,12 @@ export default function LoginModal({
           <button
             type="button"
             className="text-sm font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
-            onClick={() =>
-              onForgotPassword ? onForgotPassword() : openForgotPassword()
-            }
+            onClick={() => {
+              try {
+                trackButtonClick("forgot_password", "Forgot password");
+              } catch (err) {}
+              onForgotPassword ? onForgotPassword() : openForgotPassword();
+            }}
           >
             Forgot password?
           </button>
@@ -182,7 +203,12 @@ export default function LoginModal({
         Don&apos;t have an account?{" "}
         <button
           type="button"
-          onClick={onSwitchToSignup}
+          onClick={() => {
+            try {
+              trackButtonClick("signup_switch", "Sign up");
+            } catch (err) {}
+            onSwitchToSignup();
+          }}
           className="font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
         >
           Sign up

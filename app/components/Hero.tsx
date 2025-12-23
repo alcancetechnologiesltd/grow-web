@@ -48,6 +48,8 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => openSignup()}
+                data-ga-event="hero_cta_start_learning"
+                data-ga-label="Start Learning for Free"
                 className="rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ backgroundColor: "#D84315" }}
                 onMouseEnter={(e) =>
@@ -62,6 +64,8 @@ export default function Hero() {
               </button>
               <a
                 href="/paths"
+                data-ga-event="hero_cta_explore_paths"
+                data-ga-label="Explore AI Skill Paths"
                 className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ borderColor: "#D84315", color: "#D84315" }}
                 aria-label="Explore AI skill paths"

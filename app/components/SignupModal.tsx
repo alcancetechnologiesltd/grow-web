@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import GoogleIcon from "./GoogleIcon";
 import { useAuth } from "../contexts/AuthContext";
+import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
 
 interface SignupModalProps {
   onClose: () => void;
@@ -40,6 +41,10 @@ export default function SignupModal(props: SignupModalProps) {
     setIsLoading(true);
 
     try {
+      trackEvent("signup_attempt", { agreed_to_terms: agreedToTerms });
+    } catch (err) {}
+
+    try {
       const res = await fetch(`/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -50,6 +55,9 @@ export default function SignupModal(props: SignupModalProps) {
 
       if (res.ok) {
         // registration accepted — navigate to verification flow
+        try {
+          trackEvent("signup_success", {});
+        } catch (err) {}
         if (onOpenEmailVerification) {
           onOpenEmailVerification(email);
         } else {
@@ -61,10 +69,16 @@ export default function SignupModal(props: SignupModalProps) {
           json?.error ||
           `Registration failed (status ${res.status})`;
         alert(msg);
+        try {
+          trackEvent("signup_failure", { error: msg });
+        } catch (err) {}
       }
     } catch (err) {
       console.error("Signup error", err);
       alert("Signup failed — please try again.");
+      try {
+        trackEvent("signup_failure", { error: "exception" });
+      } catch (err) {}
     } finally {
       setIsLoading(false);
     }
@@ -187,6 +201,11 @@ export default function SignupModal(props: SignupModalProps) {
             <a
               href="#"
               className="font-medium text-[#D84315] hover:text-[#BF360C]"
+              onClick={() => {
+                try {
+                  trackEvent("open_terms", {});
+                } catch (err) {}
+              }}
             >
               Terms of Service
             </a>{" "}
@@ -194,6 +213,11 @@ export default function SignupModal(props: SignupModalProps) {
             <a
               href="#"
               className="font-medium text-[#D84315] hover:text-[#BF360C]"
+              onClick={() => {
+                try {
+                  trackEvent("open_privacy", {});
+                } catch (err) {}
+              }}
             >
               Privacy Policy
             </a>
@@ -233,7 +257,12 @@ export default function SignupModal(props: SignupModalProps) {
         Already have an account?{" "}
         <button
           type="button"
-          onClick={onSwitchToLogin}
+          onClick={() => {
+            try {
+              trackButtonClick("login_switch", "Log in");
+            } catch (err) {}
+            onSwitchToLogin();
+          }}
           className="font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
         >
           Log in

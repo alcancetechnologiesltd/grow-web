@@ -33,6 +33,8 @@ export default function FinalCTA() {
             <button
               type="button"
               onClick={() => openSignup()}
+              data-ga-event="finalcta_start_learning"
+              data-ga-label="Start Learning for Free - Final CTA"
               className="inline-flex items-center gap-2 rounded bg-white px-8 py-4 text-base font-medium transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
               style={{ color: "#D84315" }}
               onMouseEnter={(e) => {
@@ -47,6 +49,8 @@ export default function FinalCTA() {
             </button>
             <button
               type="button"
+              data-ga-event="finalcta_join_community"
+              data-ga-label="Join the AlcanceNG Community"
               className="inline-flex items-center gap-2 rounded border-2 border-white px-8 py-4 text-base font-medium text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor =

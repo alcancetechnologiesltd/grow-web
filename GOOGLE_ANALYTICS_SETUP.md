@@ -5,6 +5,7 @@
 Your Google Analytics (GA4) setup is now complete with comprehensive tracking for:
 
 ### ✅ Automatic Tracking
+
 - **Page Views**: Every route change is tracked
 - **Scroll Depth**: Milestones at 25%, 50%, 75%, 90%, and 100%
 - **Click Events**: All buttons, links, and interactive elements
@@ -20,6 +21,7 @@ Your Google Analytics (GA4) setup is now complete with comprehensive tracking fo
 ### 🔧 Configuration
 
 Your GA ID is already configured:
+
 ```
 NEXT_PUBLIC_GA_ID=G-9PRSNS77KD
 ```
@@ -27,6 +29,7 @@ NEXT_PUBLIC_GA_ID=G-9PRSNS77KD
 ## Testing Your Setup
 
 ### 1. Start the development server
+
 ```bash
 cd /home/hezekiahs-swe/projects/alcance/grow/grow-web
 npm run dev
@@ -35,25 +38,28 @@ pnpm dev
 ```
 
 ### 2. Open your browser
+
 Navigate to: http://localhost:3000
 
 ### 3. Accept analytics consent
+
 When the cookie consent banner appears, accept it.
 
 ### 4. Test tracking in DevTools
 
 Open Browser Console and run:
+
 ```javascript
 // Check if GA is loaded
-window.gtag
+window.gtag;
 // Should return: function gtag(){dataLayer.push(arguments);}
 
 // Check data layer
-window.dataLayer
+window.dataLayer;
 // Should return: Array with events
 
 // Check consent cookie
-document.cookie
+document.cookie;
 // Should include: ga_consent=granted
 ```
 
@@ -70,6 +76,7 @@ document.cookie
 ### 6. Test specific events
 
 Try these actions on your site:
+
 - ✅ Scroll down the page (triggers scroll_depth at 25%, 50%, 75%, 90%, 100%)
 - ✅ Click any button (triggers button_click)
 - ✅ Click links (triggers link_click or outbound_link)
@@ -91,11 +98,11 @@ import {
   trackVideoInteraction,
   trackError,
   trackDownload,
-} from '@/app/analytics/eventTracking';
+} from "@/app/analytics/eventTracking";
 
 // Example: Track course enrollment
 const handleEnroll = (courseId: string, courseTitle: string) => {
-  trackCourseInteraction('enroll', courseId, courseTitle);
+  trackCourseInteraction("enroll", courseId, courseTitle);
   // ... rest of enrollment logic
 };
 
@@ -106,14 +113,14 @@ const handleSearch = (query: string, results: number) => {
 
 // Example: Track video play
 const handleVideoPlay = (videoTitle: string) => {
-  trackVideoInteraction('play', videoTitle, 0);
+  trackVideoInteraction("play", videoTitle, 0);
 };
 
 // Example: Track errors
 try {
   // some code
 } catch (error) {
-  trackError(error.message, 'api_error', false);
+  trackError(error.message, "api_error", false);
 }
 ```
 
@@ -131,23 +138,26 @@ Once deployed to https://grow.alcance.ng:
 ✅ All tracking requires explicit user consent  
 ✅ No tracking occurs until user accepts  
 ✅ Users can revoke consent anytime in Settings  
-✅ GDPR compliant implementation  
+✅ GDPR compliant implementation
 
 ## Troubleshooting
 
 ### Google tag not detected?
+
 - Ensure you've accepted the cookie consent
 - Check browser console for errors
 - Verify `NEXT_PUBLIC_GA_ID` is set correctly
 - Clear browser cache and try again
 
 ### Events not showing up?
+
 - Wait a few minutes (can take 5-10 minutes to appear in Realtime)
 - Check `window.dataLayer` to confirm events are being sent
 - Verify consent is granted: `document.cookie` includes `ga_consent=granted`
 - Check browser console for JavaScript errors
 
 ### Need help?
+
 See full documentation in: `/docs/analytics.md`
 
 ## What's Next?

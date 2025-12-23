@@ -6,6 +6,7 @@ import {
   trackButtonClick,
   trackLinkClick,
   trackOutboundLink,
+  trackEvent,
 } from "./eventTracking";
 
 /**
@@ -21,6 +22,21 @@ export default function InteractionTracker() {
       const clickableElement = target.closest("button, a, [role='button']");
 
       if (!clickableElement) return;
+
+      // If element has explicit GA data attributes, send a named event and skip generic mapping
+      const gaEvent = (clickableElement as HTMLElement).dataset?.gaEvent;
+      const gaLabel = (clickableElement as HTMLElement).dataset?.gaLabel;
+      if (gaEvent) {
+        try {
+          trackEvent(gaEvent, {
+            label: gaLabel,
+            element_type: clickableElement.tagName.toLowerCase(),
+            element_id: clickableElement.id || undefined,
+            page_location: window.location.href,
+          });
+        } catch (err) {}
+        return;
+      }
 
       const tagName = clickableElement.tagName.toLowerCase();
       const elementId = clickableElement.id;
