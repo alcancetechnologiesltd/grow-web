@@ -11,3 +11,8 @@
 [00:10:16.912] Server  LOG      ✓ Compiled in 541ms
 [00:10:25.687] Server  LOG      ✓ Compiled in 376ms
 [00:10:45.425] Server  LOG      ✓ Compiled in 391ms
+[00:18:24.320] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:18:25.270] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:19.798] Server  LOG      ✓ Compiled in 140ms
+[00:28:20.197] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:29:05.277] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

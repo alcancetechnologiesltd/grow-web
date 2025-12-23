@@ -10,7 +10,7 @@ export const metadata = {
     title: "Grow with AlcanceNG — Practical AI Skills",
     description:
       "Practical, project-based AI courses — automation, content creation, and prompt engineering.",
-    url: "https://alcance.ng/",
+    url: "https://grow.alcance.ng/",
     images: [{ url: "/og-home.svg", width: 1200, height: 630 }],
     siteName: "Grow with AlcanceNG",
   },
