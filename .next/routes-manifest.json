@@ -155,6 +155,12 @@
       "regex": "^/member\\-area/settings(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/member\\-area/settings(?:/)?$"
+    },
+    {
+      "page": "/paths",
+      "regex": "^/paths(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/paths(?:/)?$"
     }
   ],
   "dataRoutes": [],

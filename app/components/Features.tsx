@@ -3,26 +3,27 @@ import { Users, Award, Infinity, Globe } from "lucide-react";
 const features = [
   {
     icon: Users,
-    title: "73M+ Students",
+    title: "Growing Community",
     description:
-      "Join millions of learners from around the world already learning with Alcance.",
+      "Join learners from Africa and around the world building skills for the AI generation.",
   },
   {
     icon: Award,
-    title: "Expert Instructors",
+    title: "Industry Practitioners",
     description:
-      "Learn from industry experts who are passionate about teaching.",
+      "Learn from builders, creators, and professionals actively using AI in their work.",
   },
   {
     icon: Infinity,
-    title: "Lifetime Access",
+    title: "Real-World Skills",
     description:
-      "Learn on your schedule with lifetime access on mobile and desktop.",
+      "AI-first curriculum with project-based learning. Skills designed for income, innovation, and career growth.",
   },
   {
     icon: Globe,
-    title: "180+ Countries",
-    description: "Students from over 180 countries are growing with Alcance.",
+    title: "Built for the Future",
+    description:
+      "Career-focused, AI-powered learning model. Built for today. Designed for tomorrow.",
   },
 ];
 
@@ -40,6 +41,14 @@ export default function Features() {
       aria-label="Platform features and statistics"
     >
       <div className="mx-auto max-w-335 px-6">
+        <div className="mb-8 text-center">
+          <h2 className="text-3xl font-bold text-white mb-3">
+            Trusted by a Growing Community of Future Builders
+          </h2>
+          <p className="text-lg text-white/90">
+            Built for today. Designed for the future.
+          </p>
+        </div>
         <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <li key={feature.title} className="text-center text-white">

@@ -1,0 +1,116 @@
+"use client";
+
+import Header from "./Header";
+import Hero from "./Hero";
+import Features from "./Features";
+import ValueProposition from "./ValueProposition";
+import FeaturedCourses from "./FeaturedCourses";
+import LearningPaths from "./LearningPaths";
+import Categories from "./Categories";
+import HowItWorks from "./HowItWorks";
+import InstructorsExpertise from "./InstructorsExpertise";
+import CommunityBelonging from "./CommunityBelonging";
+import FinalCTA from "./FinalCTA";
+import Footer from "./Footer";
+import Modal from "./Modal";
+import LoginModal from "./LoginModal";
+import SignupModal from "./SignupModal";
+import ForgotPasswordModal from "./ForgotPasswordModal";
+import EmailVerificationModal from "./EmailVerificationModal";
+import { useAuth } from "../contexts/AuthContext";
+
+// JSON-LD structured data (Organization + sample Course)
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Alcance Technologies Ltd",
+      url: "https://alcance.ng/",
+      logo: "https://alcance.ng/og-home.svg",
+      sameAs: [
+        "https://twitter.com/alcanceNG",
+        "https://instagram.com/alcanceNG",
+        "https://linkedin.com/company/alcanceNG",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Grow with AlcanceNG",
+      url: "https://alcance.ng/",
+    },
+    {
+      "@type": "Course",
+      name: "AI Automation: Build Smart Systems",
+      description:
+        "Learn to automate tasks and build monetizable AI workflows.",
+      provider: {
+        "@type": "Organization",
+        name: "Alcance Technologies Ltd",
+        sameAs: "https://alcance.ng/",
+      },
+    },
+  ],
+});
+
+export default function HomeContent() {
+  const {
+    showLoginModal,
+    showSignupModal,
+    showForgotPasswordModal,
+    showEmailVerificationModal,
+    verificationEmail,
+    openLogin,
+    openSignup,
+    closeModals,
+  } = useAuth();
+
+  return (
+    <>
+      <div className="min-h-screen">
+        <Header />
+        <main>
+          <Hero />
+          <Features />
+          <ValueProposition />
+          <FeaturedCourses />
+          <LearningPaths />
+          <Categories />
+          <HowItWorks />
+          <InstructorsExpertise />
+          <CommunityBelonging />
+          <FinalCTA />
+
+          {/* JSON-LD */}
+          <script
+            type="application/ld+json"
+            // eslint-disable-next-line react/no-danger
+            dangerouslySetInnerHTML={{ __html: jsonLd }}
+          />
+        </main>
+        <Footer />
+      </div>
+
+      {/* Auth Modals */}
+      <Modal isOpen={showLoginModal} onClose={closeModals}>
+        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
+      </Modal>
+
+      <Modal isOpen={showSignupModal} onClose={closeModals}>
+        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
+      </Modal>
+
+      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
+        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
+      </Modal>
+
+      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
+        <EmailVerificationModal
+          email={verificationEmail}
+          onVerify={openLogin}
+          onClose={openSignup}
+        />
+      </Modal>
+    </>
+  );
+}

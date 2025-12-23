@@ -1,70 +1,21 @@
-"use client";
+import HomeContent from "./components/HomeContentClient";
 
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import FeaturedCourses from "./components/FeaturedCourses";
-import Categories from "./components/Categories";
-import Features from "./components/Features";
-import Footer from "./components/Footer";
-import Modal from "./components/Modal";
-import LoginModal from "./components/LoginModal";
-import SignupModal from "./components/SignupModal";
-import ForgotPasswordModal from "./components/ForgotPasswordModal";
-import EmailVerificationModal from "./components/EmailVerificationModal";
-import { useAuth } from "./contexts/AuthContext";
-
-/**
- * `HomeContent` — main page content used inside `AuthProvider`.
- * Renders header, hero, and key sections plus auth modals.
- */
-function HomeContent() {
-  const {
-    showLoginModal,
-    showSignupModal,
-    showForgotPasswordModal,
-    showEmailVerificationModal,
-    verificationEmail,
-    openLogin,
-    openSignup,
-    closeModals,
-  } = useAuth();
-
-  return (
-    <>
-      <div className="min-h-screen">
-        <Header />
-        <main>
-          <Hero />
-          <FeaturedCourses />
-          <Categories />
-          <Features />
-        </main>
-        <Footer />
-      </div>
-
-      {/* Auth Modals */}
-      <Modal isOpen={showLoginModal} onClose={closeModals}>
-        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
-      </Modal>
-
-      <Modal isOpen={showSignupModal} onClose={closeModals}>
-        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
-        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
-        <EmailVerificationModal
-          email={verificationEmail}
-          onVerify={openLogin}
-          onClose={openSignup}
-        />
-      </Modal>
-    </>
-  );
-}
+// Simple page-level SEO metadata and Open Graph (edit canonical to your site URL)
+export const metadata = {
+  title: "Grow with AlcanceNG — Practical AI Skills for the AI Generation",
+  description:
+    "Grow with AlcanceNG helps learners across Africa and beyond build real, AI-powered skills for careers and businesses through short, hands-on, expert-led learning.",
+  alternates: { canonical: "https://alcance.ng/" },
+  openGraph: {
+    title: "Grow with AlcanceNG — Practical AI Skills",
+    description:
+      "Practical, project-based AI courses — automation, content creation, and prompt engineering.",
+    url: "https://alcance.ng/",
+    images: [{ url: "/og-home.svg", width: 1200, height: 630 }],
+    siteName: "Grow with AlcanceNG",
+  },
+  twitter: { card: "summary_large_image" },
+};
 
 export default function Home() {
   /**

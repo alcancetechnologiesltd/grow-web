@@ -20,5 +20,6 @@
   "/member-area/profile/page": "/member-area/profile",
   "/member-area/progress/page": "/member-area/progress",
   "/member-area/settings/page": "/member-area/settings",
-  "/page": "/"
+  "/page": "/",
+  "/paths/page": "/paths"
 }

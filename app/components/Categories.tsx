@@ -1,45 +1,60 @@
 import {
-  Code,
+  Bot,
+  Search,
+  Video,
+  MessageSquare,
+  Workflow,
   Briefcase,
-  Palette,
-  Camera,
-  TrendingUp,
-  Music,
-  Heart,
-  Wrench,
+  GraduationCap,
+  Sparkles,
 } from "lucide-react";
 
 const categories = [
-  { name: "Development", icon: Code, bgColor: "#FFE0B2", textColor: "#BF360C" },
   {
-    name: "Business",
+    name: "AI Automation",
+    icon: Workflow,
+    bgColor: "#FFE0B2",
+    textColor: "#BF360C",
+  },
+  {
+    name: "AI Research Assistant",
+    icon: Search,
+    bgColor: "#FFECB3",
+    textColor: "#E65100",
+  },
+  {
+    name: "AI Content Creation",
+    icon: Video,
+    bgColor: "#FFCCBC",
+    textColor: "#BF360C",
+  },
+  {
+    name: "Prompt Engineering",
+    icon: MessageSquare,
+    bgColor: "#FFE0B2",
+    textColor: "#D84315",
+  },
+  {
+    name: "AI Chatbots",
+    icon: Bot,
+    bgColor: "#FFECB3",
+    textColor: "#E65100",
+  },
+  {
+    name: "No-Code AI Apps",
+    icon: Sparkles,
+    bgColor: "#FFCCBC",
+    textColor: "#BF360C",
+  },
+  {
+    name: "AI for Business",
     icon: Briefcase,
-    bgColor: "#FFECB3",
-    textColor: "#E65100",
-  },
-  { name: "Design", icon: Palette, bgColor: "#FFCCBC", textColor: "#BF360C" },
-  {
-    name: "Photography",
-    icon: Camera,
     bgColor: "#FFE0B2",
     textColor: "#D84315",
   },
   {
-    name: "Marketing",
-    icon: TrendingUp,
-    bgColor: "#FFECB3",
-    textColor: "#E65100",
-  },
-  { name: "Music", icon: Music, bgColor: "#FFCCBC", textColor: "#BF360C" },
-  {
-    name: "Health & Fitness",
-    icon: Heart,
-    bgColor: "#FFE0B2",
-    textColor: "#D84315",
-  },
-  {
-    name: "IT & Software",
-    icon: Wrench,
+    name: "AI Career Skills",
+    icon: GraduationCap,
     bgColor: "#FFECB3",
     textColor: "#E65100",
   },
@@ -59,7 +74,7 @@ export default function Categories() {
           id="categories-heading"
           className="mb-10 text-3xl font-bold text-gray-900"
         >
-          Top categories
+          Explore AI Skills
         </h2>
 
         <nav aria-label="Course categories">

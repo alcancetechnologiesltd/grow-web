@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Bell, Shield, Palette, Globe, Key, Trash2 } from "lucide-react";
+import PrivacyAnalytics from "./PrivacyAnalytics";
 
 /**
  * `SettingsPage` — user settings and preferences UI (notifications, appearance, security).
@@ -122,6 +123,21 @@ export default function SettingsPage() {
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#D84315]/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D84315]"></div>
             </label>
           </div>
+        </div>
+      </div>
+
+      {/* Privacy & Analytics */}
+      <div className="bg-white rounded-lg shadow-sm">
+        <div className="p-6 border-b border-gray-200">
+          <div className="flex items-center gap-3">
+            <Shield className="h-6 w-6 text-[#D84315]" />
+            <h2 className="text-xl font-bold text-gray-900">
+              Privacy & Analytics
+            </h2>
+          </div>
+        </div>
+        <div className="p-6 space-y-4">
+          <PrivacyAnalytics />
         </div>
       </div>
 

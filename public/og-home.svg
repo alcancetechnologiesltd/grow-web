@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#FFB700"/>
+      <stop offset="50%" stop-color="#F57C00"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)" />
+  <g fill="#ffffff" font-family="Inter, Arial, sans-serif">
+    <text x="60" y="220" font-size="48" font-weight="700">Grow with AlcanceNG</text>
+    <text x="60" y="290" font-size="36" font-weight="600">Practical AI Skills for the AI Generation</text>
+    <rect x="60" y="330" rx="6" ry="6" width="360" height="56" fill="#ffffff" />
+    <text x="84" y="369" font-size="20" font-weight="700" fill="#D84315">Start Learning for Free</text>
+  </g>
+</svg>

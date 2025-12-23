@@ -19,13 +19,31 @@ export default function Hero() {
           {/* Left Content */}
           <div className="space-y-6">
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-              Learn without limits
+              Learn Practical AI Skills to Thrive in the Future of Work
             </h1>
             <p className="text-lg lg:text-xl" style={{ color: "#4A4A4A" }}>
-              Start, switch, or advance your career with more than 220,000
-              courses, Professional Certificates, and degrees from world-class
-              universities and companies.
+              Grow with AlcanceNG helps young minds across Africa and beyond
+              build <strong>real, AI-powered skills</strong> for careers,
+              businesses, and the digital economy — through short, hands-on,
+              expert-led learning.
             </p>
+            <ul
+              className="space-y-2 text-base lg:text-lg"
+              style={{ color: "#4A4A4A" }}
+            >
+              <li className="flex items-start">
+                <span className="mr-2">•</span>
+                <span>AI automation, research & content creation</span>
+              </li>
+              <li className="flex items-start">
+                <span className="mr-2">•</span>
+                <span>Short, focused courses with real outcomes</span>
+              </li>
+              <li className="flex items-start">
+                <span className="mr-2">•</span>
+                <span>Skills you can apply, monetize, and grow with</span>
+              </li>
+            </ul>
             <div className="flex flex-col gap-4 sm:flex-row">
               <button
                 type="button"
@@ -38,25 +56,18 @@ export default function Hero() {
                 onMouseLeave={(e) =>
                   (e.currentTarget.style.backgroundColor = "#D84315")
                 }
-                aria-label="Join for free and start learning"
+                aria-label="Start learning for free"
               >
-                Join for Free
+                Start Learning for Free
               </button>
-              <button
-                type="button"
+              <a
+                href="/paths"
                 className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ borderColor: "#D84315", color: "#D84315" }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "#FFF3E0";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "transparent";
-                }}
-                aria-label="Support us and help grow our platform"
+                aria-label="Explore AI skill paths"
               >
-                <Heart className="h-5 w-5" aria-hidden="true" />
-                Support Us
-              </button>
+                Explore AI Skill Paths
+              </a>
             </div>
           </div>
 

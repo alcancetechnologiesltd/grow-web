@@ -43,23 +43,22 @@ const socialLinks = [
 
 const footerLinks = {
   company: [
-    { name: "About us", href: "#" },
-    { name: "Contact us", href: "#" },
+    { name: "About Us", href: "#" },
     { name: "Careers", href: "#" },
     { name: "Blog", href: "#" },
+    { name: "Community", href: "#" },
   ],
-  community: [
-    { name: "Learners", href: "#" },
-    { name: "Partners", href: "#" },
-    { name: "Developers", href: "#" },
-    { name: "Beta Testers", href: "#" },
+  learn: [
+    { name: "AI Skill Paths", href: "/paths" },
+    { name: "Courses", href: "#" },
+    { name: "Certifications", href: "#" },
   ],
-  teaching: [
-    { name: "Become an instructor", href: "#" },
+  teach: [
+    { name: "Become an Instructor", href: "#" },
     { name: "Teaching Center", href: "#" },
   ],
   support: [
-    { name: "Help and Support", href: "#" },
+    { name: "Help & Support", href: "#" },
     { name: "Trust & Safety", href: "#" },
     { name: "Terms", href: "#" },
     { name: "Privacy Policy", href: "#" },
@@ -96,11 +95,11 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Community */}
+            {/* Learn */}
             <div>
-              <h3 className="mb-4 text-sm font-bold text-white">Community</h3>
+              <h3 className="mb-4 text-sm font-bold text-white">Learn</h3>
               <ul className="space-y-2">
-                {footerLinks.community.map((link) => (
+                {footerLinks.learn.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
@@ -113,11 +112,11 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Teaching */}
+            {/* Teach */}
             <div>
-              <h3 className="mb-4 text-sm font-bold text-white">Teaching</h3>
+              <h3 className="mb-4 text-sm font-bold text-white">Teach</h3>
               <ul className="space-y-2">
-                {footerLinks.teaching.map((link) => (
+                {footerLinks.teach.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
@@ -161,6 +160,9 @@ export default function Footer() {
                 Grow with AlcanceNG
               </Link>
               <p className="text-sm" style={{ color: "#B0B0B0" }}>
+                Skills for the AI Generation
+              </p>
+              <p className="text-xs" style={{ color: "#999999" }}>
                 Powered by Alcance Technologies Ltd
               </p>
             </div>

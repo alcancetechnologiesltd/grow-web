@@ -5,182 +5,129 @@ import CourseCard from "./CourseCard";
 import {
   ChevronLeft,
   ChevronRight,
-  Globe,
-  Code2,
-  Atom,
-  FileCode,
-  BarChart3,
-  Cloud,
-  Smartphone,
-  Palette,
+  Workflow,
+  Search,
+  Video,
+  MessageSquare,
 } from "lucide-react";
 
 type CourseCategory =
-  | "Python"
-  | "Web Development"
-  | "Data Science"
-  | "AWS"
-  | "Drawing";
+  | "AI Automation"
+  | "AI Research"
+  | "AI Content"
+  | "Prompt Engineering";
 
 const allCourses = [
   {
     id: 1,
-    title: "The Complete 2024 Web Development Bootcamp",
-    instructor: "Dr. Angela Yu",
-    rating: 4.7,
-    reviewCount: 398420,
+    title: "AI Automation: Build Smart Systems",
+    instructor: "AlcanceNG Team",
+    rating: 4.9,
+    reviewCount: 1234,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: Globe,
+    icon: Workflow,
     badge: "New",
-    category: "Web Development" as CourseCategory,
+    category: "AI Automation" as CourseCategory,
   },
   {
     id: 2,
-    title: "Python for Data Science and Machine Learning Bootcamp",
-    instructor: "Jose Portilla",
-    rating: 4.6,
-    reviewCount: 156892,
+    title: "AI Research Assistant Mastery",
+    instructor: "AlcanceNG Team",
+    rating: 4.8,
+    reviewCount: 987,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: Code2,
+    icon: Search,
     badge: "New",
-    category: "Python" as CourseCategory,
+    category: "AI Research" as CourseCategory,
   },
   {
     id: 3,
-    title: "React - The Complete Guide 2024",
-    instructor: "Maximilian Schwarzmüller",
-    rating: 4.6,
-    reviewCount: 203445,
+    title: "AI-Powered Content Creation (Faceless)",
+    instructor: "AlcanceNG Team",
+    rating: 4.9,
+    reviewCount: 2156,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: Atom,
-    category: "Web Development" as CourseCategory,
+    icon: Video,
+    badge: "New",
+    category: "AI Content" as CourseCategory,
   },
   {
     id: 4,
-    title: "Complete JavaScript Course 2024: From Zero to Expert",
-    instructor: "Jonas Schmedtmann",
-    rating: 4.7,
-    reviewCount: 178234,
+    title: "Prompt Engineering: Master AI Communication",
+    instructor: "AlcanceNG Team",
+    rating: 4.9,
+    reviewCount: 1876,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: FileCode,
+    icon: MessageSquare,
     badge: "New",
-    category: "Web Development" as CourseCategory,
+    category: "Prompt Engineering" as CourseCategory,
   },
   {
     id: 5,
-    title: "The Data Science Course: Complete Data Science Bootcamp",
-    instructor: "365 Careers",
-    rating: 4.5,
-    reviewCount: 123456,
+    title: "Advanced AI Automation Workflows",
+    instructor: "AlcanceNG Team",
+    rating: 4.8,
+    reviewCount: 1045,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: BarChart3,
-    category: "Data Science" as CourseCategory,
+    icon: Workflow,
+    category: "AI Automation" as CourseCategory,
   },
   {
     id: 6,
-    title: "AWS Certified Solutions Architect - Associate",
-    instructor: "Stephane Maarek",
+    title: "AI Research for Academic Excellence",
+    instructor: "AlcanceNG Team",
     rating: 4.7,
-    reviewCount: 234567,
+    reviewCount: 892,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: Cloud,
-    badge: "New",
-    category: "AWS" as CourseCategory,
+    icon: Search,
+    category: "AI Research" as CourseCategory,
   },
   {
     id: 7,
-    title: "The Complete Digital Marketing Course - 12 Courses in 1",
-    instructor: "Rob Percival",
-    rating: 4.4,
-    reviewCount: 89234,
+    title: "AI Content Strategy & Monetization",
+    instructor: "AlcanceNG Team",
+    rating: 4.8,
+    reviewCount: 1654,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: Smartphone,
-    category: "Web Development" as CourseCategory,
+    icon: Video,
+    category: "AI Content" as CourseCategory,
   },
   {
     id: 8,
-    title: "iOS & Swift - The Complete iOS App Development Bootcamp",
-    instructor: "Dr. Angela Yu",
-    rating: 4.8,
-    reviewCount: 112345,
+    title: "Advanced Prompt Engineering Techniques",
+    instructor: "AlcanceNG Team",
+    rating: 4.9,
+    reviewCount: 1432,
     price: "FREE",
     originalPrice: "$84.99",
-    icon: Smartphone,
-    badge: "New",
-    category: "Web Development" as CourseCategory,
-  },
-  {
-    id: 9,
-    title: "Python Programming Masterclass",
-    instructor: "Tim Buchalka",
-    rating: 4.5,
-    reviewCount: 98765,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Code2,
-    category: "Python" as CourseCategory,
-  },
-  {
-    id: 10,
-    title: "Machine Learning A-Z: AI, Python & R",
-    instructor: "Kirill Eremenko",
-    rating: 4.6,
-    reviewCount: 187234,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: BarChart3,
-    badge: "New",
-    category: "Data Science" as CourseCategory,
-  },
-  {
-    id: 11,
-    title: "AWS Certified Cloud Practitioner",
-    instructor: "Stephane Maarek",
-    rating: 4.6,
-    reviewCount: 145678,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Cloud,
-    category: "AWS" as CourseCategory,
-  },
-  {
-    id: 12,
-    title: "Drawing Fundamentals: Complete Course",
-    instructor: "Scott Harris",
-    rating: 4.7,
-    reviewCount: 56789,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Palette,
-    badge: "New",
-    category: "Drawing" as CourseCategory,
+    icon: MessageSquare,
+    category: "Prompt Engineering" as CourseCategory,
   },
 ];
 
 const categories: CourseCategory[] = [
-  "Python",
-  "Web Development",
-  "Data Science",
-  "AWS",
-  "Drawing",
+  "AI Automation",
+  "AI Research",
+  "AI Content",
+  "Prompt Engineering",
 ];
 
 /**
- * `FeaturedCourses` — displays a paginated grid of highlighted courses by category.
+ * `FeaturedCourses` — displays flagship AI skills courses.
  * Keeps state minimal and avoids expensive computations during render.
  *
  * @returns {JSX.Element} The featured courses section.
  */
 export default function FeaturedCourses() {
   const [selectedCategory, setSelectedCategory] =
-    useState<CourseCategory>("Python");
+    useState<CourseCategory>("AI Automation");
   const [currentPage, setCurrentPage] = useState(0);
 
   const filteredCourses = allCourses.filter(
@@ -222,11 +169,12 @@ export default function FeaturedCourses() {
           id="featured-courses-heading"
           className="mb-6 text-3xl font-bold text-gray-900"
         >
-          A broad selection of courses
+          Our Flagship AI Courses
         </h2>
         <p className="mb-8 text-lg" style={{ color: "#4A4A4A" }}>
-          Choose from over 220,000 online video courses with new additions
-          published every month
+          Learn practical AI skills designed for real-world impact. From
+          automation to content creation, build skills you can monetize and grow
+          with.
         </p>
 
         {/* Course Category Tabs */}
@@ -295,9 +243,16 @@ export default function FeaturedCourses() {
         <div className="mt-10">
           <button
             type="button"
-            className="rounded border-2 border-gray-900 px-6 py-3 text-base font-bold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+            className="rounded border-2 px-6 py-3 text-base font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
+            style={{ borderColor: "#D84315", color: "#D84315" }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#FFF3E0";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "transparent";
+            }}
           >
-            Explore {selectedCategory}
+            Explore All AI Skills
           </button>
         </div>
       </div>
