@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import CourseCard from "./CourseCard";
 import {
   ChevronLeft,
@@ -241,9 +242,9 @@ export default function FeaturedCourses() {
 
         {/* Explore Button */}
         <div className="mt-10">
-          <button
-            type="button"
-            className="rounded border-2 px-6 py-3 text-base font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
+          <Link
+            href="/courses"
+            className="inline-block rounded border-2 px-6 py-3 text-base font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
             style={{ borderColor: "#D84315", color: "#D84315" }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = "#FFF3E0";
@@ -252,8 +253,8 @@ export default function FeaturedCourses() {
               e.currentTarget.style.backgroundColor = "transparent";
             }}
           >
-            Explore All AI Skills
-          </button>
+            Explore All AI-Powered Skills
+          </Link>
         </div>
       </div>
     </section>

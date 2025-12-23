@@ -121,6 +121,12 @@
       "namedRegex": "^/auth/verify\\-email(?:/)?$"
     },
     {
+      "page": "/courses",
+      "regex": "^/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/courses(?:/)?$"
+    },
+    {
       "page": "/favicon.ico",
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},
@@ -161,6 +167,30 @@
       "regex": "^/paths(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/paths(?:/)?$"
+    },
+    {
+      "page": "/paths/builder",
+      "regex": "^/paths/builder(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/paths/builder(?:/)?$"
+    },
+    {
+      "page": "/paths/business",
+      "regex": "^/paths/business(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/paths/business(?:/)?$"
+    },
+    {
+      "page": "/paths/creator",
+      "regex": "^/paths/creator(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/paths/creator(?:/)?$"
+    },
+    {
+      "page": "/paths/student",
+      "regex": "^/paths/student(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/paths/student(?:/)?$"
     }
   ],
   "dataRoutes": [],

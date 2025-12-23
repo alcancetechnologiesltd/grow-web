@@ -14,6 +14,7 @@
   "/auth/login/page": "/auth/login",
   "/auth/signup/page": "/auth/signup",
   "/auth/verify-email/page": "/auth/verify-email",
+  "/courses/page": "/courses",
   "/favicon.ico/route": "/favicon.ico",
   "/member-area/courses/page": "/member-area/courses",
   "/member-area/page": "/member-area",
@@ -21,5 +22,9 @@
   "/member-area/progress/page": "/member-area/progress",
   "/member-area/settings/page": "/member-area/settings",
   "/page": "/",
-  "/paths/page": "/paths"
+  "/paths/builder/page": "/paths/builder",
+  "/paths/business/page": "/paths/business",
+  "/paths/creator/page": "/paths/creator",
+  "/paths/page": "/paths",
+  "/paths/student/page": "/paths/student"
 }

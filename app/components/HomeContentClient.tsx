@@ -71,9 +71,9 @@ export default function HomeContent() {
         <Header />
         <main>
           <Hero />
+          <FeaturedCourses />
           <Features />
           <ValueProposition />
-          <FeaturedCourses />
           <LearningPaths />
           <Categories />
           <HowItWorks />

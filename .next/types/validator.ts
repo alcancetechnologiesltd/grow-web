@@ -83,6 +83,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/courses/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/courses">> = Specific
+  const handler = {} as typeof import("../../app/courses/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/member-area/courses/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/member-area/courses">> = Specific
@@ -137,10 +146,46 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/paths/builder/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/paths/builder">> = Specific
+  const handler = {} as typeof import("../../app/paths/builder/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/paths/business/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/paths/business">> = Specific
+  const handler = {} as typeof import("../../app/paths/business/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/paths/creator/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/paths/creator">> = Specific
+  const handler = {} as typeof import("../../app/paths/creator/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/paths/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/paths">> = Specific
   const handler = {} as typeof import("../../app/paths/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/paths/student/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/paths/student">> = Specific
+  const handler = {} as typeof import("../../app/paths/student/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

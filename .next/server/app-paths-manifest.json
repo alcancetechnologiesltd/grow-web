@@ -14,6 +14,7 @@
   "/auth/login/page": "app/auth/login/page.js",
   "/auth/signup/page": "app/auth/signup/page.js",
   "/auth/verify-email/page": "app/auth/verify-email/page.js",
+  "/courses/page": "app/courses/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/member-area/courses/page": "app/member-area/courses/page.js",
   "/member-area/page": "app/member-area/page.js",
@@ -21,5 +22,9 @@
   "/member-area/progress/page": "app/member-area/progress/page.js",
   "/member-area/settings/page": "app/member-area/settings/page.js",
   "/page": "app/page.js",
-  "/paths/page": "app/paths/page.js"
+  "/paths/builder/page": "app/paths/builder/page.js",
+  "/paths/business/page": "app/paths/business/page.js",
+  "/paths/creator/page": "app/paths/creator/page.js",
+  "/paths/page": "app/paths/page.js",
+  "/paths/student/page": "app/paths/student/page.js"
 }
