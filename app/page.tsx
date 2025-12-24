@@ -42,5 +42,22 @@ export default async function Home() {
     // console.error("Failed to fetch categories", e);
   }
 
-  return <HomeContent categories={categories} />;
+  // Fetch a small set of featured courses for the landing page.
+  const coursesPath = "/api/courses?skip=0&take=6";
+  const coursesUrl = base
+    ? `${base.replace(/\/$/, "")}${coursesPath}`
+    : coursesPath;
+
+  let courses: any[] = [];
+  try {
+    const res = await fetch(coursesUrl, { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      courses = data?.items ?? [];
+    }
+  } catch (e) {
+    // keep empty list on error
+  }
+
+  return <HomeContent categories={categories} courses={courses} />;
 }

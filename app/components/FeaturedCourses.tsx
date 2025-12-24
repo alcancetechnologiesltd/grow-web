@@ -120,18 +120,23 @@ const categories: CourseCategory[] = [
   "Prompt Engineering",
 ];
 
+type Props = {
+  courses?: any[];
+};
+
 /**
  * `FeaturedCourses` — displays flagship AI skills courses.
  * Keeps state minimal and avoids expensive computations during render.
  *
  * @returns {JSX.Element} The featured courses section.
  */
-export default function FeaturedCourses() {
+export default function FeaturedCourses({ courses }: Props) {
   const [selectedCategory, setSelectedCategory] =
     useState<CourseCategory>("AI Automation");
   const [currentPage, setCurrentPage] = useState(0);
 
-  const filteredCourses = allCourses.filter(
+  const sourceCourses = courses && courses.length > 0 ? courses : allCourses;
+  const filteredCourses = sourceCourses.filter(
     (course) => course.category === selectedCategory
   );
 

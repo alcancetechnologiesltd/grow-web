@@ -55,9 +55,10 @@ const jsonLd = JSON.stringify({
 
 type Props = {
   categories?: any[];
+  courses?: any[];
 };
 
-export default function HomeContent({ categories }: Props) {
+export default function HomeContent({ categories, courses }: Props) {
   const {
     showLoginModal,
     showSignupModal,
@@ -75,7 +76,7 @@ export default function HomeContent({ categories }: Props) {
         <Header />
         <main>
           <Hero />
-          <FeaturedCourses />
+          <FeaturedCourses courses={courses} />
           <Features />
           <ValueProposition />
           <LearningPaths />
