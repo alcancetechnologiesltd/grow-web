@@ -127,6 +127,12 @@
       "namedRegex": "^/api/cloudinary/hero(?:/)?$"
     },
     {
+      "page": "/api/courses",
+      "regex": "^/api/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/courses(?:/)?$"
+    },
+    {
       "page": "/api/tutor/courses",
       "regex": "^/api/tutor/courses(?:/)?$",
       "routeKeys": {},

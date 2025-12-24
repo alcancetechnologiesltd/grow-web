@@ -14,6 +14,7 @@
   "/api/auth/reset-password/route": "app/api/auth/reset-password/route.js",
   "/api/auth/verify-otp/route": "app/api/auth/verify-otp/route.js",
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
+  "/api/courses/route": "app/api/courses/route.js",
   "/api/tutor/courses/route": "app/api/tutor/courses/route.js",
   "/api/users/[id]/route": "app/api/users/[id]/route.js",
   "/api/users/me/route": "app/api/users/me/route.js",
