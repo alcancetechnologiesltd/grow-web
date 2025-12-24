@@ -76,7 +76,7 @@ export default function HomeContent({ categories, courses }: Props) {
         <Header />
         <main>
           <Hero />
-          <FeaturedCourses courses={courses} />
+          <FeaturedCourses courses={courses} categories={categories} />
           <Features />
           <ValueProposition />
           <LearningPaths />

@@ -127,6 +127,31 @@ function AuthProvider({ children }) {
         setShowEmailVerificationModal(false);
         setVerificationEmail("");
     };
+    // Listen for global unauthorized events so we can show the login modal
+    // instead of forcing a full-page navigation. This helps keep users on
+    // the current screen when an API call returns 401 (e.g., during modal
+    // form submissions).
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "AuthProvider.useEffect": ()=>{
+            if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+            ;
+            const handler = {
+                "AuthProvider.useEffect.handler": (e_4)=>{
+                    try {
+                        setShowLoginModal(true);
+                    } catch (err) {
+                    // ignore
+                    }
+                }
+            }["AuthProvider.useEffect.handler"];
+            window.addEventListener("auth:unauthorized", handler);
+            return ({
+                "AuthProvider.useEffect": ()=>{
+                    window.removeEventListener("auth:unauthorized", handler);
+                }
+            })["AuthProvider.useEffect"];
+        }
+    }["AuthProvider.useEffect"], []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(AuthContext.Provider, {
         value: {
             showLoginModal,
@@ -148,20 +173,20 @@ function AuthProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/app/contexts/AuthContext.tsx",
-        lineNumber: 131,
+        lineNumber: 150,
         columnNumber: 10
     }, this);
 }
-_s(AuthProvider, "/4Awd5+Wp/GiBIihmZaxgsMMyP4=");
+_s(AuthProvider, "MS9eCgsM80X/i0Fb1n05RuiUJwI=");
 _c = AuthProvider;
 function useAuth() {
     _s1();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(1);
-    if ($[0] !== "5aa0f62b910430f51c5cd9740e2498260f97b864168f7377a67f500f349d866a") {
+    if ($[0] !== "19b534e5d0e720d5db2418879fa223c6f58294e54ce43697a0a308e804ed2996") {
         for(let $i = 0; $i < 1; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "5aa0f62b910430f51c5cd9740e2498260f97b864168f7377a67f500f349d866a";
+        $[0] = "19b534e5d0e720d5db2418879fa223c6f58294e54ce43697a0a308e804ed2996";
     }
     const context = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(AuthContext);
     if (context === undefined) {
@@ -636,8 +661,20 @@ function Providers({ children }) {
                     try {
                         const res = await originalFetch(...args);
                         if (res && res.status === 401) {
-                            // Not authenticated — redirect to login page
-                            window.location.href = "/auth/login";
+                            // Do not force navigation from the global fetch wrapper. Emit an
+                            // event so the app can decide whether to show a modal or navigate.
+                            let requestUrl = "";
+                            try {
+                                const req = args[0];
+                                requestUrl = typeof req === "string" ? req : req?.url || "";
+                            } catch (e) {
+                                requestUrl = "";
+                            }
+                            window.dispatchEvent(new CustomEvent("auth:unauthorized", {
+                                detail: {
+                                    url: requestUrl
+                                }
+                            }));
                         }
                         return res;
                     } catch (err) {
@@ -663,17 +700,17 @@ function Providers({ children }) {
                 children: children
             }, void 0, false, {
                 fileName: "[project]/app/Providers.tsx",
-                lineNumber: 39,
+                lineNumber: 51,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/Providers.tsx",
-            lineNumber: 38,
+            lineNumber: 50,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/Providers.tsx",
-        lineNumber: 37,
+        lineNumber: 49,
         columnNumber: 10
     }, this);
 }

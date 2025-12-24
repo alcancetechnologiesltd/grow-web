@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import GoogleIcon from "./GoogleIcon";
 import { useAuth } from "../contexts/AuthContext";
+import { validateEmail, validatePassword } from "../../lib/validation";
 import { useRouter } from "next/navigation";
 import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
 
@@ -32,6 +33,19 @@ export default function LoginModal({
     e.preventDefault();
     setIsLoading(true);
     setError("");
+    // client-side validation
+    const cleanEmail = validateEmail(email);
+    const cleanPassword = (password || "").trim();
+    if (!cleanEmail) {
+      setError("Please enter a valid email address.");
+      setIsLoading(false);
+      return;
+    }
+    if (!cleanPassword) {
+      setError("Please enter your password.");
+      setIsLoading(false);
+      return;
+    }
 
     // Track login attempt
     try {
@@ -45,7 +59,7 @@ export default function LoginModal({
       const res = await fetch(`/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: cleanEmail, password: cleanPassword }),
       });
 
       const json = await res.json().catch(() => ({}));
@@ -92,6 +106,11 @@ export default function LoginModal({
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <div className="mb-2 rounded-lg bg-red-50 p-2 text-sm text-red-600">
+            {error}
+          </div>
+        )}
         {/* Email Input */}
         <div>
           <label

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
+import { sanitizeString } from "../../lib/validation";
 
 interface EmailVerificationModalProps {
   email: string;
@@ -39,7 +40,7 @@ export default function EmailVerificationModal({
       const res = await fetch(`/api/auth/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp: otpCode }),
+        body: JSON.stringify({ email: sanitizeString(email), otp: otpCode }),
       });
 
       const json = await res.json().catch(() => ({}));

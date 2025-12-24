@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import CourseCard from "./CourseCard";
 import {
@@ -12,11 +12,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-type CourseCategory =
-  | "AI Automation"
-  | "AI Research"
-  | "AI Content"
-  | "Prompt Engineering";
+type CourseCategory = string;
 
 const allCourses = [
   {
@@ -113,15 +109,11 @@ const allCourses = [
   },
 ];
 
-const categories: CourseCategory[] = [
-  "AI Automation",
-  "AI Research",
-  "AI Content",
-  "Prompt Engineering",
-];
+// No hardcoded categories — use backend-provided categories only.
 
 type Props = {
   courses?: any[];
+  categories?: { id?: string; name: string }[];
 };
 
 /**
@@ -130,15 +122,35 @@ type Props = {
  *
  * @returns {JSX.Element} The featured courses section.
  */
-export default function FeaturedCourses({ courses }: Props) {
+export default function FeaturedCourses({ courses, categories }: Props) {
+  const ALL_LABEL = "All";
+
+  const categoryNames: CourseCategory[] =
+    categories && categories.length > 0 ? categories.map((c) => c.name) : [];
+
+  const displayedCategories = [ALL_LABEL, ...categoryNames];
+
+  const initialCategory: CourseCategory = ALL_LABEL;
+
   const [selectedCategory, setSelectedCategory] =
-    useState<CourseCategory>("AI Automation");
+    useState<CourseCategory>(initialCategory);
   const [currentPage, setCurrentPage] = useState(0);
 
+  // When backend categories change, reset selected category and page
+  useEffect(() => {
+    setSelectedCategory(initialCategory);
+    setCurrentPage(0);
+  }, [initialCategory]);
+
   const sourceCourses = courses && courses.length > 0 ? courses : allCourses;
-  const filteredCourses = sourceCourses.filter(
-    (course) => course.category === selectedCategory
-  );
+  const filteredCourses =
+    selectedCategory && selectedCategory !== ALL_LABEL
+      ? sourceCourses.filter((course) => {
+          const courseCategory =
+            course.category?.name || String(course.category || "");
+          return courseCategory === selectedCategory;
+        })
+      : sourceCourses;
 
   const coursesPerPage = 4;
   const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
@@ -189,7 +201,7 @@ export default function FeaturedCourses({ courses }: Props) {
           role="tablist"
           aria-label="Course categories"
         >
-          {categories.map((category) => (
+          {displayedCategories.map((category) => (
             <button
               type="button"
               key={category}
@@ -239,9 +251,83 @@ export default function FeaturedCourses({ courses }: Props) {
 
           {/* Course Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {displayedCourses.map((course) => (
-              <CourseCard key={course.id} {...course} />
-            ))}
+            {displayedCourses.map((course) => {
+              const iconForCategory = (cat?: any) => {
+                const catName = cat?.name || String(cat || "");
+                if (catName.includes("Automation")) return Workflow;
+                if (catName.includes("Research")) return Search;
+                if (catName.includes("Content")) return Video;
+                return MessageSquare;
+              };
+
+              // Format price from backend
+              const formatPrice = (
+                price?: number | string,
+                discountedPrice?: number | string,
+                isDiscountActive?: boolean
+              ) => {
+                const priceNum =
+                  typeof price === "string" ? parseFloat(price) : price;
+                const discountNum =
+                  typeof discountedPrice === "string"
+                    ? parseFloat(discountedPrice)
+                    : discountedPrice;
+
+                if (
+                  priceNum === 0 ||
+                  priceNum === undefined ||
+                  priceNum === null ||
+                  isNaN(priceNum)
+                )
+                  return "FREE";
+                if (
+                  isDiscountActive &&
+                  discountNum !== undefined &&
+                  discountNum !== null &&
+                  !isNaN(discountNum)
+                ) {
+                  return `₦${discountNum.toLocaleString()}`;
+                }
+                return `₦${priceNum.toLocaleString()}`;
+              };
+
+              const priceNum =
+                typeof course.price === "string"
+                  ? parseFloat(course.price)
+                  : course.price;
+              const discountNum =
+                typeof course.discountedPrice === "string"
+                  ? parseFloat(course.discountedPrice)
+                  : course.discountedPrice;
+              const originalPriceFormatted =
+                priceNum > 0 &&
+                course.isDiscountActive &&
+                discountNum &&
+                !isNaN(priceNum)
+                  ? `₦${priceNum.toLocaleString()}`
+                  : undefined;
+
+              return (
+                <CourseCard
+                  key={course.id}
+                  title={course.title}
+                  instructor={
+                    course.instructor ?? course.tutorName ?? "AlcanceNG Team"
+                  }
+                  rating={course.rating ?? 4.8}
+                  reviewCount={course.reviewCount ?? 0}
+                  price={formatPrice(
+                    course.price,
+                    course.discountedPrice,
+                    course.isDiscountActive
+                  )}
+                  originalPrice={originalPriceFormatted}
+                  icon={iconForCategory(course.category)}
+                  badge={course.badge}
+                  href={course.slug ? `/courses/${course.slug}` : course.href}
+                />
+              );
+            })}
           </div>
         </div>
 

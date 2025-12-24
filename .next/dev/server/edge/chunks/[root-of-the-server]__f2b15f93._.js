@@ -35,6 +35,7 @@ const PROTECTED_ROUTES = [
     "/tutor-area",
     "/admin-area",
     "/su-area",
+    "/courses/checkout",
     "/api/admin",
     "/api/tutor"
 ];
@@ -51,7 +52,8 @@ const PUBLIC_ROUTES = [
     "/api/auth/logout",
     "/api/auth/forgot-password",
     "/api/auth/reset-password",
-    "/api/auth/verify-otp"
+    "/api/auth/verify-otp",
+    "/courses"
 ];
 function isProtectedRoute(pathname) {
     return PROTECTED_ROUTES.some((route)=>pathname.startsWith(route));

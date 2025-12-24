@@ -17,8 +17,21 @@ export default function Providers({ children }: { children: ReactNode }) {
       try {
         const res = await originalFetch(...args);
         if (res && res.status === 401) {
-          // Not authenticated — redirect to login page
-          window.location.href = "/auth/login";
+          // Do not force navigation from the global fetch wrapper. Emit an
+          // event so the app can decide whether to show a modal or navigate.
+          let requestUrl = "";
+          try {
+            const req = args[0] as any;
+            requestUrl = typeof req === "string" ? req : req?.url || "";
+          } catch (e) {
+            requestUrl = "";
+          }
+
+          window.dispatchEvent(
+            new CustomEvent("auth:unauthorized", {
+              detail: { url: requestUrl },
+            })
+          );
         }
         return res;
       } catch (err) {

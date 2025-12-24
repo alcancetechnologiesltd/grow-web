@@ -4,6 +4,12 @@ import { useState } from "react";
 import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import GoogleIcon from "./GoogleIcon";
 import { useAuth } from "../contexts/AuthContext";
+import {
+  sanitizeString,
+  validateEmail,
+  validatePassword,
+  validateName,
+} from "../../lib/validation";
 import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
 
 interface SignupModalProps {
@@ -27,14 +33,33 @@ export default function SignupModal(props: SignupModalProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [error, setError] = useState("");
 
   const { openEmailVerification } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setError("");
     if (!agreedToTerms) {
-      alert("Please agree to the Terms of Service and Privacy Policy");
+      setError("Please agree to the Terms of Service and Privacy Policy.");
+      return;
+    }
+
+    // client-side validation/sanitization
+    const cleanName = validateName(name);
+    const cleanEmail = validateEmail(email);
+    const cleanPassword = validatePassword(password);
+
+    if (!cleanName) {
+      setError("Please enter a valid full name (2+ characters).");
+      return;
+    }
+    if (!cleanEmail) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (!cleanPassword) {
+      setError("Password must be at least 8 characters long.");
       return;
     }
 
@@ -48,7 +73,11 @@ export default function SignupModal(props: SignupModalProps) {
       const res = await fetch(`/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, password }),
+        body: JSON.stringify({
+          email: cleanEmail,
+          name: cleanName,
+          password: cleanPassword,
+        }),
       });
 
       const json = await res.json().catch(() => ({}));
@@ -68,14 +97,14 @@ export default function SignupModal(props: SignupModalProps) {
           json?.message ||
           json?.error ||
           `Registration failed (status ${res.status})`;
-        alert(msg);
+        setError(msg);
         try {
           trackEvent("signup_failure", { error: msg });
         } catch (err) {}
       }
     } catch (err) {
       console.error("Signup error", err);
-      alert("Signup failed — please try again.");
+      setError("Signup failed — please try again.");
       try {
         trackEvent("signup_failure", { error: "exception" });
       } catch (err) {}
@@ -96,6 +125,11 @@ export default function SignupModal(props: SignupModalProps) {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <div className="mb-2 rounded-lg bg-red-50 p-2 text-sm text-red-600">
+            {error}
+          </div>
+        )}
         {/* Name Input */}
         <div>
           <label

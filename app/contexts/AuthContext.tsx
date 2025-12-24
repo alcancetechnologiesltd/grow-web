@@ -144,6 +144,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setVerificationEmail("");
   };
 
+  // Listen for global unauthorized events so we can show the login modal
+  // instead of forcing a full-page navigation. This helps keep users on
+  // the current screen when an API call returns 401 (e.g., during modal
+  // form submissions).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handler = (e: any) => {
+      try {
+        setShowLoginModal(true);
+      } catch (err) {
+        // ignore
+      }
+    };
+    window.addEventListener("auth:unauthorized", handler as EventListener);
+    return () => {
+      window.removeEventListener("auth:unauthorized", handler as EventListener);
+    };
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{

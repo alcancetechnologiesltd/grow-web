@@ -1,68 +1,52 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
-function isIntegerStringish(n: any) {
-  if (typeof n === "number") return Number.isInteger(n);
-  if (typeof n !== "string") return false;
-  const v = Number(n);
-  return String(v) === n || Number.isInteger(v);
-}
-
-function isUuid(v: string) {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-    v
-  );
-}
+const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
+const API_KEY = process.env.API_KEY;
 
 export async function GET(req: Request) {
-  const url = new URL(req.url);
-  const params = url.searchParams;
-
-  const rawSkip = params.get("skip");
-  const rawTake = params.get("take");
-  const rawSearch = params.get("search") ?? "";
-  const rawCategoryId = params.get("categoryId");
-
-  const errors: string[] = [];
-
-  const skip = rawSkip === null ? 0 : Number(rawSkip);
-  const take = rawTake === null ? 20 : Number(rawTake);
-  const search = String(rawSearch).trim();
-
-  if (rawSkip !== null && (!Number.isInteger(skip) || skip < 0)) {
-    errors.push("skip must be an integer >= 0");
-  }
-  if (rawTake !== null && (!Number.isInteger(take) || take < 1)) {
-    errors.push("take must be an integer >= 1");
-  }
-  if (search.length > 200) errors.push("search must be at most 200 characters");
-  if (rawCategoryId !== null && !isUuid(rawCategoryId))
-    errors.push("categoryId must be a valid UUID");
-
-  if (errors.length) {
+  if (!API_KEY) {
     return NextResponse.json(
-      { message: "Validation error", errors },
-      { status: 400 }
+      { error: "Server misconfiguration: API_KEY missing" },
+      { status: 500 }
     );
   }
 
-  // TODO: replace this with real DB/service call (CoursesService.findAll)
-  // For now return an empty resultset with proper pagination meta
-  const total = 0;
-  const items: any[] = [];
+  const url = new URL(req.url);
+  const query = url.searchParams.toString();
 
-  const pageSize = take;
-  const page = Math.floor(skip / take) + 1;
-  const totalPages = pageSize > 0 ? Math.ceil(total / pageSize) : 0;
+  try {
+    const cookieStore = await cookies();
+    const accessToken = cookieStore.get("accessToken")?.value;
 
-  const response = {
-    items,
-    total,
-    page,
-    pageSize,
-    totalPages,
-  };
+    const headers: Record<string, string> = {
+      "X-API-Key": API_KEY,
+    };
 
-  return NextResponse.json(response);
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
+
+    const res = await fetch(
+      `${API_BASE}/api/v1/courses${query ? `?${query}` : ""}`,
+      {
+        method: "GET",
+        headers,
+      }
+    );
+
+    const text = await res.text();
+    const contentType = res.headers.get("content-type") || "application/json";
+
+    return new NextResponse(text, {
+      status: res.status,
+      headers: { "Content-Type": contentType },
+    });
+  } catch (err: any) {
+    console.error("Proxy courses list error", err);
+    return NextResponse.json(
+      { error: "Proxy request failed" },
+      { status: 502 }
+    );
+  }
 }
-
-export const dynamic = "force-dynamic";

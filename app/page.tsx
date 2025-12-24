@@ -32,7 +32,9 @@ export default async function Home() {
 
   let categories: any[] = [];
   try {
-    const res = await fetch(url, { cache: "no-store" });
+    const headers: Record<string, string> = {};
+    if (process.env.API_KEY) headers["X-API-Key"] = process.env.API_KEY;
+    const res = await fetch(url, { cache: "no-store", headers });
     if (res.ok) {
       const data = await res.json();
       categories = data?.items ?? [];
@@ -43,20 +45,49 @@ export default async function Home() {
   }
 
   // Fetch a small set of featured courses for the landing page.
-  const coursesPath = "/api/courses?skip=0&take=6";
+  const coursesPath = "/api/v1/courses?skip=0&take=8";
   const coursesUrl = base
     ? `${base.replace(/\/$/, "")}${coursesPath}`
     : coursesPath;
 
   let courses: any[] = [];
   try {
-    const res = await fetch(coursesUrl, { cache: "no-store" });
+    const headers: Record<string, string> = {};
+    if (process.env.API_KEY) headers["X-API-Key"] = process.env.API_KEY;
+    const res = await fetch(coursesUrl, { cache: "no-store", headers });
     if (res.ok) {
       const data = await res.json();
       courses = data?.items ?? [];
     }
   } catch (e) {
     // keep empty list on error
+  }
+
+  // Attach category objects to courses so frontend components can read
+  // `course.category.name` like they expect. Match by `categoryId` or
+  // `course.category?.id` if available.
+  try {
+    if (categories && categories.length > 0 && courses && courses.length > 0) {
+      const catMap = new Map<string, any>();
+      categories.forEach((c) => {
+        if (c && (c.id || c.slug || c.name)) catMap.set(String(c.id), c);
+      });
+
+      courses = courses.map((course) => {
+        const cid =
+          course?.categoryId ??
+          course?.category?.id ??
+          course?.category ??
+          null;
+        if (!cid) return course;
+        const cat = catMap.get(String(cid));
+        if (cat) return { ...course, category: course.category ?? cat };
+        return course;
+      });
+    }
+  } catch (mapErr) {
+    // non-fatal: if mapping fails, keep original courses
+    // console.error('Course-category mapping failed', mapErr);
   }
 
   return <HomeContent categories={categories} courses={courses} />;

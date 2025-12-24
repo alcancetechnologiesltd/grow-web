@@ -1,6 +1,6 @@
 var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/courses/page.js")
 R.c("server/chunks/ssr/af1ff_next_dist_baaf3ef8._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__d2ab96b1._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__77c9764a._.js")
 R.c("server/chunks/ssr/af1ff_next_dist_compiled_9e0ca63a._.js")
 R.c("server/chunks/ssr/af1ff_next_dist_esm_992b5e97._.js")
 R.c("server/chunks/ssr/af1ff_next_dist_2d943771._.js")

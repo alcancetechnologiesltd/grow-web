@@ -97,8 +97,11 @@ async function Home() {
     const url = ("TURBOPACK compile-time truthy", 1) ? `${base.replace(/\/$/, "")}${path}` : "TURBOPACK unreachable";
     let categories = [];
     try {
+        const headers = {};
+        if (process.env.API_KEY) headers["X-API-Key"] = process.env.API_KEY;
         const res = await fetch(url, {
-            cache: "no-store"
+            cache: "no-store",
+            headers
         });
         if (res.ok) {
             const data = await res.json();
@@ -108,11 +111,54 @@ async function Home() {
     // swallow and use fallback empty array
     // console.error("Failed to fetch categories", e);
     }
+    // Fetch a small set of featured courses for the landing page.
+    const coursesPath = "/api/v1/courses?skip=0&take=8";
+    const coursesUrl = ("TURBOPACK compile-time truthy", 1) ? `${base.replace(/\/$/, "")}${coursesPath}` : "TURBOPACK unreachable";
+    let courses = [];
+    try {
+        const headers = {};
+        if (process.env.API_KEY) headers["X-API-Key"] = process.env.API_KEY;
+        const res = await fetch(coursesUrl, {
+            cache: "no-store",
+            headers
+        });
+        if (res.ok) {
+            const data = await res.json();
+            courses = data?.items ?? [];
+        }
+    } catch (e) {
+    // keep empty list on error
+    }
+    // Attach category objects to courses so frontend components can read
+    // `course.category.name` like they expect. Match by `categoryId` or
+    // `course.category?.id` if available.
+    try {
+        if (categories && categories.length > 0 && courses && courses.length > 0) {
+            const catMap = new Map();
+            categories.forEach((c)=>{
+                if (c && (c.id || c.slug || c.name)) catMap.set(String(c.id), c);
+            });
+            courses = courses.map((course)=>{
+                const cid = course?.categoryId ?? course?.category?.id ?? course?.category ?? null;
+                if (!cid) return course;
+                const cat = catMap.get(String(cid));
+                if (cat) return {
+                    ...course,
+                    category: course.category ?? cat
+                };
+                return course;
+            });
+        }
+    } catch (mapErr) {
+    // non-fatal: if mapping fails, keep original courses
+    // console.error('Course-category mapping failed', mapErr);
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$HomeContentClient$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
-        categories: categories
+        categories: categories,
+        courses: courses
     }, void 0, false, {
         fileName: "[project]/app/page.tsx",
-        lineNumber: 45,
+        lineNumber: 93,
         columnNumber: 10
     }, this);
 }

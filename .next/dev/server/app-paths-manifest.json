@@ -2,11 +2,10 @@
   "/api/auth/login/route": "app/api/auth/login/route.js",
   "/api/auth/logout/route": "app/api/auth/logout/route.js",
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
-  "/api/users/me/route": "app/api/users/me/route.js",
   "/auth/login/page": "app/auth/login/page.js",
   "/courses/page": "app/courses/page.js",
   "/member-area/page": "app/member-area/page.js",
-  "/member-area/profile/page": "app/member-area/profile/page.js",
   "/page": "app/page.js",
-  "/paths/page": "app/paths/page.js"
+  "/su-area/page": "app/su-area/page.js",
+  "/unauthorized/page": "app/unauthorized/page.js"
 }

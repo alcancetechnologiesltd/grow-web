@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { validateEmail, validatePassword } from "../../lib/validation";
 
 interface ForgotPasswordModalProps {
   onClose: () => void;
@@ -39,12 +40,18 @@ export default function ForgotPasswordModal({
     e.preventDefault();
     setIsLoading(true);
     setError("");
+    const cleanEmail = validateEmail(email);
+    if (!cleanEmail) {
+      setError("Please enter a valid email address.");
+      setIsLoading(false);
+      return;
+    }
 
     try {
       const res = await fetch(`/api/auth/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: cleanEmail }),
       });
 
       const json = await res.json().catch(() => ({}));
@@ -70,7 +77,8 @@ export default function ForgotPasswordModal({
       setError("Passwords do not match.");
       return;
     }
-    if (newPassword.length < 8) {
+    const cleanPassword = validatePassword(newPassword);
+    if (!cleanPassword) {
       setError("Password must be at least 8 characters long.");
       return;
     }
@@ -81,7 +89,11 @@ export default function ForgotPasswordModal({
       const res = await fetch(`/api/auth/reset-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp, newPassword }),
+        body: JSON.stringify({
+          email,
+          otp: otp.replace(/[^0-9]/g, ""),
+          newPassword: cleanPassword,
+        }),
       });
 
       const json = await res.json().catch(() => ({}));

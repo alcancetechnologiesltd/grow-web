@@ -21,6 +21,14 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/api/courses/[slug]",
+      "regex": "^/api/courses/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/api/courses/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/users/[id]",
       "regex": "^/api/users/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -121,6 +129,12 @@
       "namedRegex": "^/api/auth/verify\\-otp(?:/)?$"
     },
     {
+      "page": "/api/categories",
+      "regex": "^/api/categories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/categories(?:/)?$"
+    },
+    {
       "page": "/api/cloudinary/hero",
       "regex": "^/api/cloudinary/hero(?:/)?$",
       "routeKeys": {},
@@ -173,6 +187,12 @@
       "regex": "^/courses(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/courses(?:/)?$"
+    },
+    {
+      "page": "/courses/checkout",
+      "regex": "^/courses/checkout(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/courses/checkout(?:/)?$"
     },
     {
       "page": "/favicon.ico",
