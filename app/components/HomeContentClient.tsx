@@ -53,7 +53,11 @@ const jsonLd = JSON.stringify({
   ],
 });
 
-export default function HomeContent() {
+type Props = {
+  categories?: any[];
+};
+
+export default function HomeContent({ categories }: Props) {
   const {
     showLoginModal,
     showSignupModal,
@@ -75,7 +79,7 @@ export default function HomeContent() {
           <Features />
           <ValueProposition />
           <LearningPaths />
-          <Categories />
+          <Categories categories={categories} />
           <HowItWorks />
           <InstructorsExpertise />
           <CommunityBelonging />

@@ -17,12 +17,30 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function Home() {
+export default async function Home() {
   /**
    * `Home` — default page exporting the home content.
    * AuthProvider is now handled globally in the Providers component.
    *
    * @returns {JSX.Element} The home page component.
    */
-  return <HomeContent />;
+  // fetch categories from backend; base URL can be set with env var
+  const base =
+    process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL || "";
+  const path = "/api/v1/categories?skip=0&take=10";
+  const url = base ? `${base.replace(/\/$/, "")}${path}` : path;
+
+  let categories: any[] = [];
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      categories = data?.items ?? [];
+    }
+  } catch (e) {
+    // swallow and use fallback empty array
+    // console.error("Failed to fetch categories", e);
+  }
+
+  return <HomeContent categories={categories} />;
 }

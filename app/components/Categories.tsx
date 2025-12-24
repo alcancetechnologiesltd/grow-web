@@ -1,72 +1,29 @@
-import {
-  Bot,
-  Search,
-  Video,
-  MessageSquare,
-  Workflow,
-  Briefcase,
-  GraduationCap,
-  Sparkles,
-} from "lucide-react";
+"use client";
 
-const categories = [
-  {
-    name: "AI Automation",
-    icon: Workflow,
-    bgColor: "#FFE0B2",
-    textColor: "#BF360C",
-  },
-  {
-    name: "AI Research Assistant",
-    icon: Search,
-    bgColor: "#FFECB3",
-    textColor: "#E65100",
-  },
-  {
-    name: "AI Content Creation",
-    icon: Video,
-    bgColor: "#FFCCBC",
-    textColor: "#BF360C",
-  },
-  {
-    name: "Prompt Engineering",
-    icon: MessageSquare,
-    bgColor: "#FFE0B2",
-    textColor: "#D84315",
-  },
-  {
-    name: "AI Chatbots",
-    icon: Bot,
-    bgColor: "#FFECB3",
-    textColor: "#E65100",
-  },
-  {
-    name: "No-Code AI Apps",
-    icon: Sparkles,
-    bgColor: "#FFCCBC",
-    textColor: "#BF360C",
-  },
-  {
-    name: "AI for Business",
-    icon: Briefcase,
-    bgColor: "#FFE0B2",
-    textColor: "#D84315",
-  },
-  {
-    name: "AI Career Skills",
-    icon: GraduationCap,
-    bgColor: "#FFECB3",
-    textColor: "#E65100",
-  },
-];
+import { getCategoryStyle } from "../../lib/categoryStyles";
 
-export default function Categories() {
+export type CategoryItem = {
+  id: string;
+  name: string;
+  slug?: string;
+  description?: string | null;
+};
+
+type Props = {
+  categories?: CategoryItem[];
+};
+
+export default function Categories({ categories }: Props) {
   /**
    * `Categories` — lists course categories as navigation tiles.
    * Purely presentational; avoid embedding data-fetching here.
    *
    * @returns {JSX.Element} The categories section.
    */
+  const fallback = [] as CategoryItem[];
+
+  const source = categories && categories.length > 0 ? categories : fallback;
+
   return (
     <section className="bg-gray-50 py-16" aria-labelledby="categories-heading">
       <div className="mx-auto max-w-335 px-6">
@@ -79,29 +36,34 @@ export default function Categories() {
 
         <nav aria-label="Course categories">
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4">
-            {categories.map((category) => (
-              <li key={category.name}>
-                <a
-                  href="#"
-                  className="group block rounded-lg bg-white p-6 shadow-sm transition-all hover:scale-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
-                  aria-label={`Browse ${category.name} courses`}
-                >
-                  <div
-                    className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-lg"
-                    style={{
-                      backgroundColor: category.bgColor,
-                      color: category.textColor,
-                    }}
-                    aria-hidden="true"
+            {source.map((category) => {
+              const style = getCategoryStyle(category.slug ?? category.name);
+              const Icon = style.icon;
+              const key = category.id ?? category.slug ?? category.name;
+              return (
+                <li key={key}>
+                  <a
+                    href="#"
+                    className="group block rounded-lg bg-white p-6 shadow-sm transition-all hover:scale-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+                    aria-label={`Browse ${category.name} courses`}
                   >
-                    <category.icon className="h-8 w-8" />
-                  </div>
-                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#D84315]">
-                    {category.name}
-                  </h3>
-                </a>
-              </li>
-            ))}
+                    <div
+                      className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-lg"
+                      style={{
+                        backgroundColor: style.bgColor,
+                        color: style.textColor,
+                      }}
+                      aria-hidden="true"
+                    >
+                      {Icon ? <Icon className="h-8 w-8" /> : null}
+                    </div>
+                    <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#D84315]">
+                      {category.name}
+                    </h3>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>

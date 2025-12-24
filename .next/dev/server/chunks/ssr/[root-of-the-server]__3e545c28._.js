@@ -85,15 +85,34 @@ const metadata = {
         card: "summary_large_image"
     }
 };
-function Home() {
+async function Home() {
     /**
    * `Home` — default page exporting the home content.
    * AuthProvider is now handled globally in the Providers component.
    *
    * @returns {JSX.Element} The home page component.
-   */ return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$HomeContentClient$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
+   */ // fetch categories from backend; base URL can be set with env var
+    const base = ("TURBOPACK compile-time value", "https://grow-api.alcance.ng") || process.env.API_BASE_URL || "";
+    const path = "/api/v1/categories?skip=0&take=10";
+    const url = ("TURBOPACK compile-time truthy", 1) ? `${base.replace(/\/$/, "")}${path}` : "TURBOPACK unreachable";
+    let categories = [];
+    try {
+        const res = await fetch(url, {
+            cache: "no-store"
+        });
+        if (res.ok) {
+            const data = await res.json();
+            categories = data?.items ?? [];
+        }
+    } catch (e) {
+    // swallow and use fallback empty array
+    // console.error("Failed to fetch categories", e);
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$HomeContentClient$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
+        categories: categories
+    }, void 0, false, {
         fileName: "[project]/app/page.tsx",
-        lineNumber: 27,
+        lineNumber: 45,
         columnNumber: 10
     }, this);
 }
