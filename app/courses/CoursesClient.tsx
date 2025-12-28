@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import {
@@ -243,9 +242,8 @@ export default function CoursesClient({ categories, courses }: Props) {
                     "Uncategorized";
 
                   return (
-                    <Link
+                    <div
                       key={course.id}
-                      href={`/courses/${course.slug}`}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
                     >
                       {/* Course Image/Placeholder */}
@@ -257,7 +255,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                             </span>
                             {course.isDiscountActive && (
                               <span className="ml-2 inline-block rounded bg-green-500 px-2 py-1 text-xs font-semibold text-white">
-                                SALE
+                                NEW
                               </span>
                             )}
                           </div>
@@ -353,63 +351,23 @@ export default function CoursesClient({ categories, courses }: Props) {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-
-                              // Build URL with all course details
-                              const params = new URLSearchParams({
-                                courseId: course.id,
-                                slug: course.slug,
-                                title: course.title,
-                                price: formatPrice(course),
-                                ...(course.tutorName && {
-                                  tutorName: course.tutorName,
-                                }),
-                                ...(user?.email && { email: user.email }),
-                              });
-
-                              const url = `/courses/checkout?${params.toString()}`;
-
-                              // Open in new tab when user requests it
-                              if (e.ctrlKey || e.metaKey) {
-                                window.open(url, "_blank");
-                                return;
-                              }
-                              if (token || user) {
-                                router.push(url);
-                              } else {
-                                openSignup();
-                              }
+                              // Removed navigation to checkout — do not route to checkout page.
+                              // For unauthenticated users, keep signup flow; for authenticated users,
+                              // we simply prevent navigation here (further enrolment flow handled elsewhere).
+                              if (!token && !user) openSignup();
                             }}
                             onAuxClick={(e) => {
-                              // middle-click / aux click
-                              // @ts-ignore - React types may not include aux click in this signature here
-                              if ((e as any).button === 1) {
-                                const params = new URLSearchParams({
-                                  courseId: course.id,
-                                  slug: course.slug,
-                                  title: course.title,
-                                  price: formatPrice(course),
-                                  ...(course.tutorName && {
-                                    tutorName: course.tutorName,
-                                  }),
-                                  ...(user?.email && { email: user.email }),
-                                });
-                                const url = `/courses/checkout?${params.toString()}`;
-                                window.open(url, "_blank");
-                              }
+                              e.preventDefault();
+                              e.stopPropagation();
                             }}
                             className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95"
                             aria-label={`Enroll in ${course.title}`}
                           >
                             Enroll
                           </button>
-                          {!token && !user && (
-                            <p className="mt-2 text-xs text-gray-600">
-                              Sign in or sign up to enroll
-                            </p>
-                          )}
                         </div>
                       </div>
-                    </Link>
+                    </div>
                   );
                 })}
               </div>

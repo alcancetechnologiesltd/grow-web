@@ -42,12 +42,11 @@ export default function CourseCard({
   };
 
   return (
-    <article className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2">
-      <a
-        href={href || "#"}
-        className="flex h-full flex-col focus:outline-none"
-        aria-label={`Course page: ${title}`}
-      >
+    <article
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2"
+      aria-label={`Course: ${title}`}
+    >
+      <div className="flex h-full flex-col focus:outline-none">
         {/* Course Image */}
         <div className="relative aspect-video w-full overflow-hidden bg-gray-200">
           <div
@@ -145,7 +144,7 @@ export default function CourseCard({
             Enroll Now
           </button>
         </div>
-      </a>
+      </div>
     </article>
   );
 }

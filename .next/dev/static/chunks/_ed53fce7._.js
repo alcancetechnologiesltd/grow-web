@@ -522,11 +522,11 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 function Hero() {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(19);
-    if ($[0] !== "245a77a85c460591409c699375b486f57e495f04de0f855304b16bcdb0f5bd4e") {
+    if ($[0] !== "1b9838a81d54c1efb58b0cb169ab382e99bd35306709520f0480813a412b8199") {
         for(let $i = 0; $i < 19; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "245a77a85c460591409c699375b486f57e495f04de0f855304b16bcdb0f5bd4e";
+        $[0] = "1b9838a81d54c1efb58b0cb169ab382e99bd35306709520f0480813a412b8199";
     }
     const { openSignup } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
     let t0;
@@ -733,7 +733,7 @@ function Hero() {
     let t10;
     if ($[13] === Symbol.for("react.memo_cache_sentinel")) {
         t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-            href: "/paths",
+            href: "/courses",
             "data-ga-event": "hero_cta_explore_paths",
             "data-ga-label": "Explore AI Skill Paths",
             className: "flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2",
@@ -858,11 +858,11 @@ function _HeroButtonOnMouseEnter(e) {
 function HeroVideoPlaceholder() {
     _s1();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(8);
-    if ($[0] !== "245a77a85c460591409c699375b486f57e495f04de0f855304b16bcdb0f5bd4e") {
+    if ($[0] !== "1b9838a81d54c1efb58b0cb169ab382e99bd35306709520f0480813a412b8199") {
         for(let $i = 0; $i < 8; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "245a77a85c460591409c699375b486f57e495f04de0f855304b16bcdb0f5bd4e";
+        $[0] = "1b9838a81d54c1efb58b0cb169ab382e99bd35306709520f0480813a412b8199";
     }
     const [videoUrl, setVideoUrl] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
@@ -1495,14 +1495,14 @@ var _s = __turbopack_context__.k.signature();
 ;
 function CourseCard(t0) {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(65);
-    if ($[0] !== "ce22359f22d9f69bfff900d1b4e225b85bbf946afb298e6f9d37776c0f0191e6") {
-        for(let $i = 0; $i < 65; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(66);
+    if ($[0] !== "b0b31716486daada9edc94389414c7fbf8fef479304cbca169a20768f5d6e362") {
+        for(let $i = 0; $i < 66; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "ce22359f22d9f69bfff900d1b4e225b85bbf946afb298e6f9d37776c0f0191e6";
+        $[0] = "b0b31716486daada9edc94389414c7fbf8fef479304cbca169a20768f5d6e362";
     }
-    const { title, instructor, rating, reviewCount, price, originalPrice, icon: Icon, badge, href } = t0;
+    const { title, instructor, rating, reviewCount, price, originalPrice, icon: Icon, badge } = t0;
     const { openSignup } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
     let t1;
     if ($[1] !== openSignup) {
@@ -1518,56 +1518,55 @@ function CourseCard(t0) {
         t1 = $[2];
     }
     const handleEnroll = t1;
-    const t2 = href || "#";
-    const t3 = `Course page: ${title}`;
-    let t4;
+    const t2 = `Course: ${title}`;
+    let t3;
     if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-        t4 = {
+        t3 = {
             background: "linear-gradient(to bottom right, #FFB700, #F57C00)"
         };
-        $[3] = t4;
+        $[3] = t3;
     } else {
-        t4 = $[3];
+        t3 = $[3];
     }
-    const t5 = `Course thumbnail: ${title}`;
-    let t6;
+    const t4 = `Course thumbnail: ${title}`;
+    let t5;
     if ($[4] !== Icon) {
-        t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+        t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
             className: "h-16 w-16 text-white",
             strokeWidth: 1.5,
             "aria-hidden": "true"
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 67,
+            lineNumber: 65,
             columnNumber: 10
         }, this);
         $[4] = Icon;
-        $[5] = t6;
+        $[5] = t5;
     } else {
-        t6 = $[5];
+        t5 = $[5];
     }
-    let t7;
-    if ($[6] !== t5 || $[7] !== t6) {
-        t7 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t6;
+    if ($[6] !== t4 || $[7] !== t5) {
+        t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex h-full items-center justify-center",
-            style: t4,
+            style: t3,
             role: "img",
-            "aria-label": t5,
-            children: t6
+            "aria-label": t4,
+            children: t5
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 75,
+            lineNumber: 73,
             columnNumber: 10
         }, this);
-        $[6] = t5;
-        $[7] = t6;
-        $[8] = t7;
+        $[6] = t4;
+        $[7] = t5;
+        $[8] = t6;
     } else {
-        t7 = $[8];
+        t6 = $[8];
     }
-    let t8;
+    let t7;
     if ($[9] !== badge) {
-        t8 = badge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        t7 = badge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "absolute left-2 top-2 rounded px-2 py-1 text-xs font-bold",
             style: {
                 backgroundColor: "#FFB700",
@@ -1576,128 +1575,128 @@ function CourseCard(t0) {
             children: badge
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 84,
+            lineNumber: 82,
             columnNumber: 19
         }, this);
         $[9] = badge;
-        $[10] = t8;
+        $[10] = t7;
     } else {
-        t8 = $[10];
+        t7 = $[10];
     }
-    let t9;
-    if ($[11] !== t7 || $[12] !== t8) {
-        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t8;
+    if ($[11] !== t6 || $[12] !== t7) {
+        t8 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "relative aspect-video w-full overflow-hidden bg-gray-200",
             children: [
-                t7,
-                t8
+                t6,
+                t7
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 95,
+            lineNumber: 93,
             columnNumber: 10
         }, this);
-        $[11] = t7;
-        $[12] = t8;
-        $[13] = t9;
+        $[11] = t6;
+        $[12] = t7;
+        $[13] = t8;
     } else {
-        t9 = $[13];
+        t8 = $[13];
     }
-    let t10;
+    let t9;
     if ($[14] !== title) {
-        t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
             className: "mb-2 line-clamp-2 text-base font-bold text-gray-900 group-hover:text-[#D84315]",
             children: title
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 104,
-            columnNumber: 11
+            lineNumber: 102,
+            columnNumber: 10
         }, this);
         $[14] = title;
-        $[15] = t10;
+        $[15] = t9;
     } else {
-        t10 = $[15];
+        t9 = $[15];
     }
-    let t11;
+    let t10;
     if ($[16] === Symbol.for("react.memo_cache_sentinel")) {
-        t11 = {
+        t10 = {
             color: "#666666"
         };
-        $[16] = t11;
+        $[16] = t10;
     } else {
-        t11 = $[16];
+        t10 = $[16];
     }
-    let t12;
+    let t11;
     if ($[17] !== instructor) {
-        t12 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+        t11 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
             className: "mb-2 text-sm",
-            style: t11,
+            style: t10,
             children: instructor
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 121,
+            lineNumber: 119,
             columnNumber: 11
         }, this);
         $[17] = instructor;
-        $[18] = t12;
+        $[18] = t11;
     } else {
-        t12 = $[18];
+        t11 = $[18];
     }
-    let t13;
+    let t12;
     if ($[19] !== rating) {
-        t13 = rating.toFixed(1);
+        t12 = rating.toFixed(1);
         $[19] = rating;
-        $[20] = t13;
+        $[20] = t12;
     } else {
-        t13 = $[20];
+        t12 = $[20];
     }
-    const t14 = `Rating: ${t13} out of 5`;
-    let t15;
+    const t13 = `Rating: ${t12} out of 5`;
+    let t14;
     if ($[21] !== rating) {
-        t15 = rating.toFixed(1);
+        t14 = rating.toFixed(1);
         $[21] = rating;
-        $[22] = t15;
+        $[22] = t14;
     } else {
-        t15 = $[22];
+        t14 = $[22];
     }
-    let t16;
-    if ($[23] !== t14 || $[24] !== t15) {
-        t16 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+    let t15;
+    if ($[23] !== t13 || $[24] !== t14) {
+        t15 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
             className: "text-sm font-bold text-gray-900",
-            "aria-label": t14,
-            children: t15
+            "aria-label": t13,
+            children: t14
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 146,
+            lineNumber: 144,
             columnNumber: 11
         }, this);
-        $[23] = t14;
-        $[24] = t15;
-        $[25] = t16;
+        $[23] = t13;
+        $[24] = t14;
+        $[25] = t15;
     } else {
-        t16 = $[25];
+        t15 = $[25];
     }
-    let t17;
+    let t16;
     if ($[26] !== rating) {
-        t17 = rating.toFixed(1);
+        t16 = rating.toFixed(1);
         $[26] = rating;
-        $[27] = t17;
+        $[27] = t16;
     } else {
-        t17 = $[27];
+        t16 = $[27];
     }
-    const t18 = `${t17} star rating`;
-    let t19;
+    const t17 = `${t16} star rating`;
+    let t18;
     if ($[28] === Symbol.for("react.memo_cache_sentinel")) {
-        t19 = [
+        t18 = [
             ...Array(5)
         ];
-        $[28] = t19;
+        $[28] = t18;
     } else {
-        t19 = $[28];
+        t18 = $[28];
     }
-    let t20;
+    let t19;
     if ($[29] !== rating) {
-        t20 = t19.map({
+        t19 = t18.map({
             "CourseCard[(anonymous)()]": (_, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$star$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Star$3e$__["Star"], {
                     className: `h-3.5 w-3.5 ${i < Math.floor(rating) ? "text-[#FFB700]" : "fill-gray-200 text-gray-200"}`,
                     style: i < Math.floor(rating) ? {
@@ -1706,124 +1705,124 @@ function CourseCard(t0) {
                     "aria-hidden": "true"
                 }, i, false, {
                     fileName: "[project]/app/components/CourseCard.tsx",
-                    lineNumber: 172,
+                    lineNumber: 170,
                     columnNumber: 46
                 }, this)
         }["CourseCard[(anonymous)()]"]);
         $[29] = rating;
-        $[30] = t20;
+        $[30] = t19;
     } else {
-        t20 = $[30];
+        t19 = $[30];
     }
-    let t21;
-    if ($[31] !== t18 || $[32] !== t20) {
-        t21 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t20;
+    if ($[31] !== t17 || $[32] !== t19) {
+        t20 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex items-center gap-0.5",
             role: "img",
-            "aria-label": t18,
-            children: t20
+            "aria-label": t17,
+            children: t19
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 183,
+            lineNumber: 181,
             columnNumber: 11
         }, this);
-        $[31] = t18;
-        $[32] = t20;
-        $[33] = t21;
+        $[31] = t17;
+        $[32] = t19;
+        $[33] = t20;
     } else {
-        t21 = $[33];
+        t20 = $[33];
     }
-    let t22;
+    let t21;
     if ($[34] === Symbol.for("react.memo_cache_sentinel")) {
-        t22 = {
+        t21 = {
             color: "#666666"
         };
-        $[34] = t22;
+        $[34] = t21;
     } else {
-        t22 = $[34];
+        t21 = $[34];
+    }
+    let t22;
+    if ($[35] !== reviewCount) {
+        t22 = reviewCount.toLocaleString();
+        $[35] = reviewCount;
+        $[36] = t22;
+    } else {
+        t22 = $[36];
     }
     let t23;
-    if ($[35] !== reviewCount) {
-        t23 = reviewCount.toLocaleString();
-        $[35] = reviewCount;
-        $[36] = t23;
-    } else {
-        t23 = $[36];
-    }
-    let t24;
-    if ($[37] !== t23) {
-        t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+    if ($[37] !== t22) {
+        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
             className: "text-xs",
-            style: t22,
+            style: t21,
             children: [
                 "(",
-                t23,
+                t22,
                 ")"
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 209,
+            lineNumber: 207,
             columnNumber: 11
         }, this);
-        $[37] = t23;
-        $[38] = t24;
+        $[37] = t22;
+        $[38] = t23;
     } else {
-        t24 = $[38];
+        t23 = $[38];
     }
-    let t25;
-    if ($[39] !== t16 || $[40] !== t21 || $[41] !== t24) {
-        t25 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t24;
+    if ($[39] !== t15 || $[40] !== t20 || $[41] !== t23) {
+        t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mb-2 flex items-center gap-2",
             children: [
-                t16,
-                t21,
-                t24
+                t15,
+                t20,
+                t23
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 217,
+            lineNumber: 215,
             columnNumber: 11
         }, this);
-        $[39] = t16;
-        $[40] = t21;
-        $[41] = t24;
-        $[42] = t25;
+        $[39] = t15;
+        $[40] = t20;
+        $[41] = t23;
+        $[42] = t24;
     } else {
-        t25 = $[42];
+        t24 = $[42];
     }
-    let t26;
+    let t25;
     if ($[43] === Symbol.for("react.memo_cache_sentinel")) {
-        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        t25 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "grow"
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 227,
+            lineNumber: 225,
             columnNumber: 11
         }, this);
-        $[43] = t26;
+        $[43] = t25;
     } else {
-        t26 = $[43];
+        t25 = $[43];
     }
-    const t27 = `text-lg font-bold ${price === "FREE" ? "text-green-600" : "text-gray-900"}`;
-    let t28;
-    if ($[44] !== price || $[45] !== t27) {
-        t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            className: t27,
+    const t26 = `text-lg font-bold ${price === "FREE" ? "text-green-600" : "text-gray-900"}`;
+    let t27;
+    if ($[44] !== price || $[45] !== t26) {
+        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: t26,
             children: price
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 235,
+            lineNumber: 233,
             columnNumber: 11
         }, this);
         $[44] = price;
-        $[45] = t27;
-        $[46] = t28;
+        $[45] = t26;
+        $[46] = t27;
     } else {
-        t28 = $[46];
+        t27 = $[46];
     }
-    let t29;
+    let t28;
     if ($[47] !== originalPrice) {
-        t29 = originalPrice && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+        t28 = originalPrice && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
             className: "text-sm line-through",
             style: {
                 color: "#666666"
@@ -1831,105 +1830,111 @@ function CourseCard(t0) {
             children: originalPrice
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 244,
+            lineNumber: 242,
             columnNumber: 28
         }, this);
         $[47] = originalPrice;
-        $[48] = t29;
+        $[48] = t28;
     } else {
-        t29 = $[48];
+        t28 = $[48];
     }
-    let t30;
-    if ($[49] !== t28 || $[50] !== t29) {
-        t30 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t29;
+    if ($[49] !== t27 || $[50] !== t28) {
+        t29 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mb-3 flex items-center gap-2",
             children: [
-                t28,
-                t29
+                t27,
+                t28
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 254,
+            lineNumber: 252,
             columnNumber: 11
         }, this);
-        $[49] = t28;
-        $[50] = t29;
-        $[51] = t30;
+        $[49] = t27;
+        $[50] = t28;
+        $[51] = t29;
     } else {
-        t30 = $[51];
+        t29 = $[51];
     }
-    let t31;
+    let t30;
     if ($[52] !== handleEnroll) {
-        t31 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+        t30 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
             type: "button",
             className: "w-full rounded bg-[#D84315] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2",
             onClick: handleEnroll,
             children: "Enroll Now"
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 263,
+            lineNumber: 261,
             columnNumber: 11
         }, this);
         $[52] = handleEnroll;
-        $[53] = t31;
+        $[53] = t30;
     } else {
-        t31 = $[53];
+        t30 = $[53];
     }
-    let t32;
-    if ($[54] !== t10 || $[55] !== t12 || $[56] !== t25 || $[57] !== t30 || $[58] !== t31) {
-        t32 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t31;
+    if ($[54] !== t11 || $[55] !== t24 || $[56] !== t29 || $[57] !== t30 || $[58] !== t9) {
+        t31 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex flex-1 flex-col p-4",
             children: [
-                t10,
-                t12,
+                t9,
+                t11,
+                t24,
                 t25,
-                t26,
-                t30,
+                t29,
+                t30
+            ]
+        }, void 0, true, {
+            fileName: "[project]/app/components/CourseCard.tsx",
+            lineNumber: 269,
+            columnNumber: 11
+        }, this);
+        $[54] = t11;
+        $[55] = t24;
+        $[56] = t29;
+        $[57] = t30;
+        $[58] = t9;
+        $[59] = t31;
+    } else {
+        t31 = $[59];
+    }
+    let t32;
+    if ($[60] !== t31 || $[61] !== t8) {
+        t32 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "flex h-full flex-col focus:outline-none",
+            children: [
+                t8,
                 t31
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 271,
+            lineNumber: 281,
             columnNumber: 11
         }, this);
-        $[54] = t10;
-        $[55] = t12;
-        $[56] = t25;
-        $[57] = t30;
-        $[58] = t31;
-        $[59] = t32;
+        $[60] = t31;
+        $[61] = t8;
+        $[62] = t32;
     } else {
-        t32 = $[59];
+        t32 = $[62];
     }
     let t33;
-    if ($[60] !== t2 || $[61] !== t3 || $[62] !== t32 || $[63] !== t9) {
+    if ($[63] !== t2 || $[64] !== t32) {
         t33 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
-            className: "group flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2",
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                href: t2,
-                className: "flex h-full flex-col focus:outline-none",
-                "aria-label": t3,
-                children: [
-                    t9,
-                    t32
-                ]
-            }, void 0, true, {
-                fileName: "[project]/app/components/CourseCard.tsx",
-                lineNumber: 283,
-                columnNumber: 242
-            }, this)
+            className: "group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2",
+            "aria-label": t2,
+            children: t32
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 283,
+            lineNumber: 290,
             columnNumber: 11
         }, this);
-        $[60] = t2;
-        $[61] = t3;
-        $[62] = t32;
-        $[63] = t9;
-        $[64] = t33;
+        $[63] = t2;
+        $[64] = t32;
+        $[65] = t33;
     } else {
-        t33 = $[64];
+        t33 = $[65];
     }
     return t33;
 }

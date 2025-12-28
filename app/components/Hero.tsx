@@ -63,7 +63,7 @@ export default function Hero() {
                 Start Learning for Free
               </button>
               <a
-                href="/paths"
+                href="/courses"
                 data-ga-event="hero_cta_explore_paths"
                 data-ga-label="Explore AI Skill Paths"
                 className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
