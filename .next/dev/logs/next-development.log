@@ -14,3 +14,1430 @@
 [02:02:26.086] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
 [02:02:30.379] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [02:05:01.294] Server  LOG      ✓ Compiled in 1372ms
+[02:14:39.604] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.620] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.637] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.660] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.673] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.683] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.717] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.731] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.760] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.785] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.802] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.820] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.843] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.887] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.909] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.935] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.954] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.961] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.974] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:39.990] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.003] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.027] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.046] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.059] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.076] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.087] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.097] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.107] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.113] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.118] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.136] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.156] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.169] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.182] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.189] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.195] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.225] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.233] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.240] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.249] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.257] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.263] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.273] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.279] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.288] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.295] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.303] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:40.310] Server  ERROR    ⨯ ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:14:41.130] Browser ERROR   ./app/components/Hero.tsx:2:1
+Module not found: Can't resolve './HeroClient'
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[02:14:57.185] Server  LOG      ✓ Compiled in 364ms
+[02:14:58.130] Browser ERROR   ./app/components/Hero.tsx:2:1
+Export HeroActions doesn't exist in target module
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+The export HeroActions was not found in module [project]/app/components/HeroClient.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+[02:14:58.130] Browser ERROR   ./app/components/Hero.tsx:2:1
+Export HeroActions doesn't exist in target module
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+The export HeroActions was not found in module [project]/app/components/HeroClient.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+[02:14:58.131] Browser ERROR   ./app/components/Hero.tsx:2:1
+Export HeroMedia doesn't exist in target module
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+The export HeroMedia was not found in module [project]/app/components/HeroClient.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+[02:14:58.131] Browser ERROR   ./app/components/Hero.tsx:2:1
+Export HeroMedia doesn't exist in target module
+  1 | import { Heart } from "lucide-react";
+> 2 | import { HeroActions, HeroMedia } from "./HeroClient";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | /**
+  5 |  * `Hero` — primary landing section with main marketing message and CTAs.
+
+The export HeroMedia was not found in module [project]/app/components/HeroClient.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./app/components/Hero.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Client Component Browser]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/components/Hero.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Client Component SSR]
+    ./app/components/HomeContentClient.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+[02:14:59.755] Server  LOG      ✓ Compiled in 834ms
+[02:15:00.813] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[02:15:27.930] Server  LOG      ✓ Compiled in 491ms
+[02:15:48.607] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[02:15:52.356] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:16:13.035] Server  LOG      ✓ Compiled in 299ms
+[02:16:13.391] Server  LOG      ✓ Compiled in 323ms
