@@ -416,3 +416,119 @@ Import traces:
 [02:44:32.153] Server  LOG      ✓ Compiled in 96ms
 [02:44:32.274] Browser LOG     [Enrollment Intent] Cleared intent: null
 [02:44:32.275] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:47:21.860] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[02:47:21.989] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[02:50:02.033] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:50:03.945] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:03.945] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:50:03.945] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:03.945] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:50:09.931] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:09.932] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[02:50:09.932] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:09.932] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:50:51.377] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[02:50:51.433] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[02:50:51.717] Browser ERROR   Enrollment flow failed {}
+[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[02:51:04.295] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[02:51:04.334] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[02:54:24.794] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[02:54:31.788] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:54:37.044] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:37.044] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:37.044] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:37.045] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:37.471] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:37.471] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:37.471] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:37.471] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:42.493] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
+[02:54:42.493] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
+[02:54:45.991] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[02:54:45.991] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:54:45.991] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[02:54:45.991] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:54:57.809] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[03:04:55.424] Browser LOG     [Enrollment Intent] Cleared intent: null
+[03:04:55.424] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[03:04:55.424] Browser LOG     [Enrollment Intent] Cleared intent: null
+[03:04:55.424] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[03:04:55.424] Browser LOG     [Enrollment Intent] Cleared intent: null
+[03:04:55.424] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[03:04:55.425] Browser LOG     [Enrollment Intent] Cleared intent: null
+[03:04:55.425] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[03:04:58.799] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[03:04:58.860] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[03:06:40.770] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[03:06:42.558] Browser LOG     [Enrollment Intent] Cleared intent: null
+[03:06:42.558] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[03:06:42.558] Browser LOG     [Enrollment Intent] Cleared intent: null
+[03:06:42.558] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[03:06:45.661] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[03:06:45.699] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[03:06:47.271] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[03:06:47.313] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:34:46.697] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:34:46.697] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:34:47.055] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:34:47.055] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:34:47.055] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:34:47.055] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:35:48.259] Server  LOG      ✓ Compiled in 535ms
+[03:37:01.214] Server  LOG      ✓ Compiled in 833ms
+[03:40:34.706] Server  LOG      ✓ Compiled in 375ms
+[03:41:03.439] Server  LOG      ✓ Compiled in 1287ms
+[03:41:06.428] Browser ERROR   uncaughtError: TypeError: Cannot read properties of undefined (reading 'toLowerCase')
+[03:41:20.940] Server  LOG      ✓ Compiled in 432ms
+[03:41:20.969] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[03:41:22.543] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:41:22.543] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:41:22.543] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:41:22.543] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:41:29.490] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[03:41:33.053] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:41:33.053] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:41:33.053] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
+[03:41:33.054] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[03:41:34.342] Server  LOG      ✓ Compiled in 1843ms
+[03:44:39.912] Server  LOG      ✓ Compiled in 465ms
+[03:54:54.023] Server  LOG      ✓ Compiled in 1102ms
+[03:55:54.152] Server  LOG      ✓ Compiled in 1651ms
+[03:55:58.055] Server  LOG      ✓ Compiled in 465ms
+[03:56:05.166] Server  LOG      ✓ Compiled in 530ms
+[03:59:23.547] Server  LOG      ✓ Compiled in 333ms
+[04:01:12.676] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[04:01:12.733] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area"}
+[04:01:12.733] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/courses

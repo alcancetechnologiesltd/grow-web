@@ -1,4 +1,5 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
   "/api/auth/login/route": "app/api/auth/login/route.js",
   "/api/auth/logout/route": "app/api/auth/logout/route.js",
   "/api/auth/register/route": "app/api/auth/register/route.js",
@@ -6,6 +7,7 @@
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
   "/api/courses/[id]/route": "app/api/courses/[id]/route.js",
   "/api/enrolments/enrol/route": "app/api/enrolments/enrol/route.js",
+  "/api/enrolments/my-enrolments/route": "app/api/enrolments/my-enrolments/route.js",
   "/auth/login/page": "app/auth/login/page.js",
   "/courses/[id]/page": "app/courses/[id]/page.js",
   "/courses/checkout/page": "app/courses/checkout/page.js",

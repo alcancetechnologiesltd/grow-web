@@ -41,6 +41,8 @@ export type Course = {
   contents?: CourseContent[];
   createdAt?: string;
   updatedAt?: string;
+  // Indicates whether the current authenticated user is enrolled
+  isEnrolled?: boolean;
 };
 
 export type ListCoursesResponse = {

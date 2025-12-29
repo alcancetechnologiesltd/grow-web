@@ -6,16 +6,20 @@ import Link from "next/link";
 export default function CheckoutStatusPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const status =
+  const status = (
     searchParams.get("status") ||
     searchParams.get("payment_status") ||
-    "unknown";
+    ""
+  ).toLowerCase();
+  const trxref = searchParams.get("trxref") || null;
   const reference =
     searchParams.get("reference") || searchParams.get("referenceId") || null;
   const message = searchParams.get("message") || null;
 
+  // Paystack sends callbacks only on successful payment and includes `trxref`/`reference`.
+  // Treat presence of these as success; otherwise fall back to explicit status values.
   const success =
-    status.toLowerCase() === "success" || status.toLowerCase() === "paid";
+    !!trxref || !!reference || status === "success" || status === "paid";
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">

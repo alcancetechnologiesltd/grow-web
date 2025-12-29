@@ -1,8 +1,9 @@
 "use client";
 
 import { Search, Play, Clock, BookOpen } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useAuth } from "../../contexts/AuthContext";
 
 /**
  * `MyCourses` — displays the user's enrolled courses with search and filters.
@@ -14,60 +15,80 @@ export default function MyCourses() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filter, setFilter] = useState("all");
 
-  const courses = [
-    {
-      id: 1,
-      title: "React Fundamentals",
-      By: "Sarah Johnson",
-      progress: 75,
-      totalLessons: 24,
-      completedLessons: 18,
-      duration: "8h 30m",
-      enrolledDate: "2024-01-15",
-      status: "in-progress",
-      thumbnail: "/images/course-thumbnails/react.jpg",
-      category: "Frontend",
-    },
-    {
-      id: 2,
-      title: "Advanced JavaScript",
-      By: "Mike Chen",
-      progress: 45,
-      totalLessons: 32,
-      completedLessons: 14,
-      duration: "12h 45m",
-      enrolledDate: "2024-01-10",
-      status: "in-progress",
-      thumbnail: "/images/course-thumbnails/js.jpg",
-      category: "Programming",
-    },
-    {
-      id: 3,
-      title: "UI/UX Design Principles",
-      By: "Emma Davis",
-      progress: 100,
-      totalLessons: 20,
-      completedLessons: 20,
-      duration: "6h 15m",
-      enrolledDate: "2023-12-20",
-      status: "completed",
-      thumbnail: "/images/course-thumbnails/uiux.jpg",
-      category: "Design",
-    },
-    {
-      id: 4,
-      title: "Node.js Backend Development",
-      By: "Alex Rodriguez",
-      progress: 0,
-      totalLessons: 28,
-      completedLessons: 0,
-      duration: "10h 20m",
-      enrolledDate: "2024-01-20",
-      status: "not-started",
-      thumbnail: "/images/course-thumbnails/nodejs.jpg",
-      category: "Backend",
-    },
-  ];
+  const { token, openLogin } = useAuth();
+  const [courses, setCourses] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!token) return;
+
+    let cancelled = false;
+    const fetchEnrolments = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch("/api/enrolments/my-enrolments", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (res.status === 401) {
+          // trigger login flow in the UI
+          openLogin();
+          throw new Error("Unauthorized");
+        }
+
+        const data = await res.json().catch(() => null);
+
+        let items: any[] = [];
+        if (Array.isArray(data)) items = data;
+        else if (data && Array.isArray(data.data)) items = data.data;
+        else if (data && Array.isArray(data.enrolments))
+          items = data.enrolments;
+        else if (data && data.items && Array.isArray(data.items))
+          items = data.items;
+
+        const normalized = items.map((e: any) => {
+          const c = e.course || e;
+          return {
+            id: e.id || c.id || c.courseId || Math.random(),
+            title: c.title || c.name || "Untitled",
+            By: c.instructor || c.author || c.by || "Unknown",
+            progress: e.progress ?? c.progress ?? 0,
+            totalLessons: c.totalLessons ?? c.lessonsCount ?? 0,
+            completedLessons: e.completedLessons ?? 0,
+            duration: c.duration ?? c.totalDuration ?? "",
+            enrolledDate:
+              e.enrolledAt ||
+              e.enrolledDate ||
+              c.enrolledDate ||
+              new Date().toISOString(),
+            status:
+              e.status ||
+              c.status ||
+              ((e.progress ?? c.progress) >= 100 ? "completed" : "in-progress"),
+            thumbnail:
+              c.thumbnail || c.image || "/images/course-thumbnails/default.jpg",
+            category: c.category || "General",
+          };
+        });
+
+        if (!cancelled) setCourses(normalized);
+      } catch (err: any) {
+        if (!cancelled) setError(err?.message || "Failed to fetch enrolments");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchEnrolments();
+    return () => {
+      cancelled = true;
+    };
+  }, [token, openLogin]);
 
   const filteredCourses = courses.filter((course) => {
     const matchesSearch =
@@ -147,16 +168,55 @@ export default function MyCourses() {
         </div>
       </div>
 
+      {!token && (
+        <div className="p-4 bg-yellow-50 rounded border border-yellow-100 text-sm text-yellow-800">
+          <p className="mb-2">Sign in to view your enrolled courses.</p>
+          <button
+            type="button"
+            onClick={openLogin}
+            className="px-3 py-1 bg-[#D84315] text-white rounded"
+          >
+            Sign in
+          </button>
+        </div>
+      )}
+
+      {loading && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {[1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden animate-pulse"
+            >
+              <div className="w-full aspect-4/3 sm:aspect-video bg-gray-200" />
+              <div className="p-4 space-y-3">
+                <div className="h-4 bg-gray-200 rounded w-3/4" />
+                <div className="h-3 bg-gray-200 rounded w-1/2" />
+                <div className="h-8 bg-gray-200 rounded w-full" />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Courses Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {filteredCourses.map((course) => (
           <div
             key={course.id}
             className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
           >
             {/* Course Thumbnail */}
-            <div className="aspect-video bg-gray-200 relative">
-              <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
+            <div className="relative bg-gray-200 overflow-hidden">
+              <div className="w-full aspect-4/3 sm:aspect-video bg-gray-200">
+                <img
+                  src={course.thumbnail}
+                  alt={`${course.title} thumbnail`}
+                  loading="lazy"
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3">
                 <div className="flex items-center justify-between text-white text-sm">
                   <span
@@ -174,7 +234,7 @@ export default function MyCourses() {
             {/* Course Content */}
             <div className="p-4">
               <div className="flex items-start justify-between mb-2">
-                <h3 className="font-semibold text-gray-900 line-clamp-2">
+                <h3 className="font-semibold text-gray-900 line-clamp-2 text-base md:text-lg">
                   {course.title}
                 </h3>
               </div>
@@ -198,12 +258,12 @@ export default function MyCourses() {
               </div>
 
               {/* Course Meta */}
-              <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-gray-500 mb-4 gap-2">
                 <div className="flex items-center gap-1">
                   <Clock className="h-4 w-4" />
-                  <span>{course.duration}</span>
+                  <span className="text-xs">{course.duration}</span>
                 </div>
-                <span>
+                <span className="text-xs">
                   Enrolled {new Date(course.enrolledDate).toLocaleDateString()}
                 </span>
               </div>

@@ -2,5 +2,5 @@
 2:"$Sreact.suspense"
 3:I[29645,["/_next/static/chunks/7241cbf2edc6dcfc.js","/_next/static/chunks/0badee6a576de256.js"],"default"]
 4:I[25454,["/_next/static/chunks/94712f17bf7cbe05.js","/_next/static/chunks/8cb419a35ba7cc18.js"],"OutletBoundary"]
-0:{"buildId":"oE1iEN7Fx0A9xuJ3olNb2","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen flex items-center justify-center p-4","children":["$","div",null,{"className":"w-full max-w-md","children":["$","$2",null,{"fallback":["$","div",null,{}],"children":["$","$L3",null,{}]}]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/0badee6a576de256.js","async":true}]],["$","$L4",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"DvP-Cy_mDa7kcx4SAkLaz","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen flex items-center justify-center p-4","children":["$","div",null,{"className":"w-full max-w-md","children":["$","$2",null,{"fallback":["$","div",null,{}],"children":["$","$L3",null,{}]}]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/0badee6a576de256.js","async":true}]],["$","$L4",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
 5:null

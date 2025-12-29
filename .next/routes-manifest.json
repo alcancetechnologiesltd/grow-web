@@ -170,6 +170,12 @@
       "namedRegex": "^/api/enrolments/enrol(?:/)?$"
     },
     {
+      "page": "/api/enrolments/my-enrolments",
+      "regex": "^/api/enrolments/my\\-enrolments(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/enrolments/my\\-enrolments(?:/)?$"
+    },
+    {
       "page": "/api/tutor/courses",
       "regex": "^/api/tutor/courses(?:/)?$",
       "routeKeys": {},

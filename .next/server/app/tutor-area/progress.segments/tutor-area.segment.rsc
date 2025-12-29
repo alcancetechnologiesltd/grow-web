@@ -3,5 +3,5 @@
 3:I[74371,["/_next/static/chunks/7241cbf2edc6dcfc.js","/_next/static/chunks/e30e50c1d53e557f.js"],"default"]
 4:I[46984,["/_next/static/chunks/94712f17bf7cbe05.js","/_next/static/chunks/8cb419a35ba7cc18.js"],"default"]
 5:I[91242,["/_next/static/chunks/94712f17bf7cbe05.js","/_next/static/chunks/8cb419a35ba7cc18.js"],"default"]
-0:{"buildId":"oE1iEN7Fx0A9xuJ3olNb2","rsc":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/e30e50c1d53e557f.js","async":true}]],["$","$L2",null,{"Component":"$3","slots":{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]},"serverProvidedParams":{"params":{},"promises":["$@6"]}}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"DvP-Cy_mDa7kcx4SAkLaz","rsc":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/e30e50c1d53e557f.js","async":true}]],["$","$L2",null,{"Component":"$3","slots":{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]},"serverProvidedParams":{"params":{},"promises":["$@6"]}}]]}],"loading":null,"isPartial":false}
 6:"$0:rsc:props:children:1:props:serverProvidedParams:params"

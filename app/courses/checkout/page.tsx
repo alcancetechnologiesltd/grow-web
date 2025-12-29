@@ -52,6 +52,7 @@ export default function CheckoutPage() {
         const c = await fetchCourseById(id);
         if (!mounted) return;
         setCourse(c);
+        if (c?.isEnrolled) setAlreadyEnrolled(true);
         return;
       }
 
@@ -59,6 +60,7 @@ export default function CheckoutPage() {
         const c = await fetchCourseBySlug(s);
         if (!mounted) return;
         setCourse(c);
+        if (c?.isEnrolled) setAlreadyEnrolled(true);
         return;
       }
     } catch (err: any) {
@@ -89,6 +91,7 @@ export default function CheckoutPage() {
   const [course, setCourse] = useState<Course | null>(null);
   const [loadingCourse, setLoadingCourse] = useState(false);
   const [courseError, setCourseError] = useState<string | null>(null);
+  const [alreadyEnrolled, setAlreadyEnrolled] = useState(false);
 
   const [processing, setProcessing] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -142,6 +145,18 @@ export default function CheckoutPage() {
           callbackUrl,
         }),
       });
+
+      if (resp.status === 409) {
+        // User is already enrolled — backend returns 409 with a message
+        const conflictBody = await resp.json().catch(() => ({}));
+        setAlreadyEnrolled(true);
+        setCourse((prev) => (prev ? { ...prev, isEnrolled: true } : prev));
+        setProcessing(false);
+        setCourseError(
+          conflictBody?.message || "You are already enrolled in this course."
+        );
+        return;
+      }
 
       if (!resp.ok) {
         const body = await resp.json().catch(() => ({}));
@@ -254,7 +269,7 @@ export default function CheckoutPage() {
             <div className="mt-6 flex items-center gap-3">
               <button
                 type="submit"
-                disabled={isBusy}
+                disabled={isBusy || alreadyEnrolled}
                 className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-white disabled:opacity-60"
               >
                 {loadingCourse && (
@@ -277,6 +292,17 @@ export default function CheckoutPage() {
                 Payment successful — you are now enrolled.{" "}
                 <button onClick={handleGoToCourse} className="ml-2 underline">
                   Go to course
+                </button>
+              </div>
+            )}
+            {alreadyEnrolled && (
+              <div className="mt-4 rounded border border-green-100 bg-green-50 p-4 text-sm text-green-800">
+                You are already enrolled in this course.{" "}
+                <button
+                  onClick={() => router.push("/member-area/courses")}
+                  className="ml-2 underline"
+                >
+                  Go to your courses
                 </button>
               </div>
             )}

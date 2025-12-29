@@ -19,6 +19,7 @@
   "/api/courses/[id]/video/[index]/route": "/api/courses/[id]/video/[index]",
   "/api/courses/route": "/api/courses",
   "/api/enrolments/enrol/route": "/api/enrolments/enrol",
+  "/api/enrolments/my-enrolments/route": "/api/enrolments/my-enrolments",
   "/api/tutor/courses/route": "/api/tutor/courses",
   "/api/users/[id]/route": "/api/users/[id]",
   "/api/users/me/route": "/api/users/me",
