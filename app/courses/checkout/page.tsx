@@ -31,7 +31,7 @@ export default function CheckoutPage() {
                 </p>
                 {tutorName && (
                   <p className="text-gray-700">
-                    <span className="font-medium">Instructor:</span> {tutorName}
+                    <span className="font-medium">By:</span> {tutorName}
                   </p>
                 )}
                 <p className="text-gray-700">

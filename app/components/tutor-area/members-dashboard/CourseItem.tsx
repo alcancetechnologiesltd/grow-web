@@ -2,14 +2,14 @@ interface CourseItemProps {
   title: string;
   progress: number;
   lastAccessed: string;
-  instructor: string;
+  By: string;
 }
 
 export function CourseItem({
   title,
   progress,
   lastAccessed,
-  instructor,
+  By: instructor,
 }: CourseItemProps) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors gap-3 sm:gap-4">

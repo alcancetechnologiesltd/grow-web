@@ -4,7 +4,7 @@ interface Course {
   title: string;
   progress: number;
   lastAccessed: string;
-  instructor: string;
+  By: string;
 }
 
 interface RecentCoursesProps {

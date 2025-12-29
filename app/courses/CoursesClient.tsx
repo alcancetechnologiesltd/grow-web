@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import {
+  ArrowLeft,
   Search,
   Filter,
   BookOpen,
@@ -45,8 +48,39 @@ type Props = {
 export default function CoursesClient({ categories, courses }: Props) {
   const { openSignup, token, user } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  // Initialize selected category from the `category` query param (id or slug)
+  useEffect(() => {
+    const param = searchParams?.get("category");
+    if (!param) {
+      setSelectedCategory("all");
+      return;
+    }
+
+    if (param === "all") {
+      setSelectedCategory("all");
+      return;
+    }
+
+    // If param matches an id, use it; otherwise try matching by slug
+    const byId = categories.find((c) => c.id === param);
+    if (byId) {
+      setSelectedCategory(byId.id);
+      return;
+    }
+
+    const bySlug = categories.find((c) => c.slug === param);
+    if (bySlug) {
+      setSelectedCategory(bySlug.id);
+      return;
+    }
+
+    // Fallback: use param as-is
+    setSelectedCategory(param);
+  }, [searchParams, categories]);
 
   // Filter and search courses
   const filteredCourses = useMemo(() => {
@@ -126,6 +160,16 @@ export default function CoursesClient({ categories, courses }: Props) {
       {/* Header Section */}
       <div className="bg-white shadow-sm">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={() => router.push("/")}
+              className="inline-flex items-center rounded-md px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+              Back
+            </button>
+          </div>
           <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
             Explore Our Courses
           </h1>
@@ -174,7 +218,10 @@ export default function CoursesClient({ categories, courses }: Props) {
                   <div className="space-y-2">
                     <button
                       type="button"
-                      onClick={() => setSelectedCategory("all")}
+                      onClick={() => {
+                        setSelectedCategory("all");
+                        router.push("/courses");
+                      }}
                       className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                         selectedCategory === "all"
                           ? "bg-[#D84315] text-white"
@@ -191,7 +238,14 @@ export default function CoursesClient({ categories, courses }: Props) {
                         <button
                           type="button"
                           key={category.id}
-                          onClick={() => setSelectedCategory(category.id)}
+                          onClick={() => {
+                            setSelectedCategory(category.id);
+                            router.push(
+                              `/courses?category=${encodeURIComponent(
+                                category.id
+                              )}`
+                            );
+                          }}
                           className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                             selectedCategory === category.id
                               ? "bg-[#D84315] text-white"
@@ -242,8 +296,9 @@ export default function CoursesClient({ categories, courses }: Props) {
                     "Uncategorized";
 
                   return (
-                    <div
+                    <Link
                       key={course.id}
+                      href={`/courses/${course.id}`}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
                     >
                       {/* Course Image/Placeholder */}
@@ -367,7 +422,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                           </button>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   );
                 })}
               </div>

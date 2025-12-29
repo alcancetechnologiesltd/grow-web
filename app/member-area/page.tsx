@@ -53,19 +53,19 @@ export default function MemberDashboard() {
       title: "React Fundamentals",
       progress: 75,
       lastAccessed: "2 hours ago",
-      instructor: "Sarah Johnson",
+      By: "Sarah Johnson",
     },
     {
       title: "Advanced JavaScript",
       progress: 45,
       lastAccessed: "1 day ago",
-      instructor: "Mike Chen",
+      By: "Mike Chen",
     },
     {
       title: "UI/UX Design Principles",
       progress: 90,
       lastAccessed: "3 days ago",
-      instructor: "Emma Davis",
+      By: "Emma Davis",
     },
   ];
 

@@ -27,35 +27,81 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 function CoursesClient(t0) {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(52);
-    if ($[0] !== "e9a864ee07e594dbb44ba45240caf23aa1a98bff7de51debf5d7e305d7e518a4") {
-        for(let $i = 0; $i < 52; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(59);
+    if ($[0] !== "0847f52230e0af08c86087d8d7d2a8f208b775b40f871d448721409999ef8f25") {
+        for(let $i = 0; $i < 59; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "e9a864ee07e594dbb44ba45240caf23aa1a98bff7de51debf5d7e305d7e518a4";
+        $[0] = "0847f52230e0af08c86087d8d7d2a8f208b775b40f871d448721409999ef8f25";
     }
     const { categories, courses } = t0;
     const { openSignup, token, user } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
+    const searchParams = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSearchParams"])();
     const [searchTerm, setSearchTerm] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("all");
+    let t1;
+    let t2;
+    if ($[1] !== categories || $[2] !== searchParams) {
+        t1 = ({
+            "CoursesClient[useEffect()]": ()=>{
+                const param = searchParams?.get("category");
+                if (!param) {
+                    setSelectedCategory("all");
+                    return;
+                }
+                if (param === "all") {
+                    setSelectedCategory("all");
+                    return;
+                }
+                const byId = categories.find({
+                    "CoursesClient[useEffect() > categories.find()]": (c)=>c.id === param
+                }["CoursesClient[useEffect() > categories.find()]"]);
+                if (byId) {
+                    setSelectedCategory(byId.id);
+                    return;
+                }
+                const bySlug = categories.find({
+                    "CoursesClient[useEffect() > categories.find()]": (c_0)=>c_0.slug === param
+                }["CoursesClient[useEffect() > categories.find()]"]);
+                if (bySlug) {
+                    setSelectedCategory(bySlug.id);
+                    return;
+                }
+                setSelectedCategory(param);
+            }
+        })["CoursesClient[useEffect()]"];
+        t2 = [
+            searchParams,
+            categories
+        ];
+        $[1] = categories;
+        $[2] = searchParams;
+        $[3] = t1;
+        $[4] = t2;
+    } else {
+        t1 = $[3];
+        t2 = $[4];
+    }
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t1, t2);
     let filtered;
-    if ($[1] !== courses || $[2] !== searchTerm || $[3] !== selectedCategory) {
+    if ($[5] !== courses || $[6] !== searchTerm || $[7] !== selectedCategory) {
         filtered = courses.filter(_CoursesClientCoursesFilter);
         if (selectedCategory !== "all") {
-            let t1;
-            if ($[5] !== selectedCategory) {
-                t1 = ({
+            let t3;
+            if ($[9] !== selectedCategory) {
+                t3 = ({
                     "CoursesClient[filtered.filter()]": (course_0)=>course_0.categoryId === selectedCategory
                 })["CoursesClient[filtered.filter()]"];
-                $[5] = selectedCategory;
-                $[6] = t1;
+                $[9] = selectedCategory;
+                $[10] = t3;
             } else {
-                t1 = $[6];
+                t3 = $[10];
             }
-            filtered = filtered.filter(t1);
+            filtered = filtered.filter(t3);
         }
         if (searchTerm.trim()) {
             const search = searchTerm.toLowerCase();
@@ -63,19 +109,19 @@ function CoursesClient(t0) {
                 "CoursesClient[filtered.filter()]": (course_1)=>course_1.title.toLowerCase().includes(search) || course_1.description?.toLowerCase().includes(search) || course_1.tutorName?.toLowerCase().includes(search)
             }["CoursesClient[filtered.filter()]"]);
         }
-        $[1] = courses;
-        $[2] = searchTerm;
-        $[3] = selectedCategory;
-        $[4] = filtered;
+        $[5] = courses;
+        $[6] = searchTerm;
+        $[7] = selectedCategory;
+        $[8] = filtered;
     } else {
-        filtered = $[4];
+        filtered = $[8];
     }
     const filteredCourses = filtered;
     const formatPrice = _CoursesClientFormatPrice;
     const getOriginalPrice = _CoursesClientGetOriginalPrice;
-    let t1;
-    if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
-        t1 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t3;
+    if ($[11] === Symbol.for("react.memo_cache_sentinel")) {
+        t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "bg-white shadow-sm",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8",
@@ -85,7 +131,7 @@ function CoursesClient(t0) {
                         children: "Explore Our Courses"
                     }, void 0, false, {
                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                        lineNumber: 90,
+                        lineNumber: 133,
                         columnNumber: 107
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -93,27 +139,27 @@ function CoursesClient(t0) {
                         children: "Discover practical AI skills to boost your career and business"
                     }, void 0, false, {
                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                        lineNumber: 90,
+                        lineNumber: 133,
                         columnNumber: 192
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                lineNumber: 90,
+                lineNumber: 133,
                 columnNumber: 46
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 90,
+            lineNumber: 133,
             columnNumber: 10
         }, this);
-        $[7] = t1;
+        $[11] = t3;
     } else {
-        t1 = $[7];
+        t3 = $[11];
     }
-    let t2;
-    if ($[8] === Symbol.for("react.memo_cache_sentinel")) {
-        t2 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+    let t4;
+    if ($[12] === Symbol.for("react.memo_cache_sentinel")) {
+        t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
             className: "mb-4 flex items-center text-lg font-semibold text-gray-900",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$funnel$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Filter$3e$__["Filter"], {
@@ -121,152 +167,160 @@ function CoursesClient(t0) {
                     "aria-hidden": "true"
                 }, void 0, false, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 97,
+                    lineNumber: 140,
                     columnNumber: 85
                 }, this),
                 "Filters"
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 97,
+            lineNumber: 140,
             columnNumber: 10
         }, this);
-        $[8] = t2;
+        $[12] = t4;
     } else {
-        t2 = $[8];
+        t4 = $[12];
     }
-    let t3;
-    let t4;
-    if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
-        t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+    let t5;
+    let t6;
+    if ($[13] === Symbol.for("react.memo_cache_sentinel")) {
+        t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
             htmlFor: "search",
             className: "sr-only",
             children: "Search courses"
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 105,
+            lineNumber: 148,
             columnNumber: 10
         }, this);
-        t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
+        t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
             className: "absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400",
             "aria-hidden": "true"
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 106,
+            lineNumber: 149,
             columnNumber: 10
         }, this);
-        $[9] = t3;
-        $[10] = t4;
+        $[13] = t5;
+        $[14] = t6;
     } else {
-        t3 = $[9];
-        t4 = $[10];
+        t5 = $[13];
+        t6 = $[14];
     }
-    let t5;
-    if ($[11] === Symbol.for("react.memo_cache_sentinel")) {
-        t5 = ({
+    let t7;
+    if ($[15] === Symbol.for("react.memo_cache_sentinel")) {
+        t7 = ({
             "CoursesClient[<input>.onChange]": (e)=>setSearchTerm(e.target.value)
         })["CoursesClient[<input>.onChange]"];
-        $[11] = t5;
+        $[15] = t7;
     } else {
-        t5 = $[11];
+        t7 = $[15];
     }
-    let t6;
-    if ($[12] !== searchTerm) {
-        t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t8;
+    if ($[16] !== searchTerm) {
+        t8 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "relative mb-6",
             children: [
-                t3,
-                t4,
+                t5,
+                t6,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                     type: "text",
                     id: "search",
                     placeholder: "Search courses...",
                     value: searchTerm,
-                    onChange: t5,
+                    onChange: t7,
                     className: "w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                 }, void 0, false, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 124,
+                    lineNumber: 167,
                     columnNumber: 49
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 124,
+            lineNumber: 167,
             columnNumber: 10
         }, this);
-        $[12] = searchTerm;
-        $[13] = t6;
+        $[16] = searchTerm;
+        $[17] = t8;
     } else {
-        t6 = $[13];
+        t8 = $[17];
     }
-    let t7;
-    if ($[14] === Symbol.for("react.memo_cache_sentinel")) {
-        t7 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+    let t9;
+    if ($[18] === Symbol.for("react.memo_cache_sentinel")) {
+        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
             className: "mb-3 text-sm font-semibold text-gray-700",
             children: "Categories"
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 132,
+            lineNumber: 175,
             columnNumber: 10
         }, this);
-        $[14] = t7;
+        $[18] = t9;
     } else {
-        t7 = $[14];
+        t9 = $[18];
     }
-    let t8;
-    if ($[15] === Symbol.for("react.memo_cache_sentinel")) {
-        t8 = ({
-            "CoursesClient[<button>.onClick]": ()=>setSelectedCategory("all")
-        })["CoursesClient[<button>.onClick]"];
-        $[15] = t8;
-    } else {
-        t8 = $[15];
-    }
-    const t9 = `block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${selectedCategory === "all" ? "bg-[#D84315] text-white" : "text-gray-700 hover:bg-gray-100"}`;
     let t10;
-    if ($[16] !== courses) {
-        t10 = courses.filter(_CoursesClientCoursesFilter2);
-        $[16] = courses;
-        $[17] = t10;
+    if ($[19] !== router) {
+        t10 = ({
+            "CoursesClient[<button>.onClick]": ()=>{
+                setSelectedCategory("all");
+                router.push("/courses");
+            }
+        })["CoursesClient[<button>.onClick]"];
+        $[19] = router;
+        $[20] = t10;
     } else {
-        t10 = $[17];
+        t10 = $[20];
     }
-    let t11;
-    if ($[18] !== t10.length || $[19] !== t9) {
-        t11 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+    const t11 = `block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${selectedCategory === "all" ? "bg-[#D84315] text-white" : "text-gray-700 hover:bg-gray-100"}`;
+    let t12;
+    if ($[21] !== courses) {
+        t12 = courses.filter(_CoursesClientCoursesFilter2);
+        $[21] = courses;
+        $[22] = t12;
+    } else {
+        t12 = $[22];
+    }
+    let t13;
+    if ($[23] !== t10 || $[24] !== t11 || $[25] !== t12.length) {
+        t13 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
             type: "button",
-            onClick: t8,
-            className: t9,
+            onClick: t10,
+            className: t11,
             children: [
                 "All Courses (",
-                t10.length,
+                t12.length,
                 ")"
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 157,
+            lineNumber: 204,
             columnNumber: 11
         }, this);
-        $[18] = t10.length;
-        $[19] = t9;
-        $[20] = t11;
+        $[23] = t10;
+        $[24] = t11;
+        $[25] = t12.length;
+        $[26] = t13;
     } else {
-        t11 = $[20];
+        t13 = $[26];
     }
-    let t12;
-    if ($[21] !== categories || $[22] !== courses || $[23] !== selectedCategory) {
-        let t13;
-        if ($[25] !== courses || $[26] !== selectedCategory) {
-            t13 = ({
+    let t14;
+    if ($[27] !== categories || $[28] !== courses || $[29] !== router || $[30] !== selectedCategory) {
+        let t15;
+        if ($[32] !== courses || $[33] !== router || $[34] !== selectedCategory) {
+            t15 = ({
                 "CoursesClient[categories.map()]": (category)=>{
                     const count = courses.filter({
-                        "CoursesClient[categories.map() > courses.filter()]": (c_0)=>c_0.published && c_0.categoryId === category.id
+                        "CoursesClient[categories.map() > courses.filter()]": (c_2)=>c_2.published && c_2.categoryId === category.id
                     }["CoursesClient[categories.map() > courses.filter()]"]).length;
                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         type: "button",
                         onClick: {
-                            "CoursesClient[categories.map() > <button>.onClick]": ()=>setSelectedCategory(category.id)
+                            "CoursesClient[categories.map() > <button>.onClick]": ()=>{
+                                setSelectedCategory(category.id);
+                                router.push(`/courses?category=${encodeURIComponent(category.id)}`);
+                            }
                         }["CoursesClient[categories.map() > <button>.onClick]"],
                         className: `block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${selectedCategory === category.id ? "bg-[#D84315] text-white" : "text-gray-700 hover:bg-gray-100"}`,
                         children: [
@@ -277,135 +331,137 @@ function CoursesClient(t0) {
                         ]
                     }, category.id, true, {
                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                        lineNumber: 173,
+                        lineNumber: 221,
                         columnNumber: 18
                     }, this);
                 }
             })["CoursesClient[categories.map()]"];
-            $[25] = courses;
-            $[26] = selectedCategory;
-            $[27] = t13;
+            $[32] = courses;
+            $[33] = router;
+            $[34] = selectedCategory;
+            $[35] = t15;
         } else {
-            t13 = $[27];
+            t15 = $[35];
         }
-        t12 = categories.map(t13);
-        $[21] = categories;
-        $[22] = courses;
-        $[23] = selectedCategory;
-        $[24] = t12;
+        t14 = categories.map(t15);
+        $[27] = categories;
+        $[28] = courses;
+        $[29] = router;
+        $[30] = selectedCategory;
+        $[31] = t14;
     } else {
-        t12 = $[24];
+        t14 = $[31];
     }
-    let t13;
-    if ($[28] !== t11 || $[29] !== t12) {
-        t13 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t15;
+    if ($[36] !== t13 || $[37] !== t14) {
+        t15 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             children: [
-                t7,
+                t9,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "space-y-2",
                     children: [
-                        t11,
-                        t12
+                        t13,
+                        t14
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 194,
+                    lineNumber: 247,
                     columnNumber: 20
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 194,
+            lineNumber: 247,
             columnNumber: 11
         }, this);
-        $[28] = t11;
-        $[29] = t12;
-        $[30] = t13;
+        $[36] = t13;
+        $[37] = t14;
+        $[38] = t15;
     } else {
-        t13 = $[30];
+        t15 = $[38];
     }
-    let t14;
-    if ($[31] !== t13 || $[32] !== t6) {
-        t14 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
+    let t16;
+    if ($[39] !== t15 || $[40] !== t8) {
+        t16 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
             className: "mb-8 lg:col-span-1 lg:mb-0",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "rounded-lg bg-white p-6 shadow-sm",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "mb-6",
                     children: [
-                        t2,
-                        t6,
-                        t13
+                        t4,
+                        t8,
+                        t15
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 203,
+                    lineNumber: 256,
                     columnNumber: 108
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                lineNumber: 203,
+                lineNumber: 256,
                 columnNumber: 57
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 203,
+            lineNumber: 256,
             columnNumber: 11
         }, this);
-        $[31] = t13;
-        $[32] = t6;
-        $[33] = t14;
+        $[39] = t15;
+        $[40] = t8;
+        $[41] = t16;
     } else {
-        t14 = $[33];
+        t16 = $[41];
     }
-    let t15;
-    if ($[34] !== filteredCourses.length) {
-        t15 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+    let t17;
+    if ($[42] !== filteredCourses.length) {
+        t17 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
             className: "font-semibold",
             children: filteredCourses.length
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 212,
+            lineNumber: 265,
             columnNumber: 11
         }, this);
-        $[34] = filteredCourses.length;
-        $[35] = t15;
+        $[42] = filteredCourses.length;
+        $[43] = t17;
     } else {
-        t15 = $[35];
+        t17 = $[43];
     }
-    const t16 = filteredCourses.length === 1 ? "course" : "courses";
-    let t17;
-    if ($[36] !== t15 || $[37] !== t16) {
-        t17 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    const t18 = filteredCourses.length === 1 ? "course" : "courses";
+    let t19;
+    if ($[44] !== t17 || $[45] !== t18) {
+        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mb-6 flex items-center justify-between",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                 className: "text-sm text-gray-600",
                 children: [
                     "Showing",
                     " ",
-                    t15,
+                    t17,
                     " ",
-                    t16
+                    t18
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                lineNumber: 221,
+                lineNumber: 274,
                 columnNumber: 67
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 221,
+            lineNumber: 274,
             columnNumber: 11
         }, this);
-        $[36] = t15;
-        $[37] = t16;
-        $[38] = t17;
+        $[44] = t17;
+        $[45] = t18;
+        $[46] = t19;
     } else {
-        t17 = $[38];
+        t19 = $[46];
     }
-    let t18;
-    if ($[39] !== categories || $[40] !== filteredCourses || $[41] !== openSignup || $[42] !== router || $[43] !== token || $[44] !== user) {
-        t18 = filteredCourses.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t20;
+    if ($[47] !== categories || $[48] !== filteredCourses || $[49] !== openSignup || $[50] !== token || $[51] !== user) {
+        t20 = filteredCourses.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "rounded-lg bg-white p-12 text-center shadow-sm",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__["BookOpen"], {
@@ -413,7 +469,7 @@ function CoursesClient(t0) {
                     "aria-hidden": "true"
                 }, void 0, false, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 230,
+                    lineNumber: 283,
                     columnNumber: 106
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -421,7 +477,7 @@ function CoursesClient(t0) {
                     children: "No courses found"
                 }, void 0, false, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 230,
+                    lineNumber: 283,
                     columnNumber: 181
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -429,23 +485,23 @@ function CoursesClient(t0) {
                     children: "Try adjusting your search or filter criteria"
                 }, void 0, false, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 230,
+                    lineNumber: 283,
                     columnNumber: 259
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 230,
+            lineNumber: 283,
             columnNumber: 42
         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
             children: filteredCourses.map({
                 "CoursesClient[filteredCourses.map()]": (course_4)=>{
                     const categoryName = categories.find({
-                        "CoursesClient[filteredCourses.map() > categories.find()]": (c_1)=>c_1.id === course_4.categoryId
+                        "CoursesClient[filteredCourses.map() > categories.find()]": (c_3)=>c_3.id === course_4.categoryId
                     }["CoursesClient[filteredCourses.map() > categories.find()]"])?.name || course_4.category?.name || "Uncategorized";
                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                        href: `/courses/${course_4.slug}`,
+                        href: `/courses/${course_4.id}`,
                         className: "group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -460,22 +516,22 @@ function CoursesClient(t0) {
                                                     children: categoryName
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 235,
-                                                    columnNumber: 316
+                                                    lineNumber: 288,
+                                                    columnNumber: 314
                                                 }, this),
                                                 course_4.isDiscountActive && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "ml-2 inline-block rounded bg-green-500 px-2 py-1 text-xs font-semibold text-white",
-                                                    children: "SALE"
+                                                    children: "NEW"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 235,
-                                                    columnNumber: 478
+                                                    lineNumber: 288,
+                                                    columnNumber: 476
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 235,
-                                            columnNumber: 311
+                                            lineNumber: 288,
+                                            columnNumber: 309
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__["BookOpen"], {
@@ -483,24 +539,24 @@ function CoursesClient(t0) {
                                                 "aria-hidden": "true"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 601
+                                                lineNumber: 288,
+                                                columnNumber: 598
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 235,
-                                            columnNumber: 596
+                                            lineNumber: 288,
+                                            columnNumber: 593
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                    lineNumber: 235,
-                                    columnNumber: 257
+                                    lineNumber: 288,
+                                    columnNumber: 255
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                lineNumber: 235,
-                                columnNumber: 178
+                                lineNumber: 288,
+                                columnNumber: 176
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "p-5",
@@ -510,16 +566,16 @@ function CoursesClient(t0) {
                                         children: course_4.title
                                     }, void 0, false, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 235,
-                                        columnNumber: 707
+                                        lineNumber: 288,
+                                        columnNumber: 704
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "mb-4 line-clamp-2 text-sm text-gray-600",
                                         children: course_4.description
                                     }, void 0, false, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 235,
-                                        columnNumber: 808
+                                        lineNumber: 288,
+                                        columnNumber: 805
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "mb-4 flex items-center gap-4 text-xs text-gray-500",
@@ -532,15 +588,15 @@ function CoursesClient(t0) {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 1016
+                                                        lineNumber: 288,
+                                                        columnNumber: 1013
                                                     }, this),
                                                     course_4.tutorName
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 980
+                                                lineNumber: 288,
+                                                columnNumber: 977
                                             }, this),
                                             course_4.contents && course_4.contents.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "flex items-center",
@@ -550,8 +606,8 @@ function CoursesClient(t0) {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 1190
+                                                        lineNumber: 288,
+                                                        columnNumber: 1187
                                                     }, this),
                                                     course_4.contents.length,
                                                     " ",
@@ -559,14 +615,14 @@ function CoursesClient(t0) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 1154
+                                                lineNumber: 288,
+                                                columnNumber: 1151
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 235,
-                                        columnNumber: 889
+                                        lineNumber: 288,
+                                        columnNumber: 886
                                     }, this),
                                     (course_4.rating || course_4.enrollmentCount) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "mb-4 flex items-center gap-4 text-xs",
@@ -579,16 +635,16 @@ function CoursesClient(t0) {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 1518
+                                                        lineNumber: 288,
+                                                        columnNumber: 1515
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "font-semibold",
                                                         children: course_4.rating.toFixed(1)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 1583
+                                                        lineNumber: 288,
+                                                        columnNumber: 1580
                                                     }, this),
                                                     course_4.reviewCount && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "ml-1 text-gray-500",
@@ -599,14 +655,14 @@ function CoursesClient(t0) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 1675
+                                                        lineNumber: 288,
+                                                        columnNumber: 1672
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 1467
+                                                lineNumber: 288,
+                                                columnNumber: 1464
                                             }, this),
                                             course_4.enrollmentCount && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex items-center text-gray-600",
@@ -616,8 +672,8 @@ function CoursesClient(t0) {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 1829
+                                                        lineNumber: 288,
+                                                        columnNumber: 1826
                                                     }, this),
                                                     course_4.enrollmentCount.toLocaleString(),
                                                     " ",
@@ -625,14 +681,14 @@ function CoursesClient(t0) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 1780
+                                                lineNumber: 288,
+                                                columnNumber: 1777
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 235,
-                                        columnNumber: 1393
+                                        lineNumber: 288,
+                                        columnNumber: 1390
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex items-center justify-between border-t pt-4",
@@ -644,22 +700,22 @@ function CoursesClient(t0) {
                                                         children: formatPrice(course_4)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 2027
+                                                        lineNumber: 288,
+                                                        columnNumber: 2024
                                                     }, this),
                                                     getOriginalPrice(course_4) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "ml-2 text-sm text-gray-500 line-through",
                                                         children: getOriginalPrice(course_4)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 235,
-                                                        columnNumber: 2138
+                                                        lineNumber: 288,
+                                                        columnNumber: 2135
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 2022
+                                                lineNumber: 288,
+                                                columnNumber: 2019
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
@@ -667,167 +723,125 @@ function CoursesClient(t0) {
                                                     "CoursesClient[filteredCourses.map() > <button>.onClick]": (e_0)=>{
                                                         e_0.preventDefault();
                                                         e_0.stopPropagation();
-                                                        const params = new URLSearchParams({
-                                                            courseId: course_4.id,
-                                                            slug: course_4.slug,
-                                                            title: course_4.title,
-                                                            price: formatPrice(course_4),
-                                                            ...course_4.tutorName && {
-                                                                tutorName: course_4.tutorName
-                                                            },
-                                                            ...user?.email && {
-                                                                email: user.email
-                                                            }
-                                                        });
-                                                        const url = `/courses/checkout?${params.toString()}`;
-                                                        if (e_0.ctrlKey || e_0.metaKey) {
-                                                            window.open(url, "_blank");
-                                                            return;
-                                                        }
-                                                        if (token || user) {
-                                                            router.push(url);
-                                                        } else {
+                                                        if (!token && !user) {
                                                             openSignup();
                                                         }
                                                     }
                                                 }["CoursesClient[filteredCourses.map() > <button>.onClick]"],
-                                                onAuxClick: {
-                                                    "CoursesClient[filteredCourses.map() > <button>.onAuxClick]": (e_1)=>{
-                                                        if (e_1.button === 1) {
-                                                            const params_0 = new URLSearchParams({
-                                                                courseId: course_4.id,
-                                                                slug: course_4.slug,
-                                                                title: course_4.title,
-                                                                price: formatPrice(course_4),
-                                                                ...course_4.tutorName && {
-                                                                    tutorName: course_4.tutorName
-                                                                },
-                                                                ...user?.email && {
-                                                                    email: user.email
-                                                                }
-                                                            });
-                                                            const url_0 = `/courses/checkout?${params_0.toString()}`;
-                                                            window.open(url_0, "_blank");
-                                                        }
-                                                    }
-                                                }["CoursesClient[filteredCourses.map() > <button>.onAuxClick]"],
+                                                onAuxClick: _CoursesClientFilteredCoursesMapButtonOnAuxClick,
                                                 className: "text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95",
                                                 "aria-label": `Enroll in ${course_4.title}`,
                                                 children: "Enroll"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 235,
-                                                columnNumber: 2238
-                                            }, this),
-                                            !token && !user && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "mt-2 text-xs text-gray-600",
-                                                children: "Sign in or sign up to enroll"
-                                            }, void 0, false, {
-                                                fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 281,
-                                                columnNumber: 253
+                                                lineNumber: 288,
+                                                columnNumber: 2235
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 235,
-                                        columnNumber: 1957
+                                        lineNumber: 288,
+                                        columnNumber: 1954
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                lineNumber: 235,
-                                columnNumber: 686
+                                lineNumber: 288,
+                                columnNumber: 683
                             }, this)
                         ]
                     }, course_4.id, true, {
                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                        lineNumber: 235,
+                        lineNumber: 288,
                         columnNumber: 18
                     }, this);
                 }
             }["CoursesClient[filteredCourses.map()]"])
         }, void 0, false, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 230,
+            lineNumber: 283,
             columnNumber: 350
         }, this);
-        $[39] = categories;
-        $[40] = filteredCourses;
-        $[41] = openSignup;
-        $[42] = router;
-        $[43] = token;
-        $[44] = user;
-        $[45] = t18;
+        $[47] = categories;
+        $[48] = filteredCourses;
+        $[49] = openSignup;
+        $[50] = token;
+        $[51] = user;
+        $[52] = t20;
     } else {
-        t18 = $[45];
+        t20 = $[52];
     }
-    let t19;
-    if ($[46] !== t17 || $[47] !== t18) {
-        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+    let t21;
+    if ($[53] !== t19 || $[54] !== t20) {
+        t21 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
             className: "lg:col-span-3",
             children: [
-                t17,
-                t18
+                t19,
+                t20
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 296,
+            lineNumber: 310,
             columnNumber: 11
         }, this);
-        $[46] = t17;
-        $[47] = t18;
-        $[48] = t19;
+        $[53] = t19;
+        $[54] = t20;
+        $[55] = t21;
     } else {
-        t19 = $[48];
+        t21 = $[55];
     }
-    let t20;
-    if ($[49] !== t14 || $[50] !== t19) {
-        t20 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t22;
+    if ($[56] !== t16 || $[57] !== t21) {
+        t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "min-h-screen bg-gray-50",
             children: [
-                t1,
+                t3,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "lg:grid lg:grid-cols-4 lg:gap-8",
                         children: [
-                            t14,
-                            t19
+                            t16,
+                            t21
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                        lineNumber: 305,
+                        lineNumber: 319,
                         columnNumber: 117
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 305,
+                    lineNumber: 319,
                     columnNumber: 56
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/courses/CoursesClient.tsx",
-            lineNumber: 305,
+            lineNumber: 319,
             columnNumber: 11
         }, this);
-        $[49] = t14;
-        $[50] = t19;
-        $[51] = t20;
+        $[56] = t16;
+        $[57] = t21;
+        $[58] = t22;
     } else {
-        t20 = $[51];
+        t22 = $[58];
     }
-    return t20;
+    return t22;
 }
-_s(CoursesClient, "EX1bwbDUP9sECXhovvYUW4CptrM=", false, function() {
+_s(CoursesClient, "t6hRYJK53rWBhYpoDl34wRcqfek=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSearchParams"]
     ];
 });
 _c = CoursesClient;
-function _CoursesClientCoursesFilter2(c) {
-    return c.published;
+function _CoursesClientFilteredCoursesMapButtonOnAuxClick(e_1) {
+    e_1.preventDefault();
+    e_1.stopPropagation();
+}
+function _CoursesClientCoursesFilter2(c_1) {
+    return c_1.published;
 }
 function _CoursesClientGetOriginalPrice(course_3) {
     const price_0 = typeof course_3.price === "string" ? parseFloat(course_3.price) : course_3.price;

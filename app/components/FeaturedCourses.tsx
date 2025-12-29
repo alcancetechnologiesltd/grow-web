@@ -18,7 +18,7 @@ const allCourses = [
   {
     id: 1,
     title: "AI Automation: Build Smart Systems",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.9,
     reviewCount: 1234,
     price: "FREE",
@@ -30,7 +30,7 @@ const allCourses = [
   {
     id: 2,
     title: "AI Research Assistant Mastery",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.8,
     reviewCount: 987,
     price: "FREE",
@@ -42,7 +42,7 @@ const allCourses = [
   {
     id: 3,
     title: "AI-Powered Content Creation (Faceless)",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.9,
     reviewCount: 2156,
     price: "FREE",
@@ -54,7 +54,7 @@ const allCourses = [
   {
     id: 4,
     title: "Prompt Engineering: Master AI Communication",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.9,
     reviewCount: 1876,
     price: "FREE",
@@ -66,7 +66,7 @@ const allCourses = [
   {
     id: 5,
     title: "Advanced AI Automation Workflows",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.8,
     reviewCount: 1045,
     price: "FREE",
@@ -77,7 +77,7 @@ const allCourses = [
   {
     id: 6,
     title: "AI Research for Academic Excellence",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.7,
     reviewCount: 892,
     price: "FREE",
@@ -88,7 +88,7 @@ const allCourses = [
   {
     id: 7,
     title: "AI Content Strategy & Monetization",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.8,
     reviewCount: 1654,
     price: "FREE",
@@ -99,7 +99,7 @@ const allCourses = [
   {
     id: 8,
     title: "Advanced Prompt Engineering Techniques",
-    instructor: "AlcanceNG Team",
+    By: "AlcanceNG Team",
     rating: 4.9,
     reviewCount: 1432,
     price: "FREE",
@@ -325,6 +325,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   icon={iconForCategory(course.category)}
                   badge={course.badge}
                   href={course.slug ? `/courses/${course.slug}` : course.href}
+                  courseId={course.id}
                 />
               );
             })}

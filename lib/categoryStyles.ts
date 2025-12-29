@@ -6,6 +6,7 @@ import {
   Workflow,
   Briefcase,
   GraduationCap,
+  Code,
   Sparkles,
 } from "lucide-react";
 
@@ -47,6 +48,11 @@ const map: Record<string, Style> = {
     icon: GraduationCap,
     bgColor: "#FFECB3",
     textColor: "#E65100",
+  },
+  "web-development": {
+    icon: Code,
+    bgColor: "#E0F2FE",
+    textColor: "#0369A1",
   },
 };
 

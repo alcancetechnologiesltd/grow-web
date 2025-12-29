@@ -524,11 +524,11 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 function HeroActions() {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(9);
-    if ($[0] !== "06cd59b2611c223299ea46c70fbf550b48ea1936338f692aa242b8a1abc96242") {
+    if ($[0] !== "7726fe3e5669c4c2f2757e3c087e6ffec5b30f056fd36944de7fcc6a7e90f66c") {
         for(let $i = 0; $i < 9; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "06cd59b2611c223299ea46c70fbf550b48ea1936338f692aa242b8a1abc96242";
+        $[0] = "7726fe3e5669c4c2f2757e3c087e6ffec5b30f056fd36944de7fcc6a7e90f66c";
     }
     const { openSignup } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
     let t0;
@@ -578,14 +578,14 @@ function HeroActions() {
         t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
             href: "/courses",
             "data-ga-event": "hero_cta_explore_paths",
-            "data-ga-label": "Explore AI Skill Paths",
+            "data-ga-label": "Explor AI powered skills",
             className: "flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2",
             style: {
                 borderColor: "#D84315",
                 color: "#D84315"
             },
-            "aria-label": "Explore AI skill paths",
-            children: "Explore AI Skill Paths"
+            "aria-label": "Explor AI powered skills",
+            children: "Explor AI powered skills"
         }, void 0, false, {
             fileName: "[project]/app/components/HeroClient.tsx",
             lineNumber: 46,
@@ -624,11 +624,11 @@ function _HeroActionsButtonOnMouseEnter(e) {
 }
 function HeroMedia() {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(2);
-    if ($[0] !== "06cd59b2611c223299ea46c70fbf550b48ea1936338f692aa242b8a1abc96242") {
+    if ($[0] !== "7726fe3e5669c4c2f2757e3c087e6ffec5b30f056fd36944de7fcc6a7e90f66c") {
         for(let $i = 0; $i < 2; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "06cd59b2611c223299ea46c70fbf550b48ea1936338f692aa242b8a1abc96242";
+        $[0] = "7726fe3e5669c4c2f2757e3c087e6ffec5b30f056fd36944de7fcc6a7e90f66c";
     }
     let t0;
     if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
@@ -663,11 +663,11 @@ _c1 = HeroMedia;
 function HeroVideoPlaceholder() {
     _s1();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(8);
-    if ($[0] !== "06cd59b2611c223299ea46c70fbf550b48ea1936338f692aa242b8a1abc96242") {
+    if ($[0] !== "7726fe3e5669c4c2f2757e3c087e6ffec5b30f056fd36944de7fcc6a7e90f66c") {
         for(let $i = 0; $i < 8; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "06cd59b2611c223299ea46c70fbf550b48ea1936338f692aa242b8a1abc96242";
+        $[0] = "7726fe3e5669c4c2f2757e3c087e6ffec5b30f056fd36944de7fcc6a7e90f66c";
     }
     const [videoUrl, setVideoUrl] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
@@ -1538,6 +1538,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/compiler-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$star$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Star$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/star.js [app-client] (ecmascript) <export default as Star>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/app/contexts/AuthContext.tsx [app-client] (ecmascript)");
 ;
@@ -1546,16 +1547,17 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 function CourseCard(t0) {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(66);
-    if ($[0] !== "b0b31716486daada9edc94389414c7fbf8fef479304cbca169a20768f5d6e362") {
-        for(let $i = 0; $i < 66; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(69);
+    if ($[0] !== "b91f19395eba43980323bfd507108d001fa02ce21ca025da21f0ed1d505a2ff3") {
+        for(let $i = 0; $i < 69; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "b0b31716486daada9edc94389414c7fbf8fef479304cbca169a20768f5d6e362";
+        $[0] = "b91f19395eba43980323bfd507108d001fa02ce21ca025da21f0ed1d505a2ff3";
     }
-    const { title, instructor, rating, reviewCount, price, originalPrice, icon: Icon, badge } = t0;
+    const { title, instructor, rating, reviewCount, price, originalPrice, icon: Icon, badge, courseId } = t0;
     const { openSignup } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
     let t1;
     if ($[1] !== openSignup) {
@@ -1590,7 +1592,7 @@ function CourseCard(t0) {
             "aria-hidden": "true"
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 65,
+            lineNumber: 68,
             columnNumber: 10
         }, this);
         $[4] = Icon;
@@ -1608,7 +1610,7 @@ function CourseCard(t0) {
             children: t5
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 73,
+            lineNumber: 76,
             columnNumber: 10
         }, this);
         $[6] = t4;
@@ -1628,7 +1630,7 @@ function CourseCard(t0) {
             children: badge
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 82,
+            lineNumber: 85,
             columnNumber: 19
         }, this);
         $[9] = badge;
@@ -1646,7 +1648,7 @@ function CourseCard(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 93,
+            lineNumber: 96,
             columnNumber: 10
         }, this);
         $[11] = t6;
@@ -1662,7 +1664,7 @@ function CourseCard(t0) {
             children: title
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 102,
+            lineNumber: 105,
             columnNumber: 10
         }, this);
         $[14] = title;
@@ -1687,7 +1689,7 @@ function CourseCard(t0) {
             children: instructor
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 119,
+            lineNumber: 122,
             columnNumber: 11
         }, this);
         $[17] = instructor;
@@ -1720,7 +1722,7 @@ function CourseCard(t0) {
             children: t14
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 144,
+            lineNumber: 147,
             columnNumber: 11
         }, this);
         $[23] = t13;
@@ -1758,7 +1760,7 @@ function CourseCard(t0) {
                     "aria-hidden": "true"
                 }, i, false, {
                     fileName: "[project]/app/components/CourseCard.tsx",
-                    lineNumber: 170,
+                    lineNumber: 173,
                     columnNumber: 46
                 }, this)
         }["CourseCard[(anonymous)()]"]);
@@ -1776,7 +1778,7 @@ function CourseCard(t0) {
             children: t19
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 181,
+            lineNumber: 184,
             columnNumber: 11
         }, this);
         $[31] = t17;
@@ -1814,7 +1816,7 @@ function CourseCard(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 207,
+            lineNumber: 210,
             columnNumber: 11
         }, this);
         $[37] = t22;
@@ -1833,7 +1835,7 @@ function CourseCard(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 215,
+            lineNumber: 218,
             columnNumber: 11
         }, this);
         $[39] = t15;
@@ -1849,7 +1851,7 @@ function CourseCard(t0) {
             className: "grow"
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 225,
+            lineNumber: 228,
             columnNumber: 11
         }, this);
         $[43] = t25;
@@ -1864,7 +1866,7 @@ function CourseCard(t0) {
             children: price
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 233,
+            lineNumber: 236,
             columnNumber: 11
         }, this);
         $[44] = price;
@@ -1883,7 +1885,7 @@ function CourseCard(t0) {
             children: originalPrice
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 242,
+            lineNumber: 245,
             columnNumber: 28
         }, this);
         $[47] = originalPrice;
@@ -1901,7 +1903,7 @@ function CourseCard(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 252,
+            lineNumber: 255,
             columnNumber: 11
         }, this);
         $[49] = t27;
@@ -1919,7 +1921,7 @@ function CourseCard(t0) {
             children: "Enroll Now"
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 261,
+            lineNumber: 264,
             columnNumber: 11
         }, this);
         $[52] = handleEnroll;
@@ -1941,7 +1943,7 @@ function CourseCard(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 269,
+            lineNumber: 272,
             columnNumber: 11
         }, this);
         $[54] = t11;
@@ -1963,7 +1965,7 @@ function CourseCard(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 281,
+            lineNumber: 284,
             columnNumber: 11
         }, this);
         $[60] = t31;
@@ -1980,7 +1982,7 @@ function CourseCard(t0) {
             children: t32
         }, void 0, false, {
             fileName: "[project]/app/components/CourseCard.tsx",
-            lineNumber: 290,
+            lineNumber: 293,
             columnNumber: 11
         }, this);
         $[63] = t2;
@@ -1989,7 +1991,29 @@ function CourseCard(t0) {
     } else {
         t33 = $[65];
     }
-    return t33;
+    const cardContent = t33;
+    if (courseId) {
+        const t34 = `/courses/${courseId}`;
+        let t35;
+        if ($[66] !== cardContent || $[67] !== t34) {
+            t35 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                href: t34,
+                className: "block h-full",
+                children: cardContent
+            }, void 0, false, {
+                fileName: "[project]/app/components/CourseCard.tsx",
+                lineNumber: 305,
+                columnNumber: 13
+            }, this);
+            $[66] = cardContent;
+            $[67] = t34;
+            $[68] = t35;
+        } else {
+            t35 = $[68];
+        }
+        return t35;
+    }
+    return cardContent;
 }
 _s(CourseCard, "gUVLrqafiX76bTAtccjLW+kY7kg=", false, function() {
     return [
@@ -2033,7 +2057,7 @@ const allCourses = [
     {
         id: 1,
         title: "AI Automation: Build Smart Systems",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.9,
         reviewCount: 1234,
         price: "FREE",
@@ -2045,7 +2069,7 @@ const allCourses = [
     {
         id: 2,
         title: "AI Research Assistant Mastery",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.8,
         reviewCount: 987,
         price: "FREE",
@@ -2057,7 +2081,7 @@ const allCourses = [
     {
         id: 3,
         title: "AI-Powered Content Creation (Faceless)",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.9,
         reviewCount: 2156,
         price: "FREE",
@@ -2069,7 +2093,7 @@ const allCourses = [
     {
         id: 4,
         title: "Prompt Engineering: Master AI Communication",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.9,
         reviewCount: 1876,
         price: "FREE",
@@ -2081,7 +2105,7 @@ const allCourses = [
     {
         id: 5,
         title: "Advanced AI Automation Workflows",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.8,
         reviewCount: 1045,
         price: "FREE",
@@ -2092,7 +2116,7 @@ const allCourses = [
     {
         id: 6,
         title: "AI Research for Academic Excellence",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.7,
         reviewCount: 892,
         price: "FREE",
@@ -2103,7 +2127,7 @@ const allCourses = [
     {
         id: 7,
         title: "AI Content Strategy & Monetization",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.8,
         reviewCount: 1654,
         price: "FREE",
@@ -2114,7 +2138,7 @@ const allCourses = [
     {
         id: 8,
         title: "Advanced Prompt Engineering Techniques",
-        instructor: "AlcanceNG Team",
+        By: "AlcanceNG Team",
         rating: 4.9,
         reviewCount: 1432,
         price: "FREE",
@@ -2126,11 +2150,11 @@ const allCourses = [
 function FeaturedCourses(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(59);
-    if ($[0] !== "7302b4f76d99fb93d00393d751e77456f1a9427689e7359a836a8d1994a23edc") {
+    if ($[0] !== "66f7e7fa594e518d13a693a64acfcf3ce29aea2f152d04be916a879626cef09e") {
         for(let $i = 0; $i < 59; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "7302b4f76d99fb93d00393d751e77456f1a9427689e7359a836a8d1994a23edc";
+        $[0] = "66f7e7fa594e518d13a693a64acfcf3ce29aea2f152d04be916a879626cef09e";
     }
     const { courses, categories } = t0;
     let t1;
@@ -2529,7 +2553,8 @@ function _FeaturedCoursesDisplayedCoursesMap(course_0) {
         originalPrice: originalPriceFormatted,
         icon: iconForCategory(course_0.category),
         badge: course_0.badge,
-        href: course_0.slug ? `/courses/${course_0.slug}` : course_0.href
+        href: course_0.slug ? `/courses/${course_0.slug}` : course_0.href,
+        courseId: course_0.id
     }, course_0.id, false, {
         fileName: "[project]/app/components/FeaturedCourses.tsx",
         lineNumber: 372,
@@ -2827,6 +2852,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lu
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$workflow$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Workflow$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/workflow.js [app-client] (ecmascript) <export default as Workflow>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/briefcase.js [app-client] (ecmascript) <export default as Briefcase>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$graduation$2d$cap$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__GraduationCap$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/graduation-cap.js [app-client] (ecmascript) <export default as GraduationCap>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Code$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/code.js [app-client] (ecmascript) <export default as Code>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sparkles.js [app-client] (ecmascript) <export default as Sparkles>");
 ;
 const map = {
@@ -2869,6 +2895,11 @@ const map = {
         icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$graduation$2d$cap$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__GraduationCap$3e$__["GraduationCap"],
         bgColor: "#FFECB3",
         textColor: "#E65100"
+    },
+    "web-development": {
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Code$3e$__["Code"],
+        bgColor: "#E0F2FE",
+        textColor: "#0369A1"
     }
 };
 const defaultStyle = {
@@ -2895,20 +2926,22 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/compiler-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$categoryStyles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/categoryStyles.ts [app-client] (ecmascript)");
 "use client";
 ;
 ;
 ;
+;
 function Categories(t0) {
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(7);
-    if ($[0] !== "8669389d10b617426536623390b3b7a3a0b589937c1c134d6c3823558fd7bf0b") {
-        for(let $i = 0; $i < 7; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(12);
+    if ($[0] !== "9926a71c7fa99e715c15fe50a993edb89a52df213770d9aa3ad42681b2dba48d") {
+        for(let $i = 0; $i < 12; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "8669389d10b617426536623390b3b7a3a0b589937c1c134d6c3823558fd7bf0b";
+        $[0] = "9926a71c7fa99e715c15fe50a993edb89a52df213770d9aa3ad42681b2dba48d";
     }
-    const { categories } = t0;
+    const { categories, courses } = t0;
     let t1;
     if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
         t1 = [];
@@ -2919,120 +2952,149 @@ function Categories(t0) {
     const fallback = t1;
     const source = categories && categories.length > 0 ? categories : fallback;
     let t2;
-    if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-        t2 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+    if ($[2] !== courses) {
+        t2 = courses ?? [];
+        $[2] = courses;
+        $[3] = t2;
+    } else {
+        t2 = $[3];
+    }
+    const allCourses = t2;
+    let t3;
+    if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
+        t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
             id: "categories-heading",
             className: "mb-10 text-3xl font-bold text-gray-900",
             children: "Explore AI Skills"
         }, void 0, false, {
             fileName: "[project]/app/components/Categories.tsx",
-            lineNumber: 36,
+            lineNumber: 48,
             columnNumber: 10
         }, this);
-        $[2] = t2;
-    } else {
-        t2 = $[2];
-    }
-    let t3;
-    if ($[3] !== source) {
-        t3 = source.map(_CategoriesSourceMap);
-        $[3] = source;
         $[4] = t3;
     } else {
         t3 = $[4];
     }
     let t4;
-    if ($[5] !== t3) {
-        t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+    if ($[5] !== allCourses || $[6] !== source) {
+        let t5;
+        if ($[8] !== allCourses) {
+            t5 = ({
+                "Categories[source.map()]": (category)=>{
+                    const style = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$categoryStyles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryStyle"])(category.slug ?? category.name);
+                    const Icon = style.icon;
+                    const key = category.id ?? category.slug ?? category.name;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            href: `/courses?category=${encodeURIComponent(category.id)}`,
+                            className: "group relative block rounded-lg bg-white p-6 shadow-sm transition-all hover:scale-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2",
+                            "aria-label": `Browse ${category.name} courses`,
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "absolute right-3 top-3 inline-flex items-center justify-center rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-gray-700 border",
+                                    children: allCourses.filter({
+                                        "Categories[source.map() > allCourses.filter()]": (c)=>c?.published && c?.categoryId === category.id
+                                    }["Categories[source.map() > allCourses.filter()]"]).length
+                                }, void 0, false, {
+                                    fileName: "[project]/app/components/Categories.tsx",
+                                    lineNumber: 62,
+                                    columnNumber: 334
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "mb-4 inline-flex h-16 w-16 items-center justify-center rounded-lg",
+                                    style: {
+                                        backgroundColor: style.bgColor,
+                                        color: style.textColor
+                                    },
+                                    "aria-hidden": "true",
+                                    children: Icon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+                                        className: "h-8 w-8"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/components/Categories.tsx",
+                                        lineNumber: 67,
+                                        columnNumber: 45
+                                    }, this) : null
+                                }, void 0, false, {
+                                    fileName: "[project]/app/components/Categories.tsx",
+                                    lineNumber: 64,
+                                    columnNumber: 84
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                    className: "text-lg font-bold text-gray-900 group-hover:text-[#D84315]",
+                                    children: category.name
+                                }, void 0, false, {
+                                    fileName: "[project]/app/components/Categories.tsx",
+                                    lineNumber: 67,
+                                    columnNumber: 87
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/app/components/Categories.tsx",
+                            lineNumber: 62,
+                            columnNumber: 32
+                        }, this)
+                    }, key, false, {
+                        fileName: "[project]/app/components/Categories.tsx",
+                        lineNumber: 62,
+                        columnNumber: 18
+                    }, this);
+                }
+            })["Categories[source.map()]"];
+            $[8] = allCourses;
+            $[9] = t5;
+        } else {
+            t5 = $[9];
+        }
+        t4 = source.map(t5);
+        $[5] = allCourses;
+        $[6] = source;
+        $[7] = t4;
+    } else {
+        t4 = $[7];
+    }
+    let t5;
+    if ($[10] !== t4) {
+        t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
             className: "bg-gray-50 py-16",
             "aria-labelledby": "categories-heading",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mx-auto max-w-335 px-6",
                 children: [
-                    t2,
+                    t3,
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
                         "aria-label": "Course categories",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
                             className: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4",
-                            children: t3
+                            children: t4
                         }, void 0, false, {
                             fileName: "[project]/app/components/Categories.tsx",
-                            lineNumber: 51,
+                            lineNumber: 84,
                             columnNumber: 165
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/components/Categories.tsx",
-                        lineNumber: 51,
+                        lineNumber: 84,
                         columnNumber: 129
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/Categories.tsx",
-                lineNumber: 51,
+                lineNumber: 84,
                 columnNumber: 85
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/components/Categories.tsx",
-            lineNumber: 51,
+            lineNumber: 84,
             columnNumber: 10
         }, this);
-        $[5] = t3;
-        $[6] = t4;
+        $[10] = t4;
+        $[11] = t5;
     } else {
-        t4 = $[6];
+        t5 = $[11];
     }
-    return t4;
+    return t5;
 }
 _c = Categories;
-function _CategoriesSourceMap(category) {
-    const style = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$categoryStyles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryStyle"])(category.slug ?? category.name);
-    const Icon = style.icon;
-    const key = category.id ?? category.slug ?? category.name;
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-            href: "#",
-            className: "group block rounded-lg bg-white p-6 shadow-sm transition-all hover:scale-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2",
-            "aria-label": `Browse ${category.name} courses`,
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "mb-4 inline-flex h-16 w-16 items-center justify-center rounded-lg",
-                    style: {
-                        backgroundColor: style.bgColor,
-                        color: style.textColor
-                    },
-                    "aria-hidden": "true",
-                    children: Icon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
-                        className: "h-8 w-8"
-                    }, void 0, false, {
-                        fileName: "[project]/app/components/Categories.tsx",
-                        lineNumber: 66,
-                        columnNumber: 37
-                    }, this) : null
-                }, void 0, false, {
-                    fileName: "[project]/app/components/Categories.tsx",
-                    lineNumber: 63,
-                    columnNumber: 261
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                    className: "text-lg font-bold text-gray-900 group-hover:text-[#D84315]",
-                    children: category.name
-                }, void 0, false, {
-                    fileName: "[project]/app/components/Categories.tsx",
-                    lineNumber: 66,
-                    columnNumber: 79
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/app/components/Categories.tsx",
-            lineNumber: 63,
-            columnNumber: 24
-        }, this)
-    }, key, false, {
-        fileName: "[project]/app/components/Categories.tsx",
-        lineNumber: 63,
-        columnNumber: 10
-    }, this);
-}
 var _c;
 __turbopack_context__.k.register(_c, "Categories");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
@@ -3090,11 +3152,11 @@ const steps = [
 ];
 function HowItWorks() {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(4);
-    if ($[0] !== "85dd5d84cb0ab53670ed80853b89b2dbf5e18fecfcafc58d5a23ad462b51af35") {
+    if ($[0] !== "598d9fe7e4b44423c0721bd31dde80a99ac979785849259859a5655ee37c24ac") {
         for(let $i = 0; $i < 4; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "85dd5d84cb0ab53670ed80853b89b2dbf5e18fecfcafc58d5a23ad462b51af35";
+        $[0] = "598d9fe7e4b44423c0721bd31dde80a99ac979785849259859a5655ee37c24ac";
     }
     let t0;
     if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
@@ -3183,7 +3245,7 @@ function _HowItWorksStepsMap(step, index) {
         className: "relative flex gap-6",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative z-10 flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full text-xl font-bold text-white",
+                className: "relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white",
                 style: {
                     backgroundColor: "#D84315"
                 },
@@ -3199,7 +3261,7 @@ function _HowItWorksStepsMap(step, index) {
                     className: "flex items-start gap-4 rounded-lg bg-gray-50 p-6",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg",
+                            className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-lg",
                             style: {
                                 backgroundColor: "#FFE0B2",
                                 color: "#D84315"
@@ -6456,12 +6518,12 @@ const jsonLd = JSON.stringify({
 });
 function HomeContent(t0) {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(57);
-    if ($[0] !== "2a7b265ae1821f7e95c9b83dfed61ebbacace69e7ce44b1069d857afb5e0aa8d") {
-        for(let $i = 0; $i < 57; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(58);
+    if ($[0] !== "2dd5a3969b066708685ce3765c9e079594b1e090f16aace682fbf3031bb619d0") {
+        for(let $i = 0; $i < 58; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "2a7b265ae1821f7e95c9b83dfed61ebbacace69e7ce44b1069d857afb5e0aa8d";
+        $[0] = "2dd5a3969b066708685ce3765c9e079594b1e090f16aace682fbf3031bb619d0";
     }
     const { categories, courses } = t0;
     const { showLoginModal, showSignupModal, showForgotPasswordModal, showEmailVerificationModal, verificationEmail, openLogin, openSignup, closeModals } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
@@ -6528,56 +6590,58 @@ function HomeContent(t0) {
         t6 = $[8];
     }
     let t7;
-    if ($[9] !== categories) {
+    if ($[9] !== categories || $[10] !== courses) {
         t7 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$Categories$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-            categories: categories
+            categories: categories,
+            courses: courses
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
             lineNumber: 110,
             columnNumber: 10
         }, this);
         $[9] = categories;
-        $[10] = t7;
+        $[10] = courses;
+        $[11] = t7;
     } else {
-        t7 = $[10];
+        t7 = $[11];
     }
     let t10;
     let t11;
     let t8;
     let t9;
-    if ($[11] === Symbol.for("react.memo_cache_sentinel")) {
+    if ($[12] === Symbol.for("react.memo_cache_sentinel")) {
         t8 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$HowItWorks$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
-            fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 121,
-            columnNumber: 10
-        }, this);
-        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$InstructorsExpertise$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
             lineNumber: 122,
             columnNumber: 10
         }, this);
-        t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$CommunityBelonging$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
+        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$InstructorsExpertise$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
             lineNumber: 123,
-            columnNumber: 11
+            columnNumber: 10
         }, this);
-        t11 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$FinalCTA$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
+        t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$CommunityBelonging$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
             lineNumber: 124,
             columnNumber: 11
         }, this);
-        $[11] = t10;
-        $[12] = t11;
-        $[13] = t8;
-        $[14] = t9;
+        t11 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$FinalCTA$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
+            fileName: "[project]/app/components/HomeContentClient.tsx",
+            lineNumber: 125,
+            columnNumber: 11
+        }, this);
+        $[12] = t10;
+        $[13] = t11;
+        $[14] = t8;
+        $[15] = t9;
     } else {
-        t10 = $[11];
-        t11 = $[12];
-        t8 = $[13];
-        t9 = $[14];
+        t10 = $[12];
+        t11 = $[13];
+        t8 = $[14];
+        t9 = $[15];
     }
     let t12;
-    if ($[15] === Symbol.for("react.memo_cache_sentinel")) {
+    if ($[16] === Symbol.for("react.memo_cache_sentinel")) {
         t12 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("script", {
             type: "application/ld+json",
             dangerouslySetInnerHTML: {
@@ -6585,15 +6649,15 @@ function HomeContent(t0) {
             }
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 137,
+            lineNumber: 138,
             columnNumber: 11
         }, this);
-        $[15] = t12;
+        $[16] = t12;
     } else {
-        t12 = $[15];
+        t12 = $[16];
     }
     let t13;
-    if ($[16] !== t3 || $[17] !== t7) {
+    if ($[17] !== t3 || $[18] !== t7) {
         t13 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
             children: [
                 t2,
@@ -6610,28 +6674,28 @@ function HomeContent(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 146,
+            lineNumber: 147,
             columnNumber: 11
         }, this);
-        $[16] = t3;
-        $[17] = t7;
-        $[18] = t13;
+        $[17] = t3;
+        $[18] = t7;
+        $[19] = t13;
     } else {
-        t13 = $[18];
+        t13 = $[19];
     }
     let t14;
-    if ($[19] === Symbol.for("react.memo_cache_sentinel")) {
+    if ($[20] === Symbol.for("react.memo_cache_sentinel")) {
         t14 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$Footer$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 155,
+            lineNumber: 156,
             columnNumber: 11
         }, this);
-        $[19] = t14;
+        $[20] = t14;
     } else {
-        t14 = $[19];
+        t14 = $[20];
     }
     let t15;
-    if ($[20] !== t13) {
+    if ($[21] !== t13) {
         t15 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "min-h-screen",
             children: [
@@ -6641,154 +6705,154 @@ function HomeContent(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 162,
+            lineNumber: 163,
             columnNumber: 11
         }, this);
-        $[20] = t13;
-        $[21] = t15;
+        $[21] = t13;
+        $[22] = t15;
     } else {
-        t15 = $[21];
+        t15 = $[22];
     }
     let t16;
-    if ($[22] !== closeModals || $[23] !== openSignup) {
+    if ($[23] !== closeModals || $[24] !== openSignup) {
         t16 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$LoginModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             onClose: closeModals,
             onSwitchToSignup: openSignup
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 170,
+            lineNumber: 171,
             columnNumber: 11
         }, this);
-        $[22] = closeModals;
-        $[23] = openSignup;
-        $[24] = t16;
+        $[23] = closeModals;
+        $[24] = openSignup;
+        $[25] = t16;
     } else {
-        t16 = $[24];
+        t16 = $[25];
     }
     let t17;
-    if ($[25] !== closeModals || $[26] !== showLoginModal || $[27] !== t16) {
+    if ($[26] !== closeModals || $[27] !== showLoginModal || $[28] !== t16) {
         t17 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$Modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             isOpen: showLoginModal,
             onClose: closeModals,
             children: t16
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 179,
+            lineNumber: 180,
             columnNumber: 11
         }, this);
-        $[25] = closeModals;
-        $[26] = showLoginModal;
-        $[27] = t16;
-        $[28] = t17;
+        $[26] = closeModals;
+        $[27] = showLoginModal;
+        $[28] = t16;
+        $[29] = t17;
     } else {
-        t17 = $[28];
+        t17 = $[29];
     }
     let t18;
-    if ($[29] !== closeModals || $[30] !== openLogin) {
+    if ($[30] !== closeModals || $[31] !== openLogin) {
         t18 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$SignupModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             onClose: closeModals,
             onSwitchToLogin: openLogin
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 189,
+            lineNumber: 190,
             columnNumber: 11
         }, this);
-        $[29] = closeModals;
-        $[30] = openLogin;
-        $[31] = t18;
+        $[30] = closeModals;
+        $[31] = openLogin;
+        $[32] = t18;
     } else {
-        t18 = $[31];
+        t18 = $[32];
     }
     let t19;
-    if ($[32] !== closeModals || $[33] !== showSignupModal || $[34] !== t18) {
+    if ($[33] !== closeModals || $[34] !== showSignupModal || $[35] !== t18) {
         t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$Modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             isOpen: showSignupModal,
             onClose: closeModals,
             children: t18
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 198,
+            lineNumber: 199,
             columnNumber: 11
         }, this);
-        $[32] = closeModals;
-        $[33] = showSignupModal;
-        $[34] = t18;
-        $[35] = t19;
+        $[33] = closeModals;
+        $[34] = showSignupModal;
+        $[35] = t18;
+        $[36] = t19;
     } else {
-        t19 = $[35];
+        t19 = $[36];
     }
     let t20;
-    if ($[36] !== closeModals || $[37] !== openLogin) {
+    if ($[37] !== closeModals || $[38] !== openLogin) {
         t20 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$ForgotPasswordModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             onClose: closeModals,
             onSuccess: openLogin
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 208,
+            lineNumber: 209,
             columnNumber: 11
         }, this);
-        $[36] = closeModals;
-        $[37] = openLogin;
-        $[38] = t20;
+        $[37] = closeModals;
+        $[38] = openLogin;
+        $[39] = t20;
     } else {
-        t20 = $[38];
+        t20 = $[39];
     }
     let t21;
-    if ($[39] !== closeModals || $[40] !== showForgotPasswordModal || $[41] !== t20) {
+    if ($[40] !== closeModals || $[41] !== showForgotPasswordModal || $[42] !== t20) {
         t21 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$Modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             isOpen: showForgotPasswordModal,
             onClose: closeModals,
             children: t20
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 217,
+            lineNumber: 218,
             columnNumber: 11
         }, this);
-        $[39] = closeModals;
-        $[40] = showForgotPasswordModal;
-        $[41] = t20;
-        $[42] = t21;
+        $[40] = closeModals;
+        $[41] = showForgotPasswordModal;
+        $[42] = t20;
+        $[43] = t21;
     } else {
-        t21 = $[42];
+        t21 = $[43];
     }
     let t22;
-    if ($[43] !== openLogin || $[44] !== openSignup || $[45] !== verificationEmail) {
+    if ($[44] !== openLogin || $[45] !== openSignup || $[46] !== verificationEmail) {
         t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$EmailVerificationModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             email: verificationEmail,
             onVerify: openLogin,
             onClose: openSignup
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 227,
+            lineNumber: 228,
             columnNumber: 11
         }, this);
-        $[43] = openLogin;
-        $[44] = openSignup;
-        $[45] = verificationEmail;
-        $[46] = t22;
+        $[44] = openLogin;
+        $[45] = openSignup;
+        $[46] = verificationEmail;
+        $[47] = t22;
     } else {
-        t22 = $[46];
+        t22 = $[47];
     }
     let t23;
-    if ($[47] !== closeModals || $[48] !== showEmailVerificationModal || $[49] !== t22) {
+    if ($[48] !== closeModals || $[49] !== showEmailVerificationModal || $[50] !== t22) {
         t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$Modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             isOpen: showEmailVerificationModal,
             onClose: closeModals,
             children: t22
         }, void 0, false, {
             fileName: "[project]/app/components/HomeContentClient.tsx",
-            lineNumber: 237,
+            lineNumber: 238,
             columnNumber: 11
         }, this);
-        $[47] = closeModals;
-        $[48] = showEmailVerificationModal;
-        $[49] = t22;
-        $[50] = t23;
+        $[48] = closeModals;
+        $[49] = showEmailVerificationModal;
+        $[50] = t22;
+        $[51] = t23;
     } else {
-        t23 = $[50];
+        t23 = $[51];
     }
     let t24;
-    if ($[51] !== t15 || $[52] !== t17 || $[53] !== t19 || $[54] !== t21 || $[55] !== t23) {
+    if ($[52] !== t15 || $[53] !== t17 || $[54] !== t19 || $[55] !== t21 || $[56] !== t23) {
         t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
             children: [
                 t15,
@@ -6798,14 +6862,14 @@ function HomeContent(t0) {
                 t23
             ]
         }, void 0, true);
-        $[51] = t15;
-        $[52] = t17;
-        $[53] = t19;
-        $[54] = t21;
-        $[55] = t23;
-        $[56] = t24;
+        $[52] = t15;
+        $[53] = t17;
+        $[54] = t19;
+        $[55] = t21;
+        $[56] = t23;
+        $[57] = t24;
     } else {
-        t24 = $[56];
+        t24 = $[57];
     }
     return t24;
 }

@@ -17,7 +17,7 @@ export default function MyCourses() {
     {
       id: 1,
       title: "React Fundamentals",
-      instructor: "Sarah Johnson",
+      By: "Sarah Johnson",
       progress: 75,
       totalLessons: 24,
       completedLessons: 18,
@@ -30,7 +30,7 @@ export default function MyCourses() {
     {
       id: 2,
       title: "Advanced JavaScript",
-      instructor: "Mike Chen",
+      By: "Mike Chen",
       progress: 45,
       totalLessons: 32,
       completedLessons: 14,
@@ -43,7 +43,7 @@ export default function MyCourses() {
     {
       id: 3,
       title: "UI/UX Design Principles",
-      instructor: "Emma Davis",
+      By: "Emma Davis",
       progress: 100,
       totalLessons: 20,
       completedLessons: 20,
@@ -56,7 +56,7 @@ export default function MyCourses() {
     {
       id: 4,
       title: "Node.js Backend Development",
-      instructor: "Alex Rodriguez",
+      By: "Alex Rodriguez",
       progress: 0,
       totalLessons: 28,
       completedLessons: 0,
@@ -71,7 +71,7 @@ export default function MyCourses() {
   const filteredCourses = courses.filter((course) => {
     const matchesSearch =
       course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
+      course.By.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesFilter = filter === "all" || course.status === filter;
     return matchesSearch && matchesFilter;
   });
@@ -178,9 +178,7 @@ export default function MyCourses() {
                 </h3>
               </div>
 
-              <p className="text-sm text-gray-600 mb-3">
-                by {course.instructor}
-              </p>
+              <p className="text-sm text-gray-600 mb-3">by {course.By}</p>
 
               {/* Progress Bar */}
               <div className="mb-3">

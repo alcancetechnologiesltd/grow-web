@@ -69,7 +69,7 @@ export default function HowItWorks() {
               <div key={step.number} className="relative flex gap-6">
                 {/* Step Number Circle */}
                 <div
-                  className="relative z-10 flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full text-xl font-bold text-white"
+                  className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white"
                   style={{ backgroundColor: "#D84315" }}
                 >
                   {step.number}
@@ -79,7 +79,7 @@ export default function HowItWorks() {
                 <div className="flex-1 pb-8">
                   <div className="flex items-start gap-4 rounded-lg bg-gray-50 p-6">
                     <div
-                      className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg"
                       style={{ backgroundColor: "#FFE0B2", color: "#D84315" }}
                     >
                       <step.icon className="h-6 w-6" aria-hidden="true" />

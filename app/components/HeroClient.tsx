@@ -27,12 +27,12 @@ export function HeroActions() {
       <a
         href="/courses"
         data-ga-event="hero_cta_explore_paths"
-        data-ga-label="Explore AI Skill Paths"
+        data-ga-label="Explor AI powered skills"
         className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
         style={{ borderColor: "#D84315", color: "#D84315" }}
-        aria-label="Explore AI skill paths"
+        aria-label="Explor AI powered skills"
       >
-        Explore AI Skill Paths
+        Explor AI powered skills
       </a>
     </>
   );

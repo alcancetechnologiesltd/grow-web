@@ -80,7 +80,7 @@ export default function HomeContent({ categories, courses }: Props) {
           <Features />
           <ValueProposition />
           <LearningPaths />
-          <Categories categories={categories} />
+          <Categories categories={categories} courses={courses} />
           <HowItWorks />
           <InstructorsExpertise />
           <CommunityBelonging />

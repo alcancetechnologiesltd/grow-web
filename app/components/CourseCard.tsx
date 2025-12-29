@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Star, LucideIcon } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -13,6 +14,7 @@ interface CourseCardProps {
   icon: LucideIcon;
   badge?: string;
   href?: string;
+  courseId?: string;
 }
 
 export default function CourseCard({
@@ -25,6 +27,7 @@ export default function CourseCard({
   icon: Icon,
   badge,
   href,
+  courseId,
 }: CourseCardProps) {
   /**
    * CourseCard component displays course information including title, instructor,
@@ -41,7 +44,7 @@ export default function CourseCard({
     openSignup();
   };
 
-  return (
+  const cardContent = (
     <article
       className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2"
       aria-label={`Course: ${title}`}
@@ -147,4 +150,16 @@ export default function CourseCard({
       </div>
     </article>
   );
+
+  // If courseId is provided, wrap in Link for navigation to detail page
+  if (courseId) {
+    return (
+      <Link href={`/courses/${courseId}`} className="block h-full">
+        {cardContent}
+      </Link>
+    );
+  }
+
+  // Otherwise, render just the card (for static/demo cards)
+  return cardContent;
 }

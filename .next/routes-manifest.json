@@ -21,12 +21,21 @@
   },
   "dynamicRoutes": [
     {
-      "page": "/api/courses/[slug]",
+      "page": "/api/courses/[id]",
       "regex": "^/api/courses/([^/]+?)(?:/)?$",
       "routeKeys": {
-        "nxtPslug": "nxtPslug"
+        "nxtPid": "nxtPid"
       },
-      "namedRegex": "^/api/courses/(?<nxtPslug>[^/]+?)(?:/)?$"
+      "namedRegex": "^/api/courses/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/courses/[id]/video/[index]",
+      "regex": "^/api/courses/([^/]+?)/video/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPindex": "nxtPindex"
+      },
+      "namedRegex": "^/api/courses/(?<nxtPid>[^/]+?)/video/(?<nxtPindex>[^/]+?)(?:/)?$"
     },
     {
       "page": "/api/users/[id]",
@@ -35,6 +44,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/users/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/courses/[id]",
+      "regex": "^/courses/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/courses/(?<nxtPid>[^/]+?)(?:/)?$"
     }
   ],
   "staticRoutes": [
