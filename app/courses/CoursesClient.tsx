@@ -357,35 +357,16 @@ export default function CoursesClient({ categories, courses }: Props) {
                           )}
                         </div>
 
-                        {/* Rating & Enrollment */}
-                        {(course.rating || course.enrollmentCount) && (
+                        {/* Enrollment (ratings hidden). Ratings UI intentionally disabled. */}
+                        {course.enrollmentCount && (
                           <div className="mb-4 flex items-center gap-4 text-xs">
-                            {course.rating && (
-                              <div className="flex items-center text-yellow-500">
-                                <Star
-                                  className="mr-1 h-4 w-4 fill-current"
-                                  aria-hidden="true"
-                                />
-                                <span className="font-semibold">
-                                  {course.rating.toFixed(1)}
-                                </span>
-                                {course.reviewCount && (
-                                  <span className="ml-1 text-gray-500">
-                                    ({course.reviewCount})
-                                  </span>
-                                )}
-                              </div>
-                            )}
-                            {course.enrollmentCount && (
-                              <div className="flex items-center text-gray-600">
-                                <TrendingUp
-                                  className="mr-1 h-3 w-3"
-                                  aria-hidden="true"
-                                />
-                                {course.enrollmentCount.toLocaleString()}{" "}
-                                enrolled
-                              </div>
-                            )}
+                            <div className="flex items-center text-gray-600">
+                              <TrendingUp
+                                className="mr-1 h-3 w-3"
+                                aria-hidden="true"
+                              />
+                              {course.enrollmentCount.toLocaleString()} enrolled
+                            </div>
                           </div>
                         )}
 

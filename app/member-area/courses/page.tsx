@@ -2,6 +2,7 @@
 
 import { Search, Play, Clock, BookOpen } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 /**
  * `MyCourses` — displays the user's enrolled courses with search and filters.
@@ -112,12 +113,12 @@ export default function MyCourses() {
             Track your learning progress and continue where you left off
           </p>
         </div>
-        <button
-          type="button"
-          className="px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors"
+        <Link
+          href="/courses"
+          className="inline-flex items-center px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors"
         >
           Browse More Courses
-        </button>
+        </Link>
       </div>
 
       {/* Search and Filter */}

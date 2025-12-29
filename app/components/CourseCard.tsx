@@ -7,6 +7,7 @@ import { useAuth } from "../contexts/AuthContext";
 interface CourseCardProps {
   title: string;
   instructor: string;
+  description?: string;
   rating: number;
   reviewCount: number;
   price: string;
@@ -20,6 +21,7 @@ interface CourseCardProps {
 export default function CourseCard({
   title,
   instructor,
+  description,
   rating,
   reviewCount,
   price,
@@ -81,40 +83,50 @@ export default function CourseCard({
           <h3 className="mb-2 line-clamp-2 text-base font-bold text-gray-900 group-hover:text-[#D84315]">
             {title}
           </h3>
-          <p className="mb-2 text-sm" style={{ color: "#666666" }}>
+          <p className="mb-1 text-sm" style={{ color: "#666666" }}>
             {instructor}
           </p>
 
-          {/* Rating */}
-          <div className="mb-2 flex items-center gap-2">
-            <span
-              className="text-sm font-bold text-gray-900"
-              aria-label={`Rating: ${rating.toFixed(1)} out of 5`}
-            >
-              {rating.toFixed(1)}
-            </span>
-            <div
-              className="flex items-center gap-0.5"
-              role="img"
-              aria-label={`${rating.toFixed(1)} star rating`}
-            >
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-3.5 w-3.5 ${
-                    i < Math.floor(rating)
-                      ? "text-[#FFB700]"
-                      : "fill-gray-200 text-gray-200"
-                  }`}
-                  style={i < Math.floor(rating) ? { fill: "#FFB700" } : {}}
-                  aria-hidden="true"
-                />
-              ))}
+          {description && (
+            <p className="mb-2 line-clamp-2 text-sm text-gray-600">
+              {description}
+            </p>
+          )}
+
+          {/* Rating (hidden):
+              Ratings UI intentionally commented out — not required for now.
+              To re-enable, restore the block below. */}
+          {false && (
+            <div className="mb-2 flex items-center gap-2">
+              <span
+                className="text-sm font-bold text-gray-900"
+                aria-label={`Rating: ${rating.toFixed(1)} out of 5`}
+              >
+                {rating.toFixed(1)}
+              </span>
+              <div
+                className="flex items-center gap-0.5"
+                role="img"
+                aria-label={`${rating.toFixed(1)} star rating`}
+              >
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`h-3.5 w-3.5 ${
+                      i < Math.floor(rating)
+                        ? "text-[#FFB700]"
+                        : "fill-gray-200 text-gray-200"
+                    }`}
+                    style={i < Math.floor(rating) ? { fill: "#FFB700" } : {}}
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <span className="text-xs" style={{ color: "#666666" }}>
+                ({reviewCount.toLocaleString()})
+              </span>
             </div>
-            <span className="text-xs" style={{ color: "#666666" }}>
-              ({reviewCount.toLocaleString()})
-            </span>
-          </div>
+          )}
 
           {/* Spacer to push content to bottom */}
           <div className="grow"></div>
