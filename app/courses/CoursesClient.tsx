@@ -329,7 +329,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                         // redirect them to the member-area courses overview instead
                         if (course.isEnrolled) {
                           e.preventDefault();
-                          router.push("/members-area/courses");
+                          router.push("/member-area/courses");
                         }
                       }}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
@@ -421,7 +421,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                               onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
-                                router.push("/members-area/courses");
+                                router.push("/member-area/courses");
                               }}
                               className="text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95"
                               aria-label={`View your courses`}

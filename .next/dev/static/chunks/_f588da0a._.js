@@ -625,7 +625,7 @@ function CoursesClient({ categories, courses }) {
                                                 // redirect them to the member-area courses overview instead
                                                 if (course_4.isEnrolled) {
                                                     e_0.preventDefault();
-                                                    router.push("/members-area/courses");
+                                                    router.push("/member-area/courses");
                                                 }
                                             },
                                             className: "group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md",
@@ -808,7 +808,7 @@ function CoursesClient({ categories, courses }) {
                                                                     onClick: (e_1)=>{
                                                                         e_1.preventDefault();
                                                                         e_1.stopPropagation();
-                                                                        router.push("/members-area/courses");
+                                                                        router.push("/member-area/courses");
                                                                     },
                                                                     className: "text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95",
                                                                     "aria-label": `View your courses`,

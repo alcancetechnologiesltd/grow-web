@@ -1081,7 +1081,7 @@
                                 (e_0) => {
                                   if (course_4.isEnrolled) {
                                     e_0.preventDefault();
-                                    router.push("/members-area/courses");
+                                    router.push("/member-area/courses");
                                   }
                                 },
                             }[

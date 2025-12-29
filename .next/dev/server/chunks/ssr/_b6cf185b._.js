@@ -936,7 +936,7 @@ module.exports = [
                                             if (course.isEnrolled) {
                                               e.preventDefault();
                                               router.push(
-                                                "/members-area/courses"
+                                                "/member-area/courses"
                                               );
                                             }
                                           },
