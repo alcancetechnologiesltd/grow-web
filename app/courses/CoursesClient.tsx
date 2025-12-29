@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { handleEnrollmentClick } from "../../lib/enrollment-intent";
+import { fetchCourses } from "../../lib/courses-api";
 import {
   ArrowLeft,
   Search,
@@ -39,6 +40,7 @@ type Course = {
   rating?: number;
   reviewCount?: number;
   enrollmentCount?: number;
+  isEnrolled?: boolean;
 };
 
 type Props = {
@@ -52,6 +54,7 @@ export default function CoursesClient({ categories, courses }: Props) {
   const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [clientCourses, setClientCourses] = useState<Course[]>(courses);
 
   // Initialize selected category from the `category` query param (id or slug)
   useEffect(() => {
@@ -83,9 +86,29 @@ export default function CoursesClient({ categories, courses }: Props) {
     setSelectedCategory(param);
   }, [searchParams, categories]);
 
+  // Refresh courses client-side so we can optionally forward the user's token
+  // to the proxy and receive `isEnrolled` flags for the current user.
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      try {
+        const res = await fetchCourses({}, token ?? undefined);
+        if (!mounted) return;
+        setClientCourses(res.items || []);
+      } catch (err) {
+        // ignore — fallback to server-provided `courses`
+      }
+    };
+
+    load();
+    return () => {
+      mounted = false;
+    };
+  }, [token]);
+
   // Filter and search courses
   const filteredCourses = useMemo(() => {
-    let filtered = courses.filter((course) => course.published);
+    let filtered = clientCourses.filter((course) => course.published);
 
     // Filter by category
     if (selectedCategory !== "all") {
@@ -106,7 +129,7 @@ export default function CoursesClient({ categories, courses }: Props) {
     }
 
     return filtered;
-  }, [courses, selectedCategory, searchTerm]);
+  }, [clientCourses, selectedCategory, searchTerm]);
 
   // Format price
   const formatPrice = (course: Course) => {
@@ -229,10 +252,11 @@ export default function CoursesClient({ categories, courses }: Props) {
                           : "text-gray-700 hover:bg-gray-100"
                       }`}
                     >
-                      All Courses ({courses.filter((c) => c.published).length})
+                      All Courses (
+                      {clientCourses.filter((c) => c.published).length})
                     </button>
                     {categories.map((category) => {
-                      const count = courses.filter(
+                      const count = clientCourses.filter(
                         (c) => c.published && c.categoryId === category.id
                       ).length;
                       return (
@@ -300,6 +324,14 @@ export default function CoursesClient({ categories, courses }: Props) {
                     <Link
                       key={course.id}
                       href={`/courses/${course.id}`}
+                      onClick={(e: any) => {
+                        // If the API indicates the current user is already enrolled,
+                        // redirect them to the member-area courses overview instead
+                        if (course.isEnrolled) {
+                          e.preventDefault();
+                          router.push("/members-area/courses");
+                        }
+                      }}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
                     >
                       {/* Course Image/Placeholder */}
@@ -383,35 +415,50 @@ export default function CoursesClient({ categories, courses }: Props) {
                               </span>
                             )}
                           </div>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
+                          {course.isEnrolled ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                router.push("/members-area/courses");
+                              }}
+                              className="text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95"
+                              aria-label={`View your courses`}
+                            >
+                              View Courses
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
 
-                              // Use enrollment intent handler for seamless checkout flow
-                              handleEnrollmentClick(
-                                course.id,
-                                !!token,
-                                (checkoutUrl) => {
-                                  // User is authenticated - go to checkout
-                                  router.push(checkoutUrl);
-                                },
-                                () => {
-                                  // User needs to authenticate - open signup modal
-                                  openSignup();
-                                }
-                              );
-                            }}
-                            onAuxClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                            }}
-                            className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95"
-                            aria-label={`Enroll in ${course.title}`}
-                          >
-                            Enroll
-                          </button>
+                                // Use enrollment intent handler for seamless checkout flow
+                                handleEnrollmentClick(
+                                  course.id,
+                                  !!token,
+                                  (checkoutUrl) => {
+                                    // User is authenticated - go to checkout
+                                    router.push(checkoutUrl);
+                                  },
+                                  () => {
+                                    // User needs to authenticate - open signup modal
+                                    openSignup();
+                                  }
+                                );
+                              }}
+                              onAuxClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                              }}
+                              className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95"
+                              aria-label={`Enroll in ${course.title}`}
+                            >
+                              Enroll
+                            </button>
+                          )}
                         </div>
                       </div>
                     </Link>

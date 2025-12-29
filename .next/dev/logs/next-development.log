@@ -532,3 +532,22 @@ Import traces:
 [04:01:12.676] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
 [04:01:12.733] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area"}
 [04:01:12.733] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/courses
+[04:01:33.607] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[04:02:57.284] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[04:02:57.285] Browser LOG     [Enrollment Intent] Cleared intent: null
+[04:02:59.374] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[04:02:59.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[04:02:59.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[04:02:59.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[04:06:43.657] Server  LOG      ✓ Compiled in 2.7s
+[04:10:05.605] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[04:11:37.924] Server  LOG      ✓ Compiled in 2.5s
+[04:12:05.267] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[04:12:27.515] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[04:12:38.120] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[04:13:03.729] Server  LOG      ✓ Compiled in 2.4s
+[04:14:05.277] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

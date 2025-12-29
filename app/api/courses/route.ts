@@ -23,7 +23,12 @@ export async function GET(req: Request) {
       "X-API-Key": API_KEY,
     };
 
-    if (accessToken) {
+    // Prefer Authorization header sent by the client (e.g. from `fetch` with
+    // `Authorization: Bearer <token>`). Fall back to cookie-stored token.
+    const clientAuth = req.headers.get("authorization");
+    if (clientAuth) {
+      headers.Authorization = clientAuth;
+    } else if (accessToken) {
       headers.Authorization = `Bearer ${accessToken}`;
     }
 

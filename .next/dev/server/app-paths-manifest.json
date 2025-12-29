@@ -6,6 +6,7 @@
   "/api/auth/verify-otp/route": "app/api/auth/verify-otp/route.js",
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
   "/api/courses/[id]/route": "app/api/courses/[id]/route.js",
+  "/api/courses/route": "app/api/courses/route.js",
   "/api/enrolments/enrol/route": "app/api/enrolments/enrol/route.js",
   "/api/enrolments/my-enrolments/route": "app/api/enrolments/my-enrolments/route.js",
   "/auth/login/page": "app/auth/login/page.js",

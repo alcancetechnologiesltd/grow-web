@@ -216,7 +216,7 @@ export default function MyCourses() {
                   className="w-full h-full object-cover block"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3">
                 <div className="flex items-center justify-between text-white text-sm">
                   <span
