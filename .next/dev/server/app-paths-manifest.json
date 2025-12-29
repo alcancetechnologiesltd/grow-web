@@ -1,6 +1,16 @@
 {
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/auth/logout/route": "app/api/auth/logout/route.js",
+  "/api/auth/register/route": "app/api/auth/register/route.js",
+  "/api/auth/verify-otp/route": "app/api/auth/verify-otp/route.js",
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
+  "/api/courses/[id]/route": "app/api/courses/[id]/route.js",
+  "/api/enrolments/enrol/route": "app/api/enrolments/enrol/route.js",
+  "/auth/login/page": "app/auth/login/page.js",
   "/courses/[id]/page": "app/courses/[id]/page.js",
+  "/courses/checkout/page": "app/courses/checkout/page.js",
   "/courses/page": "app/courses/page.js",
+  "/member-area/courses/page": "app/member-area/courses/page.js",
+  "/member-area/page": "app/member-area/page.js",
   "/page": "app/page.js"
 }

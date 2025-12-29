@@ -4,6 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import LoginModal from "../../../app/components/LoginModal";
 import { useAuth } from "../../../app/contexts/AuthContext";
+import {
+  getPostAuthRedirect,
+  clearEnrollmentIntent,
+} from "../../../lib/enrollment-intent";
 
 export default function Page() {
   const router = useRouter();
@@ -11,7 +15,14 @@ export default function Page() {
 
   useEffect(() => {
     if (auth.token) {
-      router.replace("/member-area");
+      // User is already authenticated, redirect to post-auth destination
+      const redirectUrl = getPostAuthRedirect();
+      clearEnrollmentIntent();
+
+      // Small delay to ensure state is ready
+      setTimeout(() => {
+        router.replace(redirectUrl);
+      }, 100);
     }
   }, [auth.token, router]);
 

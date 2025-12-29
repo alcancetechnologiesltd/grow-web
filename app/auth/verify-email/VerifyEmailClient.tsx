@@ -3,12 +3,27 @@
 import React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import EmailVerificationModal from "../../../app/components/EmailVerificationModal";
+import {
+  getPostAuthRedirect,
+  clearEnrollmentIntent,
+} from "../../../lib/enrollment-intent";
 
 export default function VerifyEmailClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = searchParams?.get("email") || "";
   const otp = searchParams?.get("otp") || "";
+
+  const handleVerify = () => {
+    // Check for enrollment intent and redirect accordingly
+    const redirectUrl = getPostAuthRedirect();
+    clearEnrollmentIntent();
+
+    // Use setTimeout to ensure auth state is fully propagated
+    setTimeout(() => {
+      router.replace(redirectUrl);
+    }, 100);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-white p-4 text-gray-900">
@@ -17,7 +32,7 @@ export default function VerifyEmailClient() {
           email={email}
           initialCode={otp || undefined}
           autoSubmit={Boolean(otp)}
-          onVerify={() => router.push("/member-area")}
+          onVerify={handleVerify}
           onClose={() => router.push("/auth/signup")}
         />
       </div>

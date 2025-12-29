@@ -14,7 +14,7 @@ export async function GET(_: Request, context: { params: any }) {
     );
   }
 
-  const { params } = context ?? {};
+  const params = context?.params ? await context.params : undefined;
   const id = params?.id;
   const indexRaw = params?.index;
   const index = Number(indexRaw);

@@ -3,6 +3,10 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { sanitizeString } from "../../lib/validation";
+import {
+  getPostAuthRedirect,
+  clearEnrollmentIntent,
+} from "../../lib/enrollment-intent";
 
 interface EmailVerificationModalProps {
   email: string;
@@ -22,6 +26,7 @@ export default function EmailVerificationModal({
   /**
    * `EmailVerificationModal` — collects and validates a 6-digit verification code.
    * Client component that manages verification input state.
+   * Now supports intent-preserving redirect after successful verification.
    *
    * @param props - EmailVerificationModalProps with email and callbacks.
    * @returns {JSX.Element} The email verification UI.
@@ -49,6 +54,20 @@ export default function EmailVerificationModal({
         const user = json?.user || json?.data || null;
         if (token) {
           login(token, user);
+
+          // Check for enrollment intent and redirect accordingly
+          const redirectUrl = getPostAuthRedirect();
+          const hasEnrollmentIntent = redirectUrl !== "/member-area";
+          clearEnrollmentIntent();
+
+          // If there's a custom redirect, use it instead of the default onVerify callback
+          if (hasEnrollmentIntent) {
+            // Use setTimeout to ensure auth state is fully propagated
+            setTimeout(() => {
+              window.location.href = redirectUrl;
+            }, 200);
+            return;
+          }
         }
         onVerify();
       } else {

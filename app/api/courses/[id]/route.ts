@@ -12,7 +12,7 @@ export async function GET(_: Request, context: { params: any }) {
     );
   }
 
-  const { params } = context ?? {};
+  const params = context?.params ? await context.params : undefined;
   const id = params?.id;
 
   if (!id) {

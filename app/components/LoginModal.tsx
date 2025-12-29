@@ -7,6 +7,10 @@ import { useAuth } from "../contexts/AuthContext";
 import { validateEmail, validatePassword } from "../../lib/validation";
 import { useRouter } from "next/navigation";
 import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
+import {
+  getPostAuthRedirect,
+  clearEnrollmentIntent,
+} from "../../lib/enrollment-intent";
 
 interface LoginModalProps {
   onClose: () => void;
@@ -71,10 +75,19 @@ export default function LoginModal({
           try {
             trackEvent("login_success", { method: "password" });
           } catch (err) {}
+
           if (!isStandalone) {
             onClose();
           }
-          router.push("/member-area");
+
+          // Check for enrollment intent and redirect accordingly
+          const redirectUrl = getPostAuthRedirect();
+          clearEnrollmentIntent();
+
+          // Use setTimeout to ensure auth state is fully propagated
+          setTimeout(() => {
+            router.replace(redirectUrl);
+          }, 100);
         }
       } else {
         const msg =

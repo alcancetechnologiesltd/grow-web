@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/app/contexts/AuthContext";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   BookOpen,
@@ -14,6 +15,7 @@ import {
   ChevronDown,
   User,
 } from "lucide-react";
+import { handleEnrollmentClick } from "@/lib/enrollment-intent";
 
 type CourseContent = {
   id?: string;
@@ -50,6 +52,7 @@ type Props = {
 
 export default function CourseDetailClient({ course }: Props) {
   const { openSignup, token, user } = useAuth();
+  const router = useRouter();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   // Basic HTML sanitizer to strip scripts and inline event handlers.
@@ -155,15 +158,20 @@ export default function CourseDetailClient({ course }: Props) {
     }
   };
 
-  // Handle enrollment CTA
+  // Handle enrollment CTA with intent preservation
   const handleEnroll = () => {
-    if (!token && !user) {
-      openSignup();
-    } else {
-      // For authenticated users, could navigate to checkout or enrollment flow
-      // For now, just trigger signup modal if not logged in
-      console.log("User is authenticated, proceed with enrollment");
-    }
+    handleEnrollmentClick(
+      course.id,
+      !!token,
+      (checkoutUrl) => {
+        // User is authenticated - go to checkout
+        router.push(checkoutUrl);
+      },
+      () => {
+        // User needs to authenticate - open signup modal
+        openSignup();
+      }
+    );
   };
 
   return (

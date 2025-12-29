@@ -164,6 +164,12 @@
       "namedRegex": "^/api/courses(?:/)?$"
     },
     {
+      "page": "/api/enrolments/enrol",
+      "regex": "^/api/enrolments/enrol(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/enrolments/enrol(?:/)?$"
+    },
+    {
       "page": "/api/tutor/courses",
       "regex": "^/api/tutor/courses(?:/)?$",
       "routeKeys": {},
@@ -198,6 +204,12 @@
       "regex": "^/auth/verify\\-email(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/auth/verify\\-email(?:/)?$"
+    },
+    {
+      "page": "/checkout/status",
+      "regex": "^/checkout/status(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/checkout/status(?:/)?$"
     },
     {
       "page": "/courses",

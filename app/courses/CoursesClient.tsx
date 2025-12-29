@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
+import { handleEnrollmentClick } from "../../lib/enrollment-intent";
 import {
   ArrowLeft,
   Search,
@@ -387,10 +388,20 @@ export default function CoursesClient({ categories, courses }: Props) {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              // Removed navigation to checkout — do not route to checkout page.
-                              // For unauthenticated users, keep signup flow; for authenticated users,
-                              // we simply prevent navigation here (further enrolment flow handled elsewhere).
-                              if (!token && !user) openSignup();
+
+                              // Use enrollment intent handler for seamless checkout flow
+                              handleEnrollmentClick(
+                                course.id,
+                                !!token,
+                                (checkoutUrl) => {
+                                  // User is authenticated - go to checkout
+                                  router.push(checkoutUrl);
+                                },
+                                () => {
+                                  // User needs to authenticate - open signup modal
+                                  openSignup();
+                                }
+                              );
                             }}
                             onAuxClick={(e) => {
                               e.preventDefault();

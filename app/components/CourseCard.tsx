@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Star, LucideIcon } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
+import { handleEnrollmentClick } from "../../lib/enrollment-intent";
 
 interface CourseCardProps {
   title: string;
@@ -34,16 +36,36 @@ export default function CourseCard({
   /**
    * CourseCard component displays course information including title, instructor,
    * rating, review count, and pricing details. It also provides an option to enroll
-   * in the course.
+   * in the course with intent-preserving authentication.
    *
    * @param {CourseCardProps} props - The properties for the CourseCard component.
    * @returns {JSX.Element} The rendered CourseCard component.
    */
-  const { openSignup } = useAuth();
+  const { token, openSignup } = useAuth();
+  const router = useRouter();
 
   const handleEnroll = (e: React.MouseEvent) => {
     e.preventDefault();
-    openSignup();
+
+    // If courseId is not provided, fall back to old behavior
+    if (!courseId) {
+      openSignup();
+      return;
+    }
+
+    // Use the enrollment intent handler
+    handleEnrollmentClick(
+      courseId,
+      !!token,
+      (checkoutUrl) => {
+        // User is authenticated - go to checkout
+        router.push(checkoutUrl);
+      },
+      () => {
+        // User needs to authenticate - open signup modal
+        openSignup();
+      }
+    );
   };
 
   const cardContent = (

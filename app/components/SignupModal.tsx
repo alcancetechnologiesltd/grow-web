@@ -8,6 +8,7 @@ import {
   sanitizeString,
   validateEmail,
   validatePassword,
+  passwordValidationError,
   validateName,
 } from "../../lib/validation";
 import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
@@ -48,7 +49,7 @@ export default function SignupModal(props: SignupModalProps) {
     // client-side validation/sanitization
     const cleanName = validateName(name);
     const cleanEmail = validateEmail(email);
-    const cleanPassword = validatePassword(password);
+    const pwdError = passwordValidationError(password);
 
     if (!cleanName) {
       setError("Please enter a valid full name (2+ characters).");
@@ -58,10 +59,12 @@ export default function SignupModal(props: SignupModalProps) {
       setError("Please enter a valid email address.");
       return;
     }
-    if (!cleanPassword) {
-      setError("Password must be at least 8 characters long.");
+    if (pwdError) {
+      setError(pwdError);
       return;
     }
+
+    const cleanPassword = validatePassword(password)!;
 
     setIsLoading(true);
 
@@ -70,6 +73,12 @@ export default function SignupModal(props: SignupModalProps) {
     } catch (err) {}
 
     try {
+      const metadata = {
+        source: "web",
+        referrer:
+          typeof document !== "undefined" ? document.referrer || "" : "",
+      };
+
       const res = await fetch(`/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -77,6 +86,7 @@ export default function SignupModal(props: SignupModalProps) {
           email: cleanEmail,
           name: cleanName,
           password: cleanPassword,
+          metadata,
         }),
       });
 
