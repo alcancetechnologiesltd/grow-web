@@ -1153,6 +1153,10 @@
     cursor: pointer;
   }
 
+  .cursor-wait {
+    cursor: wait;
+  }
+
   .list-disc {
     list-style-type: disc;
   }
@@ -1441,6 +1445,10 @@
 
   .bg-gray-300 {
     background-color: var(--color-gray-300);
+  }
+
+  .bg-gray-400 {
+    background-color: var(--color-gray-400);
   }
 
   .bg-gray-600 {
@@ -2030,6 +2038,10 @@
 
   .opacity-25 {
     opacity: .25;
+  }
+
+  .opacity-70 {
+    opacity: .7;
   }
 
   .opacity-75 {

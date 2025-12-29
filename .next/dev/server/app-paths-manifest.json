@@ -15,5 +15,6 @@
   "/courses/page": "app/courses/page.js",
   "/member-area/courses/page": "app/member-area/courses/page.js",
   "/member-area/page": "app/member-area/page.js",
+  "/member-area/progress/page": "app/member-area/progress/page.js",
   "/page": "app/page.js"
 }
