@@ -1,0 +1,181 @@
+let's integrate the learning page with the backend using this doc
+{
+  "info": {
+    "name": "Grow Backend - UsersCourses API",
+    "description": "Endpoints for course access, quiz submission, project and milestone submissions for enrolled users.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "grow-be-users-courses-api",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://grow-api.alcance.ng",
+      "type": "string"
+    },
+    { "key": "apiPrefix", "value": "api/v1", "type": "string" },
+    { "key": "apiKey", "value": "", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "UsersCourses",
+      "item": [
+        
+        {
+          "name": "Submit Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              { "key": "X-API-Key", "value": "{{apiKey}}", "type": "text" },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    { \"questionId\": \"question-uuid\", \"optionId\": \"option-uuid\" }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users-courses/quizzes/:id/submit",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "{{apiPrefix}}",
+                "users-courses",
+                "quizzes",
+                ":id",
+                "submit"
+              ]
+            },
+            "description": "Submit quiz answers for the authenticated user. Pass threshold defaults to 100% unless overridden by quiz.metadata.passThreshold. Users who have already passed cannot re-attempt.\n\nRequest body: SubmitQuizDto { answers: [{ questionId, optionId? }] }\n\nResponse: SubmitQuizResponseDto { attemptId, score, passed, attemptNumber }"
+          },
+          "response": [
+            {
+              "name": "200 OK - Example",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "{\n  \"attemptId\": \"att-9876\",\n  \"score\": 85,\n  \"passed\": true,\n  \"attemptNumber\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Submit Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              { "key": "X-API-Key", "value": "{{apiKey}}", "type": "text" },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"repoUrls\": [\"https://github.com/owner/repo.git\"],\n  \"metadata\": { \"notes\": \"Initial submission\" }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users-courses/projects/:id/submit",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "{{apiPrefix}}",
+                "users-courses",
+                "projects",
+                ":id",
+                "submit"
+              ]
+            },
+            "description": "Submit project repositories for the authenticated user. Repo URLs must be valid HTTP(S) or SSH/git URLs. Returns the created submission record. Grading is processed asynchronously."
+          },
+          "response": [
+            {
+              "name": "201 Created - Example",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "{\n  \"id\": \"subm-1234\",\n  \"grade\": 92\n}"
+            }
+          ]
+        },
+        {
+          "name": "Submit Milestone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              { "key": "X-API-Key", "value": "{{apiKey}}", "type": "text" },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"repoUrls\": [\"git@github.com:owner/repo.git\"],\n  \"metadata\": { \"notes\": \"Milestone submission\" }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/users-courses/milestones/:id/submit",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "{{apiPrefix}}",
+                "users-courses",
+                "milestones",
+                ":id",
+                "submit"
+              ]
+            },
+            "description": "Submit milestone repositories for the authenticated user. Repo URLs must be valid HTTP(S) or SSH/git URLs. Returns the created submission record. Grading is processed asynchronously."
+          },
+          "response": [
+            {
+              "name": "201 Created - Example",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "{\n  \"id\": \"msub-5678\",\n  \"grade\": null\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints allowing enrolled users to access course content and submit quiz/project/milestone work. All endpoints require X-API-Key and valid JWT.",
+      "event": []
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "value", "value": "{{apiKey}}", "type": "string" },
+      { "key": "key", "value": "X-API-Key", "type": "string" }
+    ]
+  }
+  }

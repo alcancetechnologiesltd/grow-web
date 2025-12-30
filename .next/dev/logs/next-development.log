@@ -121,3 +121,9 @@ Expected '</', got 'this'
 [00:55:23.671] Server  LOG      ✓ Compiled in 184ms
 [00:55:54.033] Server  LOG      ✓ Compiled in 176ms
 [00:56:08.025] Server  LOG      ✓ Compiled in 211ms
+[01:15:39.509] Server  LOG      ✓ Compiled in 0ms
+[01:17:53.252] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:17:56.382] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/progress","routeArea":"member-area","userRole":"USER"}
+[01:17:56.382] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/progress","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:17:56.382] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/progress","routeArea":"member-area","userRole":"USER"}
+[01:17:56.382] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/progress","routeArea":"member-area","userRole":"USER","userRoleLevel":1}

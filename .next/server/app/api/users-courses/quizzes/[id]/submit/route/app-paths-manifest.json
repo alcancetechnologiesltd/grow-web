@@ -1,0 +1,3 @@
+{
+  "/api/users-courses/quizzes/[id]/submit/route": "app/api/users-courses/quizzes/[id]/submit/route.js"
+}

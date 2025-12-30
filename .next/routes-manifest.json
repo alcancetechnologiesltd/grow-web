@@ -46,6 +46,30 @@
       "namedRegex": "^/api/users/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/users-courses/milestones/[id]/submit",
+      "regex": "^/api/users\\-courses/milestones/([^/]+?)/submit(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users\\-courses/milestones/(?<nxtPid>[^/]+?)/submit(?:/)?$"
+    },
+    {
+      "page": "/api/users-courses/projects/[id]/submit",
+      "regex": "^/api/users\\-courses/projects/([^/]+?)/submit(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users\\-courses/projects/(?<nxtPid>[^/]+?)/submit(?:/)?$"
+    },
+    {
+      "page": "/api/users-courses/quizzes/[id]/submit",
+      "regex": "^/api/users\\-courses/quizzes/([^/]+?)/submit(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users\\-courses/quizzes/(?<nxtPid>[^/]+?)/submit(?:/)?$"
+    },
+    {
       "page": "/api/users-courses/[id]",
       "regex": "^/api/users\\-courses/([^/]+?)(?:/)?$",
       "routeKeys": {
