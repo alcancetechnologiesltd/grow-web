@@ -1,66 +1,218 @@
-"use client";
-
 import { Trophy, Target, TrendingUp, Award, Clock } from "lucide-react";
+import { verifyAuth } from "@/lib/api-auth";
+
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function timeAgo(iso?: string | null) {
+  if (!iso) return "Unknown";
+  try {
+    const then = new Date(iso).getTime();
+    const diff = Date.now() - then;
+    const mins = Math.floor(diff / 60000);
+    if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"} ago`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    const days = Math.floor(hours / 24);
+    return `${days} day${days === 1 ? "" : "s"} ago`;
+  } catch (e) {
+    return "Unknown";
+  }
+}
+
+async function fetchEnrolments(
+  token?: string | null
+): Promise<{ items: any[]; total: number }> {
+  if (!token) return { items: [], total: 0 };
+
+  try {
+    const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
+    const API_KEY = process.env.API_KEY;
+
+    const proxiedUrl = `${API_BASE}/api/v1/enrolments/my-enrolments`;
+
+    const headers: Record<string, string> = {};
+    if (API_KEY) headers["X-API-Key"] = API_KEY;
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
+    const res = await fetch(proxiedUrl, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) return { items: [], total: 0 };
+
+    const data = await res.json().catch(() => null);
+    let items: any[] = [];
+    if (Array.isArray(data)) items = data;
+    else if (data && Array.isArray(data.data)) items = data.data;
+    else if (data && Array.isArray(data.enrolments)) items = data.enrolments;
+    else if (data && Array.isArray(data.items)) items = data.items;
+
+    const normalized = items.map((e: any) => {
+      const c = e.course || e;
+      const courseProgress = c.courseProgress || e.courseProgress || null;
+      const progress =
+        e.progress ?? c.progress ?? courseProgress?.progress ?? 0;
+
+      return {
+        id:
+          (e.course && (e.course.id ?? e.course._id ?? e.course.slug)) ??
+          c.id ??
+          c._id ??
+          e.courseId ??
+          e.course_id ??
+          e.id ??
+          e._id ??
+          "",
+        title: c.title || c.name || "Untitled",
+        progress: Math.round(Number(progress) || 0),
+        lastAccessed: e.enrolledAt || c.enrolledAt || c.enrolledDate || null,
+        By: c.tutorName || c.instructor || c.author || "Unknown",
+      };
+    });
+
+    // prefer API-provided totals when available
+    const totalFromApi =
+      (data && (data.total ?? data.count)) ||
+      (data && data.meta && data.meta.total) ||
+      (data && data.pagination && data.pagination.total) ||
+      normalized.length;
+
+    return {
+      items: normalized,
+      total: Number(totalFromApi || normalized.length),
+    };
+  } catch (err) {
+    return { items: [], total: 0 };
+  }
+}
 
 /**
- * `ProgressPage` — shows learning progress, weekly and monthly stats and achievements.
- * This view is presentational; prefer fetching analytics data via appropriate hooks.
- *
- * @returns {JSX.Element} The learning progress page.
+ * Server component: shows learning progress using server-side data.
  */
-export default function ProgressPage() {
+export default async function ProgressPage() {
+  const { user, token } = await verifyAuth();
+
+  if (!token || !user) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Learning Progress
+          </h1>
+          <p className="text-gray-600">Sign in to view your progress.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const { items: enrolments, total } = await fetchEnrolments(token);
+  const totalCourses = total || enrolments.length;
+  const hoursLearned = Math.round(
+    enrolments.reduce((acc, e) => acc + ((e.progress ?? 0) / 100) * 10, 0)
+  );
+  const certificates = enrolments.filter(
+    (e) => (e.progress ?? 0) >= 100
+  ).length;
+
+  const daysSinceLast = (() => {
+    if (enrolments.length === 0) return Infinity;
+    const days = enrolments
+      .map((e) =>
+        e.lastAccessed
+          ? Math.floor(
+              (Date.now() - new Date(e.lastAccessed).getTime()) / 86400000
+            )
+          : Infinity
+      )
+      .reduce((min, d) => Math.min(min, d), Infinity);
+    return days;
+  })();
+
+  // Streak calculation removed — endpoint will be provided later
+  const currentStreak = "N/A";
+
+  // Weekly aggregation (Mon..Sun)
+  const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const weeklyBuckets = weekdays.map((d) => ({ day: d, hours: 0 }));
+  enrolments.forEach((e) => {
+    if (!e.lastAccessed) return;
+    const dt = new Date(e.lastAccessed);
+    const jsDay = dt.getDay(); // 0 Sun..6 Sat
+    // map to Mon..Sun index
+    const idx = jsDay === 0 ? 6 : jsDay - 1;
+    const estimatedHours = ((e.progress ?? 0) / 100) * 10;
+    weeklyBuckets[idx].hours += estimatedHours;
+  });
+
+  // Monthly aggregation (last 6 months)
+  const monthsMap = new Map<string, { courses: number; hours: number }>();
+  enrolments.forEach((e) => {
+    if (!e.lastAccessed) return;
+    const dt = new Date(e.lastAccessed);
+    const key = `${MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear()}`;
+    const prev = monthsMap.get(key) || { courses: 0, hours: 0 };
+    prev.courses += 1;
+    prev.hours += ((e.progress ?? 0) / 100) * 10;
+    monthsMap.set(key, prev);
+  });
+
+  const monthlyStats = Array.from(monthsMap.entries())
+    .slice(-6)
+    .map(([month, v]) => ({
+      month,
+      courses: v.courses,
+      hours: Math.round(v.hours),
+    }));
+
   const achievements = [
     {
       title: "First Course Completed",
       description: "Completed your first course",
       icon: Trophy,
-      earned: true,
-      date: "2024-01-15",
+      earned: certificates > 0,
+      date:
+        enrolments.find((e) => (e.progress ?? 0) >= 100)?.lastAccessed ?? null,
     },
     {
       title: "Week Warrior",
       description: "7 days learning streak",
       icon: Target,
-      earned: true,
-      date: "2024-01-20",
+      earned: daysSinceLast <= 7,
+      date: daysSinceLast <= 7 ? new Date().toISOString() : null,
     },
     {
       title: "Month Master",
       description: "30 days learning streak",
       icon: Award,
-      earned: false,
-      progress: 15,
+      earned: daysSinceLast <= 30,
+      progress: Math.min(30, Math.max(0, 30 - daysSinceLast)),
     },
     {
       title: "Speed Learner",
       description: "Complete 5 courses in a month",
       icon: TrendingUp,
-      earned: false,
-      progress: 3,
+      earned: monthlyStats.some((m) => m.courses >= 5),
+      progress: monthlyStats.find((m) => m.courses >= 1)?.courses ?? 0,
     },
-  ];
-
-  const weeklyProgress = [
-    { day: "Mon", hours: 2.5 },
-    { day: "Tue", hours: 1.8 },
-    { day: "Wed", hours: 3.2 },
-    { day: "Thu", hours: 2.1 },
-    { day: "Fri", hours: 4.0 },
-    { day: "Sat", hours: 1.5 },
-    { day: "Sun", hours: 2.8 },
-  ];
-
-  const monthlyStats = [
-    { month: "Jan", courses: 2, hours: 24 },
-    { month: "Feb", courses: 3, hours: 32 },
-    { month: "Mar", courses: 1, hours: 18 },
-    { month: "Apr", courses: 4, hours: 45 },
-    { month: "May", courses: 2, hours: 28 },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Learning Progress</h1>
         <p className="text-gray-600">
@@ -68,7 +220,6 @@ export default function ProgressPage() {
         </p>
       </div>
 
-      {/* Overview Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="flex items-center gap-3">
@@ -77,7 +228,7 @@ export default function ProgressPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-600">Total Courses</p>
-              <p className="text-2xl font-bold text-gray-900">12</p>
+              <p className="text-2xl font-bold text-gray-900">{totalCourses}</p>
             </div>
           </div>
         </div>
@@ -89,7 +240,7 @@ export default function ProgressPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-600">Hours Learned</p>
-              <p className="text-2xl font-bold text-gray-900">147</p>
+              <p className="text-2xl font-bold text-gray-900">{hoursLearned}</p>
             </div>
           </div>
         </div>
@@ -101,7 +252,7 @@ export default function ProgressPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-gray-600">Certificates</p>
-              <p className="text-2xl font-bold text-gray-900">3</p>
+              <p className="text-2xl font-bold text-gray-900">{certificates}</p>
             </div>
           </div>
         </div>
@@ -115,19 +266,20 @@ export default function ProgressPage() {
               <p className="text-sm font-medium text-gray-600">
                 Current Streak
               </p>
-              <p className="text-2xl font-bold text-gray-900">7 days</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {currentStreak}
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Weekly Progress Chart */}
       <div className="bg-white rounded-lg shadow-sm p-6">
         <h2 className="text-xl font-bold text-gray-900 mb-4">
           Weekly Learning Hours
         </h2>
         <div className="flex items-end gap-2 h-32">
-          {weeklyProgress.map((day, index) => (
+          {weeklyBuckets.map((day, index) => (
             <div
               key={index}
               className="flex-1 flex flex-col items-center gap-2"
@@ -142,12 +294,14 @@ export default function ProgressPage() {
         </div>
         <div className="mt-4 text-center">
           <p className="text-sm text-gray-600">
-            Total this week: <span className="font-semibold">18.9 hours</span>
+            Total this week:{" "}
+            <span className="font-semibold">
+              {weeklyBuckets.reduce((s, d) => s + d.hours, 0).toFixed(1)} hours
+            </span>
           </p>
         </div>
       </div>
 
-      {/* Monthly Progress */}
       <div className="bg-white rounded-lg shadow-sm p-6">
         <h2 className="text-xl font-bold text-gray-900 mb-4">
           Monthly Progress
@@ -171,9 +325,16 @@ export default function ProgressPage() {
               </tr>
             </thead>
             <tbody>
+              {monthlyStats.length === 0 && (
+                <tr className="border-b border-gray-100">
+                  <td className="py-3 px-4" colSpan={4}>
+                    No monthly data
+                  </td>
+                </tr>
+              )}
               {monthlyStats.map((stat, index) => (
                 <tr key={index} className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-medium">{stat.month} 2024</td>
+                  <td className="py-3 px-4 font-medium">{stat.month}</td>
                   <td className="py-3 px-4">{stat.courses}</td>
                   <td className="py-3 px-4">{stat.hours}h</td>
                   <td className="py-3 px-4">{(stat.hours / 30).toFixed(1)}h</td>
@@ -184,7 +345,6 @@ export default function ProgressPage() {
         </div>
       </div>
 
-      {/* Achievements */}
       <div className="bg-white rounded-lg shadow-sm p-6">
         <h2 className="text-xl font-bold text-gray-900 mb-4">Achievements</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
