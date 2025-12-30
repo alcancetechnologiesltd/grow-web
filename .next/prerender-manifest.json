@@ -357,7 +357,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/member-area/courses": {
+    "/member-area/certificates": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -370,8 +370,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/member-area/courses",
-      "dataRoute": "/member-area/courses.rsc",
+      "srcRoute": "/member-area/certificates",
+      "dataRoute": "/member-area/certificates.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -472,6 +472,31 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/member-area/settings",
       "dataRoute": "/member-area/settings.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/member-area/users-courses": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/member-area/users-courses",
+      "dataRoute": "/member-area/users-courses.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -911,8 +936,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "534e4e419bce35a369580604e840c4c2",
-    "previewModeSigningKey": "e2413d16e087801ea92b9054f517fe27866cddc869c43a5c30bd6347d043709d",
-    "previewModeEncryptionKey": "709a8d95e07f62d9a56d31e506e9b4f3c02f2f83f12228042e1e9493fedb5f48"
+    "previewModeId": "db0957461402594b3d2f47827c15e5a3",
+    "previewModeSigningKey": "d6ab537822451007a4fc7c54ef435b70d71153ef6ac2b7ee52154fa13ea598b1",
+    "previewModeEncryptionKey": "7b59b5f94d54d3d9e7064ea7bd8ad7493a6360fa4af055904ec08a81629ae02e"
   }
 }

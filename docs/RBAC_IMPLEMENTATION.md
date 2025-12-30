@@ -152,7 +152,7 @@ Added server-side middleware (`middleware.ts`) that:
 ```
 Member Area (19 total routes protected)
 ├── /member-area ✓
-├── /member-area/courses ✓
+├── /member-area/users-courses ✓
 ├── /member-area/progress ✓
 ├── /member-area/profile ✓
 └── /member-area/settings ✓

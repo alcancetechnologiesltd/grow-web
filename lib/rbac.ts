@@ -25,7 +25,7 @@ export const ROUTE_ACCESS_MAP: Record<string, UserRole[]> = {
     UserRole.ADMIN,
     UserRole.SUPERADMIN,
   ],
-  "/member-area/courses": [
+  "/member-area/users-courses": [
     UserRole.USER,
     UserRole.TUTOR,
     UserRole.ADMIN,

@@ -46,12 +46,28 @@
       "namedRegex": "^/api/users/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/users-courses/[id]",
+      "regex": "^/api/users\\-courses/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users\\-courses/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/courses/[id]",
       "regex": "^/courses/([^/]+?)(?:/)?$",
       "routeKeys": {
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/courses/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/member-area/users-courses/[id]/learning",
+      "regex": "^/member\\-area/users\\-courses/([^/]+?)/learning(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/member\\-area/users\\-courses/(?<nxtPid>[^/]+?)/learning(?:/)?$"
     }
   ],
   "staticRoutes": [
@@ -242,10 +258,10 @@
       "namedRegex": "^/member\\-area(?:/)?$"
     },
     {
-      "page": "/member-area/courses",
-      "regex": "^/member\\-area/courses(?:/)?$",
+      "page": "/member-area/certificates",
+      "regex": "^/member\\-area/certificates(?:/)?$",
       "routeKeys": {},
-      "namedRegex": "^/member\\-area/courses(?:/)?$"
+      "namedRegex": "^/member\\-area/certificates(?:/)?$"
     },
     {
       "page": "/member-area/profile",
@@ -264,6 +280,12 @@
       "regex": "^/member\\-area/settings(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/member\\-area/settings(?:/)?$"
+    },
+    {
+      "page": "/member-area/users-courses",
+      "regex": "^/member\\-area/users\\-courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/member\\-area/users\\-courses(?:/)?$"
     },
     {
       "page": "/paths",

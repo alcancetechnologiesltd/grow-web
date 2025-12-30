@@ -1,793 +1,888 @@
-[00:00:05.432] Server  LOG      ✓ Ready in 4.1s
-[00:00:10.615] Server  LOG      ○ Compiling /courses ...
-[00:00:29.425] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:59.691] Server  ERROR    ⨯ ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:00:59.701] Server  ERROR    ⨯ ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:00:59.711] Server  ERROR    ⨯ ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:00:59.716] Server  ERROR    ⨯ ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:00:59.722] Server  ERROR    ⨯ ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:00:59.727] Server  ERROR    ⨯ ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-
-
-https://nextjs.org/docs/messages/module-not-found
-
-
-[00:00:59.736] Server  LOG      ✓ Compiled in 369ms
-[00:00:59.943] Browser ERROR   ./app/courses/[id]/page.tsx:6:1
-Module not found: Can't resolve './BackButtonClient'
-  4 | import { Metadata } from "next";
-  5 | import CourseDetailClient from "./CourseDetailClient";
-> 6 | import BackButtonClient from "./BackButtonClient";
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  7 |
-  8 | type CourseContent = {
-  9 |   id?: string;
-
-https://nextjs.org/docs/messages/module-not-found
-[00:01:00.726] Server  LOG      ✓ Compiled in 290ms
-[00:01:53.533] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:08.865] Server  LOG      ✓ Compiled in 2.6s
-[00:03:25.669] Server  LOG      ○ Compiling / ...
-[00:03:27.628] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[00:03:32.723] Server  LOG      ○ Compiling /api/cloudinary/hero ...
-[00:04:36.591] Server  LOG      ✓ Compiled in 1594ms
-[00:09:19.120] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:29:34.507] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:30:52.136] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:32:18.464] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[00:32:28.964] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:43:36.049] Server  LOG      ✓ Compiled in 894ms
-[00:46:31.735] Server  LOG      ✓ Compiled in 439ms
-[01:18:37.605] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[01:18:42.705] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:23:13.612] Server  LOG      ✓ Compiled in 591ms
-[01:23:32.824] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[01:23:40.770] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:27:55.980] Server  LOG      ✓ Compiled in 486ms
-[01:29:31.938] Server  LOG      ✓ Compiled in 234ms
-[01:29:55.168] Server  LOG      ✓ Compiled in 709ms
-[01:32:55.926] Server  LOG      ○ Compiling /member-area ...
-[01:32:57.921] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:32:57.921] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:32:57.921] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:32:57.921] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:32:57.921] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:32:57.921] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:32:57.921] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:32:57.921] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:43:41.134] Server  LOG      ✓ Compiled in 1058ms
-[01:44:07.478] Server  LOG      ✓ Compiled in 461ms
-[01:44:33.009] Server  LOG      ✓ Compiled in 384ms
-[01:45:23.993] Server  LOG      ✓ Compiled in 236ms
-[01:47:56.733] Server  LOG      ✓ Compiled in 1271ms
-[01:48:10.387] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[01:48:10.439] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
-[01:48:10.439] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
-[01:48:38.123] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:49:02.272] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:49:02.272] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:49:02.272] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:49:02.272] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:49:02.272] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:49:02.272] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:49:02.272] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:49:02.272] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:49:35.094] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
-[01:49:35.094] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
-[01:49:54.997] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:50:11.850] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:50:11.850] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:50:11.850] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:50:11.850] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:50:11.850] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:50:11.850] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:50:11.850] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:50:11.850] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:51:11.392] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[01:51:11.393] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:51:11.800] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[01:51:11.800] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:51:11.800] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[01:51:11.800] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:52:00.554] Server  LOG      ✓ Compiled in 468ms
-[01:52:19.864] Server  LOG      ✓ Compiled in 211ms
-[01:52:21.978] Server  LOG      ✓ Compiled in 245ms
-[01:52:23.027] Server  LOG      ✓ Compiled in 206ms
-[01:53:55.583] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[01:53:58.839] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:53:58.839] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:53:58.839] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:53:58.839] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:53:58.839] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:53:58.839] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:53:58.839] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:53:58.839] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:54:10.241] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
-[01:54:10.242] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
-[01:54:29.626] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:54:43.437] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
-[01:54:56.385] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":true,"intent":"/courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0","redirectUrl":"/courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0"}
-[01:54:56.385] Browser LOG     [Enrollment Intent] Cleared intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
-[01:54:57.839] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:54:57.839] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:54:57.839] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:54:57.839] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:55:32.127] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:55:32.127] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:32.127] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:55:32.127] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:32.127] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:55:32.127] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:32.127] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[01:55:32.127] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:46.307] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[01:55:46.308] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:46.624] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[01:55:46.624] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:46.624] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[01:55:46.625] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[01:55:53.455] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:55:53.455] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:55:53.455] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:55:53.455] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:56:01.569] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:56:01.569] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:56:01.569] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:56:01.569] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:58:54.879] Server  LOG      ✓ Compiled in 1596ms
-[01:59:00.893] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:59:00.893] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:59:00.893] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:59:00.893] Browser LOG     [Enrollment Intent] Cleared intent: null
-[01:59:13.092] Server  LOG      ✓ Compiled in 951ms
-[02:02:18.516] Server  LOG      ✓ Compiled in 1563ms
-[02:02:25.804] Server  LOG      ✓ Compiled in 2.5s
-[02:02:26.274] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:02:34.975] Server  LOG      ✓ Compiled in 1821ms
-[02:02:35.275] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:02:41.528] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:02:42.922] Server  LOG      ✓ Compiled in 1425ms
-[02:02:57.783] Server  LOG      ✓ Compiled in 1351ms
-[02:03:08.399] Server  LOG      ✓ Compiled in 527ms
-[02:03:24.158] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:03:26.695] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:03:26.713] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:03:26.713] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:03:27.214] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:03:59.388] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:03:59.388] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:04:00.248] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:04:00.271] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:04:00.271] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:04:01.059] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:04:01.547] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:04:01.952] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:05:20.368] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:05:20.389] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:05:20.389] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:05:20.389] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:05:20.390] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:05:20.842] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:05:21.481] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:05:21.883] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:06:47.723] Server  LOG      ✓ Compiled in 685ms
-[02:06:47.879] Browser ERROR   The final argument passed to %s changed size between renders. The order and size of this array must remain constant.
+[00:00:05.616] Server  LOG      ✓ Ready in 4.6s
+[00:04:55.396] Server  LOG      ○ Compiling / ...
+[00:05:14.234] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:05:19.391] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:28.139] Server  LOG      ○ Compiling /api/cloudinary/hero ...
+[00:05:31.959] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:05:31.960] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:31.960] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:05:31.960] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:31.961] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:05:31.961] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:31.961] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:05:31.961] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:57.250] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area","userRole":"USER"}
+[00:05:57.250] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:57.612] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area","userRole":"USER"}
+[00:05:57.612] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:57.612] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area","userRole":"USER"}
+[00:05:57.612] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:05:59.543] Browser ERROR   Profile fetch error: {}
+[00:05:59.892] Browser ERROR   Profile fetch error: {}
+[00:06:00.204] Browser ERROR   Profile fetch error: {}
+[00:06:00.476] Browser ERROR   Profile fetch error: {}
+[00:06:08.421] Browser ERROR   Profile fetch error: {}
+[00:06:14.811] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/profile","routeArea":"member-area"}
+[00:06:14.812] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/profile
+[00:06:25.972] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[00:06:25.972] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:06:25.972] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[00:06:25.972] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:06:26.603] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:06:26.603] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:26.603] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:06:26.603] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:26.995] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:06:26.995] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:26.996] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:06:26.996] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:36.688] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:06:36.688] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:37.095] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:06:37.095] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:37.095] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:06:37.095] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:44.461] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/cbf9ad7f-f9a2-4588-94ac-aaab4be9950d/learning","routeArea":"member-area","userRole":"USER"}
+[00:06:44.461] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/cbf9ad7f-f9a2-4588-94ac-aaab4be9950d/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:44.831] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/cbf9ad7f-f9a2-4588-94ac-aaab4be9950d/learning","routeArea":"member-area","userRole":"USER"}
+[00:06:44.831] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/cbf9ad7f-f9a2-4588-94ac-aaab4be9950d/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:06:44.831] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/cbf9ad7f-f9a2-4588-94ac-aaab4be9950d/learning","routeArea":"member-area","userRole":"USER"}
+[00:06:44.831] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/cbf9ad7f-f9a2-4588-94ac-aaab4be9950d/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:17:22.538] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:17:22.538] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:17:22.902] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:17:22.902] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:17:22.902] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:17:22.902] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:17:35.191] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER"}
+[00:17:35.191] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:17:35.631] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER"}
+[00:17:35.631] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:17:35.631] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER"}
+[00:17:35.631] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:19:18.345] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:19:18.345] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:19:18.750] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:19:18.750] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:19:18.750] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:19:18.750] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:19:28.575] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER"}
+[00:19:28.576] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:19:29.269] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER"}
+[00:19:29.269] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:19:29.269] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER"}
+[00:19:29.269] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/bde424d6-c04a-46bb-97bb-47a7a46c96eb/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:22:20.553] Server  LOG      ✓ Compiled in 1294ms
+[00:24:49.042] Server  LOG      ✓ Compiled in 693ms
+[00:24:55.100] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:24:55.100] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:24:55.408] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:24:55.408] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:24:55.408] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:24:55.408] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:01.037] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:25:01.037] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:01.684] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:25:01.684] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:01.684] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:25:01.685] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:16.588] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:25:16.588] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:16.924] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:25:16.925] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:16.925] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:25:16.925] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:21.072] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:25:21.072] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:21.459] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:25:21.459] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:25:21.459] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:25:21.459] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:29:15.016] Server  LOG      ✓ Compiled in 4.8s
+[00:40:04.928] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:07.067] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:40:07.067] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:40:07.068] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:40:07.068] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:40:17.729] Server  LOG      ✓ Compiled in 1408ms
+[00:40:48.735] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:50.556] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:40:50.556] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:40:50.556] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:40:50.556] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:44:39.213] Server  LOG      ✓ Compiled in 3s
+[00:45:34.716] Server  LOG      ✓ Compiled in 1996ms
+[00:45:56.292] Server  LOG      ✓ Compiled in 2.9s
+[00:46:07.095] Server  LOG      ✓ Compiled in 1570ms
+[00:46:31.369] Server  LOG      ✓ Compiled in 1674ms
+[00:46:49.868] Server  LOG      ✓ Compiled in 2.7s
+[00:47:37.523] Server  LOG      ✓ Compiled in 3.1s
+[00:51:18.504] Server  LOG      ✓ Compiled in 4.1s
+[00:54:22.315] Server  LOG      ✓ Compiled in 2.9s
+[00:54:57.856] Server  LOG      ✓ Compiled in 2.1s
+[00:55:37.531] Server  LOG      ✓ Compiled in 3.7s
+[00:55:47.508] Server  LOG      ✓ Compiled in 4.9s
+[00:55:52.266] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:55:53.335] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:55:53.335] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:55:53.335] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:55:53.335] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:55:53.335] Browser ERROR   uncaughtError: Error: Module [project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-left.js [app-client] (ecmascript) <export default as ChevronLeft> was instantiated because it was required from module [project]/app/member-area/users-courses/[id]/learning/page.tsx [app-client] (ecmascript), but the module factory is not available. It might have been deleted in an HMR update.
+[00:57:21.456] Server  LOG      ✓ Compiled in 3.4s
+[00:57:21.604] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:57:21.609] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./app/member-area/users-courses/[id]/learning/page.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:57:21.616] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:57:30.823] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:57:32.400] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:57:32.401] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:57:32.401] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:57:32.401] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:57:50.643] Server  LOG      ✓ Compiled in 1967ms
+[00:58:12.444] Server  LOG      ✓ Compiled in 3.4s
+[00:58:23.078] Server  LOG      ✓ Compiled in 2.4s
+[00:58:23.484] Browser ERROR   The final argument passed to %s changed size between renders. The order and size of this array must remain constant.
 
 Previous: %s
-Incoming: %s useEffect [] [7949c384-69c1-4aa8-b295-37792bcdd2f0, ]
-[02:07:28.945] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:07:30.756] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:07:30.954] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:07:30.954] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:07:30.954] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:07:30.955] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:07:31.376] Server  WARN    Error: Route "/api/courses/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[02:08:39.552] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:08:41.390] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:08:41.390] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:08:41.390] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:08:41.390] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:09:17.183] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:09:18.995] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:09:18.995] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:09:18.995] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:09:18.995] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:09:40.737] Server  LOG      ✓ Compiled in 743ms
-[02:09:41.276] Browser ERROR   ./app/courses/checkout/page.tsx:335:10
+Incoming: %s useEffect [7949c384-69c1-4aa8-b295-37792bcdd2f0, eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJsZXNzaW5nLnVpeEBnbWFpbC5jb20iLCJzdWIiOiJlMzRmMGQ0Ny04YzRkLTQwZTAtYTBlNi1jYjJjOTJmZDlmZTgiLCJ0b2tlblZlcnNpb24iOjUsImlhdCI6MTc2NzA5MTEwMCwiZXhwIjoxNzY3MDk0NzAwfQ.10JCUZ2Z8XHkHGyA-6J5yU6MkxYqiK8pMJRS-OqzyOw, ()=>{
+        setShowSignupModal(false);
+        setShowForgotPasswordModal(false);
+        setShowEmailVerificationModal(false);
+        setShowLoginModal(true);
+    }] [7949c384-69c1-4aa8-b295-37792bcdd2f0, eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJsZXNzaW5nLnVpeEBnbWFpbC5jb20iLCJzdWIiOiJlMzRmMGQ0Ny04YzRkLTQwZTAtYTBlNi1jYjJjOTJmZDlmZTgiLCJ0b2tlblZlcnNpb24iOjUsImlhdCI6MTc2NzA5MTEwMCwiZXhwIjoxNzY3MDk0NzAwfQ.10JCUZ2Z8XHkHGyA-6J5yU6MkxYqiK8pMJRS-OqzyOw, ()=>{
+        setShowSignupModal(false);
+        setShowForgotPasswordModal(false);
+        setShowEmailVerificationModal(false);
+        setShowLoginModal(true);
+    }, (courseData)=>{
+            const sequence = [];
+            // Add course-level contents
+            courseData.contents?.forEach({
+                "LearningPage.useCallback[buildContentSequence]": (content)=>{
+                    sequence.push({
+                        type: "course-content",
+                        content,
+                        parentTitle: "Course Introduction"
+                    });
+                }
+            }["LearningPage.useCallback[buildContentSequence]"]);
+            // Add module-level contents, lessons, and quizzes
+            courseData.modules?.forEach({
+                "LearningPage.useCallback[buildContentSequence]": (module)=>{
+                    // Add module contents
+                    module.contents?.forEach({
+                        "LearningPage.useCallback[buildContentSequence]": (content_0)=>{
+                            sequence.push({
+                                type: "module-content",
+                                content: content_0,
+                                parentTitle: module.title,
+                                moduleId: module.id
+                            });
+                        }
+                    }["LearningPage.useCallback[buildContentSequence]"]);
+                    // Add lessons and their contents/quizzes
+                    module.lessons?.forEach({
+                        "LearningPage.useCallback[buildContentSequence]": (lesson)=>{
+                            // Add lesson contents
+                            lesson.contents?.forEach({
+                                "LearningPage.useCallback[buildContentSequence]": (content_1)=>{
+                                    sequence.push({
+                                        type: "lesson-content",
+                                        content: content_1,
+                                        parentTitle: `${module.title} > ${lesson.title}`,
+                                        moduleId: module.id,
+                                        lessonId: lesson.id
+                                    });
+                                }
+                            }["LearningPage.useCallback[buildContentSequence]"]);
+                            // Add lesson quizzes
+                            lesson.quizzes?.forEach({
+                                "LearningPage.useCallback[buildContentSequence]": (quiz)=>{
+                                    sequence.push({
+                                        type: "quiz",
+                                        content: quiz,
+                                        parentTitle: `${module.title} > ${lesson.title}`,
+                                        moduleId: module.id,
+                                        lessonId: lesson.id
+                                    });
+                                }
+                            }["LearningPage.useCallback[buildContentSequence]"]);
+                        }
+                    }["LearningPage.useCallback[buildContentSequence]"]);
+                }
+            }["LearningPage.useCallback[buildContentSequence]"]);
+            return sequence;
+        }]
+[00:58:34.967] Server  LOG      ✓ Compiled in 1580ms
+[00:58:35.372] Browser ERROR   uncaughtError: ReferenceError: NavigationButtons is not defined
+[00:58:46.035] Server  LOG      ✓ Compiled in 255ms
+[00:58:46.190] Browser ERROR   ./app/member-area/users-courses/[id]/learning/page.tsx:23:1
 Parsing ecmascript source code failed
-  333 |             </div>
-  334 |           </aside>
-> 335 |         </div>
-      |          ^^^^^
-  336 |       </div>
-  337 |     </div>
-  338 |   );
+  21 |   ChevronLeft,
+  22 | } from "lucide-react";
+> 23 | } from "lucide-react";
+     | ^
+  24 |
+  25 | interface Content {
+  26 |   id: string;
 
-Unterminated regexp literal
+Expression expected
 
 Import traces:
   Client Component Browser:
-    ./app/courses/checkout/page.tsx [Client Component Browser]
-    ./app/courses/checkout/page.tsx [Server Component]
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Client Component Browser]
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Server Component]
 
   Client Component SSR:
-    ./app/courses/checkout/page.tsx [Client Component SSR]
-    ./app/courses/checkout/page.tsx [Server Component]
-[02:10:40.414] Server  LOG      ✓ Compiled in 500ms
-[02:11:13.138] Server  LOG      ✓ Compiled in 536ms
-[02:11:13.749] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:13.749] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:11:20.109] Server  LOG      ✓ Compiled in 719ms
-[02:11:20.527] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:20.527] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:11:28.342] Server  LOG      ✓ Compiled in 709ms
-[02:11:28.628] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:28.628] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:11:34.700] Server  LOG      ✓ Compiled in 813ms
-[02:11:35.554] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:35.554] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:11:39.198] Server  LOG      ✓ Compiled in 298ms
-[02:11:39.557] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:39.557] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:11:45.649] Server  LOG      ✓ Compiled in 575ms
-[02:11:46.166] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:46.166] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:11:51.133] Server  LOG      ✓ Compiled in 658ms
-[02:11:51.383] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:11:51.383] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:12:14.456] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:12:16.190] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:12:16.190] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:12:16.190] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:12:16.190] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:12:26.530] Server  LOG      ✓ Compiled in 1145ms
-[02:12:26.591] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:12:26.591] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:13:59.361] Server  LOG      ✓ Compiled in 715ms
-[02:14:00.278] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:14:00.278] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:14:33.359] Server  LOG      ✓ Compiled in 1098ms
-[02:14:34.282] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:14:34.282] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:14:49.669] Server  LOG      ✓ Compiled in 471ms
-[02:14:49.942] Browser ERROR   uncaughtError: ReferenceError: fullName is not defined
-[02:14:56.451] Server  LOG      ✓ Compiled in 487ms
-[02:14:56.494] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[02:14:57.534] Browser ERROR   uncaughtError: ReferenceError: fullName is not defined
-[02:15:02.962] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:15:04.145] Browser ERROR   uncaughtError: ReferenceError: fullName is not defined
-[02:15:07.249] Server  LOG      ✓ Compiled in 644ms
-[02:15:07.287] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[02:15:13.383] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:15:14.572] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:15:14.572] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:15:14.572] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:15:14.572] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:15:20.343] Server  LOG      ✓ Compiled in 482ms
-[02:15:20.750] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:15:20.750] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:16:07.222] Server  LOG      ✓ Compiled in 1006ms
-[02:16:07.504] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:16:07.504] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:16:16.712] Server  LOG      ✓ Compiled in 407ms
-[02:16:17.078] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:16:17.079] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:16:58.866] Server  LOG      ✓ Compiled in 322ms
-[02:16:59.241] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:16:59.241] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:17:15.728] Server  LOG      ✓ Compiled in 393ms
-[02:17:15.920] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:17:15.920] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:17:48.139] Server  LOG      ✓ Compiled in 407ms
-[02:17:48.565] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:17:48.565] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:18:28.166] Server  LOG      ✓ Compiled in 312ms
-[02:18:28.531] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:18:28.531] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:18:33.520] Server  LOG      ✓ Compiled in 271ms
-[02:18:33.799] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:18:33.799] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:18:39.896] Server  LOG      ✓ Compiled in 479ms
-[02:18:40.237] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:18:40.237] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:19:26.883] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:19:26.883] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:19:26.883] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:19:26.883] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:19:26.883] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:19:26.883] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:19:26.883] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:19:26.883] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:20:40.386] Server  LOG      ✓ Compiled in 354ms
-[02:20:40.747] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:20:40.747] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:21:29.367] Server  LOG      ✓ Compiled in 431ms
-[02:21:29.762] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:21:29.762] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:21:55.558] Server  LOG      ✓ Compiled in 457ms
-[02:21:55.880] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:21:55.880] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:22:02.919] Server  LOG      ✓ Compiled in 440ms
-[02:22:03.186] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:22:03.186] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:22:08.189] Server  LOG      ✓ Compiled in 565ms
-[02:22:08.605] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:22:08.606] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:22:16.832] Server  LOG      ✓ Compiled in 267ms
-[02:22:17.217] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:22:17.217] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:22:24.001] Server  LOG      ✓ Compiled in 338ms
-[02:22:24.448] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:22:24.448] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:26:29.066] Server  LOG      ✓ Compiled in 1341ms
-[02:33:27.228] Server  LOG      ✓ Compiled in 3.6s
-[02:34:21.733] Server  LOG      ✓ Compiled in 1ms
-[02:34:21.860] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:34:21.860] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:36:52.738] Browser ERROR   Enrollment flow failed {}
-[02:38:17.886] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[02:38:19.023] Browser ERROR   Enrollment flow failed {}
-[02:40:23.961] Server  LOG      ✓ Compiled in 429ms
-[02:40:24.595] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:40:24.596] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:40:31.286] Server  LOG      ✓ Compiled in 492ms
-[02:40:32.278] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:40:32.278] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:44:28.965] Server  LOG        Reload env: .env.local
-[02:44:32.153] Server  LOG      ✓ Compiled in 96ms
-[02:44:32.274] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:44:32.275] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:47:21.860] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
-[02:47:21.989] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[02:50:02.033] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:50:03.945] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:03.945] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:50:03.945] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:03.945] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:50:09.931] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:09.932] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:50:09.932] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:09.932] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:50:48.720] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:50:48.720] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[02:50:51.377] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[02:50:51.433] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
-[02:50:51.717] Browser ERROR   Enrollment flow failed {}
-[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:51:01.808] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:51:01.808] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
-[02:51:04.295] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[02:51:04.334] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
-[02:54:24.794] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[02:54:31.788] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:54:37.044] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:37.044] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:37.044] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:37.045] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:37.471] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:37.471] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:37.471] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:37.471] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:42.493] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
-[02:54:42.493] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
-[02:54:45.991] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
-[02:54:45.991] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:54:45.991] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
-[02:54:45.991] Browser LOG     [Enrollment Intent] Cleared intent: null
-[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:46.762] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[02:54:46.762] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[02:54:57.809] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:04:55.424] Browser LOG     [Enrollment Intent] Cleared intent: null
-[03:04:55.424] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[03:04:55.424] Browser LOG     [Enrollment Intent] Cleared intent: null
-[03:04:55.424] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[03:04:55.424] Browser LOG     [Enrollment Intent] Cleared intent: null
-[03:04:55.424] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[03:04:55.425] Browser LOG     [Enrollment Intent] Cleared intent: null
-[03:04:55.425] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[03:04:58.799] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[03:04:58.860] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
-[03:06:40.770] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:06:42.558] Browser LOG     [Enrollment Intent] Cleared intent: null
-[03:06:42.558] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[03:06:42.558] Browser LOG     [Enrollment Intent] Cleared intent: null
-[03:06:42.558] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[03:06:45.661] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[03:06:45.699] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
-[03:06:47.271] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
-[03:06:47.313] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
-[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:34:43.559] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[03:34:43.559] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:34:46.697] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:34:46.697] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:34:47.055] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:34:47.055] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:34:47.055] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:34:47.055] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:35:48.259] Server  LOG      ✓ Compiled in 535ms
-[03:37:01.214] Server  LOG      ✓ Compiled in 833ms
-[03:40:34.706] Server  LOG      ✓ Compiled in 375ms
-[03:41:03.439] Server  LOG      ✓ Compiled in 1287ms
-[03:41:06.428] Browser ERROR   uncaughtError: TypeError: Cannot read properties of undefined (reading 'toLowerCase')
-[03:41:20.940] Server  LOG      ✓ Compiled in 432ms
-[03:41:20.969] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[03:41:22.543] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:41:22.543] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:41:22.543] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:41:22.543] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:41:29.490] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[03:41:33.053] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:41:33.053] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:41:33.053] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[03:41:33.054] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[03:41:34.342] Server  LOG      ✓ Compiled in 1843ms
-[03:44:39.912] Server  LOG      ✓ Compiled in 465ms
-[03:54:54.023] Server  LOG      ✓ Compiled in 1102ms
-[03:55:54.152] Server  LOG      ✓ Compiled in 1651ms
-[03:55:58.055] Server  LOG      ✓ Compiled in 465ms
-[03:56:05.166] Server  LOG      ✓ Compiled in 530ms
-[03:59:23.547] Server  LOG      ✓ Compiled in 333ms
-[04:01:12.676] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[04:01:12.733] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area"}
-[04:01:12.733] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/courses
-[04:01:33.607] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:02:57.284] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
-[04:02:57.285] Browser LOG     [Enrollment Intent] Cleared intent: null
-[04:02:59.374] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:02:59.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:02:59.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:02:59.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:02:59.375] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:06:43.657] Server  LOG      ✓ Compiled in 2.7s
-[04:10:05.605] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:11:37.924] Server  LOG      ✓ Compiled in 2.5s
-[04:12:05.267] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:12:27.515] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:12:38.120] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:13:03.729] Server  LOG      ✓ Compiled in 2.4s
-[04:14:05.277] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:17:02.325] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:17:58.929] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:17:58.929] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:17:58.929] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:17:58.929] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:17:58.929] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:17:58.929] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:17:58.929] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:17:58.929] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:18:23.079] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:18:23.079] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:18:23.079] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:18:23.079] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:18:23.079] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:18:23.079] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:18:23.079] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:18:23.079] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:18:36.317] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:18:44.293] Browser LOG     [Enrollment Intent] Cleared intent: null
-[04:18:44.293] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[04:18:44.293] Browser LOG     [Enrollment Intent] Cleared intent: null
-[04:18:44.293] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[04:18:44.293] Browser LOG     [Enrollment Intent] Cleared intent: null
-[04:18:44.294] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[04:18:44.294] Browser LOG     [Enrollment Intent] Cleared intent: null
-[04:18:44.294] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
-[04:19:01.181] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:01.182] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:01.182] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:01.182] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:01.182] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:01.182] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:01.182] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:01.182] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:44.914] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:44.914] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:44.914] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:44.914] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:44.914] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:44.914] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:44.914] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:19:44.914] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:19:49.577] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area"}
-[04:19:49.577] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/courses
-[04:20:08.873] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:20:21.186] Server  LOG      ✓ Compiled in 415ms
-[04:20:21.388] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Client Component SSR]
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Server Component]
+[00:59:12.082] Server  LOG      ✓ Compiled in 653ms
+[00:59:12.202] Browser ERROR   ./app/member-area/users-courses/[id]/learning/page.tsx:23:1
 Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
+  21 |   ChevronLeft,
+  22 | } from "lucide-react";
+> 23 | } from "lucide-react";
+     | ^
+  24 |
+  25 | interface Content {
+  26 |   id: string;
 
-Expected ident
+Expression expected
 
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:20:40.859] Server  ERROR    ⨯ ./app/courses/CoursesClient.tsx:48:27
+Import traces:
+  Client Component Browser:
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Client Component Browser]
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Client Component SSR]
+    ./app/member-area/users-courses/[id]/learning/page.tsx [Server Component]
+[00:59:31.056] Server  LOG      ✓ Compiled in 3s
+[00:59:32.544] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:59:38.537] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:59:39.233] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:59:39.233] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:59:39.234] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[00:59:39.234] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:00:15.531] Server  LOG      ✓ Compiled in 2.9s
+[01:02:40.987] Server  LOG      ✓ Compiled in 5.1s
+[01:03:45.784] Server  LOG      ✓ Compiled in 3.4s
+[01:14:28.089] Server  LOG      ✓ Compiled in 5.3s
+[01:18:11.753] Server  LOG      ✓ Compiled in 4.2s
+[01:50:35.923] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[01:50:35.923] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:50:36.375] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[01:50:36.376] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:50:36.376] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[01:50:36.376] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:03.619] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area"}
+[01:51:03.619] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/users-courses
+[01:51:07.920] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[01:51:07.921] Browser LOG     [Enrollment Intent] Cleared intent: null
+[01:51:07.921] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[01:51:07.921] Browser LOG     [Enrollment Intent] Cleared intent: null
+[01:51:09.527] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:51:09.527] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:09.527] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:51:09.527] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:09.527] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:51:09.527] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:09.527] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:51:09.527] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:25.947] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[01:51:25.947] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:26.337] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[01:51:26.338] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:51:26.338] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[01:51:26.338] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:55:50.695] Server  LOG      ✓ Compiled in 269ms
+[01:56:01.627] Server  LOG      ✓ Compiled in 429ms
+[01:57:53.511] Browser ERROR   Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `RecentCourses`. 
+[01:57:53.666] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:57:53.667] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:57:54.030] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:57:54.031] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:57:54.031] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:57:54.031] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:58:15.692] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:58:32.739] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:58:34.499] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:58:34.499] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:58:34.499] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[01:58:34.499] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[01:58:34.499] Browser ERROR   Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `RecentCourses`. 
+[01:59:35.734] Server  LOG      ✓ Compiled in 1462ms
+[01:59:50.365] Server  LOG      ✓ Compiled in 1361ms
+[02:02:22.304] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:02:33.346] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:02:34.947] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:02:34.947] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:02:34.947] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:02:34.947] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:04:38.996] Server  LOG      ✓ Compiled in 1472ms
+[02:08:40.501] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:08:58.285] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:09:00.067] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:09:00.067] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:09:00.067] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:09:00.067] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:10:17.627] Server  LOG      ✓ Compiled in 390ms
+[02:12:46.970] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[02:12:46.970] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:12:47.833] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[02:12:47.833] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:12:47.839] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
+[02:12:47.839] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:13:00.309] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:13:00.310] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:13:00.657] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:13:00.657] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:13:00.658] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:13:00.658] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:16:49.693] Server  LOG      ✓ Compiled in 2s
+[02:17:07.942] Server  LOG      ✓ Compiled in 1210ms
+[02:18:19.768] Server  LOG      ✓ Compiled in 809ms
+[02:18:40.938] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:18:51.808] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:18:51.808] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:18:51.808] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:18:51.808] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:18:52.018] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:18:52.019] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:18:52.019] Browser LOG     [Enrollment Intent] Cleared intent: null
+[02:18:52.019] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[02:19:10.875] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:19:14.315] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:19:14.315] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:19:14.315] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:19:14.315] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:19:54.985] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:19:54.985] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:19:55.476] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:19:55.476] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:19:55.476] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:19:55.476] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:20:11.060] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:20:16.951] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:20:16.951] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:20:16.951] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:20:16.951] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:20:16.951] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:20:16.951] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:20:16.951] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:20:16.951] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:20:35.074] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:21:55.875] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:21:57.654] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:21:57.654] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:21:57.654] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:21:57.654] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:23:06.208] Browser ERROR   ./app/member-area/page.tsx:148:3
 Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
+  146 |       return "Unknown";
+  147 |     }
+> 148 |   };
+      |   ^
+  149 |
+  150 |   function CoursesRow() {
+  151 |     const { token } = auth as any;
 
-Expected ident
+Expression expected
 
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
 
-
-[04:20:41.021] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
-
-Expected ident
-
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:20:43.878] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
-
-Expected ident
-
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:20:43.880] Server  LOG      ○ Compiling /_error ...
-[04:20:44.271] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
-
-Expected ident
-
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:20:51.740] Browser ERROR   uncaughtError: Error: ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
-
-Expected ident
-
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+[02:24:03.865] Server  LOG      ✓ Compiled in 994ms
+[02:25:07.270] Server  LOG      ✓ Compiled in 1670ms
+[02:25:18.381] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:25:18.381] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:25:18.806] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:25:18.806] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:25:18.806] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:25:18.806] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:25:49.211] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:25:51.223] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:25:51.223] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:25:51.223] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:25:51.223] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:26:50.635] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:26:51.244] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:26:51.244] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:26:51.245] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[02:26:51.245] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:27:02.519] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:27:04.066] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:27:04.066] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:27:04.066] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:27:04.066] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:29:01.166] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:29:02.087] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:29:02.087] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:29:02.087] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:29:02.087] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:29:17.518] Server  LOG      ✓ Compiled in 2.2s
+[02:29:39.495] Server  LOG      ✓ Compiled in 2.4s
+[02:31:09.139] Server  LOG      ✓ Compiled in 1868ms
+[02:31:16.317] Server  LOG      ✓ Compiled in 1461ms
+[02:34:05.157] Server  LOG      ✓ Compiled in 1201ms
+[02:36:44.414] Server  LOG      ✓ Compiled in 1487ms
+[02:37:55.373] Server  LOG      ✓ Compiled in 1207ms
+[02:42:27.480] Server  LOG      ✓ Compiled in 295ms
+[02:42:44.849] Server  LOG      ✓ Compiled in 1635ms
+[02:43:36.477] Server  LOG      ✓ Compiled in 202ms
+[02:43:54.227] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:44:05.669] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:44:07.047] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:44:07.047] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:44:07.047] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:44:07.047] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:44:23.131] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
 
 
-[04:20:52.475] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
 
-Expected ident
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
 
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:20:52.612] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {verifying ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               disabled
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
 
-Expected ident
+https://nextjs.org/docs/messages/module-not-found
 
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:20:56.518] Server  LOG      ✓ Compiled in 2.4s
-[04:21:04.397] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:21:22.628] Server  LOG      ✓ Compiled in 515ms
-[04:21:45.406] Server  LOG      ✓ Compiled in 240ms
-[04:21:46.273] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {checkingEnrollments ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               className="text-sm font-semibold text-gray-500 bg-gray-100 rounded px-3 py-1"
 
-Expected ident
+[02:44:23.142] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
 
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:33:01.278] Browser ERROR   ./app/courses/CoursesClient.tsx:48:27
-Parsing ecmascript source code failed
-  46 | type Props = {
-  47 |   categories: Category[];
-> 48 |                           {checkingEnrollments ? (
-     |                           ^
-  49 |                             <button
-  50 |                               type="button"
-  51 |                               className="text-sm font-semibold text-gray-500 bg-gray-100 rounded px-3 py-1"
 
-Expected ident
 
-Import trace:
-  Server Component:
-    ./app/courses/CoursesClient.tsx
-    ./app/courses/page.tsx
-[04:33:22.295] Server  LOG      ✓ Compiled in 3.9s
-[04:33:51.270] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[04:34:35.598] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
-[04:34:35.598] Browser LOG     [Enrollment Intent] Cleared intent: null
-[04:34:37.319] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:34:37.319] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:34:37.319] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:34:37.319] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:34:37.319] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:34:37.319] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:34:37.320] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:34:37.321] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:34:54.901] Server  LOG      ○ Compiling /member-area/progress ...
-[04:34:56.955] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:34:56.956] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:34:57.632] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:34:57.632] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:34:57.632] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER"}
-[04:34:57.632] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:35:02.175] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:35:02.175] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:35:02.505] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:35:02.505] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[04:35:02.505] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[04:35:02.505] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.156] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.166] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.189] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.203] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.217] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.229] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.249] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.264] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.279] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.302] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.319] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.335] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.349] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.366] Server  ERROR    ⨯ ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[02:44:23.458] Browser ERROR   ./app/member-area/page.tsx:11:1
+Module not found: Can't resolve '../components/member-area/members-dashboard/DashboardTabs'
+   9 | import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
+  10 | import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+> 11 | import DashboardTabs from "../components/member-area/members-dashboard/DashboardTabs";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { useAuth } from "../contexts/AuthContext";
+  13 | import { useEffect, useState } from "react";
+  14 |
+
+Import traces:
+  Client Component Browser:
+    ./app/member-area/page.tsx [Client Component Browser]
+    ./app/member-area/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/member-area/page.tsx [Client Component SSR]
+    ./app/member-area/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[02:44:25.595] Server  LOG      ✓ Compiled in 1061ms
+[02:46:30.141] Server  LOG      ✓ Compiled in 534ms
+[02:47:32.656] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:47:34.281] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:47:34.281] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:47:34.281] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:47:34.281] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:48:20.326] Server  LOG      ✓ Compiled in 2.4s
+[02:48:27.434] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:48:28.872] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:48:28.872] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:48:28.872] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:48:28.872] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:48:38.864] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:50:44.542] Server  LOG      ✓ Compiled in 744ms
+[02:51:17.856] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[02:51:19.183] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER"}
+[02:51:19.183] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:19.183] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER"}
+[02:51:19.183] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:26.624] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:51:26.624] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:26.624] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:51:26.624] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:26.624] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:51:26.624] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:28.650] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER"}
+[02:51:28.651] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:28.944] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER"}
+[02:51:28.944] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:28.944] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER"}
+[02:51:28.944] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/certificates","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:31.216] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:51:31.216] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:31.575] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:51:31.575] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[02:51:31.575] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[02:51:31.575] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}

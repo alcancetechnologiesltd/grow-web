@@ -1,6 +1,7 @@
 import { CourseItem } from "./CourseItem";
 
 interface Course {
+  id: string;
   title: string;
   progress: number;
   lastAccessed: string;
@@ -18,8 +19,8 @@ export function RecentCourses({ courses }: RecentCoursesProps) {
         Continue Learning
       </h2>
       <div className="space-y-3 sm:space-y-4">
-        {courses.map((course, index) => (
-          <CourseItem key={index} {...course} />
+        {courses.map((course) => (
+          <CourseItem key={course.id} {...course} />
         ))}
       </div>
     </div>

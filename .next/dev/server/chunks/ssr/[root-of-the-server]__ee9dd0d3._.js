@@ -65,6 +65,15 @@ function AuthProvider({ children }) {
                 token: newToken,
                 user: newUser || null
             }));
+            try {
+                // Also set a client cookie so server-side app routes can read the
+                // access token from `cookies()` and forward it to the API.
+                // Cookie is intentionally not HttpOnly so client can manage it.
+                const maxAge = 60 * 60 * 24 * 30; // 30 days
+                document.cookie = `accessToken=${encodeURIComponent(newToken)}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+            } catch (e) {
+            // ignore cookie failures
+            }
         } catch (e) {
             console.warn("Failed to persist auth", e);
         }
@@ -86,6 +95,12 @@ function AuthProvider({ children }) {
         setUser(null);
         try {
             localStorage.removeItem("grow_auth");
+            try {
+                // Clear the accessToken cookie so server-side routes stop forwarding it.
+                document.cookie = `accessToken=; Path=/; Max-Age=0; SameSite=Lax`;
+            } catch (e) {
+            // ignore
+            }
         } catch (e) {
             console.warn("Failed to remove auth", e);
         }
@@ -154,7 +169,7 @@ function AuthProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/app/contexts/AuthContext.tsx",
-        lineNumber: 167,
+        lineNumber: 184,
         columnNumber: 5
     }, this);
 }

@@ -69,6 +69,15 @@ function AuthProvider({ children }) {
                 token: newToken,
                 user: newUser || null
             }));
+            try {
+                // Also set a client cookie so server-side app routes can read the
+                // access token from `cookies()` and forward it to the API.
+                // Cookie is intentionally not HttpOnly so client can manage it.
+                const maxAge = 60 * 60 * 24 * 30; // 30 days
+                document.cookie = `accessToken=${encodeURIComponent(newToken)}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+            } catch (e_2) {
+            // ignore cookie failures
+            }
         } catch (e_1) {
             console.warn("Failed to persist auth", e_1);
         }
@@ -83,15 +92,21 @@ function AuthProvider({ children }) {
                 method: "POST",
                 headers
             });
-        } catch (e_2) {
-            console.warn("Logout request failed", e_2);
+        } catch (e_3) {
+            console.warn("Logout request failed", e_3);
         }
         setToken(null);
         setUser(null);
         try {
             localStorage.removeItem("grow_auth");
-        } catch (e_3) {
-            console.warn("Failed to remove auth", e_3);
+            try {
+                // Clear the accessToken cookie so server-side routes stop forwarding it.
+                document.cookie = `accessToken=; Path=/; Max-Age=0; SameSite=Lax`;
+            } catch (e_5) {
+            // ignore
+            }
+        } catch (e_4) {
+            console.warn("Failed to remove auth", e_4);
         }
         setIsLoggingOut(false);
     };
@@ -136,7 +151,7 @@ function AuthProvider({ children }) {
             if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
             ;
             const handler = {
-                "AuthProvider.useEffect.handler": (e_4)=>{
+                "AuthProvider.useEffect.handler": (e_6)=>{
                     try {
                         setShowLoginModal(true);
                     } catch (err) {
@@ -173,7 +188,7 @@ function AuthProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/app/contexts/AuthContext.tsx",
-        lineNumber: 150,
+        lineNumber: 165,
         columnNumber: 10
     }, this);
 }
@@ -182,11 +197,11 @@ _c = AuthProvider;
 function useAuth() {
     _s1();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(1);
-    if ($[0] !== "19b534e5d0e720d5db2418879fa223c6f58294e54ce43697a0a308e804ed2996") {
+    if ($[0] !== "8f3a4e659861b17da6dc0ff2549e9a78f44133782a1c19b8c1380d2496d9928f") {
         for(let $i = 0; $i < 1; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "19b534e5d0e720d5db2418879fa223c6f58294e54ce43697a0a308e804ed2996";
+        $[0] = "8f3a4e659861b17da6dc0ff2549e9a78f44133782a1c19b8c1380d2496d9928f";
     }
     const context = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(AuthContext);
     if (context === undefined) {

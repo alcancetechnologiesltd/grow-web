@@ -1,4 +1,7 @@
+import Link from "next/link";
+
 interface CourseItemProps {
+  id: string;
   title: string;
   progress: number;
   lastAccessed: string;
@@ -6,6 +9,7 @@ interface CourseItemProps {
 }
 
 export function CourseItem({
+  id,
   title,
   progress,
   lastAccessed,
@@ -35,9 +39,12 @@ export function CourseItem({
               ></div>
             </div>
           </div>
-          <button className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#D84315] text-white text-xs sm:text-sm font-medium rounded-md sm:rounded-lg hover:bg-[#BF360C] transition-colors whitespace-nowrap">
+          <Link
+            href={`/member-area/users-courses/${id}/learning`}
+            className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#D84315] text-white text-xs sm:text-sm font-medium rounded-md sm:rounded-lg hover:bg-[#BF360C] transition-colors whitespace-nowrap"
+          >
             Continue
-          </button>
+          </Link>
         </div>
       </div>
     </div>

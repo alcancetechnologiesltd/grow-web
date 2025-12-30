@@ -289,17 +289,19 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/compiler-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
+;
 ;
 ;
 function CourseItem(t0) {
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(24);
-    if ($[0] !== "7f9063a83882507345d35b7ef6d7ab3688c9996aa29eb14ecb3302d323e85707") {
-        for(let $i = 0; $i < 24; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(26);
+    if ($[0] !== "c70f304b22ac81caa82b20231eeff3ced78f69057a905d182d781d9bb454cb4a") {
+        for(let $i = 0; $i < 26; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "7f9063a83882507345d35b7ef6d7ab3688c9996aa29eb14ecb3302d323e85707";
+        $[0] = "c70f304b22ac81caa82b20231eeff3ced78f69057a905d182d781d9bb454cb4a";
     }
-    const { title, progress, lastAccessed, By: instructor } = t0;
+    const { id, title, progress, lastAccessed, By: instructor } = t0;
     let t1;
     if ($[1] !== title) {
         t1 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -307,7 +309,7 @@ function CourseItem(t0) {
             children: title
         }, void 0, false, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 24,
+            lineNumber: 27,
             columnNumber: 10
         }, this);
         $[1] = title;
@@ -325,7 +327,7 @@ function CourseItem(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 32,
+            lineNumber: 35,
             columnNumber: 10
         }, this);
         $[3] = instructor;
@@ -343,7 +345,7 @@ function CourseItem(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 40,
+            lineNumber: 43,
             columnNumber: 10
         }, this);
         $[5] = lastAccessed;
@@ -362,7 +364,7 @@ function CourseItem(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 48,
+            lineNumber: 51,
             columnNumber: 10
         }, this);
         $[7] = t1;
@@ -382,7 +384,7 @@ function CourseItem(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 58,
+            lineNumber: 61,
             columnNumber: 10
         }, this);
         $[11] = progress;
@@ -402,12 +404,12 @@ function CourseItem(t0) {
                 }
             }, void 0, false, {
                 fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-                lineNumber: 67,
+                lineNumber: 70,
                 columnNumber: 93
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 67,
+            lineNumber: 70,
             columnNumber: 10
         }, this);
         $[13] = t6;
@@ -425,7 +427,7 @@ function CourseItem(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 77,
+            lineNumber: 80,
             columnNumber: 10
         }, this);
         $[15] = t5;
@@ -434,65 +436,69 @@ function CourseItem(t0) {
     } else {
         t8 = $[17];
     }
-    let t9;
-    if ($[18] === Symbol.for("react.memo_cache_sentinel")) {
-        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+    const t9 = `/member-area/users-courses/${id}/learning`;
+    let t10;
+    if ($[18] !== t9) {
+        t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+            href: t9,
             className: "px-3 sm:px-4 py-1.5 sm:py-2 bg-[#D84315] text-white text-xs sm:text-sm font-medium rounded-md sm:rounded-lg hover:bg-[#BF360C] transition-colors whitespace-nowrap",
             children: "Continue"
         }, void 0, false, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 86,
-            columnNumber: 10
+            lineNumber: 90,
+            columnNumber: 11
         }, this);
         $[18] = t9;
+        $[19] = t10;
     } else {
-        t9 = $[18];
+        t10 = $[19];
     }
-    let t10;
-    if ($[19] !== t8) {
-        t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t11;
+    if ($[20] !== t10 || $[21] !== t8) {
+        t11 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 w-full sm:w-auto",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "flex items-center gap-3 sm:gap-4 flex-1 sm:flex-initial",
                 children: [
                     t8,
-                    t9
+                    t10
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-                lineNumber: 93,
+                lineNumber: 98,
                 columnNumber: 102
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 93,
+            lineNumber: 98,
             columnNumber: 11
         }, this);
-        $[19] = t8;
         $[20] = t10;
+        $[21] = t8;
+        $[22] = t11;
     } else {
-        t10 = $[20];
+        t11 = $[22];
     }
-    let t11;
-    if ($[21] !== t10 || $[22] !== t4) {
-        t11 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t12;
+    if ($[23] !== t11 || $[24] !== t4) {
+        t12 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors gap-3 sm:gap-4",
             children: [
                 t4,
-                t10
+                t11
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/CourseItem.tsx",
-            lineNumber: 101,
+            lineNumber: 107,
             columnNumber: 11
         }, this);
-        $[21] = t10;
-        $[22] = t4;
         $[23] = t11;
+        $[24] = t4;
+        $[25] = t12;
     } else {
-        t11 = $[23];
+        t12 = $[25];
     }
-    return t11;
+    return t12;
 }
 _c = CourseItem;
 var _c;
@@ -516,11 +522,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$
 ;
 function RecentCourses(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(6);
-    if ($[0] !== "5da0e8452d36027103e23e5ab6f28c252baf5c8647d796fc1526a85e1a686034") {
+    if ($[0] !== "c8c24ad5fc3263b8fc9ab75fd5eb6be739b05d4fd4ffdb307cc0b1c11d230bdb") {
         for(let $i = 0; $i < 6; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "5da0e8452d36027103e23e5ab6f28c252baf5c8647d796fc1526a85e1a686034";
+        $[0] = "c8c24ad5fc3263b8fc9ab75fd5eb6be739b05d4fd4ffdb307cc0b1c11d230bdb";
     }
     const { courses } = t0;
     let t1;
@@ -530,7 +536,7 @@ function RecentCourses(t0) {
             children: "Continue Learning"
         }, void 0, false, {
             fileName: "[project]/app/components/member-area/members-dashboard/RecentCourses.tsx",
-            lineNumber: 25,
+            lineNumber: 26,
             columnNumber: 10
         }, this);
         $[1] = t1;
@@ -556,13 +562,13 @@ function RecentCourses(t0) {
                     children: t2
                 }, void 0, false, {
                     fileName: "[project]/app/components/member-area/members-dashboard/RecentCourses.tsx",
-                    lineNumber: 40,
+                    lineNumber: 41,
                     columnNumber: 72
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/components/member-area/members-dashboard/RecentCourses.tsx",
-            lineNumber: 40,
+            lineNumber: 41,
             columnNumber: 10
         }, this);
         $[4] = t2;
@@ -573,12 +579,12 @@ function RecentCourses(t0) {
     return t3;
 }
 _c = RecentCourses;
-function _RecentCoursesCoursesMap(course, index) {
+function _RecentCoursesCoursesMap(course) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$CourseItem$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CourseItem"], {
         ...course
-    }, index, false, {
+    }, course.id, false, {
         fileName: "[project]/app/components/member-area/members-dashboard/RecentCourses.tsx",
-        lineNumber: 49,
+        lineNumber: 50,
         columnNumber: 10
     }, this);
 }
@@ -724,7 +730,6 @@ __turbopack_context__.s([
     ()=>MemberDashboard
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/compiler-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/book-open.js [app-client] (ecmascript) <export default as BookOpen>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/clock.js [app-client] (ecmascript) <export default as Clock>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trophy$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trophy$3e$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/lucide-react@0.548.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trophy.js [app-client] (ecmascript) <export default as Trophy>");
@@ -734,6 +739,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$
 var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$RecentCourses$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/app/components/member-area/members-dashboard/RecentCourses.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$QuickActions$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/app/components/member-area/members-dashboard/QuickActions.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/app/contexts/AuthContext.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.1_@babel+core@7.28.5_babel-plugin-react-compiler@1.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
@@ -746,157 +752,183 @@ var _s = __turbopack_context__.k.signature();
 ;
 function MemberDashboard() {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(13);
-    if ($[0] !== "eaa9b4317e6b26a44b411fa49c5059c7a60e9ea1e61df3d0c073e1945c979fbe") {
-        for(let $i = 0; $i < 13; $i += 1){
-            $[$i] = Symbol.for("react.memo_cache_sentinel");
-        }
-        $[0] = "eaa9b4317e6b26a44b411fa49c5059c7a60e9ea1e61df3d0c073e1945c979fbe";
-    }
     const auth = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
-    let t0;
-    if ($[1] !== auth.user?.firstName || $[2] !== auth.user?.name) {
-        t0 = auth.user?.firstName || auth.user?.name?.split(" ")[0] || "User";
-        $[1] = auth.user?.firstName;
-        $[2] = auth.user?.name;
-        $[3] = t0;
-    } else {
-        t0 = $[3];
-    }
-    const firstName = t0;
-    let t1;
-    if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
-        t1 = [
-            {
-                title: "Courses Enrolled",
-                value: "12",
-                icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__["BookOpen"],
-                color: "text-blue-600",
-                bgColor: "bg-blue-100"
-            },
-            {
-                title: "Hours Learned",
-                value: "48",
-                icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"],
-                color: "text-green-600",
-                bgColor: "bg-green-100"
-            },
-            {
-                title: "Certificates Earned",
-                value: "3",
-                icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trophy$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trophy$3e$__["Trophy"],
-                color: "text-yellow-600",
-                bgColor: "bg-yellow-100"
-            },
-            {
-                title: "Current Streak",
-                value: "7 days",
-                icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trending$2d$up$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrendingUp$3e$__["TrendingUp"],
-                color: "text-purple-600",
-                bgColor: "bg-purple-100"
-            }
-        ];
-        $[4] = t1;
-    } else {
-        t1 = $[4];
-    }
-    const stats = t1;
-    let t2;
-    if ($[5] === Symbol.for("react.memo_cache_sentinel")) {
-        t2 = [
-            {
-                title: "React Fundamentals",
-                progress: 75,
-                lastAccessed: "2 hours ago",
-                By: "Sarah Johnson"
-            },
-            {
-                title: "Advanced JavaScript",
-                progress: 45,
-                lastAccessed: "1 day ago",
-                By: "Mike Chen"
-            },
-            {
-                title: "UI/UX Design Principles",
-                progress: 90,
-                lastAccessed: "3 days ago",
-                By: "Emma Davis"
-            }
-        ];
-        $[5] = t2;
-    } else {
-        t2 = $[5];
-    }
-    const recentCourses = t2;
-    let t3;
-    if ($[6] !== firstName) {
-        t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$WelcomeSection$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["WelcomeSection"], {
-            userName: firstName,
-            message: "Continue your learning journey. You have 3 courses in progress."
-        }, void 0, false, {
-            fileName: "[project]/app/member-area/page.tsx",
-            lineNumber: 93,
-            columnNumber: 10
-        }, this);
-        $[6] = firstName;
-        $[7] = t3;
-    } else {
-        t3 = $[7];
-    }
-    let t4;
-    let t5;
-    let t6;
-    if ($[8] === Symbol.for("react.memo_cache_sentinel")) {
-        t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$StatsGrid$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StatsGrid"], {
-            stats: stats
-        }, void 0, false, {
-            fileName: "[project]/app/member-area/page.tsx",
-            lineNumber: 103,
-            columnNumber: 10
-        }, this);
-        t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$RecentCourses$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["RecentCourses"], {
-            courses: recentCourses
-        }, void 0, false, {
-            fileName: "[project]/app/member-area/page.tsx",
-            lineNumber: 104,
-            columnNumber: 10
-        }, this);
-        t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$QuickActions$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["QuickActions"], {}, void 0, false, {
-            fileName: "[project]/app/member-area/page.tsx",
-            lineNumber: 105,
-            columnNumber: 10
-        }, this);
-        $[8] = t4;
-        $[9] = t5;
-        $[10] = t6;
-    } else {
-        t4 = $[8];
-        t5 = $[9];
-        t6 = $[10];
-    }
-    let t7;
-    if ($[11] !== t3) {
-        t7 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "space-y-6",
-            children: [
-                t3,
-                t4,
-                t5,
-                t6
-            ]
-        }, void 0, true, {
-            fileName: "[project]/app/member-area/page.tsx",
-            lineNumber: 116,
-            columnNumber: 10
-        }, this);
-        $[11] = t3;
-        $[12] = t7;
-    } else {
-        t7 = $[12];
-    }
-    return t7;
+    const firstName = auth.user?.firstName || auth.user?.name?.split(" ")[0] || "User";
+    const recentCourses = [
+        {
+            id: "react-fundamentals",
+            title: "React Fundamentals",
+            progress: 75,
+            lastAccessed: "2 hours ago",
+            By: "Sarah Johnson"
+        },
+        {
+            id: "advanced-javascript",
+            title: "Advanced JavaScript",
+            progress: 45,
+            lastAccessed: "1 day ago",
+            By: "Mike Chen"
+        },
+        {
+            id: "ui-ux-design-principles",
+            title: "UI/UX Design Principles",
+            progress: 90,
+            lastAccessed: "3 days ago",
+            By: "Emma Davis"
+        }
+    ];
+    const [enrolments, setEnrolments] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    // Derived stats from enrolments
+    const coursesEnrolled = enrolments.length;
+    const hoursLearned = Math.round(enrolments.reduce((acc, e)=>acc + (e.progress ?? 0) / 100 * 10, 0));
+    const certificates = enrolments.filter((e_0)=>(e_0.progress ?? 0) >= 100).length;
+    const currentStreak = (()=>{
+        if (enrolments.length === 0) return "0 days";
+        // crude estimate: days since most recent access
+        const days = enrolments.map((e_1)=>e_1.lastAccessed ? Math.floor((Date.now() - new Date(e_1.lastAccessed).getTime()) / 86400000) : Infinity).reduce((min, d)=>Math.min(min, d), Infinity);
+        return days === Infinity ? "0 days" : `${Math.max(0, 7 - days)} days`;
+    })();
+    const stats = [
+        {
+            title: "Courses Enrolled",
+            value: String(coursesEnrolled),
+            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__["BookOpen"],
+            color: "text-blue-600",
+            bgColor: "bg-blue-100"
+        },
+        {
+            title: "Hours Learned",
+            value: `${hoursLearned}`,
+            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"],
+            color: "text-green-600",
+            bgColor: "bg-green-100"
+        },
+        {
+            title: "Certificates Earned",
+            value: String(certificates),
+            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trophy$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trophy$3e$__["Trophy"],
+            color: "text-yellow-600",
+            bgColor: "bg-yellow-100"
+        },
+        {
+            title: "Current Streak",
+            value: String(currentStreak),
+            icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trending$2d$up$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__TrendingUp$3e$__["TrendingUp"],
+            color: "text-purple-600",
+            bgColor: "bg-purple-100"
+        }
+    ];
+    const timeAgo = (iso)=>{
+        if (!iso) return "Unknown";
+        try {
+            const then = new Date(iso).getTime();
+            const diff = Date.now() - then;
+            const mins = Math.floor(diff / 60000);
+            if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"} ago`;
+            const hours = Math.floor(mins / 60);
+            if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+            const days_0 = Math.floor(hours / 24);
+            return `${days_0} day${days_0 === 1 ? "" : "s"} ago`;
+        } catch (e_2) {
+            return "Unknown";
+        }
+    };
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "MemberDashboard.useEffect": ()=>{
+            let mounted = true;
+            const load = {
+                "MemberDashboard.useEffect.load": async ()=>{
+                    if (!auth.token) return;
+                    try {
+                        const res = await fetch("/api/enrolments/my-enrolments", {
+                            method: "GET",
+                            headers: {
+                                Authorization: `Bearer ${auth.token}`
+                            }
+                        });
+                        if (!res.ok) return;
+                        const data = await res.json().catch({
+                            "MemberDashboard.useEffect.load": ()=>null
+                        }["MemberDashboard.useEffect.load"]);
+                        let items = [];
+                        if (Array.isArray(data)) items = data;
+                        else if (data && Array.isArray(data.data)) items = data.data;
+                        else if (data && Array.isArray(data.enrolments)) items = data.enrolments;
+                        else if (data && data.items && Array.isArray(data.items)) items = data.items;
+                        const normalized = items.map({
+                            "MemberDashboard.useEffect.load.normalized": (e_3)=>{
+                                const c = e_3.course || e_3;
+                                const courseProgress = c.courseProgress || e_3.courseProgress || null;
+                                const progress = e_3.progress ?? c.progress ?? courseProgress?.progress ?? 0;
+                                return {
+                                    id: (e_3.course && (e_3.course.id ?? e_3.course._id ?? e_3.course.slug)) ?? c.id ?? c._id ?? e_3.courseId ?? e_3.course_id ?? e_3.id ?? e_3._id ?? "",
+                                    title: c.title || c.name || "Untitled",
+                                    progress: Math.round(Number(progress) || 0),
+                                    lastAccessed: e_3.enrolledAt || c.enrolledAt || c.enrolledDate || null,
+                                    By: c.tutorName || c.instructor || c.author || "Unknown"
+                                };
+                            }
+                        }["MemberDashboard.useEffect.load.normalized"]);
+                        if (mounted) setEnrolments(normalized.slice(0, 6));
+                    } catch (err) {
+                    // ignore
+                    }
+                }
+            }["MemberDashboard.useEffect.load"];
+            load();
+            return ({
+                "MemberDashboard.useEffect": ()=>{
+                    mounted = false;
+                }
+            })["MemberDashboard.useEffect"];
+        }
+    }["MemberDashboard.useEffect"], [
+        auth.token
+    ]);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "space-y-6",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$WelcomeSection$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["WelcomeSection"], {
+                userName: firstName,
+                message: "Continue your learning journey. You have 3 courses in progress."
+            }, void 0, false, {
+                fileName: "[project]/app/member-area/page.tsx",
+                lineNumber: 129,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$StatsGrid$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StatsGrid"], {
+                stats: stats
+            }, void 0, false, {
+                fileName: "[project]/app/member-area/page.tsx",
+                lineNumber: 130,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$RecentCourses$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["RecentCourses"], {
+                courses: enrolments.length > 0 ? enrolments.map((c_0)=>({
+                        id: c_0.id,
+                        title: c_0.title,
+                        progress: c_0.progress,
+                        lastAccessed: timeAgo(c_0.lastAccessed),
+                        By: c_0.By
+                    })) : recentCourses
+            }, void 0, false, {
+                fileName: "[project]/app/member-area/page.tsx",
+                lineNumber: 131,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$QuickActions$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["QuickActions"], {}, void 0, false, {
+                fileName: "[project]/app/member-area/page.tsx",
+                lineNumber: 138,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/app/member-area/page.tsx",
+        lineNumber: 128,
+        columnNumber: 10
+    }, this);
 }
-_s(MemberDashboard, "YuJWYXaKIY31b1y7U6yy3IXSxQA=", false, function() {
+_s(MemberDashboard, "NKODHO1qq8ESM2haMMnxV1oIBRc=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"]
     ];

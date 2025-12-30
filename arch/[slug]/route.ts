@@ -32,7 +32,7 @@ export async function GET(_: Request, context: { params: any }) {
     }
 
     const res = await fetch(
-      `${API_BASE}/api/v1/courses/${encodeURIComponent(slug)}`,
+      `${API_BASE}/api/v1/users-courses/${encodeURIComponent(slug)}`,
       {
         method: "GET",
         headers,

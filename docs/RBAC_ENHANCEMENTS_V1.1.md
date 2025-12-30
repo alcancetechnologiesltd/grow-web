@@ -59,13 +59,13 @@ The RBAC system has been significantly enhanced to provide **explicit child rout
 
 #### Member Area - 5 routes
 
-| Route                   | Allowed Roles                  |
-| ----------------------- | ------------------------------ |
-| `/member-area`          | USER, TUTOR, ADMIN, SUPERADMIN |
-| `/member-area/courses`  | USER, TUTOR, ADMIN, SUPERADMIN |
-| `/member-area/progress` | USER, TUTOR, ADMIN, SUPERADMIN |
-| `/member-area/profile`  | USER, TUTOR, ADMIN, SUPERADMIN |
-| `/member-area/settings` | USER, TUTOR, ADMIN, SUPERADMIN |
+| Route                        | Allowed Roles                  |
+| ---------------------------- | ------------------------------ |
+| `/member-area`               | USER, TUTOR, ADMIN, SUPERADMIN |
+| `/member-area/users-courses` | USER, TUTOR, ADMIN, SUPERADMIN |
+| `/member-area/progress`      | USER, TUTOR, ADMIN, SUPERADMIN |
+| `/member-area/profile`       | USER, TUTOR, ADMIN, SUPERADMIN |
+| `/member-area/settings`      | USER, TUTOR, ADMIN, SUPERADMIN |
 
 #### Tutor Area - 5 routes
 
@@ -110,7 +110,7 @@ The RBAC system has been significantly enhanced to provide **explicit child rout
 
 ```typescript
 "/member-area": [UserRole.USER, UserRole.TUTOR, ...],
-"/member-area/courses": [UserRole.USER, UserRole.TUTOR, ...],
+"/member-area/users-courses": [UserRole.USER, UserRole.TUTOR, ...],
 "/member-area/progress": [UserRole.USER, UserRole.TUTOR, ...],
 // ... all child routes explicitly defined
 ```
@@ -128,10 +128,10 @@ The RBAC system has been significantly enhanced to provide **explicit child rout
 
 ```typescript
 // Get which area a route belongs to
-getRouteArea("/member-area/courses"); // Returns: "member-area"
+getRouteArea("/member-area/users-courses"); // Returns: "member-area"
 
 // Check if route is a child route
-isChildRoute("/member-area/courses"); // Returns: true
+isChildRoute("/member-area/users-courses"); // Returns: true
 isChildRoute("/member-area"); // Returns: false
 
 // Comprehensive validation with detailed result
@@ -164,7 +164,7 @@ getAllProtectedRoutes(); // Returns: array of 19 routes
 
 ```javascript
 [ProtectedRoute] Checking access: {
-  pathname: "/member-area/courses",
+  pathname: "/member-area/users-courses",
   routeArea: "member-area",
   isChildRoute: true,
   userRole: "USER",
@@ -172,7 +172,7 @@ getAllProtectedRoutes(); // Returns: array of 19 routes
 }
 
 [RBAC] Access granted: {
-  pathname: "/member-area/courses",
+  pathname: "/member-area/users-courses",
   routeArea: "member-area",
   isChildRoute: true,
   userRole: "USER",
@@ -237,7 +237,7 @@ getAllProtectedRoutes(); // Returns: array of 19 routes
 ```javascript
 // In browser console after logging in as USER
 const childRoutes = [
-  "/member-area/courses", // ✅ Should work
+  "/member-area/users-courses", // ✅ Should work
   "/member-area/settings", // ✅ Should work
   "/tutor-area/courses", // ❌ Should redirect to /unauthorized
   "/admin-area/settings", // ❌ Should redirect to /unauthorized
@@ -256,8 +256,8 @@ childRoutes.forEach((route) => {
 **Test unauthenticated access:**
 
 1. Open incognito window
-2. Navigate to `http://localhost:3000/member-area/courses`
-3. **Expected:** Redirect to `/?redirect=/member-area/courses`
+2. Navigate to `http://localhost:3000/member-area/users-courses`
+3. **Expected:** Redirect to `/?redirect=/member-area/users-courses`
 4. **Console (server-side):** Should see middleware log
 
 ## Security Improvements

@@ -2,7 +2,7 @@ var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/paths/page.
 R.c("server/chunks/ssr/[root-of-the-server]__11b55565._.js")
 R.c("server/chunks/ssr/_53afa18f._.js")
 R.c("server/chunks/ssr/_a547712e._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__5e9570cd._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__d657739e._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__acab6c39._.js")
 R.c("server/chunks/ssr/af1ff_next_dist_d9b76b41._.js")
 R.c("server/chunks/ssr/app_b9b1292a._.js")

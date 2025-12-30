@@ -10,6 +10,7 @@ import {
   LogOut,
   Menu,
   X,
+  Trophy,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -24,9 +25,10 @@ interface MemberLayoutProps {
 
 const navigation = [
   { name: "Dashboard", href: "/member-area", icon: Home },
-  { name: "My Courses", href: "/member-area/courses", icon: BookOpen },
+  { name: "My Courses", href: "/member-area/users-courses", icon: BookOpen },
   { name: "Progress", href: "/member-area/progress", icon: BarChart3 },
   { name: "Profile", href: "/member-area/profile", icon: User },
+  { name: "Certificates", href: "/member-area/certificates", icon: Trophy },
   { name: "Settings", href: "/member-area/settings", icon: Settings },
 ];
 

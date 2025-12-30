@@ -18,7 +18,7 @@ This guide provides comprehensive testing procedures for the enhanced Role-Based
 #### Member Area (USER, TUTOR, ADMIN, SUPERADMIN)
 
 - `/member-area`
-- `/member-area/courses`
+- `/member-area/users-courses`
 - `/member-area/progress`
 - `/member-area/profile`
 - `/member-area/settings`
@@ -76,14 +76,14 @@ Create test accounts with the following roles:
 
 **Objective:** Verify that unauthenticated users cannot access any protected routes.
 
-| Step | Action                                 | Expected Result                               |
-| ---- | -------------------------------------- | --------------------------------------------- |
-| 1    | Clear browser cookies and localStorage | Session cleared                               |
-| 2    | Navigate to `/member-area`             | Redirect to `/?redirect=/member-area`         |
-| 3    | Navigate to `/member-area/courses`     | Redirect to `/?redirect=/member-area/courses` |
-| 4    | Navigate to `/tutor-area/settings`     | Redirect to `/?redirect=/tutor-area/settings` |
-| 5    | Navigate to `/admin-area`              | Redirect to `/?redirect=/admin-area`          |
-| 6    | Navigate to `/su-area/profile`         | Redirect to `/?redirect=/su-area/profile`     |
+| Step | Action                                   | Expected Result                                     |
+| ---- | ---------------------------------------- | --------------------------------------------------- |
+| 1    | Clear browser cookies and localStorage   | Session cleared                                     |
+| 2    | Navigate to `/member-area`               | Redirect to `/?redirect=/member-area`               |
+| 3    | Navigate to `/member-area/users-courses` | Redirect to `/?redirect=/member-area/users-courses` |
+| 4    | Navigate to `/tutor-area/settings`       | Redirect to `/?redirect=/tutor-area/settings`       |
+| 5    | Navigate to `/admin-area`                | Redirect to `/?redirect=/admin-area`                |
+| 6    | Navigate to `/su-area/profile`           | Redirect to `/?redirect=/su-area/profile`           |
 
 **Console Logs to Expect:**
 
@@ -96,18 +96,18 @@ Create test accounts with the following roles:
 
 **Objective:** Verify USER can only access member-area routes.
 
-| Step | Route                   | Expected Result                |
-| ---- | ----------------------- | ------------------------------ |
-| 1    | `/member-area`          | ✅ Access granted              |
-| 2    | `/member-area/courses`  | ✅ Access granted              |
-| 3    | `/member-area/progress` | ✅ Access granted              |
-| 4    | `/member-area/profile`  | ✅ Access granted              |
-| 5    | `/member-area/settings` | ✅ Access granted              |
-| 6    | `/tutor-area`           | ❌ Redirect to `/unauthorized` |
-| 7    | `/tutor-area/courses`   | ❌ Redirect to `/unauthorized` |
-| 8    | `/admin-area`           | ❌ Redirect to `/unauthorized` |
-| 9    | `/admin-area/settings`  | ❌ Redirect to `/unauthorized` |
-| 10   | `/su-area`              | ❌ Redirect to `/unauthorized` |
+| Step | Route                        | Expected Result                |
+| ---- | ---------------------------- | ------------------------------ |
+| 1    | `/member-area`               | ✅ Access granted              |
+| 2    | `/member-area/users-courses` | ✅ Access granted              |
+| 3    | `/member-area/progress`      | ✅ Access granted              |
+| 4    | `/member-area/profile`       | ✅ Access granted              |
+| 5    | `/member-area/settings`      | ✅ Access granted              |
+| 6    | `/tutor-area`                | ❌ Redirect to `/unauthorized` |
+| 7    | `/tutor-area/courses`        | ❌ Redirect to `/unauthorized` |
+| 8    | `/admin-area`                | ❌ Redirect to `/unauthorized` |
+| 9    | `/admin-area/settings`       | ❌ Redirect to `/unauthorized` |
+| 10   | `/su-area`                   | ❌ Redirect to `/unauthorized` |
 
 **Console Logs for Denied Access:**
 
@@ -125,18 +125,18 @@ Create test accounts with the following roles:
 
 **Objective:** Verify TUTOR can access member-area and tutor-area routes.
 
-| Step | Route                  | Expected Result                |
-| ---- | ---------------------- | ------------------------------ |
-| 1    | `/member-area`         | ✅ Access granted              |
-| 2    | `/member-area/courses` | ✅ Access granted              |
-| 3    | `/tutor-area`          | ✅ Access granted              |
-| 4    | `/tutor-area/courses`  | ✅ Access granted              |
-| 5    | `/tutor-area/progress` | ✅ Access granted              |
-| 6    | `/tutor-area/profile`  | ✅ Access granted              |
-| 7    | `/tutor-area/settings` | ✅ Access granted              |
-| 8    | `/admin-area`          | ❌ Redirect to `/unauthorized` |
-| 9    | `/admin-area/courses`  | ❌ Redirect to `/unauthorized` |
-| 10   | `/su-area`             | ❌ Redirect to `/unauthorized` |
+| Step | Route                        | Expected Result                |
+| ---- | ---------------------------- | ------------------------------ |
+| 1    | `/member-area`               | ✅ Access granted              |
+| 2    | `/member-area/users-courses` | ✅ Access granted              |
+| 3    | `/tutor-area`                | ✅ Access granted              |
+| 4    | `/tutor-area/courses`        | ✅ Access granted              |
+| 5    | `/tutor-area/progress`       | ✅ Access granted              |
+| 6    | `/tutor-area/profile`        | ✅ Access granted              |
+| 7    | `/tutor-area/settings`       | ✅ Access granted              |
+| 8    | `/admin-area`                | ❌ Redirect to `/unauthorized` |
+| 9    | `/admin-area/courses`        | ❌ Redirect to `/unauthorized` |
+| 10   | `/su-area`                   | ❌ Redirect to `/unauthorized` |
 
 ### Test Case 4: ADMIN Role Access
 
@@ -158,15 +158,15 @@ Create test accounts with the following roles:
 
 **Objective:** Verify SUPERADMIN can access ALL areas.
 
-| Step | Route                  | Expected Result   |
-| ---- | ---------------------- | ----------------- |
-| 1    | `/member-area/courses` | ✅ Access granted |
-| 2    | `/tutor-area/settings` | ✅ Access granted |
-| 3    | `/admin-area/profile`  | ✅ Access granted |
-| 4    | `/su-area`             | ✅ Access granted |
-| 5    | `/su-area/courses`     | ✅ Access granted |
-| 6    | `/su-area/progress`    | ✅ Access granted |
-| 7    | `/su-area/profile`     | ✅ Access granted |
+| Step | Route                        | Expected Result   |
+| ---- | ---------------------------- | ----------------- |
+| 1    | `/member-area/users-courses` | ✅ Access granted |
+| 2    | `/tutor-area/settings`       | ✅ Access granted |
+| 3    | `/admin-area/profile`        | ✅ Access granted |
+| 4    | `/su-area`                   | ✅ Access granted |
+| 5    | `/su-area/courses`           | ✅ Access granted |
+| 6    | `/su-area/progress`          | ✅ Access granted |
+| 7    | `/su-area/profile`           | ✅ Access granted |
 
 ### Test Case 6: API Endpoint Protection
 
@@ -246,10 +246,10 @@ curl -X GET http://localhost:3000/api/tutor/courses \
 **Objective:** Verify protection persists through navigation.
 
 1. Login as USER
-2. Visit `/member-area/courses` (should work)
+2. Visit `/member-area/users-courses` (should work)
 3. Manually navigate to `/admin-area` (should redirect)
 4. Click browser back button
-5. **Expected:** Should return to `/member-area/courses`
+5. **Expected:** Should return to `/member-area/users-courses`
 6. Try forward button
 7. **Expected:** Should redirect to `/unauthorized` again
 
@@ -285,7 +285,7 @@ async function testRouteAccess(routes) {
 // Test member area routes
 testRouteAccess([
   "/member-area",
-  "/member-area/courses",
+  "/member-area/users-courses",
   "/member-area/progress",
   "/member-area/profile",
   "/member-area/settings",
@@ -298,7 +298,7 @@ testRouteAccess([
 
 ```
 [ProtectedRoute] Checking access: {
-  pathname: "/member-area/courses",
+  pathname: "/member-area/users-courses",
   routeArea: "member-area",
   isChildRoute: true,
   userRole: "USER",
@@ -306,7 +306,7 @@ testRouteAccess([
 }
 
 [RBAC] Access granted: {
-  pathname: "/member-area/courses",
+  pathname: "/member-area/users-courses",
   routeArea: "member-area",
   isChildRoute: true,
   userRole: "USER",
