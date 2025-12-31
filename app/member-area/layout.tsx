@@ -17,8 +17,10 @@ import Image from "next/image";
 import LogoutModal from "../components/LogoutModal";
 import ProtectedRoute from "../components/ProtectedRoute";
 import PWAInstallGate from "../components/PWAInstallGate";
+import PWAUpdateNotification from "../components/PWAUpdateNotification";
 import { useAuth } from "../contexts/AuthContext";
 import { usePathname } from "next/navigation";
+import { usePWAUpdate } from "../../lib/pwa-update-hook";
 
 interface MemberLayoutProps {
   children: React.ReactNode;
@@ -45,6 +47,9 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const auth = useAuth();
   const pathname = usePathname();
+
+  // PWA update detection
+  const { updateAvailable, applyUpdate, dismissUpdate } = usePWAUpdate();
 
   return (
     <ProtectedRoute>
@@ -203,6 +208,14 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
 
         {/* PWA Install Gate - Only shows for authenticated users */}
         <PWAInstallGate />
+
+        {/* PWA Update Notification - Shows when update is available */}
+        {updateAvailable && (
+          <PWAUpdateNotification
+            onRefresh={applyUpdate}
+            onDismiss={dismissUpdate}
+          />
+        )}
       </div>
     </ProtectedRoute>
   );

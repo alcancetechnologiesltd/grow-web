@@ -3,7 +3,7 @@
 3:I[3761,["3613","static/chunks/3613-2bf16426d9a903c7.js","9789","static/chunks/app/admin-area/courses/page-7f5e5ad2e93c88e1.js"],"default"]
 6:I[2313,[],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"buildId":"BvxpwR9JPzqzJNp4ozzMG","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"IlOGmbXfGcRwTF73AG84X","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
 4:{}
 5:{}
 8:null

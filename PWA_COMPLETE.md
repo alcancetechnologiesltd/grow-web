@@ -2,7 +2,7 @@
 
 ## Summary
 
-Your Next.js application has been successfully converted into a production-ready Progressive Web App (PWA) with all requested features implemented.
+Your Next.js application has been successfully converted into a production-ready Progressive Web App (PWA) with all requested features implemented, including automatic update detection and user-safe refresh notifications.
 
 ---
 
@@ -117,6 +117,19 @@ Your Next.js application has been successfully converted into a production-ready
 - [x] **NOT** mounted globally at root
 - [x] **NOT** mounted on auth pages
 
+### 🔄 PWA Update System ✅ (NEW!)
+
+- [x] `lib/pwa-version.ts` - Version tracking utility
+- [x] `lib/pwa-update-hook.ts` - Service Worker update detection
+- [x] `app/components/PWAUpdateNotification.tsx` - Update notification UI
+- [x] Integrated in `app/member-area/layout.tsx`
+- [x] Listens for `controllerchange` event
+- [x] Never forces automatic reloads
+- [x] User consent required for updates
+- [x] Non-blocking toast notification
+- [x] Persists update state across sessions
+- [x] SSR-safe implementation
+
 ---
 
 ## 📦 Files Created/Modified
@@ -133,21 +146,26 @@ Your Next.js application has been successfully converted into a production-ready
 - ✅ `lib/pwa-detection.ts` - Install state detection
 - ✅ `lib/pwa-persistence.ts` - User decision storage
 - ✅ `lib/pwa-install-hook.ts` - Install prompt hook
+- ✅ `lib/pwa-version.ts` - Version tracking (NEW!)
+- ✅ `lib/pwa-update-hook.ts` - Update detection (NEW!)
 
 ### Components
 
 - ✅ `app/components/PWAInstallGate.tsx` - Auth-aware install gate
 - ✅ `app/components/IOSInstallPrompt.tsx` - iOS fallback UI
+- ✅ `app/components/PWAUpdateNotification.tsx` - Update notification (NEW!)
 
 ### Layouts
 
 - ✅ `app/layout.tsx` - Manifest links added
-- ✅ `app/member-area/layout.tsx` - PWA gate integrated
+- ✅ `app/member-area/layout.tsx` - PWA gate + update listener integrated
 
 ### Documentation
 
 - ✅ `docs/PWA_IMPLEMENTATION.md` - Complete documentation
 - ✅ `docs/PWA_QUICK_START.md` - Quick start guide
+- ✅ `docs/PWA_UPDATE_SYSTEM.md` - Update system docs (NEW!)
+- ✅ `docs/PWA_UPDATE_QUICK_REF.md` - Update quick reference (NEW!)
 - ✅ `public/icons/README.md` - Icon requirements
 
 ---
@@ -181,7 +199,11 @@ Your Next.js application has been successfully converted into a production-ready
 5. ✅ Never shows if already installed
 6. ✅ Works across Chrome, Edge, Android
 7. ✅ Graceful iOS fallback
-8. ✅ Production-only activation
+8. ✅ **Automatic update detection** (NEW!)
+9. ✅ **User-safe refresh notifications** (NEW!)
+10. ✅ **No forced reloads** (NEW!)
+11. ✅ Graceful iOS fallback
+12. ✅ Production-only activation
 
 ---
 
