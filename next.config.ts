@@ -10,7 +10,9 @@ const nextConfig: NextConfig = {
 
 export default withPWA({
   dest: "public",
-  disable: process.env.NODE_ENV === "development",
+  // Enable PWA in both development and production. Be aware service workers
+  // can cache assets during `next dev`; unregister if you encounter stale files.
+  disable: false,
   register: true,
   skipWaiting: true,
   runtimeCaching: [

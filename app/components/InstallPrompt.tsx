@@ -23,6 +23,26 @@ export default function InstallPrompt() {
   const [showIosHelp, setShowIosHelp] = useState(false);
   const [installed, setInstalled] = useState(false);
 
+  function isInstalledCheck() {
+    if (typeof window === "undefined") return false;
+    try {
+      if (
+        window.matchMedia &&
+        window.matchMedia("(display-mode: standalone)").matches
+      ) {
+        return true;
+      }
+    } catch (e) {}
+    try {
+      if ((window as any).navigator?.standalone) return true;
+    } catch (e) {}
+    try {
+      return localStorage.getItem(LOCAL_INSTALLED_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
   // (Removed debug trigger that forced the prompt via URL param)
 
   useEffect(() => {
@@ -78,6 +98,52 @@ export default function InstallPrompt() {
         if (!dismissed && !already) setVisible(true);
       } catch (e) {}
     }
+  }, []);
+
+  useEffect(() => {
+    if (isInstalledCheck()) {
+      setInstalled(true);
+      setVisible(false);
+      return;
+    }
+
+    const mm =
+      typeof window !== "undefined"
+        ? window.matchMedia?.("(display-mode: standalone)")
+        : null;
+    const onChange = () => {
+      if (isInstalledCheck()) {
+        setInstalled(true);
+        setVisible(false);
+      }
+    };
+
+    try {
+      if (mm) {
+        // modern API
+        mm.addEventListener?.("change", onChange);
+        // fallback for older browsers
+        (mm as any).addListener?.(onChange);
+      }
+    } catch (e) {}
+
+    try {
+      document.addEventListener?.("visibilitychange", onChange);
+      window.addEventListener?.("focus", onChange);
+    } catch (e) {}
+
+    return () => {
+      try {
+        if (mm) {
+          mm.removeEventListener?.("change", onChange);
+          (mm as any).removeListener?.(onChange);
+        }
+      } catch (e) {}
+      try {
+        document.removeEventListener?.("visibilitychange", onChange);
+        window.removeEventListener?.("focus", onChange);
+      } catch (e) {}
+    };
   }, []);
 
   async function handleInstall() {
