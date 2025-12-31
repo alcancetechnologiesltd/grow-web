@@ -243,11 +243,13 @@ export default function MemberDashboard() {
                         <button
                           type="button"
                           onClick={() =>
-                            router.push("/member-area/users-courses")
+                            router.push(
+                              `/member-area/users-courses/${course.id}/learning`
+                            )
                           }
                           className="text-xs font-semibold text-white bg-gray-700 rounded px-2 py-1 hover:opacity-95"
                         >
-                          View Courses
+                          Continue
                         </button>
                       ) : (
                         <button

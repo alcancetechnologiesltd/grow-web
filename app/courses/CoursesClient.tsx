@@ -326,10 +326,12 @@ export default function CoursesClient({ categories, courses }: Props) {
                       href={`/courses/${course.id}`}
                       onClick={(e: any) => {
                         // If the API indicates the current user is already enrolled,
-                        // redirect them to the member-area courses overview instead
+                        // redirect them to the learning page for that course.
                         if (course.isEnrolled) {
                           e.preventDefault();
-                          router.push("/member-area/users-courses");
+                          router.push(
+                            `/member-area/users-courses/${course.id}/learning`
+                          );
                         }
                       }}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
@@ -421,12 +423,14 @@ export default function CoursesClient({ categories, courses }: Props) {
                               onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
-                                router.push("/member-area/users-courses");
+                                router.push(
+                                  `/member-area/users-courses/${course.id}/learning`
+                                );
                               }}
                               className="text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95"
-                              aria-label={`View your courses`}
+                              aria-label={`Continue ${course.title}`}
                             >
-                              View Courses
+                              Continue
                             </button>
                           ) : (
                             <button

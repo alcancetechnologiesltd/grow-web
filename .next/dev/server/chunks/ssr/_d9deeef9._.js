@@ -706,9 +706,9 @@ function MemberDashboard() {
                                                     className: "flex items-center gap-2",
                                                     children: course.isEnrolled ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         type: "button",
-                                                        onClick: ()=>router.push("/member-area/users-courses"),
+                                                        onClick: ()=>router.push(`/member-area/users-courses/${course.id}/learning`),
                                                         className: "text-xs font-semibold text-white bg-gray-700 rounded px-2 py-1 hover:opacity-95",
-                                                        children: "View Courses"
+                                                        children: "Continue"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/member-area/page.tsx",
                                                         lineNumber: 243,
@@ -720,7 +720,7 @@ function MemberDashboard() {
                                                         children: "Enroll"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/member-area/page.tsx",
-                                                        lineNumber: 253,
+                                                        lineNumber: 255,
                                                         columnNumber: 25
                                                     }, this)
                                                 }, void 0, false, {
@@ -808,12 +808,12 @@ function MemberDashboard() {
                 message: `Continue your Growth journey. You have ${enrolments.length} course${enrolments.length === 1 ? "" : "s"} in progress.`
             }, void 0, false, {
                 fileName: "[project]/app/member-area/page.tsx",
-                lineNumber: 329,
+                lineNumber: 331,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CoursesRow, {}, void 0, false, {
                 fileName: "[project]/app/member-area/page.tsx",
-                lineNumber: 336,
+                lineNumber: 338,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$RecentCourses$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["RecentCourses"], {
@@ -826,18 +826,18 @@ function MemberDashboard() {
                     }))
             }, void 0, false, {
                 fileName: "[project]/app/member-area/page.tsx",
-                lineNumber: 337,
+                lineNumber: 339,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$components$2f$member$2d$area$2f$members$2d$dashboard$2f$QuickActions$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuickActions"], {}, void 0, false, {
                 fileName: "[project]/app/member-area/page.tsx",
-                lineNumber: 346,
+                lineNumber: 348,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/member-area/page.tsx",
-        lineNumber: 327,
+        lineNumber: 329,
         columnNumber: 5
     }, this);
 }
