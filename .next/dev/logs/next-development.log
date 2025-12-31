@@ -1,42 +1,188 @@
-[00:00:06.012] Server  LOG      ✓ Ready in 4.8s
-[00:00:13.530] Server  LOG      ○ Compiling / ...
-[00:00:32.680] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[00:00:37.837] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:42.139] Server  LOG      ○ Compiling /api/cloudinary/hero ...
-[00:00:44.711] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:00:44.711] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:00:44.712] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:00:44.712] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:00:44.712] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:00:44.712] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:00:44.712] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:00:44.713] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:01:40.768] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
-[00:01:40.768] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:01:40.942] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
-[00:01:40.942] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:01:40.943] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
-[00:01:40.943] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:01:47.399] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:01:47.399] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:01:47.544] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:01:47.544] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:01:47.544] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:01:47.544] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:09.227] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:10.579] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:02:10.579] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:10.579] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:02:10.579] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:16.514] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
-[00:02:16.514] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:16.867] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
-[00:02:16.867] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:16.867] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER"}
-[00:02:16.867] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/7949c384-69c1-4aa8-b295-37792bcdd2f0/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:21.236] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:02:21.236] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:21.522] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:02:21.523] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
-[00:02:21.523] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
-[00:02:21.523] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:00:06.003] Server  LOG      ✓ Ready in 4.6s
+[00:00:25.062] Server  LOG      ○ Compiling /courses ...
+[00:00:46.771] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:05.814] Server  LOG      ○ Compiling /member-area/users-courses/[id]/learning ...
+[00:01:10.704] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:01:10.704] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:01:10.705] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:01:10.705] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:01:10.705] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:01:10.705] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:01:10.705] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:01:10.705] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:09:34.696] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:09:34.697] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:09:35.030] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:09:35.030] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:09:35.030] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER"}
+[00:09:35.031] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:13:59.397] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:13:59.397] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:13:59.398] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:13:59.398] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:13:59.826] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:13:59.826] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:13:59.827] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER"}
+[00:13:59.827] Browser LOG     [RBAC] Access granted: {"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:14:13.669] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":true,"pathname":"/member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning","routeArea":"member-area"}
+[00:14:13.670] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area/users-courses/c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7/learning
+[00:14:16.371] Server  LOG      ○ Compiling / ...
+[00:14:20.265] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:14:35.395] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:15:36.816] Server  LOG      ○ Compiling /courses/[id] ...
+[00:15:44.775] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:15:56.895] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:03.683] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:03.957] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:04.604] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:04.758] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:04.976] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:05.145] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:05.324] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:16:12.078] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:14.154] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:14.354] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:14.535] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:14.714] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:14.871] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:15.053] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:15.263] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:15.442] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:15.622] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:15.790] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:15.949] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:16.118] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:16.298] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:16.499] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:17.288] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:17.467] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:17.690] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:22.677] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:22.856] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:23.046] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:23.226] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:23.396] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:16:23.556] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:17:25.319] Server  LOG      ✓ Compiled in 2.7s
+[00:17:40.650] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:17:42.576] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:17:43.008] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:17:52.292] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:17:59.255] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:18:06.162] Server  LOG      ✓ Compiled in 2.3s
+[00:18:20.671] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:18:30.878] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:18:46.750] Server  LOG      ✓ Compiled in 1079ms
+[00:19:24.077] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:19:55.131] Server  LOG      ✓ Compiled in 1795ms
+[00:19:59.781] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:20:24.812] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:20:27.132] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:20:55.230] Server  LOG      ✓ Compiled in 999ms
+[00:21:07.414] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:21:13.235] Server  LOG      ○ Compiling /api/cloudinary/hero ...
+[00:21:16.007] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:21:30.881] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:24:45.208] Server  ERROR   Proxy courses list error TypeError: fetch failed
+[00:25:01.165] Server  ERROR   Proxy courses list error TypeError: fetch failed
+[00:25:58.202] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":true,"intent":"/courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0","redirectUrl":"/courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0"}
+[00:25:58.202] Browser LOG     [Enrollment Intent] Cleared intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:26:01.588] Server  LOG      ○ Compiling /member-area ...
+[00:26:07.981] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:26:09.413] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:26:09.413] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[00:26:09.413] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:26:09.414] Browser DEBUG   Checkout params: {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","slug":null}
+[00:26:24.478] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[00:26:25.001] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[00:28:36.352] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:40.549] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:28:40.549] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:28:40.549] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:28:40.549] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:28:41.607] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:28:41.607] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:28:41.607] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:28:41.607] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:29:09.857] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
+[00:29:09.857] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
+[00:29:22.357] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:46.613] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:04.713] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:13.363] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:13.363] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:13.363] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:14.738] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:14.738] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:14.738] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:14.900] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:14.900] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:14.900] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:15.067] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:15.067] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:15.067] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:15.227] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:15.227] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:15.227] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:15.524] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:15.524] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:15.524] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:15.854] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:15.854] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:15.855] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:16.009] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:16.009] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:16.009] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:16.141] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:16.141] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:16.141] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:16.317] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:16.317] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:16.317] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:30.242] Server  LOG      ✓ Compiled in 1835ms
+[00:30:38.990] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:30:38.990] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:30:38.990] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:44.597] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","hasToken":false,"isAuthenticated":false}
+[00:30:44.597] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:30:44.597] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:49.830] Server  LOG      ✓ Compiled in 2.1s
+[00:30:51.184] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","hasToken":false,"isAuthenticated":false}
+[00:30:51.184] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:30:51.184] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:53.764] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","hasToken":false,"isAuthenticated":false}
+[00:30:53.764] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:30:53.764] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:30:56.455] Server  LOG      ✓ Compiled in 1626ms
+[00:31:05.157] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:31:05.157] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:31:05.157] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:31:08.997] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"7949c384-69c1-4aa8-b295-37792bcdd2f0","hasToken":false,"isAuthenticated":false}
+[00:31:08.997] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=7949c384-69c1-4aa8-b295-37792bcdd2f0
+[00:31:08.997] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:31:13.421] Browser LOG     [CoursesClient] Enroll clicked {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","hasToken":false,"isAuthenticated":false}
+[00:31:13.421] Browser LOG     [Enrollment Intent] Stored intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:31:13.421] Browser LOG     [CoursesClient] Unauthenticated - opening signup modal
+[00:31:20.300] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":true,"intent":"/courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","redirectUrl":"/courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7"}
+[00:31:20.301] Browser LOG     [Enrollment Intent] Cleared intent: /courses/checkout?courseId=c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7
+[00:31:21.755] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:21.756] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:21.756] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:21.756] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:21.756] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:21.756] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:21.758] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:21.758] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:24.833] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"
+[00:31:24.894] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[00:32:38.646] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:32:49.747] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:32:49.747] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:32:49.747] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:32:49.747] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:32:50.314] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:32:50.314] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:32:50.314] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:32:50.314] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:33:21.327] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
+[00:33:21.327] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area

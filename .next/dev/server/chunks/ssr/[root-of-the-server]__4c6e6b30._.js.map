@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 22, "column": 0}, "map": {"version":3,"sources":["file:///home/hezekiahs-swe/projects/alcance/grow/grow-web/app/member-area/certificates/page.tsx"],"sourcesContent":["export default function CertificatesPage() {\n  return (\n    <div className=\"p-6\">\n      <div className=\"max-w-4xl mx-auto bg-white rounded-lg shadow-sm p-6\">\n        <h1 className=\"text-2xl font-bold text-gray-900 mb-2\">Certificates</h1>\n        <p className=\"text-sm text-gray-600 mb-4\">\n          This page will list your earned certificates. Integration with the\n          certificates API will be added later.\n        </p>\n\n        <div className=\"border border-dashed border-gray-200 rounded-md p-6 text-center\">\n          <p className=\"text-gray-500\">\n            No certificates to show yet — coming soon.\n          </p>\n        </div>\n      </div>\n    </div>\n  );\n}\n"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACtB,qBACE,mcAAC;QAAI,WAAU;kBACb,cAAA,mcAAC;YAAI,WAAU;;8BACb,mcAAC;oBAAG,WAAU;8BAAwC;;;;;;8BACtD,mcAAC;oBAAE,WAAU;8BAA6B;;;;;;8BAK1C,mcAAC;oBAAI,WAAU;8BACb,cAAA,mcAAC;wBAAE,WAAU;kCAAgB;;;;;;;;;;;;;;;;;;;;;;AAOvC","debugId":null}}]
-}

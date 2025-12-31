@@ -231,7 +231,7 @@ var _s = __turbopack_context__.k.signature();
 ;
 function CoursesClient({ categories, courses }) {
     _s();
-    const { openSignup, token, user } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
+    const { openSignup, token, user, showLoginModal, showSignupModal, showForgotPasswordModal, showEmailVerificationModal, verificationEmail, openLogin, closeModals } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"])();
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
     const searchParams = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSearchParams"])();
     const [searchTerm, setSearchTerm] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
@@ -362,19 +362,19 @@ function CoursesClient({ categories, courses }) {
                                         "aria-hidden": "true"
                                     }, void 0, false, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 144,
+                                        lineNumber: 156,
                                         columnNumber: 15
                                     }, this),
                                     "Back"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                lineNumber: 143,
+                                lineNumber: 155,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                            lineNumber: 142,
+                            lineNumber: 154,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -382,7 +382,7 @@ function CoursesClient({ categories, courses }) {
                             children: "Explore Our Courses"
                         }, void 0, false, {
                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                            lineNumber: 148,
+                            lineNumber: 160,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -390,18 +390,18 @@ function CoursesClient({ categories, courses }) {
                             children: "Discover practical AI skills to boost your career and business"
                         }, void 0, false, {
                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                            lineNumber: 151,
+                            lineNumber: 163,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 141,
+                    lineNumber: 153,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                lineNumber: 140,
+                lineNumber: 152,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -424,14 +424,14 @@ function CoursesClient({ categories, courses }) {
                                                     "aria-hidden": "true"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 165,
+                                                    lineNumber: 177,
                                                     columnNumber: 19
                                                 }, this),
                                                 "Filters"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 164,
+                                            lineNumber: 176,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -443,7 +443,7 @@ function CoursesClient({ categories, courses }) {
                                                     children: "Search courses"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 171,
+                                                    lineNumber: 183,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$548$2e$0_react$40$19$2e$2$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
@@ -451,7 +451,7 @@ function CoursesClient({ categories, courses }) {
                                                     "aria-hidden": "true"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 174,
+                                                    lineNumber: 186,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -463,13 +463,13 @@ function CoursesClient({ categories, courses }) {
                                                     className: "w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 175,
+                                                    lineNumber: 187,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 170,
+                                            lineNumber: 182,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -479,7 +479,7 @@ function CoursesClient({ categories, courses }) {
                                                     children: "Categories"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 180,
+                                                    lineNumber: 192,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -499,7 +499,7 @@ function CoursesClient({ categories, courses }) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                            lineNumber: 184,
+                                                            lineNumber: 196,
                                                             columnNumber: 21
                                                         }, this),
                                                         categories.map((category)=>{
@@ -519,36 +519,36 @@ function CoursesClient({ categories, courses }) {
                                                                 ]
                                                             }, category.id, true, {
                                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                lineNumber: 193,
+                                                                lineNumber: 205,
                                                                 columnNumber: 28
                                                             }, this);
                                                         })
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 183,
+                                                    lineNumber: 195,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 179,
+                                            lineNumber: 191,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                    lineNumber: 163,
+                                    lineNumber: 175,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                lineNumber: 162,
+                                lineNumber: 174,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                            lineNumber: 161,
+                            lineNumber: 173,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -566,7 +566,7 @@ function CoursesClient({ categories, courses }) {
                                                 children: filteredCourses.length
                                             }, void 0, false, {
                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                lineNumber: 212,
+                                                lineNumber: 224,
                                                 columnNumber: 17
                                             }, this),
                                             " ",
@@ -574,12 +574,12 @@ function CoursesClient({ categories, courses }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                        lineNumber: 210,
+                                        lineNumber: 222,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                    lineNumber: 209,
+                                    lineNumber: 221,
                                     columnNumber: 13
                                 }, this),
                                 filteredCourses.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -590,7 +590,7 @@ function CoursesClient({ categories, courses }) {
                                             "aria-hidden": "true"
                                         }, void 0, false, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 219,
+                                            lineNumber: 231,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -598,7 +598,7 @@ function CoursesClient({ categories, courses }) {
                                             children: "No courses found"
                                         }, void 0, false, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 220,
+                                            lineNumber: 232,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -606,13 +606,13 @@ function CoursesClient({ categories, courses }) {
                                             children: "Try adjusting your search or filter criteria"
                                         }, void 0, false, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 223,
+                                            lineNumber: 235,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                    lineNumber: 218,
+                                    lineNumber: 230,
                                     columnNumber: 45
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
@@ -622,10 +622,10 @@ function CoursesClient({ categories, courses }) {
                                             href: `/courses/${course_4.id}`,
                                             onClick: (e_0)=>{
                                                 // If the API indicates the current user is already enrolled,
-                                                // redirect them to the member-area courses overview instead
+                                                // redirect them to the learning page for that course.
                                                 if (course_4.isEnrolled) {
                                                     e_0.preventDefault();
-                                                    router.push("/member-area/users-courses");
+                                                    router.push(`/member-area/users-courses/${course_4.id}/learning`);
                                                 }
                                             },
                                             className: "group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md",
@@ -642,7 +642,7 @@ function CoursesClient({ categories, courses }) {
                                                                         children: categoryName
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                        lineNumber: 241,
+                                                                        lineNumber: 253,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     course_4.isDiscountActive && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -650,13 +650,13 @@ function CoursesClient({ categories, courses }) {
                                                                         children: "NEW"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                        lineNumber: 244,
+                                                                        lineNumber: 256,
                                                                         columnNumber: 59
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                lineNumber: 240,
+                                                                lineNumber: 252,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -665,23 +665,23 @@ function CoursesClient({ categories, courses }) {
                                                                     "aria-hidden": "true"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                    lineNumber: 249,
+                                                                    lineNumber: 261,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                lineNumber: 248,
+                                                                lineNumber: 260,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                        lineNumber: 239,
+                                                        lineNumber: 251,
                                                         columnNumber: 25
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 238,
+                                                    lineNumber: 250,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -692,7 +692,7 @@ function CoursesClient({ categories, courses }) {
                                                             children: course_4.title
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                            lineNumber: 256,
+                                                            lineNumber: 268,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -700,7 +700,7 @@ function CoursesClient({ categories, courses }) {
                                                             children: course_4.description
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                            lineNumber: 259,
+                                                            lineNumber: 271,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -714,14 +714,14 @@ function CoursesClient({ categories, courses }) {
                                                                             "aria-hidden": "true"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                            lineNumber: 266,
+                                                                            lineNumber: 278,
                                                                             columnNumber: 31
                                                                         }, this),
                                                                         course_4.tutorName
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                    lineNumber: 265,
+                                                                    lineNumber: 277,
                                                                     columnNumber: 50
                                                                 }, this),
                                                                 course_4.contents && course_4.contents.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -732,7 +732,7 @@ function CoursesClient({ categories, courses }) {
                                                                             "aria-hidden": "true"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                            lineNumber: 270,
+                                                                            lineNumber: 282,
                                                                             columnNumber: 31
                                                                         }, this),
                                                                         course_4.contents.length,
@@ -741,13 +741,13 @@ function CoursesClient({ categories, courses }) {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                    lineNumber: 269,
+                                                                    lineNumber: 281,
                                                                     columnNumber: 81
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                            lineNumber: 264,
+                                                            lineNumber: 276,
                                                             columnNumber: 25
                                                         }, this),
                                                         course_4.enrollmentCount && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -760,7 +760,7 @@ function CoursesClient({ categories, courses }) {
                                                                         "aria-hidden": "true"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                        lineNumber: 279,
+                                                                        lineNumber: 291,
                                                                         columnNumber: 31
                                                                     }, this),
                                                                     course_4.enrollmentCount.toLocaleString(),
@@ -768,12 +768,12 @@ function CoursesClient({ categories, courses }) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                lineNumber: 278,
+                                                                lineNumber: 290,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                            lineNumber: 277,
+                                                            lineNumber: 289,
                                                             columnNumber: 54
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -786,7 +786,7 @@ function CoursesClient({ categories, courses }) {
                                                                             children: formatPrice(course_4)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                            lineNumber: 287,
+                                                                            lineNumber: 299,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         getOriginalPrice(course_4) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -794,13 +794,13 @@ function CoursesClient({ categories, courses }) {
                                                                             children: getOriginalPrice(course_4)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                            lineNumber: 290,
+                                                                            lineNumber: 302,
                                                                             columnNumber: 60
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                    lineNumber: 286,
+                                                                    lineNumber: 298,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 course_4.isEnrolled ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -808,25 +808,32 @@ function CoursesClient({ categories, courses }) {
                                                                     onClick: (e_1)=>{
                                                                         e_1.preventDefault();
                                                                         e_1.stopPropagation();
-                                                                        router.push("/member-area/users-courses");
+                                                                        router.push(`/member-area/users-courses/${course_4.id}/learning`);
                                                                     },
                                                                     className: "text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95",
-                                                                    "aria-label": `View your courses`,
-                                                                    children: "View Courses"
+                                                                    "aria-label": `Continue ${course_4.title}`,
+                                                                    children: "Continue"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                    lineNumber: 294,
+                                                                    lineNumber: 306,
                                                                     columnNumber: 50
                                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                                     type: "button",
                                                                     onClick: (e_2)=>{
                                                                         e_2.preventDefault();
                                                                         e_2.stopPropagation();
+                                                                        console.log("[CoursesClient] Enroll clicked", {
+                                                                            courseId: course_4.id,
+                                                                            isAuthenticated: !!token,
+                                                                            hasToken: !!token
+                                                                        });
                                                                         // Use enrollment intent handler for seamless checkout flow
                                                                         (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$enrollment$2d$intent$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["handleEnrollmentClick"])(course_4.id, !!token, (checkoutUrl)=>{
+                                                                            console.log("[CoursesClient] Authenticated - navigating to checkout:", checkoutUrl);
                                                                             // User is authenticated - go to checkout
                                                                             router.push(checkoutUrl);
                                                                         }, ()=>{
+                                                                            console.log("[CoursesClient] Unauthenticated - opening signup modal");
                                                                             // User needs to authenticate - open signup modal
                                                                             openSignup();
                                                                         });
@@ -840,58 +847,58 @@ function CoursesClient({ categories, courses }) {
                                                                     children: "Enroll"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                                    lineNumber: 300,
+                                                                    lineNumber: 312,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                            lineNumber: 285,
+                                                            lineNumber: 297,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                                    lineNumber: 255,
+                                                    lineNumber: 267,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, course_4.id, true, {
                                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                                            lineNumber: 229,
+                                            lineNumber: 241,
                                             columnNumber: 22
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                                    lineNumber: 226,
+                                    lineNumber: 238,
                                     columnNumber: 24
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/courses/CoursesClient.tsx",
-                            lineNumber: 207,
+                            lineNumber: 219,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/courses/CoursesClient.tsx",
-                    lineNumber: 159,
+                    lineNumber: 171,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/courses/CoursesClient.tsx",
-                lineNumber: 158,
+                lineNumber: 170,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/courses/CoursesClient.tsx",
-        lineNumber: 138,
+        lineNumber: 150,
         columnNumber: 10
     }, this);
 }
-_s(CoursesClient, "E1mlaCK1hiwqsotSqMCc+dQ0DWo=", false, function() {
+_s(CoursesClient, "qIB/LyKByM1Bp1adZcYJgyvT7lk=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$contexts$2f$AuthContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAuth"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$1_$40$babel$2b$core$40$7$2e$28$2e$5_babel$2d$plugin$2d$react$2d$compiler$40$1$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],

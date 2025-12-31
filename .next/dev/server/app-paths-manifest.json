@@ -1,9 +1,22 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/auth/logout/route": "app/api/auth/logout/route.js",
+  "/api/auth/register/route": "app/api/auth/register/route.js",
+  "/api/auth/resend-verification/route": "app/api/auth/resend-verification/route.js",
+  "/api/auth/verify-otp/route": "app/api/auth/verify-otp/route.js",
   "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
+  "/api/courses/[id]/route": "app/api/courses/[id]/route.js",
   "/api/courses/route": "app/api/courses/route.js",
+  "/api/enrolments/enrol/route": "app/api/enrolments/enrol/route.js",
   "/api/enrolments/my-enrolments/route": "app/api/enrolments/my-enrolments/route.js",
   "/api/users-courses/[id]/route": "app/api/users-courses/[id]/route.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/courses/[id]/page": "app/courses/[id]/page.js",
+  "/courses/checkout/page": "app/courses/checkout/page.js",
+  "/courses/page": "app/courses/page.js",
   "/member-area/page": "app/member-area/page.js",
   "/member-area/users-courses/[id]/learning/page": "app/member-area/users-courses/[id]/learning/page.js",
+  "/member-area/users-courses/page": "app/member-area/users-courses/page.js",
   "/page": "app/page.js"
 }

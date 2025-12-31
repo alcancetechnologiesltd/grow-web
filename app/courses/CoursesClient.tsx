@@ -7,6 +7,11 @@ import { useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { handleEnrollmentClick } from "../../lib/enrollment-intent";
 import { fetchCourses } from "../../lib/courses-api";
+import Modal from "../components/Modal";
+import LoginModal from "../components/LoginModal";
+import SignupModal from "../components/SignupModal";
+import ForgotPasswordModal from "../components/ForgotPasswordModal";
+import EmailVerificationModal from "../components/EmailVerificationModal";
 import {
   ArrowLeft,
   Search,
@@ -49,7 +54,18 @@ type Props = {
 };
 
 export default function CoursesClient({ categories, courses }: Props) {
-  const { openSignup, token, user } = useAuth();
+  const {
+    openSignup,
+    token,
+    user,
+    showLoginModal,
+    showSignupModal,
+    showForgotPasswordModal,
+    showEmailVerificationModal,
+    verificationEmail,
+    openLogin,
+    closeModals,
+  } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState("");
@@ -439,15 +455,28 @@ export default function CoursesClient({ categories, courses }: Props) {
                                 e.preventDefault();
                                 e.stopPropagation();
 
+                                console.log("[CoursesClient] Enroll clicked", {
+                                  courseId: course.id,
+                                  isAuthenticated: !!token,
+                                  hasToken: !!token,
+                                });
+
                                 // Use enrollment intent handler for seamless checkout flow
                                 handleEnrollmentClick(
                                   course.id,
                                   !!token,
                                   (checkoutUrl) => {
+                                    console.log(
+                                      "[CoursesClient] Authenticated - navigating to checkout:",
+                                      checkoutUrl
+                                    );
                                     // User is authenticated - go to checkout
                                     router.push(checkoutUrl);
                                   },
                                   () => {
+                                    console.log(
+                                      "[CoursesClient] Unauthenticated - opening signup modal"
+                                    );
                                     // User needs to authenticate - open signup modal
                                     openSignup();
                                   }
@@ -473,6 +502,27 @@ export default function CoursesClient({ categories, courses }: Props) {
           </main>
         </div>
       </div>
+
+      {/* Auth Modals */}
+      <Modal isOpen={showLoginModal} onClose={closeModals}>
+        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
+      </Modal>
+
+      <Modal isOpen={showSignupModal} onClose={closeModals}>
+        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
+      </Modal>
+
+      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
+        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
+      </Modal>
+
+      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
+        <EmailVerificationModal
+          email={verificationEmail}
+          onVerify={openLogin}
+          onClose={openSignup}
+        />
+      </Modal>
     </div>
   );
 }
