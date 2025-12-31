@@ -7,6 +7,7 @@ import Analytics from "./analytics/Analytics";
 import ScrollTracker from "./analytics/ScrollTracker";
 import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
+import InstallPrompt from "./components/InstallPrompt";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -70,6 +71,7 @@ export default function RootLayout({
           <InteractionTracker />
           <Analytics />
           <CookieConsent />
+          <InstallPrompt />
         </Providers>
       </body>
     </html>
