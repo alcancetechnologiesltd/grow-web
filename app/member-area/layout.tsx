@@ -16,6 +16,7 @@ import Link from "next/link";
 import Image from "next/image";
 import LogoutModal from "../components/LogoutModal";
 import ProtectedRoute from "../components/ProtectedRoute";
+import PWAInstallGate from "../components/PWAInstallGate";
 import { useAuth } from "../contexts/AuthContext";
 import { usePathname } from "next/navigation";
 
@@ -199,6 +200,9 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
           isOpen={showLogoutModal}
           onClose={() => setShowLogoutModal(false)}
         />
+
+        {/* PWA Install Gate - Only shows for authenticated users */}
+        <PWAInstallGate />
       </div>
     </ProtectedRoute>
   );
