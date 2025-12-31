@@ -21,7 +21,25 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Grow with Alcance - Online Courses - Learn Anything, Anytime",
   description:
-    "Learn without limits. Start, switch, or advance your career with more than 220,000 courses from world-class universities and companies. Powered by Alcance Technologies Ltd.",
+    "Grow with AlcanceNG helps learners across Africa and beyond build real, AI-powered skills for careers and businesses through short, hands-on, expert-led learning.",
+  manifest: "/manifest.json",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://grow.alcance.ng"
+  ),
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Grow with Alcance",
+  },
+  formatDetection: {
+    telephone: false,
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -38,7 +56,9 @@ export default function RootLayout({
    */
   return (
     <html lang="en">
-      <head />
+      <head>
+        <meta name="theme-color" content="#000000" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning

@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { Trophy, Target, TrendingUp, Award, Clock } from "lucide-react";
 import { verifyAuth } from "@/lib/api-auth";
 

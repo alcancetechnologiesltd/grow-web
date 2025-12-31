@@ -299,10 +299,16 @@ export default function CheckoutPage() {
               <div className="mt-4 rounded border border-green-100 bg-green-50 p-4 text-sm text-green-800">
                 You are already enrolled in this course.{" "}
                 <button
-                  onClick={() => router.push("/member-area/users-courses")}
+                  onClick={() =>
+                    router.push(
+                      `/member-area/users-courses/${
+                        course?.id || courseId
+                      }/learning`
+                    )
+                  }
                   className="ml-2 underline"
                 >
-                  Go to your courses
+                  Continue learning
                 </button>
               </div>
             )}

@@ -38,6 +38,7 @@
   "/courses/checkout/page": "/courses/checkout",
   "/courses/page": "/courses",
   "/favicon.ico/route": "/favicon.ico",
+  "/manifest/route": "/manifest",
   "/member-area/certificates/page": "/member-area/certificates",
   "/member-area/page": "/member-area",
   "/member-area/profile/page": "/member-area/profile",

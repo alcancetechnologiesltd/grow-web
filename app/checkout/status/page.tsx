@@ -2,6 +2,7 @@
 
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "../../contexts/AuthContext";
 
 export default function CheckoutStatusPage() {
   const searchParams = useSearchParams();
@@ -15,6 +16,38 @@ export default function CheckoutStatusPage() {
   const reference =
     searchParams.get("reference") || searchParams.get("referenceId") || null;
   const message = searchParams.get("message") || null;
+
+  // Try to extract COURSE-<courseId> and USER-<userId> from the callback reference (trxref/reference)
+  const extractCourseId = (val: string | null) => {
+    if (!val) return null;
+    const m = val.match(/COURSE-([A-Za-z0-9-]+)/i);
+    return m ? m[1] : null;
+  };
+
+  const extractUserId = (val: string | null) => {
+    if (!val) return null;
+    const m = val.match(/USER-([A-Za-z0-9-]+)/i);
+    return m ? m[1] : null;
+  };
+
+  const courseIdFromRef = extractCourseId(reference || trxref);
+  const userIdFromRef = extractUserId(reference || trxref);
+  const learningUrl = courseIdFromRef
+    ? `/member-area/users-courses/${courseIdFromRef}/learning`
+    : null;
+
+  const auth = useAuth();
+  const authUserId =
+    auth?.user?.id ||
+    auth?.user?.userId ||
+    auth?.user?.uuid ||
+    auth?.user?.sub ||
+    null;
+  const userMismatch = !!(
+    authUserId &&
+    userIdFromRef &&
+    authUserId !== userIdFromRef
+  );
 
   // Paystack sends callbacks only on successful payment and includes `trxref`/`reference`.
   // Treat presence of these as success; otherwise fall back to explicit status values.
@@ -79,12 +112,44 @@ export default function CheckoutStatusPage() {
             >
               Browse courses
             </Link>
-            <button
-              onClick={() => router.push("/member-area")}
-              className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white"
-            >
-              Go to dashboard
-            </button>
+            {learningUrl && success ? (
+              userMismatch ? (
+                <div className="flex flex-col items-center gap-3">
+                  <p className="text-sm text-yellow-700">
+                    Payment appears to be for a different user. Sign in with the
+                    account that made the payment to access the course.
+                  </p>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => auth.openLogin()}
+                      className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white"
+                    >
+                      Sign in
+                    </button>
+                    <button
+                      onClick={() => router.push("/member-area")}
+                      className="rounded bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+                    >
+                      Go to dashboard
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  href={learningUrl}
+                  className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white"
+                >
+                  Continue learning
+                </Link>
+              )
+            ) : (
+              <button
+                onClick={() => router.push("/member-area")}
+                className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white"
+              >
+                Go to dashboard
+              </button>
+            )}
           </div>
         </div>
       </div>

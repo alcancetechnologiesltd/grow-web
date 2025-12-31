@@ -16,6 +16,11 @@ import {
   User,
 } from "lucide-react";
 import { handleEnrollmentClick } from "@/lib/enrollment-intent";
+import Modal from "../../components/Modal";
+import LoginModal from "../../components/LoginModal";
+import SignupModal from "../../components/SignupModal";
+import ForgotPasswordModal from "../../components/ForgotPasswordModal";
+import EmailVerificationModal from "../../components/EmailVerificationModal";
 
 type CourseContent = {
   id?: string;
@@ -33,6 +38,7 @@ type CourseDetailData = {
   description: string;
   price: number;
   published: boolean;
+  isEnrolled?: boolean;
   tutorId: string;
   tutorName: string;
   discountedPrice?: number;
@@ -51,7 +57,18 @@ type Props = {
 };
 
 export default function CourseDetailClient({ course }: Props) {
-  const { openSignup, token, user } = useAuth();
+  const {
+    openSignup,
+    token,
+    user,
+    showLoginModal,
+    showSignupModal,
+    showForgotPasswordModal,
+    showEmailVerificationModal,
+    verificationEmail,
+    openLogin,
+    closeModals,
+  } = useAuth();
   const router = useRouter();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -541,13 +558,28 @@ export default function CourseDetailClient({ course }: Props) {
                 </div>
 
                 {/* CTA Button */}
-                <button
-                  type="button"
-                  onClick={handleEnroll}
-                  className="w-full rounded bg-[#D84315] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
-                >
-                  Enroll Now
-                </button>
+                {course.isEnrolled ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      router.push(
+                        `/member-area/users-courses/${course.id}/learning`
+                      )
+                    }
+                    className="w-full rounded bg-gray-700 px-6 py-3 text-base font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2"
+                    aria-label={`Continue ${course.title}`}
+                  >
+                    Continue
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleEnroll}
+                    className="w-full rounded bg-[#D84315] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+                  >
+                    Enroll Now
+                  </button>
+                )}
 
                 {/* Course Info */}
                 <div className="mt-6 space-y-3 border-t pt-6">
@@ -572,6 +604,27 @@ export default function CourseDetailClient({ course }: Props) {
           </div>
         </div>
       </div>
+
+      {/* Auth Modals */}
+      <Modal isOpen={showLoginModal} onClose={closeModals}>
+        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
+      </Modal>
+
+      <Modal isOpen={showSignupModal} onClose={closeModals}>
+        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
+      </Modal>
+
+      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
+        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
+      </Modal>
+
+      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
+        <EmailVerificationModal
+          email={verificationEmail}
+          onVerify={openLogin}
+          onClose={openSignup}
+        />
+      </Modal>
     </div>
   );
 }
