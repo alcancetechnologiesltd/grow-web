@@ -151,24 +151,24 @@ export default function PWAInstallGate() {
   // Standard install prompt (Chrome, Edge, Android)
   return (
     <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md sm:left-auto sm:right-4">
-      <div className="rounded-lg bg-white p-4 shadow-2xl ring-1 ring-gray-900/10">
+      <div className="rounded-lg bg-white p-4 shadow-2xl ring-1 ring-[#BF360C]/10">
         {/* Close button */}
         <button
           onClick={handleDismiss}
-          className="absolute right-2 top-2 rounded-full p-1 hover:bg-gray-100"
+          className="absolute right-2 top-2 rounded-full p-1 hover:bg-[#BF360C]/10"
           aria-label="Close"
         >
-          <X className="h-4 w-4 text-gray-500" />
+          <X className="h-4 w-4 text-[#BF360C]" />
         </button>
 
         {/* Content */}
         <div className="flex items-start gap-4 pr-6">
-          <div className="shrink-0 rounded-full bg-blue-100 p-3">
-            <Download className="h-6 w-6 text-blue-600" />
+          <div className="shrink-0 rounded-full bg-[#BF360C]/10 p-3">
+            <Download className="h-6 w-6 text-[#BF360C]" />
           </div>
 
           <div className="flex-1">
-            <h3 className="text-sm font-semibold text-gray-900">
+            <h3 className="text-sm font-semibold text-[#BF360C]">
               Install Grow App
             </h3>
             <p className="mt-1 text-xs text-gray-600">
@@ -181,13 +181,13 @@ export default function PWAInstallGate() {
               <button
                 onClick={handleInstall}
                 disabled={isLoading}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-lg bg-[#BF360C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9a2a08] disabled:opacity-50"
               >
                 {isLoading ? "Installing..." : "Install"}
               </button>
               <button
                 onClick={handleDismiss}
-                className="rounded-lg px-4 py-2 text-xs text-gray-600 hover:bg-gray-100"
+                className="rounded-lg px-4 py-2 text-xs text-[#BF360C] hover:bg-[#BF360C]/10"
               >
                 Not now
               </button>

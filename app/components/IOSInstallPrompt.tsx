@@ -20,20 +20,20 @@ export default function IOSInstallPrompt({ onClose }: IOSInstallProps) {
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-2 hover:bg-gray-100"
+          className="absolute right-4 top-4 rounded-full p-2 hover:bg-[#BF360C]/10"
           aria-label="Close"
         >
-          <X className="h-5 w-5 text-gray-500" />
+          <X className="h-5 w-5 text-[#BF360C]" />
         </button>
 
         {/* Content */}
         <div className="mb-4 flex items-center justify-center">
-          <div className="rounded-full bg-blue-100 p-3">
-            <Share className="h-8 w-8 text-blue-600" />
+          <div className="rounded-full bg-[#BF360C]/10 p-3">
+            <Share className="h-8 w-8 text-[#BF360C]" />
           </div>
         </div>
 
-        <h2 className="mb-2 text-center text-xl font-bold text-gray-900">
+        <h2 className="mb-2 text-center text-xl font-bold text-[#BF360C]">
           Install Grow App
         </h2>
 
@@ -43,9 +43,9 @@ export default function IOSInstallPrompt({ onClose }: IOSInstallProps) {
         </p>
 
         {/* Instructions */}
-        <div className="space-y-4 rounded-lg bg-gray-50 p-4">
+        <div className="space-y-4 rounded-lg bg-[#BF360C]/10 p-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#BF360C] text-xs font-bold text-white">
               1
             </div>
             <div className="flex-1">
@@ -57,7 +57,7 @@ export default function IOSInstallPrompt({ onClose }: IOSInstallProps) {
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#BF360C] text-xs font-bold text-white">
               2
             </div>
             <div className="flex-1">
@@ -68,7 +68,7 @@ export default function IOSInstallPrompt({ onClose }: IOSInstallProps) {
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#BF360C] text-xs font-bold text-white">
               3
             </div>
             <div className="flex-1">
@@ -83,13 +83,13 @@ export default function IOSInstallPrompt({ onClose }: IOSInstallProps) {
         <div className="mt-6 flex flex-col gap-2">
           <button
             onClick={onClose}
-            className="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+            className="w-full rounded-lg bg-[#BF360C] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9a2a08]"
           >
             Got it!
           </button>
           <button
             onClick={onClose}
-            className="w-full rounded-lg px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
+            className="w-full rounded-lg px-4 py-2 text-sm text-[#BF360C] hover:bg-[#BF360C]/10"
           >
             Maybe later
           </button>
