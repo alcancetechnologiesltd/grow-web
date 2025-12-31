@@ -28,6 +28,8 @@ const PUBLIC_ROUTES = [
   "/auth/forgot-password",
   "/auth/verify-email",
   "/unauthorized",
+  "/404",
+  "/not-found",
   "/api/auth/login",
   "/api/auth/register",
   "/api/auth/logout",
