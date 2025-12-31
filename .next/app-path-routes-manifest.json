@@ -11,6 +11,8 @@
   "/api/auth/login/route": "/api/auth/login",
   "/api/auth/logout/route": "/api/auth/logout",
   "/api/auth/register/route": "/api/auth/register",
+  "/api/auth/resend-reset/route": "/api/auth/resend-reset",
+  "/api/auth/resend-verification/route": "/api/auth/resend-verification",
   "/api/auth/reset-password/route": "/api/auth/reset-password",
   "/api/auth/verify-otp/route": "/api/auth/verify-otp",
   "/api/categories/route": "/api/categories",

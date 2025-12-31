@@ -200,8 +200,8 @@ export default function EmailVerificationModal({
         </h2>
         <p className="text-sm text-gray-600">
           A 6-digit verification code has been sent to{" "}
-          <span className="font-medium">{email}</span>
-          Please check your email.
+          <span className="font-medium">{email}</span>. Please check your inbox
+          — including your spam or junk folder — if you don’t see the email.
         </p>
       </div>
       <form onSubmit={handleSubmit} className="space-y-4">

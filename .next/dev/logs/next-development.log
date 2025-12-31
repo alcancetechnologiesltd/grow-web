@@ -1,1 +1,46 @@
 [00:00:23.080] Server  LOG      ✓ Ready in 15.6s
+[00:02:11.095] Server  LOG      ○ Compiling / ...
+[00:02:27.549] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:02:32.062] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:38.953] Server  LOG      ○ Compiling /api/cloudinary/hero ...
+[00:02:41.910] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:02:41.910] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:02:41.910] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:02:41.910] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:02:41.911] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:02:41.911] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:02:41.911] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:02:41.911] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:02:51.218] Server  LOG      ✓ Compiled in 918ms
+[00:02:56.175] Server  WARN     ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:02:56.241] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":false,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area"}
+[00:02:56.241] Browser WARN    [RBAC] Unauthenticated access attempt to protected route: /member-area
+[00:03:15.586] Server  LOG      ✓ Compiled in 870ms
+[00:04:18.060] Server  ERROR   Proxy register error TypeError: fetch failed
+[00:04:29.223] Server  ERROR   Proxy register error TypeError: fetch failed
+[00:09:48.798] Server  LOG      ✓ Compiled in 1078ms
+[00:17:22.856] Server  LOG      ✓ Compiled in 0ms
+[00:25:24.786] Server  LOG      ✓ Compiled in 663ms
+[00:28:55.658] Server  LOG      ✓ Compiled in 301ms
+[00:30:45.323] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[00:30:45.323] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:30:45.323] Browser LOG     [Enrollment Intent] Post-auth redirect: {"hasIntent":false,"intent":null,"redirectUrl":"/member-area"}
+[00:30:45.323] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:30:46.137] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:30:46.137] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:30:46.137] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:30:46.137] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:30:46.137] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:30:46.137] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:30:46.137] Browser LOG     [ProtectedRoute] Checking access: {"hasToken":true,"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER"}
+[00:30:46.137] Browser LOG     [RBAC] Access granted: {"isChildRoute":false,"pathname":"/member-area","routeArea":"member-area","userRole":"USER","userRoleLevel":1}
+[00:31:09.238] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:09.238] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:09.238] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:09.238] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:09.239] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:09.239] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:09.241] Browser LOG     [Enrollment Intent] Cleared intent: null
+[00:31:09.241] Browser DEBUG   Checkout params: {"courseId":"c7cc7434-3f69-4d6b-b6a2-4dd7ad58d9c7","slug":null}
+[00:31:16.135] Browser DEBUG   Using callbackUrl for enrolment: https://grow.alcance.ng/checkout/status
+[00:31:16.640] Server  DEBUG   Proxying enrolment to: "https://grow-api.alcance.ng/api/v1/enrolments/enrol"

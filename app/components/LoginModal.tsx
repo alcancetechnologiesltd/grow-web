@@ -70,6 +70,8 @@ export default function LoginModal({
       if (res.ok) {
         const token = json?.access_token || json?.accessToken || json?.token;
         const user = json?.user || json?.data || null;
+
+        // Successful login with token
         if (token) {
           auth.login(token, user);
           try {
@@ -88,7 +90,27 @@ export default function LoginModal({
           setTimeout(() => {
             router.replace(redirectUrl);
           }, 100);
+          return;
         }
+
+        // No token returned — backend may indicate email not verified
+        const msg = json?.message || json?.error || "Login failed";
+        if (typeof msg === "string" && msg.includes("Email not verified")) {
+          // Open verification page with email (and otp if provided)
+          const params = new URLSearchParams();
+          params.set("email", cleanEmail);
+          const otp = json?.otp || json?.code || json?.verification_code;
+          if (otp) params.set("otp", String(otp));
+
+          router.push(`/auth/verify-email?${params.toString()}`);
+          return;
+        }
+
+        // Fallback: show message as error
+        setError(msg);
+        try {
+          trackEvent("login_failure", { error: msg });
+        } catch (err) {}
       } else {
         const msg =
           json?.message || json?.error || `Login failed (status ${res.status})`;
