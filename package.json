@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev -p 3002",
     "build": "next build",
-    "postbuild": "node scripts/generate-sw.js",
     "start": "next start -p 3002",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix"
@@ -15,7 +14,6 @@
     "dotenv": "^17.2.3",
     "lucide-react": "^0.548.0",
     "next": "16.0.1",
-    "next-pwa": "^5.6.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
@@ -31,7 +29,6 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "workbox-build": "6.6.0"
+    "typescript": "^5"
   }
 }

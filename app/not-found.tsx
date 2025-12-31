@@ -7,7 +7,7 @@ export default function NotFound() {
     process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "help@alcancetech.com";
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-white via-slate-50 to-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-linear-to-b from-white via-slate-50 to-white text-slate-900">
       <Header />
 
       <main className="grow w-full max-w-6xl mx-auto px-6 py-16 sm:py-24 lg:px-8">

@@ -288,12 +288,6 @@
       "namedRegex": "^/favicon\\.ico(?:/)?$"
     },
     {
-      "page": "/manifest",
-      "regex": "^/manifest(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/manifest(?:/)?$"
-    },
-    {
       "page": "/member-area",
       "regex": "^/member\\-area(?:/)?$",
       "routeKeys": {},

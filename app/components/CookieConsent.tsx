@@ -17,11 +17,11 @@ export default function CookieConsent() {
     setOpen(false);
   }
 
-  function reject() {
-    setConsentCookie("denied");
-    setConsent("denied");
-    setOpen(false);
-  }
+  // function reject() {
+  //   setConsentCookie("denied");
+  //   setConsent("denied");
+  //   setOpen(false);
+  // }
 
   if (!open) return null;
 
@@ -38,17 +38,17 @@ export default function CookieConsent() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            {/* <button
               onClick={reject}
               className="px-4 py-2 rounded-md bg-gray-100 text-gray-800 text-sm"
             >
               Reject
-            </button>
+            </button> */}
             <button
               onClick={accept}
               className="px-4 py-2 rounded-md bg-[#D84315] text-white text-sm"
             >
-              Accept
+              Ok
             </button>
           </div>
         </div>

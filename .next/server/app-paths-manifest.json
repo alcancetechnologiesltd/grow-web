@@ -38,7 +38,6 @@
   "/courses/checkout/page": "app/courses/checkout/page.js",
   "/courses/page": "app/courses/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/manifest/route": "app/manifest/route.js",
   "/member-area/certificates/page": "app/member-area/certificates/page.js",
   "/member-area/page": "app/member-area/page.js",
   "/member-area/profile/page": "app/member-area/profile/page.js",
