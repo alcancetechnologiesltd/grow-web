@@ -1,11 +1,1 @@
-{
-  "/_not-found/page": "app/_not-found/page.js",
-  "/api/cloudinary/hero/route": "app/api/cloudinary/hero/route.js",
-  "/api/courses/route": "app/api/courses/route.js",
-  "/api/enrolments/my-enrolments/route": "app/api/enrolments/my-enrolments/route.js",
-  "/member-area/certificates/page": "app/member-area/certificates/page.js",
-  "/member-area/page": "app/member-area/page.js",
-  "/member-area/progress/page": "app/member-area/progress/page.js",
-  "/member-area/users-courses/page": "app/member-area/users-courses/page.js",
-  "/page": "app/page.js"
-}
+{}

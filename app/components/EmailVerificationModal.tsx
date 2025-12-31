@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { sanitizeString } from "../../lib/validation";
 import {
@@ -35,6 +35,7 @@ export default function EmailVerificationModal({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const { login } = useAuth();
+  const timerRef = useRef<number | null>(null);
 
   // verify function extracted so it can be reused for auto-submission
   const verifyCode = async (otpCode: string) => {
@@ -112,6 +113,85 @@ export default function EmailVerificationModal({
     await verifyCode(code);
   };
 
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [isResending, setIsResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState("");
+
+  useEffect(() => {
+    if (resendCooldown <= 0) {
+      if (timerRef.current) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      return;
+    }
+
+    // start interval if not already started
+    if (!timerRef.current) {
+      timerRef.current = window.setInterval(() => {
+        setResendCooldown((c) => {
+          if (c <= 1) {
+            if (timerRef.current) {
+              window.clearInterval(timerRef.current);
+              timerRef.current = null;
+            }
+            return 0;
+          }
+          return c - 1;
+        });
+      }, 1000);
+    }
+
+    return () => {
+      if (timerRef.current) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [resendCooldown]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        window.clearInterval(timerRef.current);
+      }
+    };
+  }, []);
+
+  const handleResend = async () => {
+    if (!email) {
+      setError("No email provided to resend verification.");
+      return;
+    }
+    if (resendCooldown > 0) return;
+
+    setIsResending(true);
+    setError("");
+    setResendMessage("");
+    try {
+      const res = await fetch(`/api/auth/resend-verification`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: sanitizeString(email) }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setResendMessage(
+          json?.message || "Verification code resent. Check your email."
+        );
+        setResendCooldown(60);
+      } else {
+        const msg = json?.message || json?.error || `Resend failed`;
+        setError(msg);
+      }
+    } catch (err) {
+      console.error("Resend error", err);
+      setError("Resend failed — please try again.");
+    } finally {
+      setIsResending(false);
+    }
+  };
+
   return (
     <div>
       <div className="mb-6 text-center">
@@ -120,7 +200,8 @@ export default function EmailVerificationModal({
         </h2>
         <p className="text-sm text-gray-600">
           A 6-digit verification code has been sent to{" "}
-          <span className="font-medium">{email}</span>.
+          <span className="font-medium">{email}</span>
+          Please check your email.
         </p>
       </div>
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -154,14 +235,32 @@ export default function EmailVerificationModal({
           {isLoading ? "Verifying..." : "Verify"}
         </button>
       </form>
-      <div className="mt-6 text-center">
-        <button
-          type="button"
-          onClick={onClose}
-          className="font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
-        >
-          Back to Signup
-        </button>
+      <div className="mt-6 text-center space-y-3">
+        {resendMessage && (
+          <div className="text-sm text-green-700">{resendMessage}</div>
+        )}
+        <div className="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={isResending || resendCooldown > 0}
+            className="font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isResending
+              ? "Resending..."
+              : resendCooldown > 0
+              ? `Resend code (${resendCooldown}s)`
+              : "Resend code"}
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="font-medium text-[#D84315] hover:text-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 rounded"
+          >
+            Back to Signup
+          </button>
+        </div>
       </div>
     </div>
   );
