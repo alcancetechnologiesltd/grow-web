@@ -8,8 +8,13 @@ const nextConfig: NextConfig = {
   turbopack: {},
 };
 
+// Temporary debug: confirm next.config is evaluated and PWA is enabled
+// (removed after diagnosis)
+console.log("[debug] next.config loaded — NODE_ENV=", process.env.NODE_ENV);
+
 export default withPWA({
-  dest: "public",
+  // Try writing generated service worker to the .next folder for diagnosis
+  dest: ".next",
   // Enable PWA in both development and production. Be aware service workers
   // can cache assets during `next dev`; unregister if you encounter stale files.
   disable: false,

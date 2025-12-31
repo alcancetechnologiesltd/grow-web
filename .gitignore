@@ -15,7 +15,22 @@
 
 # next.js
 /.next/
+/.next/cache
+/.next/trace
+
 /out/
+
+# Next.js hosting
+/.vercel
+.next-standalone
+
+# build outputs
+/build
+/dist
+/.cache
+/.parcel-cache
+/.vite
+/.turbo
 
 # PWA files
 **/public/sw.js

@@ -66,6 +66,9 @@ importers:
       typescript:
         specifier: ^5
         version: 5.9.3
+      workbox-build:
+        specifier: 6.6.0
+        version: 6.6.0
 
 packages:
 

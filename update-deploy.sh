@@ -7,6 +7,9 @@ cd "$(dirname "$0")" || exit 1
 # Pull latest changes (optional; remove if deploy is handled externally)
 git pull origin main || true
 
+#Build
+pnpm build
+
 # Install dependencies (use lockfile when possible)
 pnpm install --frozen-lockfile || pnpm install
 

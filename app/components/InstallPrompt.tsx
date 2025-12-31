@@ -203,7 +203,7 @@ export default function InstallPrompt() {
         <div className="flex items-center gap-2">
           <button
             onClick={handleInstall}
-            className="px-4 py-2 rounded bg-black text-white shadow"
+            className="px-4 py-2 rounded bg-[#D84315] text-white shadow"
           >
             Install app
           </button>
