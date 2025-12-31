@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useAuth } from "../../../../contexts/AuthContext";
+import { submitQuiz as apiSubmitQuiz } from "../../../../../lib/users-courses-api";
 import {
   Play,
   ChevronRight,
@@ -114,6 +115,10 @@ export default function LearningPage() {
   const [currentItem, setCurrentItem] = useState<ContentItem | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [submittingQuiz, setSubmittingQuiz] = useState(false);
+  const [quizSubmissionResult, setQuizSubmissionResult] = useState<any | null>(
+    null
+  );
   const [contentSequence, setContentSequence] = useState<ContentItem[]>([]);
 
   // Build sequential list of all content items
@@ -316,9 +321,35 @@ export default function LearningPage() {
     []
   );
 
-  const submitQuiz = useCallback(() => {
-    setQuizSubmitted(true);
-  }, []);
+  const submitQuiz = useCallback(async () => {
+    if (!currentItem || currentItem.type !== "quiz") return;
+    if (!token) {
+      openLogin();
+      return;
+    }
+
+    setSubmittingQuiz(true);
+    setQuizSubmissionResult(null);
+    setQuizSubmitted(false);
+    setError(null);
+
+    try {
+      const answersArr = Object.entries(quizAnswers).map(
+        ([questionId, optionId]) => ({ questionId, optionId })
+      );
+      const res = await apiSubmitQuiz(
+        currentItem.content.id,
+        answersArr,
+        token
+      );
+      setQuizSubmissionResult(res);
+      setQuizSubmitted(true);
+    } catch (err: any) {
+      setError(err?.message || "Failed to submit quiz");
+    } finally {
+      setSubmittingQuiz(false);
+    }
+  }, [currentItem, quizAnswers, token, openLogin]);
 
   if (!id) return <div className="p-6">Missing course id</div>;
 
@@ -673,6 +704,8 @@ export default function LearningPage() {
                   submitted={quizSubmitted}
                   onAnswer={handleQuizAnswer}
                   onSubmit={submitQuiz}
+                  submitting={submittingQuiz}
+                  submissionResult={quizSubmissionResult}
                 />
               ) : (
                 <ContentView content={currentItem.content as Content} />
@@ -786,12 +819,16 @@ function QuizView({
   submitted,
   onAnswer,
   onSubmit,
+  submitting,
+  submissionResult,
 }: {
   quiz: Quiz;
   answers: Record<string, string>;
   submitted: boolean;
   onAnswer: (questionId: string, optionId: string) => void;
   onSubmit: () => void;
+  submitting?: boolean;
+  submissionResult?: any;
 }) {
   const allQuestionsAnswered = quiz.questions.every((q) => answers[q.id]);
 
@@ -811,7 +848,22 @@ function QuizView({
     };
   };
 
-  const score = submitted ? calculateScore() : null;
+  let score: {
+    correct: number | null;
+    total: number;
+    percentage: number;
+  } | null = null;
+  if (submitted) {
+    if (submissionResult && typeof submissionResult.score === "number") {
+      score = {
+        correct: submissionResult.correct ?? null,
+        total: quiz.questions.length,
+        percentage: Math.round(submissionResult.score),
+      };
+    } else {
+      score = calculateScore();
+    }
+  }
 
   return (
     <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -866,14 +918,15 @@ function QuizView({
                     ? "Great Job! 🎉"
                     : "Keep Practicing!"}
                 </h3>
-                <p
-                  className={
-                    score.percentage >= 70 ? "text-green-700" : "text-red-700"
-                  }
-                >
-                  You scored {score.correct} out of {score.total} questions
-                  correctly
-                </p>
+                {submissionResult ? (
+                  <p className={score.percentage >= 70 ? "text-green-700" : "text-red-700"}>
+                    {submissionResult.passed ? "You passed this quiz." : "You did not pass this quiz."} {submissionResult.attemptId ? `Attempt: ${submissionResult.attemptId}.` : null}
+                  </p>
+                ) : (
+                  <p className={score.percentage >= 70 ? "text-green-700" : "text-red-700"}>
+                    You scored {score.correct} out of {score.total} questions correctly
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -971,16 +1024,14 @@ function QuizView({
           <div className="pt-2 sm:pt-4">
             <button
               onClick={onSubmit}
-              disabled={!allQuestionsAnswered}
+              disabled={!allQuestionsAnswered || !!submitting}
               className={`w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base transition-all ${
-                allQuestionsAnswered
+                allQuestionsAnswered && !submitting
                   ? "bg-[#D84315] text-white hover:bg-[#BF360C] active:scale-[0.98]"
                   : "bg-gray-200 text-gray-400 cursor-not-allowed"
               }`}
             >
-              {allQuestionsAnswered
-                ? "Submit Quiz"
-                : "Answer all questions to submit"}
+              {submitting ? "Submitting..." : allQuestionsAnswered ? "Submit Quiz" : "Answer all questions to submit"}
             </button>
           </div>
         )}
