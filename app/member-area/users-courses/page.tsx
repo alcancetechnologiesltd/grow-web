@@ -50,10 +50,9 @@ export default function MyCourses() {
           },
         });
 
-        if (res.status === 401) {
-          // trigger login flow in the UI
-          openLogin();
-          throw new Error("Unauthorized");
+        // Global 401 handler will catch unauthorized responses
+        if (!res.ok) {
+          throw new Error(`Failed to fetch enrolments: ${res.statusText}`);
         }
 
         const data = await res.json().catch(() => null);

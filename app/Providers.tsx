@@ -11,27 +11,36 @@ export default function Providers({ children }: { children: ReactNode }) {
 
     const originalFetch = window.fetch.bind(window);
 
+    // Track if a 401 redirect is already in progress to prevent multiple redirects
+    let isRedirecting = false;
+
     const patchedFetch = async (
       ...args: Parameters<typeof window.fetch>
     ): ReturnType<typeof window.fetch> => {
       try {
         const res = await originalFetch(...args);
-        if (res && res.status === 401) {
-          // Do not force navigation from the global fetch wrapper. Emit an
-          // event so the app can decide whether to show a modal or navigate.
-          let requestUrl = "";
-          try {
-            const req = args[0] as any;
-            requestUrl = typeof req === "string" ? req : req?.url || "";
-          } catch (e) {
-            requestUrl = "";
-          }
+        if (res && res.status === 401 && !isRedirecting) {
+          // Get the current page for the redirect query parameter
+          const currentPath = window.location.pathname + window.location.search;
 
+          // Only add redirect for member-area pages
+          const shouldAddRedirect =
+            currentPath.startsWith("/member-area") ||
+            currentPath.startsWith("/su-area") ||
+            currentPath.startsWith("/admin-area") ||
+            currentPath.startsWith("/tutor-area");
+
+          // Emit event to trigger logout and redirect
           window.dispatchEvent(
             new CustomEvent("auth:unauthorized", {
-              detail: { url: requestUrl },
+              detail: {
+                shouldRedirect: true,
+                redirectPath: shouldAddRedirect ? currentPath : undefined,
+              },
             })
           );
+
+          isRedirecting = true;
         }
         return res;
       } catch (err) {

@@ -8,6 +8,14 @@ import { useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { RecentCourses } from "../components/member-area/members-dashboard/RecentCourses";
 import { QuickActions } from "../components/member-area/members-dashboard/QuickActions";
+import SectionShell from "../components/member-area/members-dashboard/SectionShell";
+import {
+  WelcomeSkeleton,
+  StatsGridSkeleton,
+  CoursesSkeleton,
+  RecentCoursesSkeleton,
+  QuickActionsSkeleton,
+} from "../components/member-area/members-dashboard/Skeletons";
 import { useAuth } from "../contexts/AuthContext";
 import { useEffect, useState } from "react";
 
@@ -23,6 +31,12 @@ export default function MemberDashboard() {
     auth.user?.firstName || auth.user?.name?.split(" ")[0] || "User";
 
   const [enrolments, setEnrolments] = useState<any[]>([]);
+  const [enrolmentsLoading, setEnrolmentsLoading] = useState<boolean>(true);
+  const [enrolmentsError, setEnrolmentsError] = useState<string | null>(null);
+
+  const [coursesList, setCoursesList] = useState<any[]>([]);
+  const [coursesLoading, setCoursesLoading] = useState<boolean>(true);
+  const [coursesError, setCoursesError] = useState<string | null>(null);
 
   // Derived stats from enrolments
   const coursesEnrolled = enrolments.length;
@@ -96,26 +110,8 @@ export default function MemberDashboard() {
 
   function CoursesRow() {
     const { token } = auth as any;
-    const [coursesList, setCoursesList] = useState<any[]>([]);
     const containerRef = useRef<HTMLDivElement | null>(null);
     const router = useRouter();
-
-    useEffect(() => {
-      let mounted = true;
-      const load = async () => {
-        try {
-          const res = await fetchCourses({ take: 12 }, token ?? undefined);
-          if (!mounted) return;
-          setCoursesList((res.items || []).filter((c: any) => c.published));
-        } catch (e) {
-          // ignore
-        }
-      };
-      load();
-      return () => {
-        mounted = false;
-      };
-    }, [token]);
 
     const scrollBy = (delta: number) => {
       if (!containerRef.current) return;
@@ -186,8 +182,12 @@ export default function MemberDashboard() {
           className="flex gap-4 overflow-x-auto pb-2 scroll-smooth snap-x snap-mandatory"
           style={{ scrollBehavior: "smooth" }}
         >
-          {coursesList.length === 0 ? (
-            <div className="text-sm text-gray-500">Loading courses…</div>
+          {coursesLoading ? (
+            <CoursesSkeleton />
+          ) : coursesError ? (
+            <div className="text-sm text-red-600">Failed to load courses.</div>
+          ) : displayedCourses.length === 0 ? (
+            <div className="text-sm text-gray-500">No courses available.</div>
           ) : (
             displayedCourses.map((course: any) => (
               <div
@@ -275,12 +275,17 @@ export default function MemberDashboard() {
     let mounted = true;
     const load = async () => {
       if (!auth.token) return;
+      setEnrolmentsLoading(true);
+      setEnrolmentsError(null);
       try {
         const res = await fetch("/api/enrolments/my-enrolments", {
           method: "GET",
           headers: { Authorization: `Bearer ${auth.token}` },
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          setEnrolmentsError("Failed to fetch enrolments");
+          return;
+        }
         const data = await res.json().catch(() => null);
         let items: any[] = [];
         if (Array.isArray(data)) items = data;
@@ -315,7 +320,9 @@ export default function MemberDashboard() {
 
         if (mounted) setEnrolments(normalized.slice(0, 6));
       } catch (err) {
-        // ignore
+        setEnrolmentsError("Failed to load enrolments");
+      } finally {
+        if (mounted) setEnrolmentsLoading(false);
       }
     };
 
@@ -325,27 +332,154 @@ export default function MemberDashboard() {
     };
   }, [auth.token]);
 
+  const reloadEnrolments = async () => {
+    setEnrolmentsLoading(true);
+    setEnrolmentsError(null);
+    try {
+      const res = await fetch("/api/enrolments/my-enrolments", {
+        method: "GET",
+        headers: { Authorization: `Bearer ${auth.token}` },
+      });
+      if (!res.ok) {
+        setEnrolmentsError("Failed to fetch enrolments");
+        return;
+      }
+      const data = await res.json().catch(() => null);
+      let items: any[] = [];
+      if (Array.isArray(data)) items = data;
+      else if (data && Array.isArray(data.data)) items = data.data;
+      else if (data && Array.isArray(data.enrolments)) items = data.enrolments;
+      else if (data && data.items && Array.isArray(data.items))
+        items = data.items;
+
+      const normalized = items.map((e: any) => {
+        const c = e.course || e;
+        const courseProgress = c.courseProgress || e.courseProgress || null;
+        const progress =
+          e.progress ?? c.progress ?? courseProgress?.progress ?? 0;
+        return {
+          id:
+            (e.course && (e.course.id ?? e.course._id ?? e.course.slug)) ??
+            c.id ??
+            c._id ??
+            e.courseId ??
+            e.course_id ??
+            e.id ??
+            e._id ??
+            "",
+          title: c.title || c.name || "Untitled",
+          progress: Math.round(Number(progress) || 0),
+          lastAccessed: e.enrolledAt || c.enrolledAt || c.enrolledDate || null,
+          By: c.tutorName || c.instructor || c.author || "Unknown",
+        };
+      });
+
+      setEnrolments(normalized.slice(0, 6));
+    } catch (err) {
+      setEnrolmentsError("Failed to load enrolments");
+    } finally {
+      setEnrolmentsLoading(false);
+    }
+  };
+
+  const reloadCourses = async () => {
+    setCoursesLoading(true);
+    setCoursesError(null);
+    try {
+      const res = await fetchCourses(
+        { take: 12 },
+        (auth as any).token ?? undefined
+      );
+      setCoursesList((res.items || []).filter((c: any) => c.published));
+    } catch (e) {
+      setCoursesError("Failed to load courses");
+    } finally {
+      setCoursesLoading(false);
+    }
+  };
+
+  // Fetch courses for the courses row
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      setCoursesLoading(true);
+      setCoursesError(null);
+      try {
+        const res = await fetchCourses(
+          { take: 12 },
+          (auth as any).token ?? undefined
+        );
+        if (!mounted) return;
+        setCoursesList((res.items || []).filter((c: any) => c.published));
+      } catch (e) {
+        if (!mounted) return;
+        setCoursesError("Failed to load courses");
+      } finally {
+        if (mounted) setCoursesLoading(false);
+      }
+    };
+    load();
+    return () => {
+      mounted = false;
+    };
+  }, [auth.token]);
+
   return (
     <div className="space-y-6">
       {/** Message uses enrolment count so it updates when enrollments load */}
-      <WelcomeSection
-        userName={firstName}
-        message={`Continue your Growth journey. You have ${
-          enrolments.length
-        } course${enrolments.length === 1 ? "" : "s"} in progress.`}
-      />
-      {/* <StatsGrid stats={stats} /> */}
-      <CoursesRow />
-      <RecentCourses
-        courses={enrolments.map((c) => ({
-          id: c.id,
-          title: c.title,
-          progress: c.progress,
-          lastAccessed: timeAgo(c.lastAccessed),
-          By: c.By,
-        }))}
-      />
-      <QuickActions />
+      <SectionShell
+        state={
+          enrolmentsLoading ? "loading" : enrolmentsError ? "error" : "success"
+        }
+        minHeight="96px"
+        onRetry={reloadEnrolments}
+        errorMessage={enrolmentsError || undefined}
+      >
+        <WelcomeSection
+          userName={firstName}
+          message={`Continue your Growth journey. You have ${
+            enrolments.length
+          } course${enrolments.length === 1 ? "" : "s"} in progress.`}
+        />
+      </SectionShell>
+
+      <SectionShell
+        state={
+          enrolmentsLoading ? "loading" : enrolmentsError ? "error" : "success"
+        }
+        minHeight="80px"
+        onRetry={reloadEnrolments}
+        errorMessage={enrolmentsError || undefined}
+      >
+        <StatsGrid stats={stats} />
+      </SectionShell>
+
+      <div>
+        <CoursesRow />
+      </div>
+
+      <SectionShell
+        state={
+          enrolmentsLoading ? "loading" : enrolmentsError ? "error" : "success"
+        }
+        minHeight="220px"
+        onRetry={reloadEnrolments}
+        errorMessage={enrolmentsError || undefined}
+      >
+        <RecentCourses
+          courses={enrolments.map((c) => ({
+            id: c.id,
+            title: c.title,
+            progress: c.progress,
+            lastAccessed: timeAgo(c.lastAccessed),
+            By: c.By,
+          }))}
+        />
+      </SectionShell>
+
+      <SectionShell state="success" minHeight="140px">
+        <QuickActions />
+      </SectionShell>
     </div>
   );
 }

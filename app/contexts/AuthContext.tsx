@@ -161,19 +161,50 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setVerificationEmail("");
   };
 
-  // Listen for global unauthorized events so we can show the login modal
-  // instead of forcing a full-page navigation. This helps keep users on
-  // the current screen when an API call returns 401 (e.g., during modal
-  // form submissions).
+  // Listen for global unauthorized events (401 responses)
+  // When a 401 is detected:
+  // 1. Clear the local authentication session
+  // 2. Remove all auth tokens and cached data
+  // 3. Redirect to login page with optional redirect query parameter
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const handler = (e: any) => {
+
+    const handler = (e: CustomEvent) => {
       try {
-        setShowLoginModal(true);
+        const detail = e.detail || {};
+
+        // Clear authentication state immediately
+        setToken(null);
+        setUser(null);
+
+        // Clear localStorage
+        try {
+          localStorage.removeItem("grow_auth");
+        } catch (err) {
+          console.warn("Failed to remove auth from localStorage", err);
+        }
+
+        // Clear the accessToken cookie
+        try {
+          document.cookie = `accessToken=; Path=/; Max-Age=0; SameSite=Lax`;
+        } catch (err) {
+          console.warn("Failed to clear cookie", err);
+        }
+
+        // Redirect to login page
+        if (detail.shouldRedirect) {
+          const loginUrl = detail.redirectPath
+            ? `/auth/login?redirect=${encodeURIComponent(detail.redirectPath)}`
+            : "/auth/login";
+
+          // Use replace to prevent back navigation to the unauthorized page
+          window.location.replace(loginUrl);
+        }
       } catch (err) {
-        // ignore
+        console.error("Error handling unauthorized event", err);
       }
     };
+
     window.addEventListener("auth:unauthorized", handler as EventListener);
     return () => {
       window.removeEventListener("auth:unauthorized", handler as EventListener);

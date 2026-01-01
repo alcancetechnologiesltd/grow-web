@@ -69,7 +69,10 @@ export function hasEnrollmentIntent(): boolean {
 
 /**
  * Get the redirect URL to use after successful authentication.
- * If an enrollment intent exists, use it. Otherwise, return the default redirect.
+ * Priority order:
+ * 1. Redirect query parameter (from 401 unauthorized redirects)
+ * 2. Enrollment intent from sessionStorage (from course enrollment flow)
+ * 3. Default redirect (typically /member-area)
  *
  * @param defaultRedirect - The default URL to redirect to if no intent exists (default: "/member-area")
  * @returns The URL to redirect to after authentication
@@ -77,6 +80,24 @@ export function hasEnrollmentIntent(): boolean {
 export function getPostAuthRedirect(
   defaultRedirect: string = "/member-area"
 ): string {
+  // Check for redirect query parameter first (highest priority)
+  if (typeof window !== "undefined") {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectParam = urlParams.get("redirect");
+      if (redirectParam) {
+        console.log(
+          "[Enrollment Intent] Using redirect query parameter:",
+          redirectParam
+        );
+        return redirectParam;
+      }
+    } catch (error) {
+      console.warn("Failed to parse redirect query parameter:", error);
+    }
+  }
+
+  // Check for enrollment intent (second priority)
   const intent = getEnrollmentIntent();
   const redirectUrl = intent || defaultRedirect;
   console.log("[Enrollment Intent] Post-auth redirect:", {

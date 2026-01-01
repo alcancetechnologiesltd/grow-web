@@ -264,10 +264,7 @@ export default function LearningPage() {
             cache: "no-store",
           }
         );
-        if (res.status === 401) {
-          openLogin();
-          throw new Error("Unauthorized");
-        }
+        // Global 401 handler will catch unauthorized responses
         if (!res.ok) throw new Error("Failed to load course");
         const data = await res.json();
         if (!mounted) return;
@@ -479,7 +476,7 @@ export default function LearningPage() {
     }
 
     if (!token) {
-      openLogin();
+      setQuizError("Authentication required. Please refresh the page.");
       return;
     }
 
