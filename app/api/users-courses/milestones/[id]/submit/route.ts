@@ -5,11 +5,10 @@ const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 
 export const POST = withAuth(async (request: NextRequest, context: any) => {
   try {
-    const { params, token } = context as {
-      params?: { id?: string };
-      token: string;
-    };
-    const id = params?.id;
+    // Unwrap possible Promise in context.params and extract token
+    const token = (context as any).token as string;
+    const params = await (context as any).params;
+    const id = params?.id as string | undefined;
 
     if (!id) {
       return NextResponse.json(

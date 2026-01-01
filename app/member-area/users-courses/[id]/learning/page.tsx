@@ -33,6 +33,33 @@ interface Content {
   order: number;
 }
 
+// Helper: Normalise progress value from backend response (module scope)
+const getProgressValue = (p: any): number => {
+  if (p === undefined || p === null) return 0;
+  if (typeof p === "number") return p;
+  if (typeof p === "object" && typeof p.progress === "number")
+    return p.progress;
+  return 0;
+};
+
+// Helper: pick the latest attempt from a quiz attempts array.
+// Prefer numeric `attempts` field, fallback to `createdAt` timestamp.
+const getLatestAttempt = (attemptsArr: any[] | undefined | null) => {
+  if (!attemptsArr || attemptsArr.length === 0) return null;
+  const copy = (attemptsArr || []).slice();
+  copy.sort((a: any, b: any) => {
+    const aNum = typeof a?.attempts === "number" ? a.attempts : NaN;
+    const bNum = typeof b?.attempts === "number" ? b.attempts : NaN;
+    if (!Number.isNaN(aNum) || !Number.isNaN(bNum)) {
+      return (bNum || 0) - (aNum || 0);
+    }
+    const aTs = a?.createdAt ? Date.parse(a.createdAt) : 0;
+    const bTs = b?.createdAt ? Date.parse(b.createdAt) : 0;
+    return bTs - aTs;
+  });
+  return copy[0] || null;
+};
+
 interface QuizOption {
   id: string;
   text: string;
@@ -119,7 +146,9 @@ export default function LearningPage() {
   const [quizSubmissionResult, setQuizSubmissionResult] = useState<any | null>(
     null
   );
+  const [quizError, setQuizError] = useState<string | null>(null);
   const [contentSequence, setContentSequence] = useState<ContentItem[]>([]);
+  const [retakeMode, setRetakeMode] = useState(false);
 
   // Build sequential list of all content items
   const buildContentSequence = useCallback(
@@ -248,17 +277,65 @@ export default function LearningPage() {
         const sequence = buildContentSequence(data);
         setContentSequence(sequence);
 
-        // Auto-select first available content
-        if (sequence.length > 0) {
-          const firstItem = sequence[0];
-          setCurrentItem(firstItem);
-
-          // Auto-expand first module/lesson if needed
-          if (firstItem.moduleId) {
-            setExpandedModules(new Set([firstItem.moduleId]));
+        // Ensure currentItem is refreshed to match new course data
+        if (currentItem) {
+          const matching = sequence.find(
+            (it) => it.content.id === currentItem.content.id
+          );
+          if (matching) {
+            setCurrentItem(matching);
           }
-          if (firstItem.lessonId) {
-            setExpandedLessons(new Set([firstItem.lessonId]));
+        }
+
+        // Auto-select resume content (first unfinished lesson) if none set
+        if (!currentItem) {
+          const findResumeItem = () => {
+            // Try lastAccessed id first (if provided by backend)
+            const lastAccessed = (data as any)?.progress?.lastAccessed;
+            if (lastAccessed) {
+              const found = sequence.find(
+                (it) => it.content.id === lastAccessed
+              );
+              if (found) return found;
+            }
+
+            // Iterate modules & lessons in order to find first unfinished lesson
+            const modules = (data.modules || [])
+              .slice()
+              .sort((a: Module, b: Module) => (a.order ?? 0) - (b.order ?? 0));
+            for (const mod of modules) {
+              const lessons = (mod.lessons || [])
+                .slice()
+                .sort(
+                  (a: Lesson, b: Lesson) => (a.order ?? 0) - (b.order ?? 0)
+                );
+              for (const lesson of lessons) {
+                if (lesson.progress?.completed === true) continue;
+                // Find first content item in this lesson
+                const items = sequence.filter(
+                  (it) => it.lessonId === lesson.id
+                );
+                if (items.length > 0) return items[0];
+              }
+            }
+
+            // No unfinished lesson found
+            return null;
+          };
+
+          const resume = findResumeItem();
+          if (resume) {
+            setCurrentItem(resume);
+            if (resume.moduleId) setExpandedModules(new Set([resume.moduleId]));
+            if (resume.lessonId) setExpandedLessons(new Set([resume.lessonId]));
+          } else if (sequence.length > 0) {
+            // Fallback to first item
+            const firstItem = sequence[0];
+            setCurrentItem(firstItem);
+            if (firstItem.moduleId)
+              setExpandedModules(new Set([firstItem.moduleId]));
+            if (firstItem.lessonId)
+              setExpandedLessons(new Set([firstItem.lessonId]));
           }
         }
       } catch (err: any) {
@@ -275,6 +352,35 @@ export default function LearningPage() {
       mounted = false;
     };
   }, [id, token, openLogin, buildContentSequence]);
+
+  // Refetch function usable after submissions
+  const refetchCourse = useCallback(async () => {
+    if (!id) return;
+    try {
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch(`/api/users-courses/${encodeURIComponent(id)}`, {
+        method: "GET",
+        headers,
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setCourse(data);
+      const sequence = buildContentSequence(data);
+      setContentSequence(sequence);
+      if (currentItem) {
+        const matching = sequence.find(
+          (it) => it.content.id === currentItem.content.id
+        );
+        if (matching) setCurrentItem(matching);
+      }
+    } catch (err) {
+      // silent
+    }
+  }, [id, token, buildContentSequence, currentItem]);
 
   const toggleModule = useCallback((moduleId: string) => {
     setExpandedModules((prev) => {
@@ -311,6 +417,45 @@ export default function LearningPage() {
     }
   }, []);
 
+  // Restore quiz answers from server attempts when switching to a quiz
+  useEffect(() => {
+    if (!currentItem) return;
+    if (currentItem.type !== "quiz") return;
+    const quiz = currentItem.content as Quiz;
+    const latestAttempt = getLatestAttempt(quiz.attempts as any[]);
+    // If there is no attempt at all, ensure fresh state
+    if (!latestAttempt) {
+      setQuizAnswers({});
+      setRetakeMode(false);
+      setQuizSubmitted(false);
+      return;
+    }
+
+    // If latest attempt passed -> render review mode and restore answers
+    if (latestAttempt.passed === true) {
+      const answersArr: Record<string, string> = {};
+      (latestAttempt.answers || []).forEach((a: any) => {
+        if (a.questionId && a.optionId) answersArr[a.questionId] = a.optionId;
+      });
+      setQuizAnswers(answersArr);
+      setRetakeMode(false);
+      setQuizSubmitted(false);
+      return;
+    }
+
+    // latestAttempt exists and failed. Do NOT preload previous answers.
+    // If user is already in an explicit retake (`retakeMode === true`) preserve local cleared answers.
+    if (retakeMode) {
+      // keep whatever local answers the user has while retaking
+      return;
+    }
+
+    // Default for failed latest attempt: ensure cleared answers and not in retake mode
+    setQuizAnswers({});
+    setRetakeMode(false);
+    setQuizSubmitted(false);
+  }, [currentItem]);
+
   const handleQuizAnswer = useCallback(
     (questionId: string, optionId: string) => {
       setQuizAnswers((prev) => ({
@@ -323,33 +468,65 @@ export default function LearningPage() {
 
   const submitQuiz = useCallback(async () => {
     if (!currentItem || currentItem.type !== "quiz") return;
+
+    // clear previous quiz-specific error
+    setQuizError(null);
+
+    const quizId = (currentItem.content as any)?.id;
+    if (!quizId) {
+      setQuizError("Missing quiz id");
+      return;
+    }
+
     if (!token) {
       openLogin();
       return;
     }
 
+    // Check latest attempt eligibility (server is source of truth)
+    const currentQuiz = currentItem.content as Quiz;
+    const latestAttempt = getLatestAttempt(currentQuiz.attempts as any[]);
+    if (latestAttempt) {
+      // If already passed, do not allow submission
+      if (latestAttempt.passed === true) {
+        setQuizError(
+          "This quiz has already been passed and cannot be submitted"
+        );
+        return;
+      }
+      // If latest failed, require retakeMode to be started
+      if (latestAttempt.passed === false && !retakeMode) {
+        setQuizError("Please start a retake to submit a new attempt");
+        return;
+      }
+    }
+
     setSubmittingQuiz(true);
     setQuizSubmissionResult(null);
     setQuizSubmitted(false);
-    setError(null);
 
     try {
       const answersArr = Object.entries(quizAnswers).map(
         ([questionId, optionId]) => ({ questionId, optionId })
       );
-      const res = await apiSubmitQuiz(
-        currentItem.content.id,
-        answersArr,
-        token
-      );
+      const res = await apiSubmitQuiz(quizId, answersArr, token);
       setQuizSubmissionResult(res);
       setQuizSubmitted(true);
+
+      // Background refetch to pull fresh course detail (progress, attempts, etc.)
+      try {
+        await refetchCourse();
+      } catch (e) {
+        // ignore
+      }
     } catch (err: any) {
-      setError(err?.message || "Failed to submit quiz");
+      const msg =
+        err?.message || (err && String(err)) || "Failed to submit quiz";
+      setQuizError(msg);
     } finally {
       setSubmittingQuiz(false);
     }
-  }, [currentItem, quizAnswers, token, openLogin]);
+  }, [currentItem, quizAnswers, token, openLogin, refetchCourse, retakeMode]);
 
   if (!id) return <div className="p-6">Missing course id</div>;
 
@@ -432,15 +609,17 @@ export default function LearningPage() {
             <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 overflow-hidden">
               <div
                 className="bg-[#D84315] h-2 rounded-full transition-all duration-300"
-                style={{ width: `${Math.round(course.progress ?? 0)}%` }}
+                style={{
+                  width: `${Math.round(getProgressValue(course.progress))}%`,
+                }}
               />
             </div>
             <div className="text-xs sm:text-sm font-medium text-gray-700 whitespace-nowrap">
-              {Math.round(course.progress ?? 0)}%
+              {Math.round(getProgressValue(course.progress))}%
             </div>
           </div>
           <div className="sm:hidden text-xs font-medium text-gray-700">
-            {Math.round(course.progress ?? 0)}%
+            {Math.round(getProgressValue(course.progress))}%
           </div>
         </div>
       </div>
@@ -538,7 +717,9 @@ export default function LearningPage() {
                         <div className="mt-1 w-full bg-gray-200 rounded-full h-1 overflow-hidden">
                           <div
                             className="bg-green-500 h-1 rounded-full transition-all duration-300"
-                            style={{ width: `${module.progress}%` }}
+                            style={{
+                              width: `${getProgressValue(module.progress)}%`,
+                            }}
                           />
                         </div>
                       )}
@@ -602,7 +783,11 @@ export default function LearningPage() {
                                 <div className="mt-1 w-full bg-gray-200 rounded-full h-0.5 overflow-hidden">
                                   <div
                                     className="bg-blue-500 h-0.5 rounded-full transition-all duration-300"
-                                    style={{ width: `${lesson.progress}%` }}
+                                    style={{
+                                      width: `${getProgressValue(
+                                        lesson.progress
+                                      )}%`,
+                                    }}
                                   />
                                 </div>
                               )}
@@ -670,8 +855,16 @@ export default function LearningPage() {
                                   <div className="text-sm text-gray-900 line-clamp-2">
                                     {quiz.title}
                                   </div>
-                                  <div className="text-xs text-gray-500">
-                                    {quiz.questions?.length || 0} questions
+                                  <div className="flex items-center gap-2">
+                                    <div className="text-xs text-gray-500">
+                                      {quiz.questions?.length || 0} questions
+                                    </div>
+                                    {quiz.attempts &&
+                                      quiz.attempts.length > 0 && (
+                                        <div className="text-xs text-green-700 bg-green-50 px-2 py-0.5 rounded-md">
+                                          Attempted
+                                        </div>
+                                      )}
                                   </div>
                                 </div>
                               </button>
@@ -706,23 +899,63 @@ export default function LearningPage() {
                   onSubmit={submitQuiz}
                   submitting={submittingQuiz}
                   submissionResult={quizSubmissionResult}
+                  error={quizError}
+                  onClearError={() => setQuizError(null)}
+                  refetchCourse={refetchCourse}
+                  retakeMode={retakeMode}
+                  onStartRetake={() => {
+                    setQuizAnswers({});
+                    setRetakeMode(true);
+                    setQuizError(null);
+                  }}
+                  onCancelRetake={() => {
+                    setRetakeMode(false);
+                    setQuizAnswers({});
+                    refetchCourse && refetchCourse();
+                  }}
                 />
               ) : (
                 <ContentView content={currentItem.content as Content} />
               )}
 
               {/* Navigation Buttons */}
-              <NavigationButtons
-                currentIndex={getCurrentIndex()}
-                totalItems={contentSequence.length}
-                onNavigate={navigateContent}
-                blockNext={currentItem.type === "quiz" && !quizSubmitted}
-                blockReason={
-                  currentItem.type === "quiz" && !quizSubmitted
-                    ? "Please submit the quiz to continue"
-                    : undefined
-                }
-              />
+              {(() => {
+                const currentQuizHasAttempted =
+                  currentItem?.type === "quiz" &&
+                  !!(
+                    (currentItem.content as Quiz).attempts &&
+                    (currentItem.content as Quiz).attempts.length > 0
+                  );
+                return (() => {
+                  // Determine latest attempt for current quiz (if shown)
+                  let latestAttempt: any = null;
+                  if (currentItem?.type === "quiz") {
+                    const quizObj = currentItem.content as Quiz;
+                    latestAttempt = getLatestAttempt(quizObj.attempts as any[]);
+                  }
+
+                  // We only allow progressing when the latest attempt exists and passed === true
+                  const allowNext =
+                    latestAttempt && latestAttempt.passed === true;
+
+                  const blockNext =
+                    currentItem?.type === "quiz" ? !allowNext : false;
+
+                  return (
+                    <NavigationButtons
+                      currentIndex={getCurrentIndex()}
+                      totalItems={contentSequence.length}
+                      onNavigate={navigateContent}
+                      blockNext={blockNext}
+                      blockReason={
+                        blockNext
+                          ? "Please pass the quiz to continue"
+                          : undefined
+                      }
+                    />
+                  );
+                })();
+              })()}
             </div>
           ) : (
             <div className="h-full flex items-center justify-center text-center p-4 sm:p-6">
@@ -821,6 +1054,12 @@ function QuizView({
   onSubmit,
   submitting,
   submissionResult,
+  error,
+  onClearError,
+  refetchCourse,
+  retakeMode,
+  onStartRetake,
+  onCancelRetake,
 }: {
   quiz: Quiz;
   answers: Record<string, string>;
@@ -829,8 +1068,17 @@ function QuizView({
   onSubmit: () => void;
   submitting?: boolean;
   submissionResult?: any;
+  error?: string | null;
+  onClearError?: () => void;
+  refetchCourse?: () => void;
+  retakeMode?: boolean;
+  onStartRetake?: () => void;
+  onCancelRetake?: () => void;
 }) {
   const allQuestionsAnswered = quiz.questions.every((q) => answers[q.id]);
+  // Derive whether the quiz has already been attempted from the server response
+  const serverAttempt = getLatestAttempt(quiz.attempts as any[]);
+  const hasAttempted = !!serverAttempt;
 
   const calculateScore = () => {
     let correct = 0;
@@ -853,7 +1101,16 @@ function QuizView({
     total: number;
     percentage: number;
   } | null = null;
-  if (submitted) {
+
+  if (hasAttempted && serverAttempt) {
+    if (typeof serverAttempt.score === "number") {
+      score = {
+        correct: serverAttempt.correct ?? null,
+        total: quiz.questions.length,
+        percentage: Math.round(serverAttempt.score),
+      };
+    }
+  } else if (submitted) {
     if (submissionResult && typeof submissionResult.score === "number") {
       score = {
         correct: submissionResult.correct ?? null,
@@ -890,6 +1147,18 @@ function QuizView({
       </div>
 
       <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
+        {error && (
+          <div className="p-3 rounded-md bg-red-50 border border-red-100 text-sm text-red-800 flex items-start justify-between">
+            <div>{error}</div>
+            <button
+              onClick={() => onClearError && onClearError()}
+              className="ml-3 text-red-600 hover:underline"
+              aria-label="Dismiss error"
+            >
+              Close
+            </button>
+          </div>
+        )}
         {submitted && score && (
           <div
             className={`p-6 rounded-lg ${
@@ -919,12 +1188,26 @@ function QuizView({
                     : "Keep Practicing!"}
                 </h3>
                 {submissionResult ? (
-                  <p className={score.percentage >= 70 ? "text-green-700" : "text-red-700"}>
-                    {submissionResult.passed ? "You passed this quiz." : "You did not pass this quiz."} {submissionResult.attemptId ? `Attempt: ${submissionResult.attemptId}.` : null}
+                  <p
+                    className={
+                      score.percentage >= 70 ? "text-green-700" : "text-red-700"
+                    }
+                  >
+                    {submissionResult.passed
+                      ? "You passed this quiz."
+                      : "You did not pass this quiz."}{" "}
+                    {submissionResult.attemptId
+                      ? `Attempt: ${submissionResult.attemptId}.`
+                      : null}
                   </p>
                 ) : (
-                  <p className={score.percentage >= 70 ? "text-green-700" : "text-red-700"}>
-                    You scored {score.correct} out of {score.total} questions correctly
+                  <p
+                    className={
+                      score.percentage >= 70 ? "text-green-700" : "text-red-700"
+                    }
+                  >
+                    You scored {score.correct} out of {score.total} questions
+                    correctly
                   </p>
                 )}
               </div>
@@ -963,16 +1246,18 @@ function QuizView({
                     <button
                       key={option.id}
                       onClick={() =>
-                        !submitted && onAnswer(question.id, option.id)
+                        !submitted &&
+                        (!hasAttempted || retakeMode) &&
+                        onAnswer(question.id, option.id)
                       }
-                      disabled={submitted}
+                      disabled={submitted || (hasAttempted && !retakeMode)}
                       className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
                         showCorrect
                           ? "border-green-500 bg-green-50"
                           : showIncorrect
                           ? "border-red-500 bg-red-50"
                           : isSelected
-                          ? "border-[#D84315] bg-orange-50"
+                          ? "border-green-500 bg-green-50"
                           : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                       } ${submitted ? "cursor-not-allowed" : "cursor-pointer"}`}
                     >
@@ -984,7 +1269,7 @@ function QuizView({
                               : showIncorrect
                               ? "border-red-500 bg-red-500"
                               : isSelected
-                              ? "border-[#D84315] bg-[#D84315]"
+                              ? "border-green-500 bg-green-500"
                               : "border-gray-300"
                           }`}
                         >
@@ -999,7 +1284,7 @@ function QuizView({
                               : showIncorrect
                               ? "text-red-900"
                               : isSelected
-                              ? "text-gray-900 font-medium"
+                              ? "text-green-900 font-medium"
                               : "text-gray-700"
                           }`}
                         >
@@ -1020,18 +1305,53 @@ function QuizView({
           );
         })}
 
-        {!submitted && (
+        {!submitted && (!hasAttempted || retakeMode) && (
           <div className="pt-2 sm:pt-4">
             <button
               onClick={onSubmit}
-              disabled={!allQuestionsAnswered || !!submitting}
+              disabled={
+                !allQuestionsAnswered ||
+                !!submitting ||
+                (hasAttempted && !retakeMode)
+              }
               className={`w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base transition-all ${
                 allQuestionsAnswered && !submitting
                   ? "bg-[#D84315] text-white hover:bg-[#BF360C] active:scale-[0.98]"
                   : "bg-gray-200 text-gray-400 cursor-not-allowed"
               }`}
             >
-              {submitting ? "Submitting..." : allQuestionsAnswered ? "Submit Quiz" : "Answer all questions to submit"}
+              {submitting
+                ? "Submitting..."
+                : allQuestionsAnswered
+                ? "Submit Quiz"
+                : "Answer all questions to submit"}
+            </button>
+          </div>
+        )}
+
+        {/* Retake CTA: show when latest server attempt exists and failed */}
+        {hasAttempted &&
+          serverAttempt &&
+          serverAttempt.passed === false &&
+          !retakeMode && (
+            <div className="pt-2 sm:pt-4">
+              <button
+                onClick={() => onStartRetake && onStartRetake()}
+                className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base bg-[#D84315] text-white hover:bg-[#BF360C] active:scale-[0.98]"
+              >
+                Retake Quiz
+              </button>
+            </div>
+          )}
+
+        {/* Cancel Retake */}
+        {retakeMode && (
+          <div className="pt-2 sm:pt-4">
+            <button
+              onClick={() => onCancelRetake && onCancelRetake()}
+              className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-[0.98]"
+            >
+              Cancel Retake
             </button>
           </div>
         )}
@@ -1039,10 +1359,21 @@ function QuizView({
         {submitted && (
           <div className="pt-2 sm:pt-4">
             <button
-              onClick={() => window.location.reload()}
+              onClick={() => refetchCourse && refetchCourse()}
               className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300 transition-all active:scale-[0.98]"
             >
-              Retake Quiz
+              Refresh Progress
+            </button>
+          </div>
+        )}
+
+        {hasAttempted && (
+          <div className="pt-2 sm:pt-4">
+            <button
+              onClick={() => refetchCourse && refetchCourse()}
+              className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-lg font-semibold text-sm sm:text-base bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300 transition-all active:scale-[0.98]"
+            >
+              View Latest Progress
             </button>
           </div>
         )}
@@ -1133,7 +1464,7 @@ function MobileCourseNav({
                 <div className="mt-1 w-full bg-gray-200 rounded-full h-1 overflow-hidden">
                   <div
                     className="bg-green-500 h-1 rounded-full transition-all duration-300"
-                    style={{ width: `${module.progress}%` }}
+                    style={{ width: `${getProgressValue(module.progress)}%` }}
                   />
                 </div>
               )}
@@ -1197,7 +1528,9 @@ function MobileCourseNav({
                           <div className="mt-1 w-full bg-gray-200 rounded-full h-0.5 overflow-hidden">
                             <div
                               className="bg-blue-500 h-0.5 rounded-full transition-all duration-300"
-                              style={{ width: `${lesson.progress}%` }}
+                              style={{
+                                width: `${getProgressValue(lesson.progress)}%`,
+                              }}
                             />
                           </div>
                         )}
@@ -1265,8 +1598,15 @@ function MobileCourseNav({
                             <div className="text-sm text-gray-900 line-clamp-2">
                               {quiz.title}
                             </div>
-                            <div className="text-xs text-gray-500">
-                              {quiz.questions?.length || 0} questions
+                            <div className="flex items-center gap-2">
+                              <div className="text-xs text-gray-500">
+                                {quiz.questions?.length || 0} questions
+                              </div>
+                              {quiz.attempts && quiz.attempts.length > 0 && (
+                                <div className="text-xs text-green-700 bg-green-50 px-2 py-0.5 rounded-md">
+                                  Attempted
+                                </div>
+                              )}
                             </div>
                           </div>
                         </button>
