@@ -19,39 +19,47 @@ import ForgotPasswordModal from "./ForgotPasswordModal";
 import EmailVerificationModal from "./EmailVerificationModal";
 import { useAuth } from "../contexts/AuthContext";
 
-// JSON-LD structured data (Organization + sample Course)
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      name: "Alcance Technologies Ltd",
-      url: "https://alcance.ng/",
-      logo: "https://alcance.ng/og-home.svg",
-      sameAs: [
-        "https://twitter.com/alcanceNG",
-        "https://instagram.com/alcanceNG",
-        "https://linkedin.com/company/alcanceNG",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      name: "Grow with AlcanceNG",
-      url: "https://alcance.ng/",
-    },
-    {
-      "@type": "Course",
-      name: "AI Automation: Build Smart Systems",
-      description:
-        "Learn to automate tasks and build monetizable AI workflows.",
-      provider: {
+// JSON-LD structured data: the organization, the site, and the real courses
+// passed in from the API (none when the catalogue is empty).
+function buildJsonLd(courses: any[] = []) {
+  const provider = {
+    "@type": "Organization",
+    name: "Alcance Technologies Ltd",
+    sameAs: "https://alcance.ng/",
+  };
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
         "@type": "Organization",
         name: "Alcance Technologies Ltd",
-        sameAs: "https://alcance.ng/",
+        url: "https://alcance.ng/",
+        logo: "https://alcance.ng/og-home.svg",
+        sameAs: [
+          "https://twitter.com/alcanceNG",
+          "https://instagram.com/alcanceNG",
+          "https://linkedin.com/company/alcanceNG",
+        ],
       },
-    },
-  ],
-});
+      {
+        "@type": "WebSite",
+        name: "Grow with AlcanceNG",
+        url: "https://grow.alcance.ng/",
+      },
+      ...courses
+        .filter((c) => c?.title)
+        .map((c) => ({
+          "@type": "Course",
+          name: c.title,
+          ...(c.description ? { description: c.description } : {}),
+          ...(c.slug
+            ? { url: `https://grow.alcance.ng/courses/${c.slug}` }
+            : {}),
+          provider,
+        })),
+    ],
+  });
+}
 
 type Props = {
   categories?: any[];
@@ -90,7 +98,7 @@ export default function HomeContent({ categories, courses }: Props) {
           <script
             type="application/ld+json"
             // eslint-disable-next-line react/no-danger
-            dangerouslySetInnerHTML={{ __html: jsonLd }}
+            dangerouslySetInnerHTML={{ __html: buildJsonLd(courses) }}
           />
         </main>
         <Footer />

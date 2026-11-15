@@ -14,101 +14,6 @@ import {
 
 type CourseCategory = string;
 
-const allCourses = [
-  {
-    id: 1,
-    title: "AI Automation: Build Smart Systems",
-    By: "AlcanceNG Team",
-    rating: 4.9,
-    reviewCount: 1234,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Workflow,
-    badge: "New",
-    category: "AI Automation" as CourseCategory,
-  },
-  {
-    id: 2,
-    title: "AI Research Assistant Mastery",
-    By: "AlcanceNG Team",
-    rating: 4.8,
-    reviewCount: 987,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Search,
-    badge: "New",
-    category: "AI Research" as CourseCategory,
-  },
-  {
-    id: 3,
-    title: "AI-Powered Content Creation (Faceless)",
-    By: "AlcanceNG Team",
-    rating: 4.9,
-    reviewCount: 2156,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Video,
-    badge: "New",
-    category: "AI Content" as CourseCategory,
-  },
-  {
-    id: 4,
-    title: "Prompt Engineering: Master AI Communication",
-    By: "AlcanceNG Team",
-    rating: 4.9,
-    reviewCount: 1876,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: MessageSquare,
-    badge: "New",
-    category: "Prompt Engineering" as CourseCategory,
-  },
-  {
-    id: 5,
-    title: "Advanced AI Automation Workflows",
-    By: "AlcanceNG Team",
-    rating: 4.8,
-    reviewCount: 1045,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Workflow,
-    category: "AI Automation" as CourseCategory,
-  },
-  {
-    id: 6,
-    title: "AI Research for Academic Excellence",
-    By: "AlcanceNG Team",
-    rating: 4.7,
-    reviewCount: 892,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Search,
-    category: "AI Research" as CourseCategory,
-  },
-  {
-    id: 7,
-    title: "AI Content Strategy & Monetization",
-    By: "AlcanceNG Team",
-    rating: 4.8,
-    reviewCount: 1654,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: Video,
-    category: "AI Content" as CourseCategory,
-  },
-  {
-    id: 8,
-    title: "Advanced Prompt Engineering Techniques",
-    By: "AlcanceNG Team",
-    rating: 4.9,
-    reviewCount: 1432,
-    price: "FREE",
-    originalPrice: "$84.99",
-    icon: MessageSquare,
-    category: "Prompt Engineering" as CourseCategory,
-  },
-];
-
 // No hardcoded categories — use backend-provided categories only.
 
 type Props = {
@@ -142,7 +47,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
     setCurrentPage(0);
   }, [initialCategory]);
 
-  const sourceCourses = courses && courses.length > 0 ? courses : allCourses;
+  const sourceCourses = courses ?? [];
   const filteredCourses =
     selectedCategory && selectedCategory !== ALL_LABEL
       ? sourceCourses.filter((course) => {
@@ -249,6 +154,12 @@ export default function FeaturedCourses({ courses, categories }: Props) {
             </button>
           )}
 
+          {sourceCourses.length === 0 && (
+            <p className="py-8 text-base" style={{ color: "#4A4A4A" }}>
+              New courses are on the way. Check back soon.
+            </p>
+          )}
+
           {/* Course Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {displayedCourses.map((course) => {
@@ -314,7 +225,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   instructor={
                     course.instructor ?? course.tutorName ?? "AlcanceNG Team"
                   }
-                  rating={course.rating ?? 4.8}
+                  rating={course.rating ?? 0}
                   reviewCount={course.reviewCount ?? 0}
                   price={formatPrice(
                     course.price,

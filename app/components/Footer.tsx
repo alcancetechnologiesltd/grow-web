@@ -1,11 +1,4 @@
-import {
-  Globe,
-  Twitter,
-  Instagram,
-  Facebook,
-  Linkedin,
-  Github,
-} from "lucide-react";
+import { Twitter, Instagram, Facebook, Linkedin, Github } from "lucide-react";
 import Link from "next/link";
 
 const socialLinks = [
@@ -41,29 +34,30 @@ const socialLinks = [
   },
 ];
 
-const footerLinks = {
-  company: [
-    { name: "About Us", href: "#" },
-    { name: "Careers", href: "#" },
-    { name: "Blog", href: "#" },
-    { name: "Community", href: "#" },
-  ],
-  learn: [
-    { name: "AI Skill Paths", href: "/paths" },
-    { name: "Courses", href: "#" },
-    { name: "Certifications", href: "#" },
-  ],
-  teach: [
-    { name: "Become an Instructor", href: "#" },
-    { name: "Teaching Center", href: "#" },
-  ],
-  support: [
-    { name: "Help & Support", href: "#" },
-    { name: "Trust & Safety", href: "#" },
-    { name: "Terms", href: "#" },
-    { name: "Privacy Policy", href: "#" },
-  ],
-};
+const SUPPORT_EMAIL =
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "help@alcancetech.com";
+
+// Only links that lead somewhere real. Add a link here once its page exists.
+const footerColumns: {
+  title: string;
+  links: { name: string; href: string }[];
+}[] = [
+  {
+    title: "Learn",
+    links: [
+      { name: "Courses", href: "/courses" },
+      { name: "AI Skill Paths", href: "/paths" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [{ name: "About Alcance", href: "https://alcance.ng" }],
+  },
+  {
+    title: "Support",
+    links: [{ name: "Help & Support", href: `mailto:${SUPPORT_EMAIL}` }],
+  },
+];
 
 export default function Footer() {
   /**
@@ -77,74 +71,26 @@ export default function Footer() {
       <div className="mx-auto max-w-335 px-6 py-12">
         {/* Top Section */}
         <nav aria-label="Footer navigation">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-4">
-            {/* Company */}
-            <div>
-              <h3 className="mb-4 text-sm font-bold text-white">Company</h3>
-              <ul className="space-y-2">
-                {footerLinks.company.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm hover:text-white focus:outline-none focus:text-white focus:underline"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Learn */}
-            <div>
-              <h3 className="mb-4 text-sm font-bold text-white">Learn</h3>
-              <ul className="space-y-2">
-                {footerLinks.learn.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm hover:text-white focus:outline-none focus:text-white focus:underline"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Teach */}
-            <div>
-              <h3 className="mb-4 text-sm font-bold text-white">Teach</h3>
-              <ul className="space-y-2">
-                {footerLinks.teach.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm hover:text-white focus:outline-none focus:text-white focus:underline"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="mb-4 text-sm font-bold text-white">Support</h3>
-              <ul className="space-y-2">
-                {footerLinks.support.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm hover:text-white focus:outline-none focus:text-white focus:underline"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3">
+            {footerColumns.map((column) => (
+              <div key={column.title}>
+                <h3 className="mb-4 text-sm font-bold text-white">
+                  {column.title}
+                </h3>
+                <ul className="space-y-2">
+                  {column.links.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        href={link.href}
+                        className="text-sm hover:text-white focus:outline-none focus:text-white focus:underline"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </nav>
 
@@ -186,18 +132,6 @@ export default function Footer() {
                   <social.icon className="h-5 w-5" aria-hidden="true" />
                 </a>
               ))}
-            </div>
-
-            {/* Language Selector */}
-            <div className="flex items-center gap-6">
-              <button
-                type="button"
-                className="flex items-center gap-2 rounded border border-gray-600 px-3 py-2 text-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900"
-                aria-label="Change language"
-              >
-                <Globe className="h-4 w-4" aria-hidden="true" />
-                <span>English</span>
-              </button>
             </div>
           </div>
         </div>
