@@ -14,10 +14,10 @@ Branch guard: only the main branch may deploy. The script aborts if your
 checked-out branch is not main.
 
 Required (set in .env.deploy, see .env.deploy.example):
-  DEPLOY_HOST       SSH target, e.g. solarhash@your-server-host.
+  DEPLOY_HOST       SSH target, e.g. alcance@164.68.103.109.
 
 Optional:
-  DEPLOY_PATH       Existing repo path on server. Default: /home/solarhash/web/grow-web
+  DEPLOY_PATH       Existing repo path on server. Default: /home/alcance/projects/alcance/grow-web
   DEPLOY_BRANCH     Branch the server deploys. Default: main
   DEPLOY_SSH_PORT   SSH port. Default: 22
   APP_NAME          PM2 process name. Default: grow-web
@@ -25,7 +25,7 @@ Optional:
   RUN_LINT=1        Run pnpm lint before build (off by default: eslint config currently fails to load)
   RUN_TESTS=0       Skip pnpm test when a test script exists
   SYNC_ENV=0        Do not upload the runtime env file
-  ENV_SOURCE        Runtime env file to upload as .env.local. Default: .env.production
+  ENV_SOURCE        Runtime env file to upload as .env.local. Default: .env.local
   SKIP_GIT_PUSH=1   Do not commit and push before deploy
 EOF
   exit 0
@@ -49,7 +49,7 @@ EXPECTED_BRANCH="main"
 
 APP_NAME="${APP_NAME:-grow-web}"
 APP_PORT="${APP_PORT:-3002}"
-DEPLOY_PATH="${DEPLOY_PATH:-/home/solarhash/web/grow-web}"
+DEPLOY_PATH="${DEPLOY_PATH:-/home/alcance/projects/alcance/grow-web}"
 DEPLOY_HOST="${DEPLOY_HOST:-}"
 DEPLOY_SSH_PORT="${DEPLOY_SSH_PORT:-22}"
 DEPLOY_BRANCH="${DEPLOY_BRANCH:-$EXPECTED_BRANCH}"
@@ -57,7 +57,7 @@ RUN_LINT="${RUN_LINT:-0}"
 RUN_TESTS="${RUN_TESTS:-1}"
 SKIP_GIT_PUSH="${SKIP_GIT_PUSH:-0}"
 SYNC_ENV="${SYNC_ENV:-1}"
-ENV_SOURCE="${ENV_SOURCE:-.env.production}"
+ENV_SOURCE="${ENV_SOURCE:-.env.local}"
 
 if [[ -z "$DEPLOY_HOST" ]]; then
   echo "DEPLOY_HOST is required. Set it in $ENV_FILE (see ${ENV_FILE}.example)." >&2

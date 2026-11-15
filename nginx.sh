@@ -1,52 +1,76 @@
-# Setup pm2 systemd startup (best-effort)
-sudo env PATH=$PATH:/usr/bin pm2 startup systemd -u "$USER" --hp "$HOME" || true
+#!/usr/bin/env bash
+set -e
 
-# Create HTTP-only NGINX config (so nginx can start while certs are not present)
-echo "⚙️  Generating HTTP-only NGINX config..."
-NGINX_CONF="/etc/nginx/sites-available/${DOMAIN}"
+DOMAIN="grow.alcance.ng"
+APP_PORT=3002
+NGINX_AVAILABLE="/etc/nginx/sites-available/$DOMAIN"
+NGINX_ENABLED="/etc/nginx/sites-enabled/$DOMAIN"
 
-sudo bash -c "cat > $NGINX_CONF" <<EOF
-upstream ${APP_NAME}_upstream {
-    server 127.0.0.1:${APP_PORT};
-}
+echo "🚀 Starting setup for $DOMAIN"
 
+# 1️⃣ Ensure script is run as root
+if [[ $EUID -ne 0 ]]; then
+  echo "❌ Please run this script as root or with sudo"
+  exit 1
+fi
+
+# 2️⃣ Remove existing symlink (if any)
+if [[ -L "$NGINX_ENABLED" ]]; then
+  echo "🧹 Removing existing enabled site"
+  rm -f "$NGINX_ENABLED"
+fi
+
+# 3️⃣ Remove existing config (if any)
+if [[ -f "$NGINX_AVAILABLE" ]]; then
+  echo "🧹 Removing existing available site config"
+  rm -f "$NGINX_AVAILABLE"
+fi
+
+# 4️⃣ Create fresh Nginx config
+echo "📝 Creating new Nginx config"
+
+cat > "$NGINX_AVAILABLE" <<EOF
 server {
     listen 80;
-    listen [::]:80;
-    server_name ${DOMAIN};
+    server_name $DOMAIN;
 
-    # allow certbot HTTP challenge
-    location /.well-known/acme-challenge/ {
-        root /var/www/html;
-    }
-
-    # proxy to app
     location / {
-        proxy_pass http://127.0.0.1:${APP_PORT};
+        proxy_pass http://127.0.0.1:$APP_PORT;
         proxy_http_version 1.1;
+
         proxy_set_header Upgrade \$http_upgrade;
         proxy_set_header Connection 'upgrade';
         proxy_set_header Host \$host;
         proxy_set_header X-Real-IP \$remote_addr;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
-        proxy_read_timeout 90;
+
+        proxy_cache_bypass \$http_upgrade;
+
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header Pragma "no-cache" always;
+        add_header Expires "0" always;
     }
 }
 EOF
 
-# Enable site and reload nginx (HTTP only)
-sudo ln -sf "$NGINX_CONF" /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx
+# 5️⃣ Enable site
+echo "🔗 Enabling site"
+ln -s "$NGINX_AVAILABLE" "$NGINX_ENABLED"
 
-# Run certbot for single domain
-echo "🔒 Requesting/renewing SSL certificate for $DOMAIN"
-if ! sudo certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos -m "$EMAIL"; then
-  echo "⚠️ Certbot failed. Check DNS/ports and run certbot manually if necessary."
-else
-  echo "🔐 Certbot succeeded; HTTPS should be configured."
-fi
+# 6️⃣ Test Nginx config
+echo "🧪 Testing Nginx configuration"
+nginx -t
 
-# Final nginx test & reload
-sudo nginx -t && sudo systemctl reload nginx
+# 7️⃣ Reload Nginx
+echo "🔄 Reloading Nginx"
+systemctl reload nginx
+
+# 8️⃣ Run Certbot
+echo "🔐 Requesting SSL certificate via Certbot"
+certbot --nginx -d "$DOMAIN" --redirect
+
+# 9️⃣ Final check
+echo "✅ Setup complete!"
+echo "🌐 Your site should now be live at: https://$DOMAIN"
+
