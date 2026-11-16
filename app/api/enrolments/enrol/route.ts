@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
@@ -13,9 +14,10 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { courseId, email, callbackUrl } = body || {};
+    const { courseId } = body || {};
 
-    if (!courseId || !email || !callbackUrl) {
+    // Courses are included in the membership: only the course is needed.
+    if (!courseId) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -27,9 +29,11 @@ export async function POST(req: Request) {
       "X-API-Key": API_KEY,
     };
 
-    // Forward any Authorization header provided by the client (Bearer token)
+    // Forward the Authorization header, else the access token cookie
     const authHeader = req.headers.get("authorization");
+    const cookieToken = (await cookies()).get("accessToken")?.value;
     if (authHeader) headers.Authorization = authHeader;
+    else if (cookieToken) headers.Authorization = `Bearer ${cookieToken}`;
 
     const proxiedUrl = `${API_BASE}/api/v1/enrolments/enrol`;
     console.debug("Proxying enrolment to:", proxiedUrl);
@@ -37,7 +41,7 @@ export async function POST(req: Request) {
     const res = await fetch(proxiedUrl, {
       method: "POST",
       headers,
-      body: JSON.stringify({ courseId, email, callbackUrl }),
+      body: JSON.stringify({ courseId }),
     });
 
     const text = await res.text();

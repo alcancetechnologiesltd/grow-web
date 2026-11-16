@@ -171,53 +171,6 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                 return MessageSquare;
               };
 
-              // Format price from backend
-              const formatPrice = (
-                price?: number | string,
-                discountedPrice?: number | string,
-                isDiscountActive?: boolean
-              ) => {
-                const priceNum =
-                  typeof price === "string" ? parseFloat(price) : price;
-                const discountNum =
-                  typeof discountedPrice === "string"
-                    ? parseFloat(discountedPrice)
-                    : discountedPrice;
-
-                if (
-                  priceNum === 0 ||
-                  priceNum === undefined ||
-                  priceNum === null ||
-                  isNaN(priceNum)
-                )
-                  return "FREE";
-                if (
-                  isDiscountActive &&
-                  discountNum !== undefined &&
-                  discountNum !== null &&
-                  !isNaN(discountNum)
-                ) {
-                  return `₦${discountNum.toLocaleString()}`;
-                }
-                return `₦${priceNum.toLocaleString()}`;
-              };
-
-              const priceNum =
-                typeof course.price === "string"
-                  ? parseFloat(course.price)
-                  : course.price;
-              const discountNum =
-                typeof course.discountedPrice === "string"
-                  ? parseFloat(course.discountedPrice)
-                  : course.discountedPrice;
-              const originalPriceFormatted =
-                priceNum > 0 &&
-                course.isDiscountActive &&
-                discountNum &&
-                !isNaN(priceNum)
-                  ? `₦${priceNum.toLocaleString()}`
-                  : undefined;
-
               return (
                 <CourseCard
                   key={course.id}
@@ -227,12 +180,8 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   }
                   rating={course.rating ?? 0}
                   reviewCount={course.reviewCount ?? 0}
-                  price={formatPrice(
-                    course.price,
-                    course.discountedPrice,
-                    course.isDiscountActive
-                  )}
-                  originalPrice={originalPriceFormatted}
+                  price="Included in membership"
+                  originalPrice={undefined}
                   icon={iconForCategory(course.category)}
                   badge={course.badge}
                   href={course.slug ? `/courses/${course.slug}` : course.href}

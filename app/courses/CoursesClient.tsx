@@ -148,53 +148,9 @@ export default function CoursesClient({ categories, courses }: Props) {
     return filtered;
   }, [clientCourses, selectedCategory, searchTerm]);
 
-  // Format price
-  const formatPrice = (course: Course) => {
-    const price =
-      typeof course.price === "string"
-        ? parseFloat(course.price)
-        : course.price;
-    const discountedPrice =
-      typeof course.discountedPrice === "string"
-        ? parseFloat(course.discountedPrice)
-        : course.discountedPrice;
-
-    if (price === 0 || price === undefined || price === null || isNaN(price))
-      return "FREE";
-    if (
-      course.isDiscountActive &&
-      discountedPrice !== undefined &&
-      discountedPrice !== null &&
-      !isNaN(discountedPrice)
-    ) {
-      return `₦${discountedPrice.toLocaleString()}`;
-    }
-    return `₦${price.toLocaleString()}`;
-  };
-
-  // Get original price if there's a discount
-  const getOriginalPrice = (course: Course) => {
-    const price =
-      typeof course.price === "string"
-        ? parseFloat(course.price)
-        : course.price;
-    const discountedPrice =
-      typeof course.discountedPrice === "string"
-        ? parseFloat(course.discountedPrice)
-        : course.discountedPrice;
-
-    if (
-      course.isDiscountActive &&
-      discountedPrice !== undefined &&
-      discountedPrice !== null &&
-      !isNaN(discountedPrice) &&
-      price > 0 &&
-      !isNaN(price)
-    ) {
-      return `₦${price.toLocaleString()}`;
-    }
-    return null;
-  };
+  // All courses are included in the membership; there is no per-course price.
+  const formatPrice = (_course: Course): string => "Included in membership";
+  const getOriginalPrice = (_course: Course): string | null => null;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -506,7 +462,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                               className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95"
                               aria-label={`Enroll in ${course.title}`}
                             >
-                              Enroll
+                              Start course
                             </button>
                           )}
                         </div>

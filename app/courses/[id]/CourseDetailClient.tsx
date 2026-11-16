@@ -107,24 +107,9 @@ export default function CourseDetailClient({ course }: Props) {
     return url;
   };
 
-  // Format price for display
-  const formatPrice = () => {
-    if (course.price === 0) return "FREE";
-
-    if (course.isDiscountActive && course.discountedPrice) {
-      return `₦${course.discountedPrice.toLocaleString()}`;
-    }
-
-    return `₦${course.price.toLocaleString()}`;
-  };
-
-  // Get original price if there's a discount
-  const getOriginalPrice = () => {
-    if (course.isDiscountActive && course.discountedPrice && course.price > 0) {
-      return `₦${course.price.toLocaleString()}`;
-    }
-    return null;
-  };
+  // All courses are included in the membership; there is no per-course price.
+  const formatPrice = (): string => "Included in membership";
+  const getOriginalPrice = (): string | null => null;
 
   // Sort contents by order
   const sortedContents = course.contents
@@ -559,11 +544,9 @@ export default function CourseDetailClient({ course }: Props) {
                       </span>
                     )}
                   </div>
-                  {course.isDiscountActive && course.discountedPrice && (
-                    <p className="mt-2 text-sm text-green-600 font-semibold">
-                      🎉 Special discount active!
-                    </p>
-                  )}
+                  <p className="mt-2 text-sm text-gray-600">
+                    One membership opens every course on Grow.
+                  </p>
                 </div>
 
                 {/* CTA Button */}
@@ -586,7 +569,7 @@ export default function CourseDetailClient({ course }: Props) {
                     onClick={handleEnroll}
                     className="w-full rounded bg-[#D84315] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
                   >
-                    Enroll Now
+                    Start course
                   </button>
                 )}
 

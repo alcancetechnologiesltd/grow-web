@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   Trophy,
+  CreditCard,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -32,6 +33,7 @@ const navigation = [
   { name: "Progress", href: "/member-area/progress", icon: BarChart3 },
   { name: "Profile", href: "/member-area/profile", icon: User },
   { name: "Certificates", href: "/member-area/certificates", icon: Trophy },
+  { name: "Billing", href: "/member-area/billing", icon: CreditCard },
   { name: "Settings", href: "/member-area/settings", icon: Settings },
 ];
 

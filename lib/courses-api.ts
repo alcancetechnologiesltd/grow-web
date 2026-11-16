@@ -33,6 +33,7 @@ export type Course = {
   discountedPrice?: number | string;
   isDiscountActive?: boolean;
   categoryId?: string;
+  thumbnailUrl?: string | null;
   category?: {
     id: string;
     name: string;

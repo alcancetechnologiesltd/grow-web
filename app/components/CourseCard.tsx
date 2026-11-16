@@ -169,7 +169,7 @@ export default function CourseCard({
           <div className="mb-3 flex items-center gap-2">
             <span
               className={`text-lg font-bold ${
-                price === "FREE" ? "text-green-600" : "text-gray-900"
+                price === "FREE" || price.startsWith("Included") ? "text-green-600" : "text-gray-900"
               }`}
             >
               {price}
@@ -190,7 +190,7 @@ export default function CourseCard({
             className="w-full rounded bg-[#D84315] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
             onClick={handleEnroll}
           >
-            Enroll Now
+            Start course
           </button>
         </div>
       </div>

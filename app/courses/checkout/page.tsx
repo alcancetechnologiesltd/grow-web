@@ -3,417 +3,265 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { clearEnrollmentIntent } from "../../../lib/enrollment-intent";
 import {
   fetchCourseById,
   fetchCourseBySlug,
-  formatCoursePrice,
-  getOriginalPrice,
   Course,
 } from "../../../lib/courses-api";
+import {
+  enrolInCourse,
+  formatNgn,
+  formatUsd,
+  getMyMembership,
+  getPricing,
+  learningUrl,
+  MyMembership,
+  Pricing,
+  startCheckout,
+} from "../../../lib/membership-api";
 
-function formatCurrency(value?: string | number | null) {
-  const v =
-    typeof value === "string" ? parseFloat(value || "0") : Number(value || 0);
-  if (Number.isNaN(v)) return "₦0.00";
-  return v.toLocaleString(undefined, {
-    style: "currency",
-    currency: "NGN",
-    maximumFractionDigits: 2,
-  });
-}
-
+/**
+ * Membership checkout. Reached from any course's enrol button
+ * (`/courses/checkout?courseId=...`) or from billing (no course).
+ *  - Active members: the course is added to their courses and they go learn.
+ *  - Everyone else: pay for all-access membership on Paystack, then
+ *    /checkout/status confirms the payment and starts the course.
+ */
 export default function CheckoutPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const courseId = searchParams.get("courseId");
+  const courseIdParam = searchParams.get("courseId");
   const slug = searchParams.get("slug");
-  const title = searchParams.get("title");
-  const price = searchParams.get("price");
-  const tutorName = searchParams.get("tutorName");
-  const initialEmail = searchParams.get("email") || "";
-
-  // Reusable loader so we can retry and call on demand
-  const loadCourse = useCallback(async () => {
-    const id = courseId;
-    const s = slug;
-    console.debug("Checkout params:", { courseId: id, slug: s });
-
-    // don't attempt if neither id nor slug available yet
-    if (!id && !s) return;
-
-    let mounted = true;
-    setLoadingCourse(true);
-    setCourseError(null);
-
-    try {
-      if (id) {
-        const c = await fetchCourseById(id);
-        if (!mounted) return;
-        setCourse(c);
-        if (c?.isEnrolled) setAlreadyEnrolled(true);
-        return;
-      }
-
-      if (s) {
-        const c = await fetchCourseBySlug(s);
-        if (!mounted) return;
-        setCourse(c);
-        if (c?.isEnrolled) setAlreadyEnrolled(true);
-        return;
-      }
-    } catch (err: any) {
-      if (!mounted) return;
-      setCourseError(err?.message || "Failed to load course");
-    } finally {
-      if (!mounted) return;
-      setLoadingCourse(false);
-    }
-
-    return () => {
-      mounted = false;
-    };
-  }, [courseId, slug]);
-
-  // Clear enrollment intent and kick off course load when params change
-  useEffect(() => {
-    clearEnrollmentIntent();
-    loadCourse();
-  }, [loadCourse]);
-
-  // Form state
   const auth = useAuth();
-  const [email, setEmail] = useState(initialEmail || auth?.user?.email || "");
-  const [coupon, setCoupon] = useState("");
-  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const [course, setCourse] = useState<Course | null>(null);
-  const [loadingCourse, setLoadingCourse] = useState(false);
-  const [courseError, setCourseError] = useState<string | null>(null);
-  const [alreadyEnrolled, setAlreadyEnrolled] = useState(false);
+  const [pricing, setPricing] = useState<Pricing | null>(null);
+  const [mine, setMine] = useState<MyMembership | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [starting, setStarting] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const [processing, setProcessing] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const courseId = course?.id || courseIdParam;
 
-  const validate = () => {
-    const e: Record<string, string> = {};
-    if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
-      e.email = "Please enter a valid email address.";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [c, p, m] = await Promise.all([
+        courseIdParam
+          ? fetchCourseById(courseIdParam)
+          : slug
+            ? fetchCourseBySlug(slug)
+            : Promise.resolve(null),
+        getPricing(),
+        auth?.token ? getMyMembership(auth.token) : Promise.resolve(null),
+      ]);
+      setCourse(c);
+      setPricing(p);
+      setMine(m);
+    } catch (err) {
+      setError((err as Error).message || "Could not load checkout");
+    } finally {
+      setLoading(false);
+    }
+  }, [courseIdParam, slug, auth?.token]);
 
-  const isBusy = loadingCourse || processing; // used to disable inputs while loading or processing
+  useEffect(() => {
+    clearEnrollmentIntent();
+    load();
+  }, [load]);
 
-  const handlePayment = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (!validate()) return;
+  const active = !!mine?.membership?.active;
+  const returning = !!mine?.membership && !active;
 
-    // Ensure user is authenticated
+  // Members don't pay per course: add it to their courses and go learn.
+  useEffect(() => {
+    if (!active || !courseId || starting) return;
+    setStarting(true);
+    enrolInCourse(courseId, auth?.token)
+      .then(() => router.replace(learningUrl(courseId)))
+      .catch((err) => {
+        setError((err as Error).message);
+        setStarting(false);
+      });
+  }, [active, courseId, auth?.token, router, starting]);
+
+  const handlePay = async () => {
     if (!auth?.token) {
-      // open login/signup flow while preserving intent
-      // store enrollment intent to redirect back after auth
-      // existing enrollment intent handling should already cover this, so show login modal
       auth?.openLogin?.();
       return;
     }
-
-    setProcessing(true);
-    setStatus("idle");
-
+    setPaying(true);
+    setError(null);
     try {
-      const envCallback = process.env.NEXT_PUBLIC_CALLBACK_URL;
-      const appUrl =
-        process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL;
-      const callbackUrl = envCallback
-        ? envCallback
-        : appUrl
-        ? `${appUrl.replace(/\/$/, "")}/checkout/status`
-        : `https://grow.alcance.ng/checkout/status`;
-      console.debug("Using callbackUrl for enrolment:", callbackUrl);
-
-      const resp = await fetch(`/api/enrolments/enrol`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${auth.token}`,
-        },
-        body: JSON.stringify({
-          courseId: course?.id || courseId,
-          email,
-          callbackUrl,
-        }),
-      });
-
-      if (resp.status === 409) {
-        // User is already enrolled — backend returns 409 with a message
-        const conflictBody = await resp.json().catch(() => ({}));
-        setAlreadyEnrolled(true);
-        setCourse((prev) => (prev ? { ...prev, isEnrolled: true } : prev));
-        setProcessing(false);
-        setCourseError(
-          conflictBody?.message || "You are already enrolled in this course."
-        );
-        return;
-      }
-
-      if (!resp.ok) {
-        const body = await resp.json().catch(() => ({}));
-        throw new Error(
-          body?.error || body?.message || "Enrollment request failed"
-        );
-      }
-
-      const body = await resp.json();
-      const authorizationUrl =
-        body?.data?.authorization_url || body?.authorization_url;
-
-      if (!authorizationUrl) {
-        throw new Error("Missing authorization URL in response");
-      }
-
-      // Redirect to the authorization URL so the user completes payment.
-      window.location.href = authorizationUrl;
-    } catch (err: any) {
-      console.error("Enrollment flow failed", err);
-      setStatus("error");
-      setProcessing(false);
-      // surface a friendly message
-      setCourseError(err?.message || "Failed to initiate payment");
+      const origin = window.location.origin;
+      const callback = new URL("/checkout/status", origin);
+      if (courseId) callback.searchParams.set("courseId", courseId);
+      const res = await startCheckout(callback.toString(), auth.token);
+      if (!res.authorizationUrl) throw new Error("Payment could not start");
+      window.location.href = res.authorizationUrl;
+    } catch (err) {
+      setError((err as Error).message || "Payment could not start");
+      setPaying(false);
     }
   };
 
-  const handleGoToCourse = () => {
-    if (slug) router.push(`/courses/${slug}`);
-    else router.push(`/courses`);
-  };
+  const plan = pricing
+    ? returning
+      ? {
+          title: "Renew your access",
+          usd: pricing.monthly.usd,
+          ngn: pricing.monthly.ngn,
+          period: "1 month",
+        }
+      : {
+          title: "Get full access",
+          usd: pricing.initial.usd,
+          ngn: pricing.initial.ngn,
+          period: `${pricing.initial.months} months`,
+        }
+    : null;
 
-  const displayedPrice = course
-    ? formatCoursePrice(course)
-    : formatCurrency(price || "0");
-  const originalPrice = course ? getOriginalPrice(course) : null;
-  const displayedTitle = course
-    ? course.title
-    : title || slug || "Selected course";
-  const displayedTutor = course ? course.tutorName : tutorName;
+  if (active && courseId) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+        <div className="flex items-center gap-3 text-gray-700">
+          <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+          {error ? (
+            <span className="text-red-700">{error}</span>
+          ) : (
+            <span>Starting your course…</span>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-12">
-      <div className="mx-auto max-w-5xl">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <header className="lg:col-span-3">
-            <h1 className="text-2xl font-bold text-gray-900">Checkout</h1>
-            <p className="mt-1 text-sm text-gray-600">
-              Complete your purchase to start learning.
-            </p>
-          </header>
+      <div className="mx-auto max-w-4xl">
+        <header>
+          <h1 className="text-2xl font-bold text-gray-900">
+            {plan?.title ?? "Get full access"}
+          </h1>
+          <p className="mt-1 text-sm text-gray-600">
+            One membership unlocks every course on Grow, including new ones as
+            they are added.
+          </p>
+        </header>
 
-          {/* Billing Form */}
-          <form
-            onSubmit={handlePayment}
-            className="lg:col-span-2 rounded bg-white p-6 shadow"
-            noValidate
-          >
-            <h2 className="text-lg font-medium text-gray-900">
-              Billing Information
-            </h2>
-            <div className="mt-4">
-              <label className="block text-sm font-medium text-gray-700">
-                Email
-              </label>
-              <input
-                type="email"
-                className="mt-1 w-full rounded border-gray-200 text-black bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D84315] disabled:opacity-60"
-                value={email}
-                onChange={(ev) => setEmail(ev.target.value)}
-                aria-invalid={!!errors.email}
-                aria-describedby={errors.email ? "email-error" : undefined}
-                disabled={isBusy || !!auth?.user?.email}
-                readOnly={!!auth?.user?.email}
-              />
-              {errors.email && (
-                <p id="email-error" className="mt-1 text-sm text-red-600">
-                  {errors.email}
-                </p>
-              )}
-              {auth?.user?.email && (
-                <p className="mt-1 text-sm text-gray-500">
-                  Signed in as {auth.user.email}
-                </p>
-              )}
-            </div>
-            {/* Coupon field removed for now.
-            <div className="mt-4">
-              <label className="block text-sm font-medium text-gray-700">
-                Coupon code (optional)
-              </label>
-              <div className="mt-1 flex gap-2">
-                <input
-                  className="flex-1 rounded border-gray-200 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D84315] disabled:opacity-60"
-                  value={coupon}
-                  onChange={(ev) => setCoupon(ev.target.value)}
-                  disabled={isBusy}
-                />
-                <button
-                  type="button"
-                  onClick={() => alert("Coupons are not yet supported.")}
-                  className="ml-2 rounded bg-gray-100 px-3 py-2 text-sm text-gray-700 hover:bg-gray-200"
-                >
-                  Apply
-                </button>
-              </div>
-            </div>
-            */}
-
-            <div className="mt-6 flex items-center gap-3">
-              <button
-                type="submit"
-                disabled={isBusy || alreadyEnrolled}
-                className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-white disabled:opacity-60"
-              >
-                {loadingCourse && (
-                  <span
-                    className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
-                    aria-hidden
-                  />
-                )}
-                {processing ? "Processing…" : `Pay ${displayedPrice}`}
-              </button>
-              <Link
-                href={slug ? `/courses/${slug}` : "/courses"}
-                className="text-sm text-gray-600 hover:text-gray-900"
-              >
-                Back to course
-              </Link>
-            </div>
-            {status === "success" && (
-              <div className="mt-4 rounded border border-green-100 bg-green-50 p-4 text-sm text-green-800">
-                Payment successful — you are now enrolled.{" "}
-                <button onClick={handleGoToCourse} className="ml-2 underline">
-                  Go to course
-                </button>
-              </div>
-            )}
-            {alreadyEnrolled && (
-              <div className="mt-4 rounded border border-green-100 bg-green-50 p-4 text-sm text-green-800">
-                You are already enrolled in this course.{" "}
-                <button
-                  onClick={() =>
-                    router.push(
-                      `/member-area/users-courses/${
-                        course?.id || courseId
-                      }/learning`
-                    )
-                  }
-                  className="ml-2 underline"
-                >
-                  Continue learning
-                </button>
-              </div>
-            )}
-            {status === "error" && (
-              <div className="mt-4 rounded border border-red-100 bg-red-50 p-4 text-sm text-red-800">
-                Payment failed. Please try again.
-              </div>
-            )}
-          </form>
-
-          {/* Order Summary */}
-          <aside className="rounded bg-white p-6 shadow">
-            <h2 className="text-lg font-medium text-gray-900">Order summary</h2>
-
-            {loadingCourse ? (
-              <div className="mt-4" role="status" aria-busy={true}>
-                <div className="h-4 w-48 animate-pulse rounded bg-gray-200" />
-                <div className="mt-2 h-3 w-32 animate-pulse rounded bg-gray-200" />
-                <div className="mt-4 h-6 w-28 animate-pulse rounded bg-gray-200" />
-              </div>
-            ) : courseError ? (
-              <div className="mt-4 rounded border border-red-100 bg-red-50 p-3 text-sm text-red-800">
-                <div className="flex items-center justify-between">
-                  <span>{courseError}</span>
-                  <button
-                    onClick={() => loadCourse()}
-                    className="ml-2 rounded bg-white px-2 py-1 text-xs text-gray-700 hover:bg-gray-50"
-                  >
-                    Retry
-                  </button>
-                </div>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
+          <section className="rounded-lg bg-white p-6 shadow lg:col-span-3">
+            {loading || !pricing || !plan ? (
+              <div className="space-y-3" role="status" aria-busy>
+                <div className="h-8 w-40 animate-pulse rounded bg-gray-200" />
+                <div className="h-4 w-64 animate-pulse rounded bg-gray-200" />
+                <div className="h-4 w-56 animate-pulse rounded bg-gray-200" />
               </div>
             ) : (
               <>
-                <div className="mt-4">
-                  <p className="text-sm text-gray-600">{displayedTitle}</p>
-                  {displayedTutor && (
-                    <p className="mt-1 text-sm text-gray-500">
-                      By {displayedTutor}
-                    </p>
-                  )}
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-bold text-gray-900">
+                    {formatUsd(plan.usd)}
+                  </span>
+                  <span className="text-gray-600">for {plan.period}</span>
                 </div>
+                <p className="mt-1 text-sm text-gray-600">
+                  You pay {formatNgn(plan.ngn)} today ({formatUsd(1)} ={" "}
+                  {formatNgn(pricing.usdToNgn)}).
+                </p>
 
-                <div className="mt-6 border-t pt-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-700">Subtotal</span>
-                    <span className="font-medium text-gray-900">
-                      {displayedPrice}
-                    </span>
-                  </div>
-                  {originalPrice && (
-                    <div className="mt-2 flex items-center justify-between text-sm text-gray-500">
-                      <span>Original</span>
-                      <span className="line-through text-gray-400">
-                        {originalPrice}
-                      </span>
-                    </div>
-                  )}
-                  <div className="mt-4 flex items-center justify-between border-t pt-4">
-                    <span className="text-base font-semibold text-gray-900">
-                      Total
-                    </span>
-                    <span className="text-base font-semibold text-[#D84315]">
-                      {displayedPrice}
-                    </span>
-                  </div>
+                <ul className="mt-6 space-y-3 text-sm text-gray-800">
+                  {[
+                    "Every course, every learning path",
+                    "Track your progress and earn certificates",
+                    `Then ${formatUsd(pricing.monthly.usd)} a month, charged in naira at the day's rate`,
+                    "Cancel any time from your billing page",
+                  ].map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#D84315]"
+                        aria-hidden
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-6 text-xs leading-relaxed text-gray-500">
+                  Pay by card. Your card is saved securely by Paystack and
+                  charged {formatUsd(pricing.monthly.usd)} (in naira) every
+                  month after your first {returning ? "month" : plan.period},
+                  until you cancel. We email you 3 days before each charge. If a
+                  renewal payment fails, access pauses until you renew.
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handlePay}
+                    disabled={paying}
+                    className="inline-flex items-center gap-2 rounded bg-[#D84315] px-5 py-3 font-medium text-white hover:bg-[#BF360C] disabled:opacity-60"
+                  >
+                    {paying && (
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                    )}
+                    {auth?.token
+                      ? `Pay ${formatNgn(plan.ngn)}`
+                      : "Sign in to continue"}
+                  </button>
+                  <Link
+                    href={course?.slug ? `/courses/${course.slug}` : "/courses"}
+                    className="text-sm text-gray-600 hover:text-gray-900"
+                  >
+                    Back
+                  </Link>
                 </div>
               </>
             )}
 
-            <div className="mt-6">
-              <div
-                className="inline-flex items-center gap-3 rounded-full border border-green-100 bg-green-50 px-3 py-2"
-                role="status"
-                aria-live="polite"
-              >
-                <svg
-                  className="h-8 w-12 text-green-600"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M10 2l4 2v4c0 3-2 6-4 7-2-1-4-4-4-7V4l4-2z"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M8 9l1.5 1.5L12 8"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-
-                <div className="text-sm text-green-800">
-                  <div className="font-medium">Secure checkout</div>
-                  <div className="text-xs text-green-700">
-                    Payments processed securely
-                  </div>
-                </div>
+            {error && (
+              <div className="mt-4 rounded border border-red-100 bg-red-50 p-3 text-sm text-red-800">
+                {error}{" "}
+                <button onClick={() => load()} className="ml-2 underline">
+                  Retry
+                </button>
               </div>
+            )}
+          </section>
+
+          <aside className="rounded-lg bg-white p-6 shadow lg:col-span-2">
+            {course ? (
+              <>
+                {course.thumbnailUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={course.thumbnailUrl}
+                    alt=""
+                    className="mb-4 aspect-video w-full rounded object-cover"
+                  />
+                )}
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  Start with
+                </p>
+                <p className="mt-1 font-medium text-gray-900">{course.title}</p>
+                <p className="mt-2 text-sm text-gray-600">
+                  Included in your membership, along with every other course.
+                </p>
+              </>
+            ) : (
+              <p className="text-sm text-gray-600">
+                Your membership includes every course on Grow.
+              </p>
+            )}
+
+            <div className="mt-6 flex items-center gap-2 rounded-full border border-green-100 bg-green-50 px-3 py-2 text-sm text-green-800">
+              <ShieldCheck className="h-5 w-5 text-green-600" aria-hidden />
+              Secure card payment by Paystack
             </div>
           </aside>
         </div>
