@@ -44,6 +44,7 @@ type CourseDetailData = {
   discountedPrice?: number;
   isDiscountActive?: boolean;
   categoryId?: string;
+  thumbnailUrl?: string | null;
   category?: {
     id: string;
     name: string;
@@ -524,19 +525,27 @@ export default function CourseDetailClient({ course }: Props) {
             <div className="sticky top-4">
               {/* Price Card */}
               <div className="rounded-lg bg-white p-6 shadow-md">
-                {/* Preview Image */}
-                <div
-                  className="mb-6 flex h-48 items-center justify-center rounded-lg"
-                  style={{
-                    background:
-                      "linear-gradient(to bottom right, #D84315, #FF6F3C)",
-                  }}
-                >
-                  <BookOpen
-                    className="h-16 w-16 text-white/30"
-                    aria-hidden="true"
+                {/* Course cover (gradient placeholder when none is set) */}
+                {course.thumbnailUrl ? (
+                  <img
+                    src={course.thumbnailUrl}
+                    alt={`Course cover: ${course.title}`}
+                    className="mb-6 aspect-video w-full rounded-lg object-cover"
                   />
-                </div>
+                ) : (
+                  <div
+                    className="mb-6 flex h-48 items-center justify-center rounded-lg"
+                    style={{
+                      background:
+                        "linear-gradient(to bottom right, #D84315, #FF6F3C)",
+                    }}
+                  >
+                    <BookOpen
+                      className="h-16 w-16 text-white/30"
+                      aria-hidden="true"
+                    />
+                  </div>
+                )}
 
                 {/* Pricing */}
                 <div className="mb-6">

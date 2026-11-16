@@ -41,6 +41,7 @@ type Course = {
   isDiscountActive?: boolean;
   categoryId?: string;
   category?: Category;
+  thumbnailUrl?: string | null;
   contents?: any[];
   rating?: number;
   reviewCount?: number;
@@ -352,9 +353,23 @@ export default function CoursesClient({ categories, courses }: Props) {
                       }}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
                     >
-                      {/* Course Image/Placeholder */}
-                      <div className="relative h-48 bg-linear-to-br from-[#D84315] to-[#FF6F3C] p-6">
-                        <div className="flex h-full flex-col justify-between">
+                      {/* Course cover (gradient placeholder when none is set) */}
+                      <div className="relative h-48 overflow-hidden bg-linear-to-br from-[#D84315] to-[#FF6F3C] p-6">
+                        {course.thumbnailUrl && (
+                          <>
+                            <img
+                              src={course.thumbnailUrl}
+                              alt={`Course cover: ${course.title}`}
+                              loading="lazy"
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <div
+                              className="absolute inset-0 bg-linear-to-b from-black/30 to-transparent"
+                              aria-hidden="true"
+                            />
+                          </>
+                        )}
+                        <div className="relative flex h-full flex-col justify-between">
                           <div>
                             <span className="inline-block rounded bg-white/20 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                               {categoryName}
@@ -365,12 +380,14 @@ export default function CoursesClient({ categories, courses }: Props) {
                               </span>
                             )}
                           </div>
-                          <div>
-                            <BookOpen
-                              className="h-12 w-12 text-white/30"
-                              aria-hidden="true"
-                            />
-                          </div>
+                          {!course.thumbnailUrl && (
+                            <div>
+                              <BookOpen
+                                className="h-12 w-12 text-white/30"
+                                aria-hidden="true"
+                              />
+                            </div>
+                          )}
                         </div>
                       </div>
 

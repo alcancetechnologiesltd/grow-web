@@ -18,6 +18,8 @@ interface CourseCardProps {
   badge?: string;
   href?: string;
   courseId?: string;
+  /** Cover image; falls back to the gradient and icon when absent. */
+  imageUrl?: string | null;
 }
 
 export default function CourseCard({
@@ -32,6 +34,7 @@ export default function CourseCard({
   badge,
   href,
   courseId,
+  imageUrl,
 }: CourseCardProps) {
   /**
    * CourseCard component displays course information including title, instructor,
@@ -76,20 +79,29 @@ export default function CourseCard({
       <div className="flex h-full flex-col focus:outline-none">
         {/* Course Image */}
         <div className="relative aspect-video w-full overflow-hidden bg-gray-200">
-          <div
-            className="flex h-full items-center justify-center"
-            style={{
-              background: "linear-gradient(to bottom right, #FFB700, #F57C00)",
-            }}
-            role="img"
-            aria-label={`Course thumbnail: ${title}`}
-          >
-            <Icon
-              className="h-16 w-16 text-white"
-              strokeWidth={1.5}
-              aria-hidden="true"
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={`Course cover: ${title}`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
-          </div>
+          ) : (
+            <div
+              className="flex h-full items-center justify-center"
+              style={{
+                background: "linear-gradient(to bottom right, #FFB700, #F57C00)",
+              }}
+              role="img"
+              aria-label={`Course thumbnail: ${title}`}
+            >
+              <Icon
+                className="h-16 w-16 text-white"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </div>
+          )}
           {badge && (
             <div
               className="absolute left-2 top-2 rounded px-2 py-1 text-xs font-bold"

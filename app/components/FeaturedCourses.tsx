@@ -237,6 +237,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   badge={course.badge}
                   href={course.slug ? `/courses/${course.slug}` : course.href}
                   courseId={course.id}
+                  imageUrl={course.thumbnailUrl}
                 />
               );
             })}
