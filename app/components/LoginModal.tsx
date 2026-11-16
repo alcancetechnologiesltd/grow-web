@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
-import GoogleIcon from "./GoogleIcon";
+import GoogleSignInButton from "./GoogleSignInButton";
 import { useAuth } from "../contexts/AuthContext";
 import { validateEmail, validatePassword } from "../../lib/validation";
 import { useRouter } from "next/navigation";
@@ -242,15 +242,7 @@ export default function LoginModal({
       </div>
 
       {/* Social Login */}
-      <button
-        type="button"
-        disabled
-        className="w-full flex items-center justify-center gap-2 rounded-lg border border-gray-300 py-3 text-sm font-medium text-gray-400 bg-gray-50 cursor-not-allowed"
-        title="Google sign-in coming soon"
-      >
-        <GoogleIcon className="h-5 w-5" />
-        Continue with Google
-      </button>
+      <GoogleSignInButton text="continue_with" onSignedIn={isStandalone ? undefined : onClose} />
 
       {/* Sign Up Link */}
       <div className="mt-6 text-center text-sm text-gray-600">
