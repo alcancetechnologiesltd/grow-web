@@ -24,7 +24,7 @@ interface MemberLayoutProps {
 
 const navigation = [
   { name: "Dashboard", href: "/admin-area", icon: Home },
-  { name: "My Courses", href: "/admin-area/courses", icon: BookOpen },
+  { name: "Courses", href: "/admin-area/courses", icon: BookOpen },
   { name: "Progress", href: "/admin-area/progress", icon: BarChart3 },
   { name: "Profile", href: "/admin-area/profile", icon: User },
   { name: "Settings", href: "/admin-area/settings", icon: Settings },
