@@ -160,7 +160,9 @@ export default function BillingPage() {
                 <dd className="font-medium text-gray-900">
                   {m.autoRenew && m.nextChargeAt && m.nextChargeUsd != null
                     ? `${formatUsd(m.nextChargeUsd)} on ${formatDate(m.nextChargeAt)}`
-                    : "None, renewal is off"}
+                    : !m.card
+                      ? "Not automatic: we'll email you before access ends"
+                      : "None, renewal is off"}
                 </dd>
               </div>
               <div>
@@ -194,6 +196,15 @@ export default function BillingPage() {
               >
                 Renew access
                 {pricing ? ` (${formatUsd(pricing.monthly.usd)})` : ""}
+              </Link>
+            ) : !m.card ? (
+              // Paid without a card: nothing renews automatically.
+              <Link
+                href="/courses/checkout"
+                className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white"
+              >
+                Renew now
+                {pricing ? ` (${formatUsd(pricing.monthly.usd)} for a month)` : ""}
               </Link>
             ) : m.autoRenew ? (
               <button

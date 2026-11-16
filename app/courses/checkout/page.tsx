@@ -76,7 +76,17 @@ export default function CheckoutPage() {
   }, [load]);
 
   const active = !!mine?.membership?.active;
-  const returning = !!mine?.membership && !active;
+  // Anyone who has had a membership pays the monthly price (lapsed members
+  // renewing, and members without a saved card renewing early).
+  const returning = !!mine?.membership;
+  const autoRenewing =
+    active && !!mine?.membership?.autoRenew && !!mine?.membership?.card;
+
+  // Opened from billing (no course) while a card renews automatically:
+  // nothing to pay here.
+  useEffect(() => {
+    if (autoRenewing && !courseId) router.replace("/member-area/billing");
+  }, [autoRenewing, courseId, router]);
 
   // Members don't pay per course: add it to their courses and go learn.
   useEffect(() => {
@@ -179,8 +189,8 @@ export default function CheckoutPage() {
                   {[
                     "Every course, every learning path",
                     "Track your progress and earn certificates",
-                    `Then ${formatUsd(pricing.monthly.usd)} a month, charged in naira at the day's rate`,
-                    "Cancel any time from your billing page",
+                    `Then ${formatUsd(pricing.monthly.usd)} a month, in naira at the day's rate`,
+                    "Pay by card, bank transfer or USSD",
                   ].map((item) => (
                     <li key={item} className="flex gap-2">
                       <Check
@@ -193,11 +203,13 @@ export default function CheckoutPage() {
                 </ul>
 
                 <p className="mt-6 text-xs leading-relaxed text-gray-500">
-                  Pay by card. Your card is saved securely by Paystack and
+                  If you pay by card, it&apos;s saved securely by Paystack and
                   charged {formatUsd(pricing.monthly.usd)} (in naira) every
                   month after your first {returning ? "month" : plan.period},
-                  until you cancel. We email you 3 days before each charge. If a
-                  renewal payment fails, access pauses until you renew.
+                  until you cancel. We email you 3 days before each charge, and
+                  if a renewal payment fails, access pauses until you renew. If
+                  you pay another way, nothing renews automatically: we email
+                  you before your access ends so you can renew.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -261,7 +273,7 @@ export default function CheckoutPage() {
 
             <div className="mt-6 flex items-center gap-2 rounded-full border border-green-100 bg-green-50 px-3 py-2 text-sm text-green-800">
               <ShieldCheck className="h-5 w-5 text-green-600" aria-hidden />
-              Secure card payment by Paystack
+              Secure payment by Paystack
             </div>
           </aside>
         </div>
