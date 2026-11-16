@@ -21,6 +21,7 @@ import LoginModal from "../../components/LoginModal";
 import SignupModal from "../../components/SignupModal";
 import ForgotPasswordModal from "../../components/ForgotPasswordModal";
 import EmailVerificationModal from "../../components/EmailVerificationModal";
+import { lmsCourseUrl } from "@/lib/lms";
 
 type CourseContent = {
   id?: string;
@@ -555,7 +556,7 @@ export default function CourseDetailClient({ course }: Props) {
                     type="button"
                     onClick={() =>
                       router.push(
-                        `/member-area/users-courses/${course.id}/learning`
+                        lmsCourseUrl(course.id)
                       )
                     }
                     className="w-full rounded bg-gray-700 px-6 py-3 text-base font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2"

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { lmsCourseUrl } from "../../../../lib/lms";
 
 interface CourseItemProps {
   id: string;
@@ -40,7 +41,7 @@ export function CourseItem({
             </div>
           </div>
           <Link
-            href={`/member-area/users-courses/${id}/learning`}
+            href={lmsCourseUrl(id)}
             className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#D84315] text-white text-xs sm:text-sm font-medium rounded-md sm:rounded-lg hover:bg-[#BF360C] transition-colors whitespace-nowrap"
           >
             Continue

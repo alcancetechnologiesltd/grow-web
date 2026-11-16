@@ -18,6 +18,7 @@ import {
 } from "../components/member-area/members-dashboard/Skeletons";
 import { useAuth } from "../contexts/AuthContext";
 import { useEffect, useState } from "react";
+import { lmsCourseUrl } from "../../lib/lms";
 
 /**
  * `MemberDashboard` — main dashboard for authenticated users showing stats and progress.
@@ -244,7 +245,7 @@ export default function MemberDashboard() {
                           type="button"
                           onClick={() =>
                             router.push(
-                              `/member-area/users-courses/${course.id}/learning`
+                              lmsCourseUrl(course.id)
                             )
                           }
                           className="text-xs font-semibold text-white bg-gray-700 rounded px-2 py-1 hover:opacity-95"

@@ -1,3 +1,5 @@
+import { lmsCourseUrl } from "./lms";
+
 /** Client helpers for the all-access membership (via /api/membership/*). */
 
 export type Pricing = {
@@ -125,5 +127,5 @@ export const formatDate = (iso: string) =>
     year: "numeric",
   });
 
-export const learningUrl = (courseId: string) =>
-  `/member-area/users-courses/${courseId}/learning`;
+/** Where a member learns a course: the LMS. */
+export const learningUrl = (courseId: string) => lmsCourseUrl(courseId);

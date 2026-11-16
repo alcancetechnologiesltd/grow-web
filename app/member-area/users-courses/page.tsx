@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../contexts/AuthContext";
+import { lmsCourseUrl } from "../../../lib/lms";
 
 /**
  * `MyCourses` — displays the user's enrolled courses with search and filters.
@@ -133,7 +134,7 @@ export default function MyCourses() {
       e.preventDefault();
       e.stopPropagation();
       // Navigate to learning page for this course
-      router.push(`/member-area/users-courses/${course.id}/learning`);
+      router.push(lmsCourseUrl(course.id));
     };
 
     return (

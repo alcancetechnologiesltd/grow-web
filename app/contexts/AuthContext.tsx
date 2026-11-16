@@ -7,6 +7,11 @@ import {
   ReactNode,
   useEffect,
 } from "react";
+import {
+  clearAuthCookie,
+  readAuthCookie,
+  setAuthCookie,
+} from "../../lib/auth-cookie";
 
 interface AuthContextType {
   showLoginModal: boolean;
@@ -46,12 +51,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       if (typeof window === "undefined") return null;
       const stored = localStorage.getItem("grow_auth");
-      if (!stored) return null;
-      const parsed = JSON.parse(stored);
-      return parsed.token || null;
+      const parsed = stored ? JSON.parse(stored) : null;
+      // Signed in on the other alcance.ng site (hub/LMS): use the shared cookie.
+      return parsed?.token || readAuthCookie() || null;
     } catch (e) {
       console.warn("Failed to read auth from storage", e);
-      return null;
+      return readAuthCookie();
     }
   });
 
@@ -78,13 +83,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         JSON.stringify({ token: newToken, user: newUser || null })
       );
       try {
-        // Also set a client cookie so server-side app routes can read the
-        // access token from `cookies()` and forward it to the API.
-        // Cookie is intentionally not HttpOnly so client can manage it.
-        const maxAge = 60 * 60 * 24 * 30; // 30 days
-        document.cookie = `accessToken=${encodeURIComponent(
-          newToken
-        )}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+        // Also set the cookie server routes forward to the API. It is shared
+        // across *.alcance.ng so the LMS sees the same login.
+        setAuthCookie(newToken);
       } catch (e) {
         // ignore cookie failures
       }
@@ -113,8 +114,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.removeItem("grow_auth");
       try {
-        // Clear the accessToken cookie so server-side routes stop forwarding it.
-        document.cookie = `accessToken=; Path=/; Max-Age=0; SameSite=Lax`;
+        // Clear the shared accessToken cookie (signs out of hub and LMS).
+        clearAuthCookie();
       } catch (e) {
         // ignore
       }
@@ -162,6 +163,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   // Listen for global unauthorized events (401 responses)
+  // Keep the shared cookie in sync (also upgrades older host-only cookies),
+  // and load the profile when we only have a token (e.g. arriving on the LMS).
+  useEffect(() => {
+    if (!token) return;
+    try {
+      setAuthCookie(token);
+    } catch {
+      // ignore
+    }
+    if (user) return;
+    let cancelled = false;
+    fetch("/api/users/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((me) => {
+        if (cancelled || !me) return;
+        const profile = me?.data ?? me;
+        setUser(profile);
+        try {
+          localStorage.setItem(
+            "grow_auth",
+            JSON.stringify({ token, user: profile })
+          );
+        } catch {
+          // ignore
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [token, user]);
+
   // When a 401 is detected:
   // 1. Clear the local authentication session
   // 2. Remove all auth tokens and cached data
@@ -186,7 +219,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         // Clear the accessToken cookie
         try {
-          document.cookie = `accessToken=; Path=/; Max-Age=0; SameSite=Lax`;
+          clearAuthCookie();
         } catch (err) {
           console.warn("Failed to clear cookie", err);
         }

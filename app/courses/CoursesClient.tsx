@@ -21,6 +21,7 @@ import {
   Star,
   TrendingUp,
 } from "lucide-react";
+import { lmsCourseUrl } from "../../lib/lms";
 
 type Category = {
   id: string;
@@ -303,7 +304,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                         if (course.isEnrolled) {
                           e.preventDefault();
                           router.push(
-                            `/member-area/users-courses/${course.id}/learning`
+                            lmsCourseUrl(course.id)
                           );
                         }
                       }}
@@ -413,7 +414,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                                 e.preventDefault();
                                 e.stopPropagation();
                                 router.push(
-                                  `/member-area/users-courses/${course.id}/learning`
+                                  lmsCourseUrl(course.id)
                                 );
                               }}
                               className="text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95"

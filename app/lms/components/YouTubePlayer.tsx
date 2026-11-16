@@ -1,0 +1,165 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+/* Minimal typings for the YouTube IFrame Player API. */
+type YTPlayer = {
+  getCurrentTime(): number;
+  getDuration(): number;
+  destroy(): void;
+};
+type YTNamespace = {
+  Player: new (
+    el: HTMLElement,
+    opts: {
+      videoId: string;
+      host?: string;
+      playerVars?: Record<string, number | string>;
+      events?: {
+        onReady?: () => void;
+        onStateChange?: (e: { data: number }) => void;
+        onError?: (e: { data: number }) => void;
+      };
+    },
+  ) => YTPlayer;
+  PlayerState: { PLAYING: number; PAUSED: number; ENDED: number };
+};
+declare global {
+  interface Window {
+    YT?: YTNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let apiPromise: Promise<YTNamespace> | null = null;
+function loadYouTubeApi(): Promise<YTNamespace> {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (apiPromise) return apiPromise;
+  apiPromise = new Promise((resolve) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      resolve(window.YT!);
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.async = true;
+    document.head.appendChild(s);
+  });
+  return apiPromise;
+}
+
+export type PlaybackProgress = {
+  positionSeconds: number;
+  /** Furthest point reached so far, as % of the video. */
+  watchedPercent: number;
+  ended: boolean;
+};
+
+/**
+ * YouTube video with watch tracking. Reports progress every 15s while
+ * playing, and on pause and end. Resumes from `startSeconds`.
+ */
+export default function YouTubePlayer({
+  videoId,
+  startSeconds = 0,
+  onProgress,
+}: {
+  videoId: string;
+  startSeconds?: number;
+  onProgress: (p: PlaybackProgress) => void;
+}) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef(onProgress);
+  progressRef.current = onProgress;
+  const [blocked, setBlocked] = useState(false);
+
+  useEffect(() => {
+    let player: YTPlayer | null = null;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    let furthest = 0;
+    let lastReport = 0;
+    let cancelled = false;
+
+    const report = (ended = false) => {
+      if (!player) return;
+      const duration = player.getDuration() || 0;
+      const pos = Math.floor(player.getCurrentTime() || 0);
+      if (duration > 0) furthest = Math.max(furthest, (pos / duration) * 100);
+      progressRef.current({
+        positionSeconds: ended ? 0 : pos,
+        watchedPercent: ended ? 100 : Math.min(100, Math.round(furthest)),
+        ended,
+      });
+      lastReport = Date.now();
+    };
+
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !hostRef.current) return;
+      const el = document.createElement("div");
+      hostRef.current.replaceChildren(el);
+      player = new YT.Player(el, {
+        videoId,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: {
+          start: Math.max(0, Math.floor(startSeconds)),
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+        },
+        events: {
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING && !timer) {
+              timer = setInterval(() => {
+                if (Date.now() - lastReport >= 15000) report();
+              }, 5000);
+            }
+            if (e.data === YT.PlayerState.PAUSED) report();
+            if (e.data === YT.PlayerState.ENDED) report(true);
+            if (e.data !== YT.PlayerState.PLAYING && timer) {
+              clearInterval(timer);
+              timer = null;
+            }
+          },
+          // 101/150: the owner doesn't allow embedding.
+          onError: (e) => {
+            if (e.data === 101 || e.data === 150) setBlocked(true);
+          },
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      if (timer) clearInterval(timer);
+      try {
+        if (player) report();
+        player?.destroy();
+      } catch {
+        // player already gone
+      }
+    };
+  }, [videoId, startSeconds]);
+
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
+      <div
+        ref={hostRef}
+        className="absolute inset-0 [&>iframe]:h-full [&>iframe]:w-full"
+      />
+      {blocked && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 p-6 text-center text-white">
+          <p>This video can&apos;t be played here.</p>
+          <a
+            href={`https://www.youtube.com/watch?v=${videoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 underline"
+          >
+            Watch it on YouTube
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}

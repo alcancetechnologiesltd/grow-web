@@ -77,6 +77,23 @@ export function hasEnrollmentIntent(): boolean {
  * @param defaultRedirect - The default URL to redirect to if no intent exists (default: "/member-area")
  * @returns The URL to redirect to after authentication
  */
+/**
+ * Only follow redirects to our own pages: relative paths, or https URLs on
+ * alcance.ng (e.g. the LMS). Anything else could send users to another site.
+ */
+export function isSafeRedirect(target: string): boolean {
+  if (target.startsWith("/") && !target.startsWith("//")) return true;
+  try {
+    const url = new URL(target);
+    return (
+      url.protocol === "https:" &&
+      (url.hostname === "alcance.ng" || url.hostname.endsWith(".alcance.ng"))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function getPostAuthRedirect(
   defaultRedirect: string = "/member-area"
 ): string {
@@ -85,7 +102,7 @@ export function getPostAuthRedirect(
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const redirectParam = urlParams.get("redirect");
-      if (redirectParam) {
+      if (redirectParam && isSafeRedirect(redirectParam)) {
         console.log(
           "[Enrollment Intent] Using redirect query parameter:",
           redirectParam
