@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
 const API_BASE =
   process.env.API_BASE_URL ||
@@ -25,6 +26,10 @@ export async function GET(_: Request, context: { params: any }) {
 
   try {
     const headers: Record<string, string> = { "X-API-Key": API_KEY };
+    // Forward the viewer's login so the API can sign protected media for
+    // enrolled users (it returns no URL for protected media otherwise).
+    const accessToken = (await cookies()).get("accessToken")?.value;
+    if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
     // Fetch course server-side to obtain the mediaUrl securely
     const courseRes = await fetch(
