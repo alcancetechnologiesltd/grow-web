@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 
 export function HeroActions() {
@@ -46,67 +46,30 @@ export function HeroMedia() {
       aria-label="Educational content illustration"
     >
       <div className="relative h-100 w-full rounded-lg overflow-hidden shadow-2xl bg-gray-100">
-        <HeroVideoPlaceholder />
+        <HeroVideo />
       </div>
     </div>
   );
 }
 
-function HeroVideoPlaceholder() {
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+// Public Cloudinary asset; viewing it needs no credentials.
+const HERO_VIDEO_URL =
+  "https://res.cloudinary.com/dwjb5m7tj/video/upload/v1765555934/Start-your-growth-journey_yn8r8r.mp4";
 
-  useEffect(() => {
-    let mounted = true;
-    fetch("/api/cloudinary/hero")
-      .then((res) => res.json())
-      .then((data) => {
-        if (!mounted) return;
-        if (data?.url) setVideoUrl(data.url);
-      })
-      .catch(() => {
-        // swallow errors; keep placeholder
-      })
-      .finally(() => {
-        if (mounted) setLoading(false);
-      });
+function HeroVideo() {
+  const [failed, setFailed] = useState(false);
 
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-center text-white">
-          <svg
-            className="mx-auto h-32 w-32 text-white/90"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
-          </svg>
-          <p className="mt-4 text-2xl font-semibold drop-shadow-lg text-white/90">
-            Loading preview...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (videoUrl) {
+  if (!failed) {
     return (
       <video
-        src={videoUrl}
+        src={HERO_VIDEO_URL}
         autoPlay
         muted
         loop
         playsInline
         className="h-full w-full object-cover"
         aria-label="Intro video"
+        onError={() => setFailed(true)}
       />
     );
   }
