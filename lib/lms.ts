@@ -45,6 +45,26 @@ export type Quiz = {
   attempts?: { score?: number | null; passed?: boolean | null }[];
 };
 
+/** One learner's submission of a course's final project. */
+export type ProjectSubmission = {
+  id: string;
+  repoUrls: string[];
+  submittedAt: string;
+  grade?: number | null;
+  feedback?: string | null;
+  gradedAt?: string | null;
+};
+
+/** The final project attached to a course, plus the learner's submissions. */
+export type CourseProject = {
+  id: string;
+  title: string;
+  description?: string | null;
+  /** Starter or example repository links set by the course author. */
+  repoUrls?: string[];
+  submissions?: ProjectSubmission[];
+};
+
 export type LessonProgressMeta = {
   positionSeconds?: number;
   watchedPercent?: number;
@@ -75,6 +95,8 @@ export type LearnerCourse = {
   tutorName?: string | null;
   modules: CourseModule[];
   contents: LessonContent[];
+  /** Final project, shown after the last lesson. */
+  project?: CourseProject | null;
   progress: { progress: number; completedLessons: number } | null;
 };
 

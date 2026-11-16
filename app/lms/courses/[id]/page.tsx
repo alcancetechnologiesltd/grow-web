@@ -9,9 +9,12 @@ import {
   CheckCircle2,
   Circle,
   FileText,
+  FolderGit2,
   ListChecks,
   Loader2,
   Menu,
+  Plus,
+  Trash2,
   X,
 } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -20,11 +23,13 @@ import YouTubePlayer, {
   PlaybackProgress,
 } from "../../components/YouTubePlayer";
 import {
+  CourseProject,
   fetchLearnerCourse,
   LearnerCourse,
   Lesson,
   LessonContent,
   orderedLessons,
+  ProjectSubmission,
   Quiz,
   saveLessonProgress,
   sortContents,
@@ -32,6 +37,7 @@ import {
   youTubeId,
 } from "../../../../lib/lms";
 import { enrolInCourse } from "../../../../lib/membership-api";
+import { submitProject } from "../../../../lib/users-courses-api";
 import { sanitizeHtml } from "../../../../lib/sanitize-html";
 
 /** Share of a video that counts as watched. */
@@ -97,6 +103,15 @@ export default function CoursePlayerPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const goToProject = () => {
+    if (!course?.project) return;
+    setSidebarOpen(false);
+    router.replace(`${base}/courses/${courseId}?project=1`, {
+      scroll: false,
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const markDone = (lessonId: string, progress?: number) => {
     setCompleted((s) => ({ ...s, [lessonId]: true }));
     if (progress !== undefined) setCourseProgress(progress);
@@ -144,7 +159,9 @@ export default function CoursePlayerPage() {
     );
   }
 
-  if (!current) {
+  const projectMode = !!course.project && search.get("project") === "1";
+
+  if (!current && !projectMode) {
     return (
       <Notice
         title={course.title}
@@ -160,6 +177,9 @@ export default function CoursePlayerPage() {
       />
     );
   }
+
+  const role = String(auth?.user?.role || "").toUpperCase();
+  const isStaff = ["SUPERADMIN", "ADMIN", "STAFF", "TUTOR"].includes(role);
 
   const doneCount = flat.filter((x) => completed[x.lesson.id]).length;
 
@@ -209,6 +229,33 @@ export default function CoursePlayerPage() {
             </ul>
           </div>
         ))}
+      {course.project && (
+        <div className="border-t border-gray-200 pt-4">
+          <p className="px-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+            Finish
+          </p>
+          <ul className="mt-2 space-y-0.5">
+            <li>
+              <button
+                type="button"
+                onClick={goToProject}
+                className={`flex w-full items-start gap-2 rounded px-2 py-2 text-left text-sm ${
+                  projectMode
+                    ? "bg-orange-50 font-medium text-[#BF360C]"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+                aria-current={projectMode ? "step" : undefined}
+              >
+                <FolderGit2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D84315]"
+                  aria-hidden
+                />
+                <span>{course.project.title}</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      )}
     </nav>
   );
 
@@ -280,48 +327,95 @@ export default function CoursePlayerPage() {
         )}
 
         <section className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-            {current.module.title}
-          </p>
-          <h2 className="mt-1 text-2xl font-bold leading-snug">
-            {current.lesson.title}
-          </h2>
-
-          <LessonView
-            key={current.lesson.id}
-            lesson={current.lesson}
-            isComplete={!!completed[current.lesson.id]}
-            token={auth?.token}
-            onCompleted={(progress) => markDone(current.lesson.id, progress)}
-            onQuizPassed={() => {
-              markDone(current.lesson.id);
-              load();
-            }}
-          />
-
-          <div className="mt-10 flex items-center justify-between border-t border-gray-200 pt-6">
-            <button
-              type="button"
-              onClick={() => goTo(currentIndex - 1)}
-              disabled={currentIndex <= 0}
-              className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 disabled:invisible"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
-            </button>
-            {currentIndex < flat.length - 1 ? (
-              <button
-                type="button"
-                onClick={() => goTo(currentIndex + 1)}
-                className="inline-flex items-center gap-1 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C]"
-              >
-                Next lesson <ArrowRight className="h-4 w-4" aria-hidden />
-              </button>
-            ) : doneCount === flat.length ? (
-              <p className="text-sm font-medium text-green-700">
-                You&apos;ve finished this course. 🎉
+          {projectMode && course.project ? (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Final project
               </p>
-            ) : null}
-          </div>
+              <h2 className="mt-1 text-2xl font-bold leading-snug">
+                {course.project.title}
+              </h2>
+
+              <ProjectPanel
+                key={course.project.id}
+                project={course.project}
+                token={auth?.token}
+                isStaff={isStaff}
+                onSubmitted={load}
+              />
+
+              <div className="mt-10 flex items-center justify-between border-t border-gray-200 pt-6">
+                <button
+                  type="button"
+                  onClick={() => goTo(flat.length - 1)}
+                  disabled={flat.length === 0}
+                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 disabled:invisible"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
+                </button>
+                <Link
+                  href={base || "/"}
+                  className="text-sm text-gray-700 hover:text-gray-900"
+                >
+                  Back to my learning
+                </Link>
+              </div>
+            </>
+          ) : current ? (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                {current.module.title}
+              </p>
+              <h2 className="mt-1 text-2xl font-bold leading-snug">
+                {current.lesson.title}
+              </h2>
+
+              <LessonView
+                key={current.lesson.id}
+                lesson={current.lesson}
+                isComplete={!!completed[current.lesson.id]}
+                token={auth?.token}
+                onCompleted={(progress) => markDone(current.lesson.id, progress)}
+                onQuizPassed={() => {
+                  markDone(current.lesson.id);
+                  load();
+                }}
+              />
+
+              <div className="mt-10 flex items-center justify-between border-t border-gray-200 pt-6">
+                <button
+                  type="button"
+                  onClick={() => goTo(currentIndex - 1)}
+                  disabled={currentIndex <= 0}
+                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 disabled:invisible"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
+                </button>
+                {currentIndex < flat.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => goTo(currentIndex + 1)}
+                    className="inline-flex items-center gap-1 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C]"
+                  >
+                    Next lesson <ArrowRight className="h-4 w-4" aria-hidden />
+                  </button>
+                ) : course.project ? (
+                  <button
+                    type="button"
+                    onClick={goToProject}
+                    className="inline-flex items-center gap-1 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C]"
+                  >
+                    Go to final project{" "}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </button>
+                ) : doneCount === flat.length ? (
+                  <p className="text-sm font-medium text-green-700">
+                    You&apos;ve finished this course. 🎉
+                  </p>
+                ) : null}
+              </div>
+            </>
+          ) : null}
         </section>
       </div>
     </div>
@@ -673,6 +767,215 @@ function QuizPanel({
         {error && <p className="text-sm text-red-700">{error}</p>}
       </div>
     </div>
+  );
+}
+
+/** The course's final project: brief, submission form and past submissions. */
+function ProjectPanel({
+  project,
+  token,
+  isStaff,
+  onSubmitted,
+}: {
+  project: CourseProject;
+  token?: string | null;
+  isStaff: boolean;
+  onSubmitted: () => void;
+}) {
+  const submissions = useMemo(
+    () =>
+      [...(project.submissions || [])].sort(
+        (a, b) =>
+          new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime(),
+      ),
+    [project.submissions],
+  );
+  const [links, setLinks] = useState<string[]>([""]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  const setLink = (index: number, value: string) =>
+    setLinks((rows) => rows.map((row, i) => (i === index ? value : row)));
+
+  const addLink = () => setLinks((rows) => [...rows, ""]);
+
+  const removeLink = (index: number) =>
+    setLinks((rows) =>
+      rows.length === 1 ? [""] : rows.filter((_, i) => i !== index),
+    );
+
+  const submit = async () => {
+    setError(null);
+    setSuccess(false);
+
+    const urls = links.map((s) => s.trim()).filter(Boolean);
+    if (!urls.length) {
+      setError("Add at least one repository or live API URL.");
+      return;
+    }
+    const invalid = urls.find((u) => !/^(https?:\/\/|git@|ssh:\/\/)/i.test(u));
+    if (invalid) {
+      setError(`Not a valid URL: ${invalid}`);
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await submitProject(project.id, urls, undefined, token ?? undefined);
+      setLinks([""]);
+      setSuccess(true);
+      onSubmitted();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="mt-6 space-y-6">
+      {project.description && <HtmlBlock html={project.description} />}
+
+      {!!project.repoUrls?.length && (
+        <div className="rounded-lg border border-gray-200 bg-white p-5">
+          <h3 className="font-semibold">Starter repositories</h3>
+          <ul className="mt-2 space-y-1 text-sm">
+            {project.repoUrls.map((url) => (
+              <li key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all text-[#BF360C] underline"
+                >
+                  {url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {isStaff ? (
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+          You&apos;re previewing this course as staff. Learners submit their
+          repositories here once they are enrolled.
+        </div>
+      ) : (
+        <div className="rounded-lg border border-gray-200 bg-white p-5">
+          <h3 className="font-semibold">Submit your project</h3>
+          <p className="mt-1 text-sm text-gray-600">
+            Add your repository URL and your live API URL. You can submit more
+            than once; the newest submission is the one reviewed.
+          </p>
+          <div className="mt-4 space-y-2">
+            {links.map((row, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <input
+                  type="url"
+                  value={row}
+                  onChange={(e) => setLink(i, e.target.value)}
+                  placeholder={
+                    i === 0
+                      ? "https://github.com/you/project"
+                      : "https://your-api.example.com/health"
+                  }
+                  className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm focus:border-[#D84315] focus:outline-none"
+                  aria-label={`Project link ${i + 1}`}
+                />
+                <button
+                  type="button"
+                  onClick={() => removeLink(i)}
+                  disabled={links.length === 1 && !row}
+                  className="rounded border border-gray-300 p-2 text-gray-500 hover:bg-gray-50 disabled:opacity-40"
+                  aria-label={`Remove link ${i + 1}`}
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={addLink}
+              className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900"
+            >
+              <Plus className="h-4 w-4" aria-hidden /> Add another link
+            </button>
+            <button
+              type="button"
+              onClick={submit}
+              disabled={busy || !token}
+              className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            >
+              {busy ? "Submitting…" : "Submit project"}
+            </button>
+            {success && (
+              <p className="text-sm font-medium text-green-700">
+                Submitted. Your latest submission is below.
+              </p>
+            )}
+            {error && <p className="text-sm text-red-700">{error}</p>}
+          </div>
+        </div>
+      )}
+
+      <div className="rounded-lg border border-gray-200 bg-white p-5">
+        <h3 className="font-semibold">Your submissions</h3>
+        {submissions.length === 0 ? (
+          <p className="mt-2 text-sm text-gray-600">Nothing submitted yet.</p>
+        ) : (
+          <ul className="mt-3 space-y-4">
+            {submissions.map((s) => (
+              <SubmissionRow key={s.id} submission={s} />
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SubmissionRow({ submission }: { submission: ProjectSubmission }) {
+  return (
+    <li className="rounded border border-gray-200 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-medium">
+          Submitted{" "}
+          {new Date(submission.submittedAt).toLocaleDateString("en-GB", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          })}
+        </p>
+        {submission.grade != null && (
+          <span className="rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">
+            Grade {submission.grade}
+          </span>
+        )}
+      </div>
+      <ul className="mt-2 space-y-1 text-sm">
+        {submission.repoUrls.map((url) => (
+          <li key={url}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="break-all text-[#BF360C] underline"
+            >
+              {url}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {submission.feedback && (
+        <p className="mt-2 whitespace-pre-wrap text-sm text-gray-700">
+          {submission.feedback}
+        </p>
+      )}
+    </li>
   );
 }
 
