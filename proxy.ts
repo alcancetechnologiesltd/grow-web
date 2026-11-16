@@ -15,33 +15,20 @@ const PROTECTED_ROUTES = [
   "/courses/checkout",
   "/api/admin",
   "/api/tutor",
+  "/api/builder",
+  "/api/uploads",
 ];
 
-// Define public routes that don't require authentication
-const PUBLIC_ROUTES = [
-  "/",
-  "/auth/login",
-  "/auth/signup",
-  "/auth/forgot-password",
-  "/auth/verify-email",
-  "/unauthorized",
-  "/api/auth/login",
-  "/api/auth/register",
-  "/api/auth/logout",
-  "/api/auth/forgot-password",
-  "/api/auth/reset-password",
-  "/api/auth/verify-otp",
-  "/courses",
-];
+// Everything not listed in PROTECTED_ROUTES is public.
 
-function isProtectedRoute(pathname: string): boolean {
-  return PROTECTED_ROUTES.some((route) => pathname.startsWith(route));
+/** Matches a route and its sub-paths on whole segments ("/a" ≠ "/ab"). */
+function matchesRoute(pathname: string, route: string): boolean {
+  if (route === "/") return pathname === "/";
+  return pathname === route || pathname.startsWith(`${route}/`);
 }
 
-function isPublicRoute(pathname: string): boolean {
-  return PUBLIC_ROUTES.some(
-    (route) => pathname === route || pathname.startsWith(route),
-  );
+function isProtectedRoute(pathname: string): boolean {
+  return PROTECTED_ROUTES.some((route) => matchesRoute(pathname, route));
 }
 
 const HUB_URL = (
@@ -109,12 +96,9 @@ export function proxy(request: NextRequest) {
   const lms = handleLms(request);
   if (lms) return lms;
 
-  // Allow public routes
-  if (isPublicRoute(pathname)) {
-    return NextResponse.next();
-  }
-
-  // Check if route is protected
+  // Protected routes are checked first: a public prefix such as "/courses"
+  // must not open "/courses/checkout". ("/" used to match every path, so no
+  // route was ever protected here.)
   if (isProtectedRoute(pathname)) {
     // Check for authentication token
     const accessToken = request.cookies.get("accessToken");
@@ -128,9 +112,12 @@ export function proxy(request: NextRequest) {
         );
       }
 
-      // Redirect to home with return URL
-      const loginUrl = new URL("/", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
+      // Send to sign in, then back to where they were going
+      const loginUrl = new URL("/auth/login", request.url);
+      loginUrl.searchParams.set(
+        "redirect",
+        `${pathname}${request.nextUrl.search}`,
+      );
 
       console.warn(
         `[Proxy] Blocked unauthenticated access to protected route: ${pathname}`,
@@ -143,7 +130,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Allow all other routes
+  // Public routes
   return NextResponse.next();
 }
 
