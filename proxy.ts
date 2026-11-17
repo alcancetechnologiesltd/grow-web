@@ -1,5 +1,34 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { getDefaultRouteForRole, hasRouteAccess } from "./lib/rbac";
+
+const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
+const API_KEY = process.env.API_KEY;
+
+/** Dashboard areas whose role is checked here, before anything renders. */
+const AREAS = ["/member-area", "/tutor-area", "/admin-area", "/su-area"];
+
+/**
+ * The signed-in user's role from grow-be: a string, "invalid" when the token
+ * is rejected, or null when it can't be checked right now (the area layout
+ * and the API still check).
+ */
+async function roleFor(token: string): Promise<string | "invalid" | null> {
+  if (!API_KEY) return null;
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/users/me`, {
+      headers: { "X-API-Key": API_KEY, Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.status === 401 || res.status === 404) return "invalid";
+    if (!res.ok) return null;
+    const data = (await res.json()) as { user?: { role?: string }; role?: string };
+    return data.user?.role ?? data.role ?? null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Next.js Proxy for server-side route protection
@@ -117,7 +146,7 @@ function handleLms(request: NextRequest): NextResponse | null {
   return NextResponse.next();
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Allow static files and Next.js internals
@@ -163,6 +192,30 @@ export function proxy(request: NextRequest) {
       );
 
       return NextResponse.redirect(loginUrl);
+    }
+
+    // Dashboard areas: check the token and role with grow-be now, so a bad
+    // session gets a real redirect before any of the page is rendered.
+    const area = AREAS.find((a) => matchesRoute(pathname, a));
+    if (area) {
+      const role = await roleFor(accessToken.value);
+      if (role === "invalid") {
+        const loginUrl = new URL("/auth/login", request.url);
+        loginUrl.searchParams.set("redirect", `${pathname}${request.nextUrl.search}`);
+        const res = NextResponse.redirect(loginUrl);
+        res.cookies.set("accessToken", "", { path: "/", maxAge: 0 });
+        res.cookies.set("accessToken", "", {
+          path: "/",
+          maxAge: 0,
+          domain: ".alcance.ng",
+        });
+        return res;
+      }
+      if (role && !hasRouteAccess(role, pathname)) {
+        return NextResponse.redirect(
+          new URL(getDefaultRouteForRole(role), request.url),
+        );
+      }
     }
 
     // Token exists - allow request to proceed
