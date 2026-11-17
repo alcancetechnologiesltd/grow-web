@@ -44,6 +44,8 @@ export type Course = {
     slug?: string;
   };
   contents?: CourseContent[];
+  moduleCount?: number;
+  lessonCount?: number;
   createdAt?: string;
   updatedAt?: string;
   // Indicates whether the current authenticated user is enrolled

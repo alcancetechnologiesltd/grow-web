@@ -46,7 +46,6 @@ const footerColumns: {
     title: "Learn",
     links: [
       { name: "Courses", href: "/courses" },
-      { name: "AI Skill Paths", href: "/paths" },
     ],
   },
   {

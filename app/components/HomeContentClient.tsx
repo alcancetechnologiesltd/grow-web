@@ -5,7 +5,6 @@ import Hero from "./Hero";
 import Features from "./Features";
 import ValueProposition from "./ValueProposition";
 import FeaturedCourses from "./FeaturedCourses";
-import LearningPaths from "./LearningPaths";
 import Categories from "./Categories";
 import HowItWorks from "./HowItWorks";
 import InstructorsExpertise from "./InstructorsExpertise";
@@ -87,7 +86,6 @@ export default function HomeContent({ categories, courses }: Props) {
           <FeaturedCourses courses={courses} categories={categories} />
           <Features />
           <ValueProposition />
-          <LearningPaths />
           <Categories categories={categories} courses={courses} />
           <HowItWorks />
           <InstructorsExpertise />

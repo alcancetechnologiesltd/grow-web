@@ -52,7 +52,8 @@ type Course = {
   categoryId?: string;
   category?: Category;
   thumbnailUrl?: string | null;
-  contents?: any[];
+  lessonCount?: number;
+  moduleCount?: number;
   rating?: number;
   reviewCount?: number;
   enrollmentCount?: number;
@@ -384,16 +385,14 @@ export default function CoursesClient({ categories, courses }: Props) {
                               {course.tutorName}
                             </span>
                           )}
-                          {course.contents && course.contents.length > 0 && (
+                          {(course.lessonCount ?? 0) > 0 && (
                             <span className="flex items-center">
                               <Clock
                                 className="mr-1 h-3 w-3"
                                 aria-hidden="true"
                               />
-                              {course.contents.length}{" "}
-                              {course.contents.length === 1
-                                ? "lesson"
-                                : "lessons"}
+                              {course.lessonCount}{" "}
+                              {course.lessonCount === 1 ? "lesson" : "lessons"}
                             </span>
                           )}
                         </div>

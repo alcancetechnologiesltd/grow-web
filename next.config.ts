@@ -6,6 +6,13 @@ const isProd = process.env.NODE_ENV === "production";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Learning paths were retired; send old links to the course catalogue.
+  async redirects() {
+    return [
+      { source: "/paths", destination: "/courses", permanent: true },
+      { source: "/paths/:path*", destination: "/courses", permanent: true },
+    ];
+  },
 };
 
 // Configure PWA only in production
