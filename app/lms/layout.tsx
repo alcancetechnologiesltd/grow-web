@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import LmsShell from "./LmsShell";
-import { checkLmsAccess } from "../../lib/lms-access";
 
 export const metadata: Metadata = {
   title: "Grow Learning",
-  description: "Learn with your Grow with AlcanceNG membership.",
+  description: "Learn the Grow with AlcanceNG courses you own.",
   robots: { index: false, follow: false },
 };
 
@@ -18,8 +17,9 @@ const HUB_URL = (
  * Learning site shell. On lms.alcance.ng page paths have no /lms prefix (the
  * proxy maps them), so links are built from the host the request came in on.
  *
- * Only paid members (and staff) get in: everyone else is sent to the hub to
- * pay. Lesson content is also refused by grow-be without a membership.
+ * Any signed-in user may open the LMS; each course opens only for learners
+ * who own it (bought, free, or kept from the old membership) and for staff.
+ * grow-be enforces that on every lesson request.
  */
 export default async function LmsLayout({
   children,
@@ -31,27 +31,9 @@ export default async function LmsLayout({
   const base = onLmsHost ? "" : "/lms";
   const hub = onLmsHost ? HUB_URL : "";
 
-  const token = (await cookies()).get("accessToken")?.value;
-  const access = await checkLmsAccess(token);
-
-  if (access === "signed-out") {
+  if (!(await cookies()).get("accessToken")?.value) {
     const back = onLmsHost ? `https://${host}/` : "/lms";
     redirect(`${hub}/auth/login?redirect=${encodeURIComponent(back)}`);
-  }
-  if (access === "no-membership") {
-    redirect(`${hub}/courses/checkout?from=lms`);
-  }
-  if (access === "unknown") {
-    return (
-      <div className="flex min-h-screen items-center justify-center p-6 text-center">
-        <div>
-          <h1 className="text-xl font-bold">We couldn&apos;t check your membership</h1>
-          <p className="mt-2 text-sm text-gray-600">
-            Please refresh the page in a moment.
-          </p>
-        </div>
-      </div>
-    );
   }
 
   return <LmsShell base={base}>{children}</LmsShell>;

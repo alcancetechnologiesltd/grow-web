@@ -1,13 +1,17 @@
 /**
- * Learning site (LMS) helpers. The LMS runs in this app under /lms and is
- * served on lms.alcance.ng (where /x maps to /lms/x).
+ * Learning site (LMS) helpers. The LMS pages live in this app under /lms but
+ * are served on lms.alcance.ng (where /x maps to /lms/x); the hub redirects
+ * its own /lms paths there.
  */
 
-/** Public base URL of the learning site; "/lms" until lms.alcance.ng is live. */
-export const LMS_URL = (process.env.NEXT_PUBLIC_LMS_URL || "/lms").replace(
-  /\/$/,
-  "",
-);
+/**
+ * Public base URL of the learning site: lms.alcance.ng in production, the
+ * local /lms pages in development (override with NEXT_PUBLIC_LMS_URL).
+ */
+export const LMS_URL = (
+  process.env.NEXT_PUBLIC_LMS_URL ||
+  (process.env.NODE_ENV === "production" ? "https://lms.alcance.ng" : "/lms")
+).replace(/\/$/, "");
 
 /** Public base URL of the hub (catalogue, billing, account). */
 export const HUB_URL = (

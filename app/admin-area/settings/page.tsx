@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Bell, Shield, Palette, Globe, Key, Trash2 } from "lucide-react";
 import PrivacyAnalytics from "./PrivacyAnalytics";
+import PaymentSettings from "./PaymentSettings";
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState({
@@ -27,6 +28,8 @@ export default function SettingsPage() {
           Manage your account preferences and privacy settings
         </p>
       </div>
+
+      <PaymentSettings />
 
       <div className="bg-white rounded-lg shadow-sm">
         <div className="p-6 border-b border-gray-200">

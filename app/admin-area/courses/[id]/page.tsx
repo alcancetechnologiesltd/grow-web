@@ -351,17 +351,40 @@ function CourseDetails({
     categoryId: course.categoryId ?? "",
     tutorName: course.tutorName ?? "",
     thumbnailUrl: course.thumbnailUrl ?? "",
+    priceUsd: course.priceUsd == null ? "" : String(course.priceUsd),
+    discountedPriceUsd:
+      course.discountedPriceUsd == null ? "" : String(course.discountedPriceUsd),
+    isDiscountActive: !!course.isDiscountActive,
   });
   const [open, setOpen] = useState(lessonCount === 0);
   const [saving, setSaving] = useState(false);
   const [uploadPct, setUploadPct] = useState<number | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
+  const toUsd = (v: string): number | null =>
+    v.trim() === "" ? null : Math.round(Number(v) * 100) / 100;
+  const price = toUsd(form.priceUsd);
+  const discount = toUsd(form.discountedPriceUsd);
+  const priceError =
+    (price !== null && !(price >= 0)) || (discount !== null && !(discount >= 0))
+      ? "Prices must be numbers of 0 or more."
+      : form.isDiscountActive &&
+          (discount === null || price === null || discount >= price)
+        ? "A discount needs a price below the regular price."
+        : null;
+
   const save = async (extra: { published?: boolean } = {}) => {
+    if (priceError) {
+      setMsg({ ok: false, text: priceError });
+      return;
+    }
     setSaving(true);
     setMsg(null);
     try {
       await builderApi(token).updateCourse(course.id, {
+        priceUsd: price,
+        discountedPriceUsd: discount,
+        isDiscountActive: form.isDiscountActive,
         title: form.title.trim(),
         description: form.description.trim(),
         ...(form.categoryId ? { categoryId: form.categoryId } : {}),
@@ -421,16 +444,21 @@ function CourseDetails({
         </button>
         <button
           type="button"
-          disabled={saving || (!course.published && lessonCount === 0)}
+          disabled={
+            saving ||
+            (!course.published && (lessonCount === 0 || price === null))
+          }
           title={
             !course.published && lessonCount === 0
               ? "Add at least one lesson first"
-              : undefined
+              : !course.published && price === null
+                ? "Set a price first (0 for a free course)"
+                : undefined
           }
           onClick={() =>
             (course.published
               ? window.confirm(
-                  "Unpublish? Members will no longer see this course in the catalogue.",
+                  "Unpublish? It leaves the catalogue; learners who bought it keep access.",
                 )
               : true) && save({ published: !course.published })
           }
@@ -498,10 +526,63 @@ function CourseDetails({
                 />
               </Field>
             </div>
+            <fieldset className="rounded border border-gray-200 p-3">
+              <legend className="px-1 text-sm font-medium text-gray-700">
+                Price (one-time, USD)
+              </legend>
+              <p className="text-xs text-gray-500">
+                Learners pay once, in naira at the day&apos;s rate, and keep the
+                course for good. 0 makes it free; leave empty to keep it off
+                sale.
+              </p>
+              <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Field label="Price ($)">
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    inputMode="decimal"
+                    value={form.priceUsd}
+                    onChange={(e) =>
+                      setForm({ ...form, priceUsd: e.target.value })
+                    }
+                    placeholder="e.g. 15"
+                    className={inputCls}
+                  />
+                </Field>
+                <Field label="Discounted price ($)">
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    inputMode="decimal"
+                    value={form.discountedPriceUsd}
+                    onChange={(e) =>
+                      setForm({ ...form, discountedPriceUsd: e.target.value })
+                    }
+                    placeholder="optional"
+                    className={inputCls}
+                  />
+                </Field>
+              </div>
+              <label className="mt-2 flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={form.isDiscountActive}
+                  onChange={(e) =>
+                    setForm({ ...form, isDiscountActive: e.target.checked })
+                  }
+                />
+                Discount is on
+              </label>
+              {priceError && (
+                <p className="mt-2 text-sm text-red-700">{priceError}</p>
+              )}
+            </fieldset>
             <button
               type="button"
               onClick={() => save()}
-              disabled={saving || !form.title.trim()}
+              disabled={saving || !form.title.trim() || !!priceError}
               className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
             >
               {saving && (

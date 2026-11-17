@@ -134,7 +134,7 @@ export default function MyCourses() {
       e.preventDefault();
       e.stopPropagation();
       // Navigate to learning page for this course
-      router.push(lmsCourseUrl(course.id));
+      window.location.assign(lmsCourseUrl(course.id));
     };
 
     return (

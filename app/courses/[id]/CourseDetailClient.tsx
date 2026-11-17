@@ -22,6 +22,7 @@ import SignupModal from "../../components/SignupModal";
 import ForgotPasswordModal from "../../components/ForgotPasswordModal";
 import EmailVerificationModal from "../../components/EmailVerificationModal";
 import { lmsCourseUrl } from "@/lib/lms";
+import { coursePriceUsd, formatUsd, priceLabel } from "@/lib/purchases-api";
 
 type CourseContent = {
   id?: string;
@@ -44,6 +45,8 @@ type CourseDetailData = {
   tutorName: string;
   discountedPrice?: number;
   isDiscountActive?: boolean;
+  priceUsd?: number | null;
+  discountedPriceUsd?: number | null;
   categoryId?: string;
   thumbnailUrl?: string | null;
   category?: {
@@ -108,9 +111,13 @@ export default function CourseDetailClient({ course }: Props) {
     return url;
   };
 
-  // All courses are included in the membership; there is no per-course price.
-  const formatPrice = (): string => "Included in membership";
-  const getOriginalPrice = (): string | null => null;
+  // One-time price in USD (paid in naira at checkout).
+  const priceUsd = coursePriceUsd(course);
+  const formatPrice = (): string => priceLabel(course);
+  const getOriginalPrice = (): string | null =>
+    priceUsd !== null && course.priceUsd != null && priceUsd < course.priceUsd
+      ? formatUsd(course.priceUsd)
+      : null;
 
   // Sort contents by order
   const sortedContents = course.contents
@@ -546,7 +553,11 @@ export default function CourseDetailClient({ course }: Props) {
                     )}
                   </div>
                   <p className="mt-2 text-sm text-gray-600">
-                    One membership opens every course on Grow.
+                    {priceUsd === null
+                      ? "This course isn't on sale yet."
+                      : priceUsd === 0
+                        ? "Free to start, yours to keep."
+                        : "One-time payment. The course is yours for good; nothing renews."}
                   </p>
                 </div>
 
@@ -554,11 +565,7 @@ export default function CourseDetailClient({ course }: Props) {
                 {course.isEnrolled ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      router.push(
-                        lmsCourseUrl(course.id)
-                      )
-                    }
+                    onClick={() => window.location.assign(lmsCourseUrl(course.id))}
                     className="w-full rounded bg-gray-700 px-6 py-3 text-base font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2"
                     aria-label={`Continue ${course.title}`}
                   >
@@ -568,9 +575,14 @@ export default function CourseDetailClient({ course }: Props) {
                   <button
                     type="button"
                     onClick={handleEnroll}
-                    className="w-full rounded bg-[#D84315] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+                    disabled={priceUsd === null}
+                    className="w-full rounded bg-[#D84315] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Start course
+                    {priceUsd === null
+                      ? "Coming soon"
+                      : priceUsd === 0
+                        ? "Start free course"
+                        : `Buy course · ${formatUsd(priceUsd)}`}
                   </button>
                 )}
 

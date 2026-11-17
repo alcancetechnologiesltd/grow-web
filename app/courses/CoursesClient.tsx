@@ -22,6 +22,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { lmsCourseUrl } from "../../lib/lms";
+import { coursePriceUsd, formatUsd, priceLabel } from "../../lib/purchases-api";
 
 type Category = {
   id: string;
@@ -40,6 +41,8 @@ type Course = {
   tutorName?: string;
   discountedPrice?: number | string;
   isDiscountActive?: boolean;
+  priceUsd?: number | null;
+  discountedPriceUsd?: number | null;
   categoryId?: string;
   category?: Category;
   thumbnailUrl?: string | null;
@@ -149,9 +152,18 @@ export default function CoursesClient({ categories, courses }: Props) {
     return filtered;
   }, [clientCourses, selectedCategory, searchTerm]);
 
-  // All courses are included in the membership; there is no per-course price.
-  const formatPrice = (_course: Course): string => "Included in membership";
-  const getOriginalPrice = (_course: Course): string | null => null;
+  // One-time price in USD (paid in naira at checkout).
+  const formatPrice = (course: Course): string => priceLabel(course);
+  const getOriginalPrice = (course: Course): string | null => {
+    const usd = coursePriceUsd(course);
+    return usd !== null && course.priceUsd != null && usd < course.priceUsd
+      ? formatUsd(course.priceUsd)
+      : null;
+  };
+  const buyLabel = (course: Course): string => {
+    const usd = coursePriceUsd(course);
+    return usd === null ? "Coming soon" : usd === 0 ? "Start free" : "Buy course";
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -303,9 +315,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                         // redirect them to the learning page for that course.
                         if (course.isEnrolled) {
                           e.preventDefault();
-                          router.push(
-                            lmsCourseUrl(course.id)
-                          );
+                          window.location.assign(lmsCourseUrl(course.id));
                         }
                       }}
                       className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
@@ -413,9 +423,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                               onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
-                                router.push(
-                                  lmsCourseUrl(course.id)
-                                );
+                                window.location.assign(lmsCourseUrl(course.id));
                               }}
                               className="text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95"
                               aria-label={`Continue ${course.title}`}
@@ -460,10 +468,11 @@ export default function CoursesClient({ categories, courses }: Props) {
                                 e.preventDefault();
                                 e.stopPropagation();
                               }}
-                              className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95"
-                              aria-label={`Enroll in ${course.title}`}
+                              disabled={coursePriceUsd(course) === null}
+                              className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+                              aria-label={`${buyLabel(course)}: ${course.title}`}
                             >
-                              Start course
+                              {buyLabel(course)}
                             </button>
                           )}
                         </div>

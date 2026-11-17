@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { courseId } = body || {};
 
-    // Courses are included in the membership: only the course is needed.
+    // Only free courses are added here; paid ones go through /api/purchases.
     if (!courseId) {
       return NextResponse.json(
         { error: "Missing required fields" },

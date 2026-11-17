@@ -1,5 +1,6 @@
 import React from "react";
 import { Settings } from "lucide-react";
+import PaymentSettings from "../../admin-area/settings/PaymentSettings";
 
 export default function SuSettingsPage() {
   return (
@@ -8,6 +9,8 @@ export default function SuSettingsPage() {
         <Settings className="h-6 w-6 text-gray-700" />
         <h1 className="text-xl font-bold">Platform Settings</h1>
       </div>
+
+      <PaymentSettings />
 
       <div className="bg-white rounded-lg shadow p-4">
         <h4 className="font-semibold">Global Settings</h4>

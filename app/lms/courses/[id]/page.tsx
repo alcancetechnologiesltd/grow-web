@@ -35,8 +35,16 @@ import {
   sortContents,
   submitQuiz,
   youTubeId,
+  HUB_URL,
 } from "../../../../lib/lms";
-import { enrolInCourse } from "../../../../lib/membership-api";
+import {
+  checkoutPath,
+  CourseOffer,
+  enrolInFreeCourse,
+  formatNgn,
+  formatUsd,
+  getCourseOffer,
+} from "../../../../lib/purchases-api";
 import { submitProject } from "../../../../lib/users-courses-api";
 import { sanitizeHtml } from "../../../../lib/sanitize-html";
 
@@ -120,25 +128,11 @@ export default function CoursePlayerPage() {
   if (error) {
     if (error.status === 403) {
       return (
-        <Notice
-          title="Start this course"
-          text="This course is included in your membership. Start it to see the lessons."
-          action={
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  await enrolInCourse(courseId, auth?.token);
-                  load();
-                } catch (err) {
-                  setError({ message: (err as Error).message });
-                }
-              }}
-              className="mt-6 rounded bg-[#D84315] px-5 py-2.5 text-sm font-medium text-white"
-            >
-              Start course
-            </button>
-          }
+        <NotOwned
+          courseId={courseId}
+          token={auth?.token}
+          onStarted={load}
+          onError={(message) => setError({ message })}
         />
       );
     }
@@ -976,6 +970,100 @@ function SubmissionRow({ submission }: { submission: ProjectSubmission }) {
         </p>
       )}
     </li>
+  );
+}
+
+/** Shown when the learner doesn't own this course: buy it, or start it if free. */
+function NotOwned({
+  courseId,
+  token,
+  onStarted,
+  onError,
+}: {
+  courseId: string;
+  token?: string | null;
+  onStarted: () => void;
+  onError: (message: string) => void;
+}) {
+  const [offer, setOffer] = useState<CourseOffer | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    getCourseOffer(courseId, token)
+      .then(setOffer)
+      .catch(() => setFailed(true));
+  }, [courseId, token]);
+
+  const btn =
+    "mt-6 inline-block rounded bg-[#D84315] px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60";
+
+  if (failed) {
+    return (
+      <Notice
+        title="This course isn't available"
+        text="It may have been taken down. Browse the catalogue for other courses."
+        action={
+          <a href={`${HUB_URL}/courses`} className={btn}>
+            Browse courses
+          </a>
+        }
+      />
+    );
+  }
+  if (!offer) {
+    return (
+      <div className="flex items-center justify-center gap-2 py-24 text-gray-600">
+        <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Loading…
+      </div>
+    );
+  }
+  if (offer.free) {
+    return (
+      <Notice
+        title={offer.title}
+        text="This course is free. Add it to your courses to see the lessons."
+        action={
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await enrolInFreeCourse(courseId, token);
+                onStarted();
+              } catch (err) {
+                onError((err as Error).message);
+              }
+            }}
+            className={btn}
+          >
+            Start free course
+          </button>
+        }
+      />
+    );
+  }
+  if (!offer.onSale || offer.usd === null) {
+    return (
+      <Notice
+        title={offer.title}
+        text="This course isn't on sale yet. Check back soon."
+      />
+    );
+  }
+  return (
+    <Notice
+      title={offer.title}
+      text={`Buy this course once for ${formatUsd(offer.usd)}${
+        offer.ngn ? ` (${formatNgn(offer.ngn)} today)` : ""
+      } and keep it for good. Nothing renews.`}
+      action={
+        <a href={`${HUB_URL}${checkoutPath(courseId)}`} className={btn}>
+          Buy course
+        </a>
+      }
+    />
   );
 }
 

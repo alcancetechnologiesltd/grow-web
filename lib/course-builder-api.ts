@@ -50,6 +50,10 @@ export type BuilderCourse = {
   thumbnailUrl?: string | null;
   tutorName?: string | null;
   categoryId?: string | null;
+  /** One-time price in USD; 0 = free, null = not on sale yet. */
+  priceUsd?: number | null;
+  discountedPriceUsd?: number | null;
+  isDiscountActive?: boolean;
   modules: BuilderModule[];
 };
 
@@ -129,6 +133,9 @@ export const builderApi = (token?: string | null) => ({
       tutorName: string;
       thumbnailUrl: string;
       published: boolean;
+      priceUsd: number | null;
+      discountedPriceUsd: number | null;
+      isDiscountActive: boolean;
     }>,
   ) => call<unknown>(`courses/${id}`, "PATCH", data, token),
   addModule: (courseId: string, title: string) =>

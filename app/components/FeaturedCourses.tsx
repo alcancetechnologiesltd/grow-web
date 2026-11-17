@@ -4,6 +4,11 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import CourseCard from "./CourseCard";
 import {
+  coursePriceUsd,
+  formatUsd,
+  priceLabel,
+} from "../../lib/purchases-api";
+import {
   ChevronLeft,
   ChevronRight,
   Workflow,
@@ -171,6 +176,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                 return MessageSquare;
               };
 
+              const usd = coursePriceUsd(course);
               return (
                 <CourseCard
                   key={course.id}
@@ -180,8 +186,12 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   }
                   rating={course.rating ?? 0}
                   reviewCount={course.reviewCount ?? 0}
-                  price="Included in membership"
-                  originalPrice={undefined}
+                  price={priceLabel(course)}
+                  originalPrice={
+                    usd !== null && course.priceUsd != null && usd < course.priceUsd
+                      ? formatUsd(course.priceUsd)
+                      : undefined
+                  }
                   icon={iconForCategory(course.category)}
                   badge={course.badge}
                   href={course.slug ? `/courses/${course.slug}` : course.href}

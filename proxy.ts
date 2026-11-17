@@ -35,20 +35,58 @@ const HUB_URL = (
   process.env.NEXT_PUBLIC_HUB_URL || "https://grow.alcance.ng"
 ).replace(/\/$/, "");
 
+/** Where learning lives. The hub's own /lms paths redirect here. */
+const LMS_ORIGIN = (() => {
+  const configured = process.env.NEXT_PUBLIC_LMS_URL || "";
+  return /^https?:\/\//.test(configured)
+    ? new URL(configured).origin
+    : "https://lms.alcance.ng";
+})();
+
+function hostOf(request: NextRequest): string {
+  return (request.headers.get("host") || "").toLowerCase();
+}
+
 function isLmsHost(request: NextRequest): boolean {
-  const host = (request.headers.get("host") || "").toLowerCase();
-  return host.startsWith("lms.");
+  return hostOf(request).startsWith("lms.");
+}
+
+/** The live hub (grow.alcance.ng), not localhost or a preview. */
+function isProductionHub(request: NextRequest): boolean {
+  const host = hostOf(request).split(":")[0];
+  return !host.startsWith("lms.") && /(^|\.)alcance\.ng$/.test(host);
 }
 
 /**
  * lms.alcance.ng is served by this same app: its pages live under /lms and
  * the host's paths map onto them (lms.alcance.ng/courses/x → /lms/courses/x).
- * /api/* is shared. Learning needs a login; without one, send the user to sign
- * in on the hub, which returns them here afterwards.
+ * /api/* is shared. On the live hub, /lms/x permanently redirects to
+ * lms.alcance.ng/x, so learning only ever happens on the LMS domain (local
+ * development keeps using /lms). Learning needs a login; without one, send
+ * the user to sign in on the hub, which returns them here afterwards.
  */
 function handleLms(request: NextRequest): NextResponse | null {
   const { pathname, search } = request.nextUrl;
   const onLmsHost = isLmsHost(request);
+
+  if (
+    !onLmsHost &&
+    (pathname === "/lms" || pathname.startsWith("/lms/")) &&
+    isProductionHub(request)
+  ) {
+    const rest = pathname.slice("/lms".length) || "/";
+    return NextResponse.redirect(`${LMS_ORIGIN}${rest}${search}`, 308);
+  }
+  // lms.alcance.ng/lms/x → lms.alcance.ng/x (one clean URL per page)
+  if (onLmsHost && (pathname === "/lms" || pathname.startsWith("/lms/"))) {
+    const rest = pathname.slice("/lms".length) || "/";
+    // Built from the Host header: behind nginx the request URL is localhost.
+    return NextResponse.redirect(
+      `https://${request.headers.get("host")}${rest}${search}`,
+      308,
+    );
+  }
+
   const isLmsPage = onLmsHost
     ? !pathname.startsWith("/api/")
     : pathname === "/lms" || pathname.startsWith("/lms/");
@@ -70,7 +108,7 @@ function handleLms(request: NextRequest): NextResponse | null {
     );
   }
 
-  if (onLmsHost && !pathname.startsWith("/lms")) {
+  if (onLmsHost) {
     const url = request.nextUrl.clone();
     url.pathname = pathname === "/" ? "/lms" : `/lms${pathname}`;
     return NextResponse.rewrite(url);

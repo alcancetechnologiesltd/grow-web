@@ -4,20 +4,11 @@ import { cookies } from "next/headers";
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
 
-/** Membership endpoints the browser may reach through this proxy. */
-const ALLOWED = new Set([
-  "GET pricing",
-  "GET me",
-  "POST checkout",
-  "POST verify",
-  "POST cancel",
-  "POST resume",
-  "GET settings",
-  "PATCH settings",
-]);
+/** Payment endpoints the browser may reach (admin rate settings + public rate). */
+const ALLOWED = new Set(["GET rate", "GET settings", "PATCH settings"]);
 
 /**
- * Proxies /api/membership/* to grow-be's /api/v1/membership/*, adding the API
+ * Proxies /api/payments/* to grow-be's /api/v1/payments/*, adding the API
  * key and the user's access token (Authorization header, else the cookie).
  */
 async function proxy(
@@ -49,7 +40,7 @@ async function proxy(
   }
 
   try {
-    const res = await fetch(`${API_BASE}/api/v1/membership/${sub}`, {
+    const res = await fetch(`${API_BASE}/api/v1/payments/${sub}`, {
       method: req.method,
       headers,
       body: body || undefined,
@@ -63,7 +54,7 @@ async function proxy(
       },
     });
   } catch (err) {
-    console.error("Membership proxy error", err);
+    console.error("Payments proxy error", err);
     return NextResponse.json(
       { error: "Proxy request failed" },
       { status: 502 },

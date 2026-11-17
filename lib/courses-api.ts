@@ -32,6 +32,10 @@ export type Course = {
   tutorName?: string;
   discountedPrice?: number | string;
   isDiscountActive?: boolean;
+  /** One-time price in USD; 0 = free, null = not on sale yet. */
+  priceUsd?: number | null;
+  /** USD price while isDiscountActive is on. */
+  discountedPriceUsd?: number | null;
   categoryId?: string;
   thumbnailUrl?: string | null;
   category?: {

@@ -19,6 +19,7 @@ import {
 import { useAuth } from "../contexts/AuthContext";
 import { useEffect, useState } from "react";
 import { lmsCourseUrl } from "../../lib/lms";
+import { priceLabel } from "../../lib/purchases-api";
 
 /**
  * `MemberDashboard` — main dashboard for authenticated users showing stats and progress.
@@ -119,28 +120,8 @@ export default function MemberDashboard() {
       containerRef.current.scrollBy({ left: delta, behavior: "smooth" });
     };
 
-    const formatPrice = (course: any) => {
-      const price =
-        typeof course.price === "string"
-          ? parseFloat(course.price)
-          : course.price;
-      const discountedPrice =
-        typeof course.discountedPrice === "string"
-          ? parseFloat(course.discountedPrice)
-          : course.discountedPrice;
-
-      if (price === 0 || price === undefined || price === null || isNaN(price))
-        return "FREE";
-      if (
-        course.isDiscountActive &&
-        discountedPrice !== undefined &&
-        discountedPrice !== null &&
-        !isNaN(discountedPrice)
-      ) {
-        return `₦${discountedPrice.toLocaleString()}`;
-      }
-      return `₦${price.toLocaleString()}`;
-    };
+    // One-time price in USD ("$15", "Free" or "Coming soon").
+    const formatPrice = (course: any) => priceLabel(course);
 
     // Show unenrolled courses first to encourage enrollment, enrolled courses last
     const displayedCourses = useMemo(() => {
@@ -244,9 +225,7 @@ export default function MemberDashboard() {
                         <button
                           type="button"
                           onClick={() =>
-                            router.push(
-                              lmsCourseUrl(course.id)
-                            )
+                            window.location.assign(lmsCourseUrl(course.id))
                           }
                           className="text-xs font-semibold text-white bg-gray-700 rounded px-2 py-1 hover:opacity-95"
                         >
@@ -258,7 +237,7 @@ export default function MemberDashboard() {
                           onClick={() => router.push(`/courses/${course.id}`)}
                           className="text-xs font-semibold text-[#D84315] hover:underline"
                         >
-                          Enroll
+                          View course
                         </button>
                       )}
                     </div>
