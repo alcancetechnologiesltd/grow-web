@@ -13,12 +13,15 @@ import {
   ListChecks,
   Loader2,
   Menu,
+  PartyPopper,
   Plus,
   Trash2,
   X,
 } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useLmsBase } from "../../LmsShell";
+import ModuleCelebration from "../../components/ModuleCelebration";
+import { Milestone } from "../../../../lib/share-progress";
 import YouTubePlayer, {
   PlaybackProgress,
 } from "../../components/YouTubePlayer";
@@ -66,6 +69,7 @@ export default function CoursePlayerPage() {
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
   const [courseProgress, setCourseProgress] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [celebration, setCelebration] = useState<Milestone | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -120,9 +124,48 @@ export default function CoursePlayerPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const sortedModules = useMemo(
+    () =>
+      course
+        ? [...course.modules].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        : [],
+    [course],
+  );
+  const moduleDone = (
+    m: LearnerCourse["modules"][number],
+    done: Record<string, boolean>,
+  ) => m.lessons.length > 0 && m.lessons.every((l) => done[l.id]);
+
+  /** The milestone for a finished module, or for the course once all are done. */
+  const milestoneFor = (
+    moduleId: string,
+    done: Record<string, boolean>,
+  ): Milestone | null => {
+    if (!course) return null;
+    const m = sortedModules.find((x) => x.id === moduleId);
+    if (!m) return null;
+    const modulesDone = sortedModules.filter((x) => moduleDone(x, done)).length;
+    const total = sortedModules.length;
+    const courseDone = modulesDone === total && !course.project;
+    return {
+      courseId: course.id,
+      courseTitle: course.title,
+      moduleTitle: courseDone ? null : m.title,
+      modulesDone,
+      modulesTotal: total,
+    };
+  };
+
   const markDone = (lessonId: string, progress?: number) => {
-    setCompleted((s) => ({ ...s, [lessonId]: true }));
     if (progress !== undefined) setCourseProgress(progress);
+    if (completed[lessonId]) return;
+    const next = { ...completed, [lessonId]: true };
+    setCompleted(next);
+    // Finishing the last open lesson of a module is worth celebrating.
+    const m = sortedModules.find((x) => x.lessons.some((l) => l.id === lessonId));
+    if (m && !moduleDone(m, completed) && moduleDone(m, next)) {
+      setCelebration(milestoneFor(m.id, next));
+    }
   };
 
   if (error) {
@@ -183,9 +226,22 @@ export default function CoursePlayerPage() {
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
         .map((m) => (
           <div key={m.id}>
-            <p className="px-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
-              {m.title}
-            </p>
+            <div className="flex items-start justify-between gap-2 px-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                {m.title}
+              </p>
+              {moduleDone(m, completed) && (
+                <button
+                  type="button"
+                  onClick={() => setCelebration(milestoneFor(m.id, completed))}
+                  className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium text-[#D84315] hover:bg-orange-50"
+                  aria-label={`Share that you finished ${m.title}`}
+                >
+                  <PartyPopper className="h-3.5 w-3.5" aria-hidden />
+                  Share
+                </button>
+              )}
+            </div>
             <ul className="mt-2 space-y-0.5">
               {[...m.lessons]
                 .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
@@ -412,6 +468,33 @@ export default function CoursePlayerPage() {
           ) : null}
         </section>
       </div>
+
+      {celebration && (
+        <ModuleCelebration
+          milestone={celebration}
+          onClose={() => setCelebration(null)}
+          continueLabel={
+            currentIndex < flat.length - 1
+              ? "Next lesson"
+              : course.project
+                ? "Go to final project"
+                : undefined
+          }
+          onContinue={
+            currentIndex < flat.length - 1
+              ? () => {
+                  setCelebration(null);
+                  goTo(currentIndex + 1);
+                }
+              : course.project
+                ? () => {
+                    setCelebration(null);
+                    goToProject();
+                  }
+                : undefined
+          }
+        />
+      )}
     </div>
   );
 }
