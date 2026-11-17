@@ -95,31 +95,34 @@ export default function NotFound() {
                 Browse courses
               </Link>
 
-              <Link
-                href="/contact"
+              <a
+                href={`mailto:${supportEmail}`}
                 className="inline-flex items-center justify-center rounded-md text-[#D84315] hover:underline px-4 py-2 text-sm font-medium"
               >
                 Contact support
-              </Link>
+              </a>
             </div>
 
             <form
-              action="/search"
+              action="/courses"
               method="get"
               className="mt-6 w-full max-w-md"
             >
               <label htmlFor="q" className="sr-only">
-                Search site
+                Search courses
               </label>
               <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-md px-3 py-2 shadow-sm">
                 <input
                   id="q"
                   name="q"
                   type="search"
-                  placeholder="Search courses, topics, or instructors"
+                  placeholder="Search courses"
                   className="w-full outline-none text-sm text-slate-700 placeholder:text-slate-400"
                 />
-                <button className="text-sm text-white bg-[#D84315] hover:bg-[#BF360C] rounded-md px-3 py-1">
+                <button
+                  type="submit"
+                  className="text-sm text-white bg-[#D84315] hover:bg-[#BF360C] rounded-md px-3 py-1"
+                >
                   Search
                 </button>
               </div>

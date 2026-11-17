@@ -131,7 +131,7 @@ export const builderApi = (token?: string | null) => ({
     data: Partial<{
       title: string;
       description: string;
-      categoryId: string;
+      categoryId: string | null;
       tutorName: string;
       thumbnailUrl: string;
       published: boolean;

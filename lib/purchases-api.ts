@@ -155,8 +155,9 @@ export function priceLabel(c: PricedCourse): string {
 export const formatUsd = (n: number) =>
   `$${n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
+/** Whole naira for display ("₦22,538", never "₦22,537.5"). */
 export const formatNgn = (n: number) =>
-  `₦${n.toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
+  `₦${Math.round(n).toLocaleString("en-NG", { maximumFractionDigits: 0 })}`;
 
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", {

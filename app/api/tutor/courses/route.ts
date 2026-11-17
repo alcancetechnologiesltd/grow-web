@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 /**
  * Example: Tutor-accessible API endpoint
  * This endpoint demonstrates how to use the RBAC middleware for tutor-level protection
@@ -33,7 +34,7 @@ export const GET = withRoles(
         {
           method: "GET",
           headers: {
-            "X-API-Key": API_KEY,
+            ...(await backendHeaders(request)),
             Authorization: `Bearer ${token}`,
           },
         }
@@ -81,7 +82,7 @@ export const POST = withRoles(
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-API-Key": API_KEY,
+          ...(await backendHeaders(request)),
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(courseData),

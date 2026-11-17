@@ -13,6 +13,11 @@ import {
   fetchCategories,
 } from "../../../lib/course-builder-api";
 import { useCourseEditorBase } from "../../../lib/staff-area";
+import { coverUrl } from "../../../lib/image";
+
+/** "1 module", "2 modules". */
+const plural = (n: number | null | undefined, word: string) =>
+  `${n ?? 0} ${word}${n === 1 ? "" : "s"}`;
 
 export default function AdminCoursesPage() {
   const auth = useAuth();
@@ -21,6 +26,7 @@ export default function AdminCoursesPage() {
   const [courses, setCourses] = useState<CourseListItem[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState({
     title: "",
@@ -31,6 +37,7 @@ export default function AdminCoursesPage() {
 
   const load = useCallback(async () => {
     if (!auth?.token) return;
+    setLoadError(null);
     try {
       const [list, cats] = await Promise.all([
         builderApi(auth.token).listCourses(),
@@ -39,7 +46,7 @@ export default function AdminCoursesPage() {
       setCourses(list);
       setCategories(cats);
     } catch (err) {
-      setError((err as Error).message);
+      setLoadError((err as Error).message || "Couldn't load courses.");
     }
   }, [auth?.token]);
 
@@ -161,7 +168,21 @@ export default function AdminCoursesPage() {
         </form>
       )}
 
-      {courses === null ? (
+      {loadError && courses === null ? (
+        <div
+          role="alert"
+          className="rounded border border-red-100 bg-red-50 p-4 text-sm text-red-800"
+        >
+          <p>Couldn&apos;t load courses. {loadError}</p>
+          <button
+            type="button"
+            onClick={() => load()}
+            className="mt-3 rounded bg-[#D84315] px-4 py-2 font-medium text-white hover:bg-[#BF360C]"
+          >
+            Try again
+          </button>
+        </div>
+      ) : courses === null ? (
         <div className="flex items-center gap-2 text-gray-600">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading
           courses…
@@ -179,7 +200,7 @@ export default function AdminCoursesPage() {
               {c.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={c.thumbnailUrl}
+                  src={coverUrl(c.thumbnailUrl, 480)}
                   alt=""
                   className="aspect-video w-full object-cover"
                 />
@@ -207,8 +228,9 @@ export default function AdminCoursesPage() {
                   {c.category?.name ?? "No category"}
                 </p>
                 <p className="mt-3 text-sm text-gray-600">
-                  {c.moduleCount} modules · {c.lessonCount} lessons ·{" "}
-                  {c.studentCount} students
+                  {plural(c.moduleCount, "module")} ·{" "}
+                  {plural(c.lessonCount, "lesson")} ·{" "}
+                  {plural(c.studentCount, "student")}
                 </p>
               </div>
             </Link>

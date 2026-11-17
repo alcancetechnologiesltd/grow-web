@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -54,7 +56,7 @@ import { sanitizeHtml } from "../../../../lib/sanitize-html";
 /** Share of a video that counts as watched. */
 const COMPLETE_AT = 90;
 
-export default function CoursePlayerPage() {
+function CoursePlayerPageInner() {
   const { id: courseId } = useParams<{ id: string }>();
   const search = useSearchParams();
   const router = useRouter();
@@ -88,9 +90,12 @@ export default function CoursePlayerPage() {
     }
   }, [courseId, auth?.token]);
 
+  // Until authReady the token may not have been read yet: keep showing the
+  // loading state (course stays null) rather than a signed-out/empty view.
+  const authReady = auth.authReady;
   useEffect(() => {
-    if (auth?.token) load();
-  }, [auth?.token, load]);
+    if (authReady && auth?.token) load();
+  }, [authReady, auth?.token, load]);
 
   const flat = useMemo(() => (course ? orderedLessons(course) : []), [course]);
   const requested = search.get("lesson");
@@ -105,24 +110,56 @@ export default function CoursePlayerPage() {
   }, [flat, requested]);
   const current = currentIndex >= 0 ? flat[currentIndex] : null;
 
+  // Lessons are real URLs (pushed, not replaced) so browser Back steps
+  // through them instead of leaving the course.
+  const lessonHref = (lessonId: string) =>
+    `${base}/courses/${courseId}?lesson=${lessonId}`;
+  const projectHref = `${base}/courses/${courseId}?project=1`;
+
+  /** For lesson links: close the drawer and scroll to the top of the lesson. */
+  const onNavigate = () => {
+    setSidebarOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const goTo = (index: number) => {
     const target = flat[index];
     if (!target) return;
-    setSidebarOpen(false);
-    router.replace(`${base}/courses/${courseId}?lesson=${target.lesson.id}`, {
-      scroll: false,
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    router.push(lessonHref(target.lesson.id), { scroll: false });
+    onNavigate();
   };
 
   const goToProject = () => {
     if (!course?.project) return;
-    setSidebarOpen(false);
-    router.replace(`${base}/courses/${courseId}?project=1`, {
-      scroll: false,
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    router.push(projectHref, { scroll: false });
+    onNavigate();
   };
+
+  // Mobile lessons drawer: Escape closes it, focus moves in on open and back
+  // to the menu button on close.
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    drawerCloseRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const menuButton = menuButtonRef.current;
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      // The drawer is gone by now; if focus went with it, return it to the
+      // button that opened the drawer.
+      if (
+        menuButton &&
+        (document.activeElement === document.body ||
+          document.activeElement === null)
+      ) {
+        menuButton.focus();
+      }
+    };
+  }, [sidebarOpen]);
 
   const sortedModules = useMemo(
     () =>
@@ -154,6 +191,55 @@ export default function CoursePlayerPage() {
       modulesDone,
       modulesTotal: total,
     };
+  };
+
+  /**
+   * A quiz was passed: the server marks the lesson complete, so update the
+   * lesson, the quiz's attempts and course progress here instead of
+   * re-downloading the whole course.
+   */
+  const onQuizPassed = (
+    lessonId: string,
+    quizId: string,
+    result: { score: number; passed: boolean },
+  ) => {
+    setCourse((c) =>
+      c
+        ? {
+            ...c,
+            modules: c.modules.map((m) => ({
+              ...m,
+              lessons: m.lessons.map((l) =>
+                l.id !== lessonId
+                  ? l
+                  : {
+                      ...l,
+                      quizzes: l.quizzes.map((q) =>
+                        q.id === quizId
+                          ? {
+                              ...q,
+                              attempts: [
+                                ...(q.attempts || []),
+                                { score: result.score, passed: true },
+                              ],
+                            }
+                          : q,
+                      ),
+                    },
+              ),
+            })),
+          }
+        : c,
+    );
+    // Same formula as the server: completed lessons / all lessons.
+    const total = flat.length;
+    const done = flat.filter(
+      (x) => completed[x.lesson.id] || x.lesson.id === lessonId,
+    ).length;
+    markDone(
+      lessonId,
+      total ? Math.max(courseProgress, (done / total) * 100) : undefined,
+    );
   };
 
   const markDone = (lessonId: string, progress?: number) => {
@@ -250,9 +336,10 @@ export default function CoursePlayerPage() {
                   const active = index === currentIndex;
                   return (
                     <li key={l.id}>
-                      <button
-                        type="button"
-                        onClick={() => goTo(index)}
+                      <Link
+                        href={lessonHref(l.id)}
+                        scroll={false}
+                        onClick={onNavigate}
                         className={`flex w-full items-start gap-2 rounded px-2 py-2 text-left text-sm ${
                           active
                             ? "bg-orange-50 font-medium text-[#BF360C]"
@@ -272,7 +359,7 @@ export default function CoursePlayerPage() {
                           />
                         )}
                         <span>{l.title}</span>
-                      </button>
+                      </Link>
                     </li>
                   );
                 })}
@@ -286,9 +373,10 @@ export default function CoursePlayerPage() {
           </p>
           <ul className="mt-2 space-y-0.5">
             <li>
-              <button
-                type="button"
-                onClick={goToProject}
+              <Link
+                href={projectHref}
+                scroll={false}
+                onClick={onNavigate}
                 className={`flex w-full items-start gap-2 rounded px-2 py-2 text-left text-sm ${
                   projectMode
                     ? "bg-orange-50 font-medium text-[#BF360C]"
@@ -301,7 +389,7 @@ export default function CoursePlayerPage() {
                   aria-hidden
                 />
                 <span>{course.project.title}</span>
-              </button>
+              </Link>
             </li>
           </ul>
         </div>
@@ -337,10 +425,13 @@ export default function CoursePlayerPage() {
             </p>
           </div>
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setSidebarOpen(true)}
             className="rounded border border-gray-300 p-2 lg:hidden"
             aria-label="Show lessons"
+            aria-expanded={sidebarOpen}
+            aria-controls="lms-lessons-drawer"
           >
             <Menu className="h-5 w-5" aria-hidden />
           </button>
@@ -353,20 +444,33 @@ export default function CoursePlayerPage() {
         </aside>
 
         {sidebarOpen && (
-          <div
-            className="fixed inset-0 z-30 bg-black/40 lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          >
+          <div className="fixed inset-0 z-30 lg:hidden">
+            {/* Backdrop: tapping it closes the drawer (keyboard users have
+                the close button and Escape). */}
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={() => setSidebarOpen(false)}
+              className="absolute inset-0 h-full w-full cursor-default bg-black/40"
+            />
             <div
+              id="lms-lessons-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="lms-lessons-drawer-title"
               className="absolute inset-y-0 left-0 w-80 max-w-[85%] overflow-y-auto bg-white p-4"
-              onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between">
-                <p className="font-semibold">Lessons</p>
+                <h2 id="lms-lessons-drawer-title" className="font-semibold">
+                  Lessons
+                </h2>
                 <button
+                  ref={drawerCloseRef}
                   type="button"
                   onClick={() => setSidebarOpen(false)}
                   aria-label="Close lessons"
+                  className="rounded p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                 >
                   <X className="h-5 w-5" aria-hidden />
                 </button>
@@ -395,14 +499,18 @@ export default function CoursePlayerPage() {
               />
 
               <div className="mt-10 flex items-center justify-between border-t border-gray-200 pt-6">
-                <button
-                  type="button"
-                  onClick={() => goTo(flat.length - 1)}
-                  disabled={flat.length === 0}
-                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 disabled:invisible"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
-                </button>
+                {flat.length > 0 ? (
+                  <Link
+                    href={lessonHref(flat[flat.length - 1].lesson.id)}
+                    scroll={false}
+                    onClick={onNavigate}
+                    className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
+                  </Link>
+                ) : (
+                  <span />
+                )}
                 <Link
                   href={base || "/"}
                   className="text-sm text-gray-700 hover:text-gray-900"
@@ -426,38 +534,43 @@ export default function CoursePlayerPage() {
                 isComplete={!!completed[current.lesson.id]}
                 token={auth?.token}
                 onCompleted={(progress) => markDone(current.lesson.id, progress)}
-                onQuizPassed={() => {
-                  markDone(current.lesson.id);
-                  load();
-                }}
+                onQuizPassed={(quizId, result) =>
+                  onQuizPassed(current.lesson.id, quizId, result)
+                }
               />
 
               <div className="mt-10 flex items-center justify-between border-t border-gray-200 pt-6">
-                <button
-                  type="button"
-                  onClick={() => goTo(currentIndex - 1)}
-                  disabled={currentIndex <= 0}
-                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 disabled:invisible"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
-                </button>
+                {currentIndex > 0 ? (
+                  <Link
+                    href={lessonHref(flat[currentIndex - 1].lesson.id)}
+                    scroll={false}
+                    onClick={onNavigate}
+                    className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden /> Previous
+                  </Link>
+                ) : (
+                  <span />
+                )}
                 {currentIndex < flat.length - 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => goTo(currentIndex + 1)}
+                  <Link
+                    href={lessonHref(flat[currentIndex + 1].lesson.id)}
+                    scroll={false}
+                    onClick={onNavigate}
                     className="inline-flex items-center gap-1 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C]"
                   >
                     Next lesson <ArrowRight className="h-4 w-4" aria-hidden />
-                  </button>
+                  </Link>
                 ) : course.project ? (
-                  <button
-                    type="button"
-                    onClick={goToProject}
+                  <Link
+                    href={projectHref}
+                    scroll={false}
+                    onClick={onNavigate}
                     className="inline-flex items-center gap-1 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C]"
                   >
                     Go to final project{" "}
                     <ArrowRight className="h-4 w-4" aria-hidden />
-                  </button>
+                  </Link>
                 ) : doneCount === flat.length ? (
                   <p className="text-sm font-medium text-green-700">
                     You&apos;ve finished this course. 🎉
@@ -511,7 +624,10 @@ function LessonView({
   isComplete: boolean;
   token?: string | null;
   onCompleted: (courseProgress?: number) => void;
-  onQuizPassed: () => void;
+  onQuizPassed: (
+    quizId: string,
+    result: { score: number; passed: boolean },
+  ) => void;
 }) {
   const contents = sortContents(lesson.contents);
   const hasQuiz = lesson.quizzes.length > 0;
@@ -520,32 +636,53 @@ function LessonView({
   );
   const resumeAt = lesson.progress?.metadata?.positionSeconds ?? 0;
   const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  // The video can't be watched here (embedding blocked / failed to load) or
+  // has ended: let the learner mark the lesson complete by hand.
+  const [videoUnavailable, setVideoUnavailable] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
   const completedRef = useRef(isComplete);
   completedRef.current = isComplete;
 
+  /** Saves progress; resolves false when the request failed. */
   const save = useCallback(
     async (p: {
       positionSeconds?: number;
       watchedPercent?: number;
       completed?: boolean;
-    }) => {
+    }): Promise<boolean> => {
       try {
         const res = await saveLessonProgress(lesson.id, p, token);
         if (res.completed && !completedRef.current)
           onCompleted(res.courseProgress);
+        return true;
       } catch {
-        // progress is retried on the next report
+        // playback progress is retried on the next report
+        return false;
       }
     },
     [lesson.id, token, onCompleted],
   );
 
-  const onPlayback = (p: PlaybackProgress) =>
+  const onPlayback = (p: PlaybackProgress) => {
+    if (p.ended) setVideoEnded(true);
     save({
       positionSeconds: p.positionSeconds,
       watchedPercent: p.watchedPercent,
       completed: !hasQuiz && (p.ended || p.watchedPercent >= COMPLETE_AT),
     });
+  };
+
+  const markComplete = async () => {
+    setSaving(true);
+    setSaveFailed(false);
+    const ok = await save({ completed: true, watchedPercent: 100 });
+    setSaving(false);
+    if (!ok) setSaveFailed(true);
+  };
+
+  const showMarkComplete =
+    !hasQuiz && !isComplete && (!hasVideo || videoUnavailable || videoEnded);
 
   return (
     <div className="mt-6 space-y-6">
@@ -555,29 +692,33 @@ function LessonView({
           content={c}
           resumeAt={i === 0 ? resumeAt : 0}
           onPlayback={onPlayback}
+          onVideoError={() => setVideoUnavailable(true)}
         />
       ))}
 
-      {!hasQuiz && !isComplete && !hasVideo && (
-        <button
-          type="button"
-          disabled={saving}
-          onClick={async () => {
-            setSaving(true);
-            await save({ completed: true, watchedPercent: 100 });
-            setSaving(false);
-          }}
-          className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-        >
-          {saving ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          ) : (
-            <CheckCircle2 className="h-4 w-4" aria-hidden />
+      {showMarkComplete && (
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={markComplete}
+            className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+          >
+            {saving ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            ) : (
+              <CheckCircle2 className="h-4 w-4" aria-hidden />
+            )}
+            Mark as complete
+          </button>
+          {saveFailed && (
+            <p role="alert" className="text-sm text-red-700">
+              Couldn&apos;t save. Try again.
+            </p>
           )}
-          Mark as complete
-        </button>
+        </div>
       )}
-      {!hasQuiz && !isComplete && hasVideo && (
+      {!hasQuiz && !isComplete && hasVideo && !showMarkComplete && (
         <p className="text-sm text-gray-600">
           This lesson is marked complete when you&apos;ve watched the video.
         </p>
@@ -589,7 +730,12 @@ function LessonView({
       )}
 
       {lesson.quizzes.map((q) => (
-        <QuizPanel key={q.id} quiz={q} token={token} onPassed={onQuizPassed} />
+        <QuizPanel
+          key={q.id}
+          quiz={q}
+          token={token}
+          onPassed={(result) => onQuizPassed(q.id, result)}
+        />
       ))}
     </div>
   );
@@ -599,10 +745,12 @@ function ContentBlock({
   content,
   resumeAt,
   onPlayback,
+  onVideoError,
 }: {
   content: LessonContent;
   resumeAt: number;
   onPlayback: (p: PlaybackProgress) => void;
+  onVideoError: () => void;
 }) {
   const title = content.title ? (
     <h3 className="mb-2 font-semibold">{content.title}</h3>
@@ -618,12 +766,14 @@ function ContentBlock({
             videoId={yt}
             startSeconds={resumeAt}
             onProgress={onPlayback}
+            onError={onVideoError}
           />
         ) : (
           <NativeVideo
             src={content.mediaUrl}
             startSeconds={resumeAt}
             onProgress={onPlayback}
+            onError={onVideoError}
           />
         )}
         {content.text && (
@@ -694,10 +844,12 @@ function NativeVideo({
   src,
   startSeconds,
   onProgress,
+  onError,
 }: {
   src: string;
   startSeconds: number;
   onProgress: (p: PlaybackProgress) => void;
+  onError: () => void;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const furthest = useRef(0);
@@ -735,6 +887,7 @@ function NativeVideo({
       }}
       onPause={() => report()}
       onEnded={() => report(true)}
+      onError={onError}
     />
   );
 }
@@ -746,7 +899,7 @@ function QuizPanel({
 }: {
   quiz: Quiz;
   token?: string | null;
-  onPassed: () => void;
+  onPassed: (result: { score: number; passed: boolean }) => void;
 }) {
   const questions = [...quiz.questions].sort(
     (a, b) => (a.order ?? 0) - (b.order ?? 0),
@@ -773,7 +926,7 @@ function QuizPanel({
         token,
       );
       setResult(r);
-      if (r.passed) onPassed();
+      if (r.passed) onPassed(r);
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -1069,18 +1222,44 @@ function NotOwned({
   onError: (message: string) => void;
 }) {
   const [offer, setOffer] = useState<CourseOffer | null>(null);
-  const [failed, setFailed] = useState(false);
+  // null: no error. 404 means the course is gone; anything else is retryable.
+  const [failed, setFailed] = useState<{ status?: number } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
     getCourseOffer(courseId, token)
-      .then(setOffer)
-      .catch(() => setFailed(true));
-  }, [courseId, token]);
+      .then((o) => {
+        if (!cancelled) setOffer(o);
+      })
+      .catch((err: Error & { status?: number }) => {
+        if (!cancelled) setFailed({ status: err?.status });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [courseId, token, attempt]);
 
   const btn =
     "mt-6 inline-block rounded bg-[#D84315] px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60";
 
+  if (failed && failed.status !== 404) {
+    return (
+      <Notice
+        title="Couldn't load this course"
+        text="Check your connection and try again."
+        action={
+          <RetryButton
+            onClick={() => {
+              setFailed(null);
+              setAttempt((n) => n + 1);
+            }}
+          />
+        }
+      />
+    );
+  }
   if (failed) {
     return (
       <Notice
@@ -1116,6 +1295,7 @@ function NotOwned({
                 await enrolInFreeCourse(courseId, token);
                 onStarted();
               } catch (err) {
+                setBusy(false);
                 onError((err as Error).message);
               }
             }}
@@ -1181,5 +1361,14 @@ function RetryButton({ onClick }: { onClick: () => void }) {
     >
       Try again
     </button>
+  );
+}
+
+// Reads the URL query, so it renders inside Suspense (required for prerendering).
+export default function CoursePlayerPage(props: any) {
+  return (
+    <Suspense fallback={null}>
+      <CoursePlayerPageInner {...props} />
+    </Suspense>
   );
 }

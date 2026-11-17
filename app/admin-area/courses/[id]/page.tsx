@@ -38,6 +38,31 @@ export default function CourseEditorPage() {
   const [selectedLesson, setSelectedLesson] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // The open lesson has unsaved edits (reported by LessonEditor).
+  const [lessonDirty, setLessonDirty] = useState(false);
+
+  /** True when it's fine to leave the open lesson (nothing unsaved, or confirmed). */
+  const confirmLeaveLesson = () =>
+    !lessonDirty ||
+    window.confirm("This lesson has unsaved changes. Leave it and lose them?");
+
+  const selectLesson = (lessonId: string) => {
+    if (lessonId === selectedLesson) return;
+    if (!confirmLeaveLesson()) return;
+    setLessonDirty(false);
+    setSelectedLesson(lessonId);
+  };
+
+  // Warn before closing or reloading the tab with unsaved lesson edits.
+  useEffect(() => {
+    if (!lessonDirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [lessonDirty]);
 
   const load = useCallback(async () => {
     if (!auth?.token) return;
@@ -121,6 +146,9 @@ export default function CourseEditorPage() {
         <div>
           <Link
             href={base}
+            onClick={(e) => {
+              if (!confirmLeaveLesson()) e.preventDefault();
+            }}
             className="text-sm text-gray-600 hover:text-gray-900"
           >
             ← All courses
@@ -129,7 +157,8 @@ export default function CourseEditorPage() {
             {course.title}
           </h1>
           <p className="text-sm text-gray-600">
-            {modules.length} modules · {lessonCount} lessons ·{" "}
+            {modules.length} module{modules.length === 1 ? "" : "s"} ·{" "}
+            {lessonCount} lesson{lessonCount === 1 ? "" : "s"} ·{" "}
             <span
               className={course.published ? "text-green-700" : "text-gray-700"}
             >
@@ -190,6 +219,7 @@ export default function CourseEditorPage() {
                 </span>
                 <Small
                   label="Rename module"
+                  disabled={busy}
                   onClick={() => {
                     const t = window.prompt("Module title", m.title);
                     if (t && t.trim() && t.trim() !== m.title)
@@ -200,14 +230,14 @@ export default function CourseEditorPage() {
                 </Small>
                 <Small
                   label="Move module up"
-                  disabled={mi === 0}
+                  disabled={busy || mi === 0}
                   onClick={() => move(mi, -1)}
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </Small>
                 <Small
                   label="Move module down"
-                  disabled={mi === modules.length - 1}
+                  disabled={busy || mi === modules.length - 1}
                   onClick={() => move(mi, 1)}
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
@@ -218,7 +248,7 @@ export default function CourseEditorPage() {
                       ? "Delete its lessons first"
                       : "Delete module"
                   }
-                  disabled={m.lessons.length > 0}
+                  disabled={busy || m.lessons.length > 0}
                   onClick={() =>
                     window.confirm(`Delete module “${m.title}”?`) &&
                     act(() => api.deleteModule(m.id))
@@ -240,7 +270,10 @@ export default function CourseEditorPage() {
                     >
                       <button
                         type="button"
-                        onClick={() => setSelectedLesson(l.id)}
+                        onClick={() => selectLesson(l.id)}
+                        aria-current={
+                          selectedLesson === l.id ? "true" : undefined
+                        }
                         className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm text-gray-800 hover:text-[#D84315]"
                       >
                         <span className="truncate">{l.title}</span>
@@ -264,7 +297,7 @@ export default function CourseEditorPage() {
                       </button>
                       <Small
                         label="Move lesson up"
-                        disabled={mi === 0 && li === 0}
+                        disabled={busy || (mi === 0 && li === 0)}
                         onClick={() => move(mi, -1, li)}
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
@@ -272,8 +305,9 @@ export default function CourseEditorPage() {
                       <Small
                         label="Move lesson down"
                         disabled={
-                          mi === modules.length - 1 &&
-                          li === m.lessons.length - 1
+                          busy ||
+                          (mi === modules.length - 1 &&
+                            li === m.lessons.length - 1)
                         }
                         onClick={() => move(mi, 1, li)}
                       >
@@ -285,13 +319,17 @@ export default function CourseEditorPage() {
               </ul>
               <button
                 type="button"
-                onClick={() =>
+                disabled={busy}
+                onClick={() => {
+                  // Adding opens the new lesson, so check for unsaved edits.
+                  if (!confirmLeaveLesson()) return;
                   act(async () => {
                     const lesson = await api.addLesson(m.id, "New lesson");
+                    setLessonDirty(false);
                     setSelectedLesson(lesson.id);
-                  })
-                }
-                className="flex w-full items-center gap-1.5 px-3 py-2 text-sm text-[#D84315] hover:bg-orange-50"
+                  });
+                }}
+                className="flex w-full items-center gap-1.5 px-3 py-2 text-sm text-[#D84315] hover:bg-orange-50 disabled:opacity-50"
               >
                 <Plus className="h-4 w-4" aria-hidden /> Add lesson
               </button>
@@ -299,6 +337,7 @@ export default function CourseEditorPage() {
           ))}
           <button
             type="button"
+            disabled={busy}
             onClick={() => {
               const t = window.prompt(
                 "Module title",
@@ -308,7 +347,7 @@ export default function CourseEditorPage() {
               );
               if (t && t.trim()) act(() => api.addModule(course.id, t.trim()));
             }}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded border border-dashed border-gray-300 px-3 py-2 text-sm text-gray-700 hover:border-[#D84315]"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded border border-dashed border-gray-300 px-3 py-2 text-sm text-gray-700 hover:border-[#D84315] disabled:opacity-50"
           >
             <Plus className="h-4 w-4" aria-hidden /> Add module
           </button>
@@ -322,7 +361,11 @@ export default function CourseEditorPage() {
               lesson={selected}
               token={auth?.token}
               onChanged={load}
-              onDeleted={() => setSelectedLesson(null)}
+              onDeleted={() => {
+                setLessonDirty(false);
+                setSelectedLesson(null);
+              }}
+              onDirtyChange={setLessonDirty}
             />
           ) : (
             <div className="py-16 text-center text-sm text-gray-600">
@@ -400,7 +443,8 @@ function CourseDetails({
         tutorId: form.tutorId || null,
         title: form.title.trim(),
         description: form.description.trim(),
-        ...(form.categoryId ? { categoryId: form.categoryId } : {}),
+        // "" is "No category": send null so the category can be cleared.
+        categoryId: form.categoryId || null,
         tutorName: form.tutorName.trim(),
         ...(form.thumbnailUrl ? { thumbnailUrl: form.thumbnailUrl } : {}),
         ...extra,
@@ -714,7 +758,7 @@ function Small({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-800 disabled:opacity-30"
+      className="rounded p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800 disabled:opacity-30"
     >
       {children}
     </button>

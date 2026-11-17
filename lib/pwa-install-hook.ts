@@ -8,6 +8,11 @@
 import { useEffect, useState } from "react";
 import { markPWAInstalled, markInstallDismissed } from "./pwa-persistence";
 
+/** Development-only logging; silent in production. */
+function debugLog(...args: unknown[]) {
+  if (process.env.NODE_ENV !== "production") console.log(...args);
+}
+
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
@@ -43,12 +48,12 @@ export function usePWAInstall(): UsePWAInstallReturn {
       // Store the event for later use
       setPromptEvent(e as BeforeInstallPromptEvent);
 
-      console.log("[PWA] Install prompt captured");
+      debugLog("[PWA] Install prompt captured");
     };
 
     // Listen for app installed event
     const handleAppInstalled = () => {
-      console.log("[PWA] App installed");
+      debugLog("[PWA] App installed");
       markPWAInstalled();
       setAppInstalled(true);
       setPromptEvent(null); // Clear the prompt
@@ -85,7 +90,7 @@ export function usePWAInstall(): UsePWAInstallReturn {
       // Wait for user response
       const { outcome } = await promptEvent.userChoice;
 
-      console.log(`[PWA] User ${outcome} the install prompt`);
+      debugLog(`[PWA] User ${outcome} the install prompt`);
 
       if (outcome === "accepted") {
         markPWAInstalled();

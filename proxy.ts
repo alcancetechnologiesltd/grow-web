@@ -1,3 +1,4 @@
+import { backendHeaders } from "./lib/backend";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getDefaultRouteForRole, hasRouteAccess } from "./lib/rbac";
@@ -13,11 +14,11 @@ const AREAS = ["/member-area", "/tutor-area", "/admin-area", "/su-area"];
  * is rejected, or null when it can't be checked right now (the area layout
  * and the API still check).
  */
-async function roleFor(token: string): Promise<string | "invalid" | null> {
+async function roleFor(request: NextRequest, token: string): Promise<string | "invalid" | null> {
   if (!API_KEY) return null;
   try {
     const res = await fetch(`${API_BASE}/api/v1/users/me`, {
-      headers: { "X-API-Key": API_KEY, Authorization: `Bearer ${token}` },
+      headers: await backendHeaders(request, { Authorization: `Bearer ${token}` }),
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
@@ -198,7 +199,7 @@ export async function proxy(request: NextRequest) {
     // session gets a real redirect before any of the page is rendered.
     const area = AREAS.find((a) => matchesRoute(pathname, a));
     if (area) {
-      const role = await roleFor(accessToken.value);
+      const role = await roleFor(request, accessToken.value);
       if (role === "invalid") {
         const loginUrl = new URL("/auth/login", request.url);
         loginUrl.searchParams.set("redirect", `${pathname}${request.nextUrl.search}`);

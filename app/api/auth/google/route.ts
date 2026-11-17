@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
   try {
     const res = await fetch(`${API_BASE}/api/v1/auth/google`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-API-Key": API_KEY },
+      headers: { "Content-Type": "application/json", ...(await backendHeaders(req)) },
       body: JSON.stringify({ credential }),
       cache: "no-store",
     });

@@ -1,9 +1,11 @@
 "use client";
 
+import { Suspense } from "react";
+
 import { useRouter, useSearchParams } from "next/navigation";
 import ForgotPasswordModal from "../../../app/components/ForgotPasswordModal";
 
-export default function Page() {
+function PageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
@@ -19,5 +21,14 @@ export default function Page() {
         />
       </div>
     </div>
+  );
+}
+
+// Reads the URL query, so it renders inside Suspense (required for prerendering).
+export default function Page(props: any) {
+  return (
+    <Suspense fallback={null}>
+      <PageInner {...props} />
+    </Suspense>
   );
 }

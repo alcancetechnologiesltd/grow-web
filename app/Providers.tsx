@@ -4,6 +4,63 @@ import { ReactNode, useEffect } from "react";
 import { AuthProvider } from "./contexts/AuthContext";
 import { AppInitializationProvider } from "./contexts/AppInitializationContext";
 import AppGate from "./components/AppGate";
+import { readAuthCookie } from "../lib/auth-cookie";
+import { HUB_URL } from "../lib/lms";
+
+/** Pages that need a session; a rejected token there sends the user to sign in. */
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/member-area",
+  "/tutor-area",
+  "/admin-area",
+  "/su-area",
+  "/courses/checkout",
+  "/lms",
+];
+
+function onLmsHost(): boolean {
+  return window.location.hostname.startsWith("lms.");
+}
+
+function onProtectedPage(): boolean {
+  if (onLmsHost()) return true; // every LMS page needs a login
+  const path = window.location.pathname;
+  return PROTECTED_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
+}
+
+/** The same-origin path a fetch goes to, or null for other origins. */
+function sameOriginPath(input: RequestInfo | URL): string | null {
+  try {
+    const raw =
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.href
+          : input.url;
+    const url = new URL(raw, window.location.href);
+    return url.origin === window.location.origin ? url.pathname : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether the request carried a login: a Bearer header or the auth cookie. */
+function sentToken(input: RequestInfo | URL, init?: RequestInit): boolean {
+  const auth =
+    new Headers(init?.headers).get("authorization") ??
+    (input instanceof Request ? input.headers.get("authorization") : null);
+  if (auth && /^Bearer\s+\S+/i.test(auth)) return true;
+  return !!readAuthCookie();
+}
+
+/** Where to sign in again, coming back to the current page afterwards. */
+function loginUrl(): string {
+  const here = window.location.pathname + window.location.search;
+  if (onLmsHost()) {
+    return `${HUB_URL}/auth/login?redirect=${encodeURIComponent(window.location.href)}`;
+  }
+  return `/auth/login?redirect=${encodeURIComponent(here)}`;
+}
 
 export default function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -11,50 +68,38 @@ export default function Providers({ children }: { children: ReactNode }) {
 
     const originalFetch = window.fetch.bind(window);
 
-    // Track if a 401 redirect is already in progress to prevent multiple redirects
+    // Only one redirect, however many requests fail at once
     let isRedirecting = false;
 
     const patchedFetch = async (
       ...args: Parameters<typeof window.fetch>
     ): ReturnType<typeof window.fetch> => {
-      try {
-        const res = await originalFetch(...args);
-        if (res && res.status === 401 && !isRedirecting) {
-          // Get the current page for the redirect query parameter
-          const currentPath = window.location.pathname + window.location.search;
+      const [input, init] = args;
+      // Decide before sending: the cookie may be cleared while it is in flight.
+      const path = sameOriginPath(input);
+      const watch =
+        path !== null &&
+        path.startsWith("/api/") &&
+        // A wrong password (or expired reset code) is a 401 too; it is not
+        // a lost session.
+        !path.startsWith("/api/auth/") &&
+        sentToken(input, init);
 
-          // Only add redirect for member-area pages
-          const shouldAddRedirect =
-            currentPath.startsWith("/member-area") ||
-            currentPath.startsWith("/su-area") ||
-            currentPath.startsWith("/admin-area") ||
-            currentPath.startsWith("/tutor-area");
-
-          // Emit event to trigger logout and redirect
-          window.dispatchEvent(
-            new CustomEvent("auth:unauthorized", {
-              detail: {
-                shouldRedirect: true,
-                redirectPath: shouldAddRedirect ? currentPath : undefined,
-              },
-            })
-          );
-
-          isRedirecting = true;
-        }
-        return res;
-      } catch (err) {
-        throw err;
+      const res = await originalFetch(...args);
+      if (watch && res.status === 401 && !isRedirecting) {
+        const redirectTo = onProtectedPage() ? loginUrl() : undefined;
+        if (redirectTo) isRedirecting = true;
+        // AuthContext clears the session and, on protected pages, redirects.
+        window.dispatchEvent(
+          new CustomEvent("auth:unauthorized", { detail: { redirectTo } }),
+        );
       }
+      return res;
     };
 
-    // Patch global fetch
-    // @ts-ignore
-    window.fetch = patchedFetch;
+    window.fetch = patchedFetch as typeof window.fetch;
 
     return () => {
-      // restore original
-      // @ts-ignore
       window.fetch = originalFetch;
     };
   }, []);

@@ -23,7 +23,6 @@ export function storeEnrollmentIntent(courseId: string): void {
 
   try {
     sessionStorage.setItem(INTENT_KEY, checkoutUrl);
-    console.log("[Enrollment Intent] Stored intent:", checkoutUrl);
   } catch (error) {
     console.warn("Failed to store enrollment intent:", error);
   }
@@ -53,7 +52,6 @@ export function clearEnrollmentIntent(): void {
   try {
     const intent = sessionStorage.getItem(INTENT_KEY);
     sessionStorage.removeItem(INTENT_KEY);
-    console.log("[Enrollment Intent] Cleared intent:", intent);
   } catch (error) {
     console.warn("Failed to clear enrollment intent:", error);
   }
@@ -104,10 +102,6 @@ export function getPostAuthRedirect(
       const urlParams = new URLSearchParams(window.location.search);
       const redirectParam = urlParams.get("redirect");
       if (redirectParam && isSafeRedirect(redirectParam)) {
-        console.log(
-          "[Enrollment Intent] Using redirect query parameter:",
-          redirectParam
-        );
         return redirectParam;
       }
     } catch (error) {
@@ -118,11 +112,6 @@ export function getPostAuthRedirect(
   // Check for enrollment intent (second priority)
   const intent = getEnrollmentIntent();
   const redirectUrl = intent || defaultRedirect;
-  console.log("[Enrollment Intent] Post-auth redirect:", {
-    intent,
-    redirectUrl,
-    hasIntent: !!intent,
-  });
   return redirectUrl;
 }
 

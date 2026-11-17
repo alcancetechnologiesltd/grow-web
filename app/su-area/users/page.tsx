@@ -105,7 +105,13 @@ export default function SuUsersPage() {
         <div>
           <h1 className="text-xl font-bold">Users</h1>
           <p className="text-sm text-gray-600">
-            {data ? `${data.total.toLocaleString()} accounts` : "Loading…"}
+            {data
+              ? `${data.total.toLocaleString()} account${data.total === 1 ? "" : "s"}`
+              : loading
+                ? "Loading…"
+                : error
+                  ? "Couldn't load accounts"
+                  : ""}
           </p>
         </div>
       </div>
@@ -150,8 +156,19 @@ export default function SuUsersPage() {
         </div>
       )}
       {error && (
-        <div className="rounded border border-red-100 bg-red-50 p-3 text-sm text-red-800">
-          {error}
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded border border-red-100 bg-red-50 p-3 text-sm text-red-800"
+        >
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => load()}
+            disabled={loading}
+            className="rounded border border-red-200 bg-white px-3 py-1 text-red-700 hover:bg-red-50 disabled:opacity-60"
+          >
+            Try again
+          </button>
         </div>
       )}
 

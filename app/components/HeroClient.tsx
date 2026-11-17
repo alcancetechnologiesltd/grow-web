@@ -1,18 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth } from "../contexts/AuthContext";
+import { LMS_URL } from "../../lib/lms";
+
+const noopSubscribe = () => () => {};
+
+/** True once on the client, so signed-in UI never mismatches the server HTML. */
+function useHydrated() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+}
 
 export function HeroActions() {
-  const { openSignup } = useAuth();
+  const { token } = useAuth();
+  const hydrated = useHydrated();
+  const signedIn = hydrated && !!token;
   return (
     <>
-      <button
-        type="button"
-        onClick={() => openSignup()}
+      <a
+        href={signedIn ? LMS_URL : "/courses"}
         data-ga-event="hero_cta_start_learning"
-        data-ga-label="Start Learning for Free"
-        className="rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
+        data-ga-label={signedIn ? "Go to my courses" : "Browse courses"}
+        className="flex items-center justify-center rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
         style={{ backgroundColor: "#D84315" }}
         onMouseEnter={(e) =>
           (e.currentTarget.style.backgroundColor = "#BF360C")
@@ -20,19 +33,17 @@ export function HeroActions() {
         onMouseLeave={(e) =>
           (e.currentTarget.style.backgroundColor = "#D84315")
         }
-        aria-label="Start learning for free"
       >
-        Start Learning for Free
-      </button>
+        {signedIn ? "Go to my courses" : "Browse courses"}
+      </a>
       <a
         href="/courses"
         data-ga-event="hero_cta_explore_paths"
-        data-ga-label="Explor AI powered skills"
+        data-ga-label="Explore AI-powered skills"
         className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
         style={{ borderColor: "#D84315", color: "#D84315" }}
-        aria-label="Explor AI powered skills"
       >
-        Explor AI powered skills
+        Explore AI-powered skills
       </a>
     </>
   );
@@ -52,23 +63,65 @@ export function HeroMedia() {
   );
 }
 
-// Public Cloudinary asset; viewing it needs no credentials.
-const HERO_VIDEO_URL =
-  "https://res.cloudinary.com/dwjb5m7tj/video/upload/v1765555934/Start-your-growth-journey_yn8r8r.mp4";
+// Public Cloudinary asset; viewing it needs no credentials. Served resized
+// (960px wide, auto format and quality) rather than the full-size upload.
+const HERO_VIDEO_BASE = "https://res.cloudinary.com/dwjb5m7tj/video/upload";
+const HERO_VIDEO_ID = "v1765555934/Start-your-growth-journey_yn8r8r";
+const HERO_VIDEO_URL = `${HERO_VIDEO_BASE}/f_auto,q_auto,w_960/${HERO_VIDEO_ID}.mp4`;
+/** First frame of the same video, as an image. */
+const HERO_POSTER_URL = `${HERO_VIDEO_BASE}/so_0,f_auto,q_auto,w_960/${HERO_VIDEO_ID}.jpg`;
+
+const WIDE_QUERY = "(min-width: 1024px)";
+
+/** Data saver on (Chrome/Android "Lite mode" and similar). */
+function prefersSaveData(): boolean {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  return nav.connection?.saveData === true;
+}
 
 function HeroVideo() {
   const [failed, setFailed] = useState(false);
+  // "video" on wide screens, "poster" on wide screens with data saver on,
+  // null on small screens (the hero media is hidden there) and before mount.
+  const [mode, setMode] = useState<"video" | "poster" | null>(null);
 
-  if (!failed) {
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE_QUERY);
+    const update = () =>
+      setMode(mq.matches ? (prefersSaveData() ? "poster" : "video") : null);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  if (mode === null) return null;
+
+  if (!failed && mode === "video") {
     return (
       <video
         src={HERO_VIDEO_URL}
+        poster={HERO_POSTER_URL}
+        preload="none"
         autoPlay
         muted
         loop
         playsInline
         className="h-full w-full object-cover"
         aria-label="Intro video"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  if (!failed && mode === "poster") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={HERO_POSTER_URL}
+        alt=""
+        width={960}
+        height={540}
+        className="h-full w-full object-cover"
         onError={() => setFailed(true)}
       />
     );

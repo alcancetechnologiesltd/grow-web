@@ -107,7 +107,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
 
         {/* Course Category Tabs */}
         <div
-          className="mb-8 flex gap-4 overflow-x-auto border-b pb-4"
+          className="mb-8 flex gap-4 overflow-x-auto border-b border-gray-200 pb-4"
           role="tablist"
           aria-label="Course categories"
         >
@@ -194,9 +194,9 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   }
                   icon={iconForCategory(course.category)}
                   badge={course.badge}
-                  href={course.slug ? `/courses/${course.slug}` : course.href}
+                  href={course.id ? `/courses/${course.id}` : course.href}
                   courseId={course.id}
-                  imageUrl={course.thumbnailUrl}
+                  imageUrl={course.thumbnailUrl /* CourseCard resizes it */}
                 />
               );
             })}

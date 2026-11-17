@@ -1,29 +1,27 @@
 "use client";
 
 import { Search, Play, Clock, BookOpen } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useId } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuth } from "../../contexts/AuthContext";
 import { lmsCourseUrl } from "../../../lib/lms";
+import { coverUrl } from "../../../lib/image";
 
-/**
- * `MyCourses` — displays the user's enrolled courses with search and filters.
- * Keep business logic minimal; fetch data via hooks or server actions when needed.
- *
- * @returns {JSX.Element} The my-courses view.
- */
-export default function MyCourses() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filter, setFilter] = useState("all");
+type OwnedCourse = {
+  id: string;
+  title: string;
+  tutor: string | null;
+  progress: number;
+  totalLessons: number | null;
+  completedLessons: number | null;
+  duration: string | null;
+  enrolledDate: string | null;
+  status: string;
+  thumbnail: string | null;
+};
 
-  const { token, openLogin } = useAuth();
-  const [courses, setCourses] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const normalizeStatus = (status?: string | null) => {
-    if (!status) return "in-progress";
+const normalizeStatus = (status: unknown, progress: number) => {
+  if (status) {
     const s = String(status).toLowerCase();
     if (s.includes("complete")) return "completed";
     if (
@@ -33,151 +31,177 @@ export default function MyCourses() {
     )
       return "in-progress";
     if (s.includes("not") || s.includes("none")) return "not-started";
-    return s;
-  };
+  }
+  // No usable status: derive it from progress.
+  if (progress >= 100) return "completed";
+  if (progress > 0) return "in-progress";
+  return "not-started";
+};
 
-  useEffect(() => {
-    if (!token) return;
+const toCount = (v: unknown): number | null => {
+  const n = Number(v);
+  return v === null || v === undefined || v === "" || Number.isNaN(n)
+    ? null
+    : n;
+};
 
-    let cancelled = false;
-    const fetchEnrolments = async () => {
+function normalise(data: any): OwnedCourse[] {
+  let items: any[] = [];
+  if (Array.isArray(data)) items = data;
+  else if (data && Array.isArray(data.data)) items = data.data;
+  else if (data && Array.isArray(data.enrolments)) items = data.enrolments;
+  else if (data && Array.isArray(data.items)) items = data.items;
+
+  return items.map((e: any, index: number) => {
+    const c = e.course || e;
+    const courseProgress = c.courseProgress || e.courseProgress || null;
+    const progress = Math.min(
+      100,
+      Math.max(
+        0,
+        Math.round(
+          Number(e.progress ?? c.progress ?? courseProgress?.progress ?? 0) ||
+            0,
+        ),
+      ),
+    );
+    const rawStatus = e.status ?? c.status ?? courseProgress?.status ?? null;
+    const duration = c.duration ?? c.totalDuration ?? null;
+    return {
+      // Stable key: course id, else enrolment id, else position.
+      id: String(c.id || e.courseId || e.id || `enrolment-${index}`),
+      title: c.title || c.name || "Untitled",
+      tutor: c.tutorName || c.instructor || c.author || c.by || null,
+      progress,
+      totalLessons: toCount(c.totalLessons ?? c.lessonsCount),
+      completedLessons: toCount(
+        e.completedLessons ?? courseProgress?.completedLessons,
+      ),
+      duration: duration ? String(duration) : null,
+      enrolledDate:
+        e.enrolledAt || e.enrolledDate || c.enrolledAt || c.enrolledDate || null,
+      status: normalizeStatus(rawStatus, progress),
+      thumbnail: c.thumbnailUrl || c.thumbnail || c.image || null,
+    };
+  });
+}
+
+const formatDate = (iso: string | null) => {
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString();
+};
+
+/** A link into the LMS that also covers the whole card (stretched link). */
+function ActionButton({ course }: { course: OwnedCourse }) {
+  return (
+    <a
+      href={lmsCourseUrl(course.id)}
+      className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors after:absolute after:inset-0 focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+    >
+      <Play className="h-4 w-4" aria-hidden="true" />
+      {course.status === "completed"
+        ? "Review course"
+        : course.status === "not-started"
+          ? "Start learning"
+          : "Continue learning"}
+      <span className="sr-only">: {course.title}</span>
+    </a>
+  );
+}
+
+const getStatusColor = (status: string) => {
+  switch (status) {
+    case "completed":
+      return "text-green-700 bg-green-100";
+    case "in-progress":
+      return "text-blue-700 bg-blue-100";
+    default:
+      return "text-gray-700 bg-gray-100";
+  }
+};
+
+const getStatusText = (status: string) => {
+  switch (status) {
+    case "completed":
+      return "Completed";
+    case "in-progress":
+      return "In Progress";
+    case "not-started":
+      return "Not Started";
+    default:
+      return "Unknown";
+  }
+};
+
+/**
+ * `MyCourses` — the courses the learner owns, with search and a status filter.
+ */
+export default function MyCourses() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filter, setFilter] = useState("all");
+  const searchId = useId();
+  const filterId = useId();
+
+  const { token, authReady } = useAuth();
+  const [courses, setCourses] = useState<OwnedCourse[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(
+    async (isCurrent: () => boolean = () => true) => {
+      // Wait for the stored session to be read before deciding.
+      if (!authReady) return;
+      if (!token) {
+        setLoading(false);
+        return;
+      }
       setLoading(true);
       setError(null);
       try {
         const res = await fetch("/api/enrolments/my-enrolments", {
           method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         });
-
         // Global 401 handler will catch unauthorized responses
-        if (!res.ok) {
-          throw new Error(`Failed to fetch enrolments: ${res.statusText}`);
-        }
-
+        if (!res.ok) throw new Error("We couldn't load your courses.");
         const data = await res.json().catch(() => null);
-
-        let items: any[] = [];
-        if (Array.isArray(data)) items = data;
-        else if (data && Array.isArray(data.data)) items = data.data;
-        else if (data && Array.isArray(data.enrolments))
-          items = data.enrolments;
-        else if (data && data.items && Array.isArray(data.items))
-          items = data.items;
-
-        const normalized = items.map((e: any) => {
-          const c = e.course || e;
-          const courseProgress = c.courseProgress || e.courseProgress || null;
-          const rawStatus =
-            e.status ?? c.status ?? courseProgress?.status ?? null;
-          const status = normalizeStatus(rawStatus);
-          const progress =
-            e.progress ?? c.progress ?? courseProgress?.progress ?? 0;
-          return {
-            id: c.id || e.courseId || e.id || Math.random(),
-            title: c.title || c.name || "Untitled",
-            By: c.tutorName || c.instructor || c.author || c.by || "Unknown",
-            progress: Math.round(Number(progress) || 0),
-            totalLessons: c.totalLessons ?? c.lessonsCount ?? 0,
-            completedLessons:
-              e.completedLessons ?? courseProgress?.completedLessons ?? 0,
-            duration: c.duration ?? c.totalDuration ?? "",
-            enrolledDate:
-              e.enrolledAt ||
-              e.enrolledDate ||
-              c.enrolledAt ||
-              c.enrolledDate ||
-              new Date().toISOString(),
-            status,
-            thumbnail:
-              c.thumbnailUrl ||
-              c.thumbnail ||
-              c.image ||
-              "/images/course-thumbnails/default.jpg",
-            category: c.category?.name || c.category || "General",
-          };
-        });
-
-        if (!cancelled) setCourses(normalized);
+        if (isCurrent()) {
+          setCourses(normalise(data));
+          setLoaded(true);
+        }
       } catch (err: any) {
-        if (!cancelled) setError(err?.message || "Failed to fetch enrolments");
+        if (isCurrent())
+          setError(err?.message || "We couldn't load your courses.");
       } finally {
-        if (!cancelled) setLoading(false);
+        if (isCurrent()) setLoading(false);
       }
-    };
+    },
+    [token, authReady],
+  );
 
-    fetchEnrolments();
+  useEffect(() => {
+    let cancelled = false;
+    load(() => !cancelled);
     return () => {
       cancelled = true;
     };
-  }, [token, openLogin]);
+  }, [load]);
 
+  const term = searchTerm.trim().toLowerCase();
   const filteredCourses = courses.filter((course) => {
     const matchesSearch =
-      course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      course.By.toLowerCase().includes(searchTerm.toLowerCase());
+      !term ||
+      course.title.toLowerCase().includes(term) ||
+      (course.tutor ?? "").toLowerCase().includes(term);
     const matchesFilter = filter === "all" || course.status === filter;
     return matchesSearch && matchesFilter;
   });
 
-  function ActionButton({
-    course,
-    token,
-  }: {
-    course: any;
-    token?: string | null;
-  }) {
-    const router = useRouter();
-
-    const handleClick = (e: React.MouseEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      // Navigate to learning page for this course
-      window.location.assign(lmsCourseUrl(course.id));
-    };
-
-    return (
-      <button
-        type="button"
-        onClick={handleClick}
-        className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C] transition-colors"
-      >
-        <Play className="h-4 w-4" />
-        {course.status === "completed"
-          ? "Review Course"
-          : course.status === "not-started"
-          ? "Start Learning"
-          : "Continue Learning"}
-      </button>
-    );
-  }
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "completed":
-        return "text-green-600 bg-green-100";
-      case "in-progress":
-        return "text-blue-600 bg-blue-100";
-      case "not-started":
-        return "text-gray-600 bg-gray-100";
-      default:
-        return "text-gray-600 bg-gray-100";
-    }
-  };
-
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case "completed":
-        return "Completed";
-      case "in-progress":
-        return "In Progress";
-      case "not-started":
-        return "Not Started";
-      default:
-        return "Unknown";
-    }
-  };
+  const loginHref = `/auth/login?redirect=${encodeURIComponent(
+    "/member-area/users-courses",
+  )}`;
 
   return (
     <div className="space-y-6">
@@ -186,8 +210,7 @@ export default function MyCourses() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">My Courses</h1>
           <p className="text-gray-600">
-            consileconsile Track your learning progress and continue where you
-            left off
+            Track your learning progress and continue where you left off
           </p>
         </div>
         <Link
@@ -201,9 +224,16 @@ export default function MyCourses() {
       {/* Search and Filter */}
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <label htmlFor={searchId} className="sr-only">
+            Search your courses
+          </label>
+          <Search
+            className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400"
+            aria-hidden="true"
+          />
           <input
-            type="text"
+            id={searchId}
+            type="search"
             placeholder="Search courses..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -211,7 +241,11 @@ export default function MyCourses() {
           />
         </div>
         <div className="flex gap-2">
+          <label htmlFor={filterId} className="sr-only">
+            Filter by status
+          </label>
           <select
+            id={filterId}
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D84315] focus:border-transparent"
@@ -224,20 +258,36 @@ export default function MyCourses() {
         </div>
       </div>
 
-      {!token && (
+      {authReady && !token && (
         <div className="p-4 bg-yellow-50 rounded border border-yellow-100 text-sm text-yellow-800">
-          <p className="mb-2">Sign in to view your enrolled courses.</p>
-          <button
-            type="button"
-            onClick={openLogin}
-            className="px-3 py-1 bg-[#D84315] text-white rounded"
+          <p className="mb-2">Sign in to view your courses.</p>
+          <a
+            href={loginHref}
+            className="inline-block px-3 py-1 bg-[#D84315] text-white rounded"
           >
             Sign in
+          </a>
+        </div>
+      )}
+
+      {error && (
+        <div
+          role="alert"
+          className="p-4 bg-red-50 rounded border border-red-100 text-sm text-red-800"
+        >
+          <p className="mb-2">{error}</p>
+          <button
+            type="button"
+            onClick={() => load()}
+            disabled={loading}
+            className="px-3 py-1 bg-[#D84315] text-white rounded disabled:opacity-60"
+          >
+            {loading ? "Retrying…" : "Try again"}
           </button>
         </div>
       )}
 
-      {loading && (
+      {loading && !loaded && (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
             <div
@@ -257,89 +307,140 @@ export default function MyCourses() {
 
       {/* Courses Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {filteredCourses.map((course) => (
-          <div
-            key={course.id}
-            className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
-          >
-            {/* Course Thumbnail */}
-            <div className="relative bg-gray-200 overflow-hidden">
-              <div className="w-full aspect-4/3 sm:aspect-video bg-gray-200">
-                <img
-                  src={course.thumbnail}
-                  alt={`${course.title} thumbnail`}
-                  loading="lazy"
-                  className="w-full h-full object-cover block"
-                />
-              </div>
-              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3">
-                <div className="flex items-center justify-between text-white text-sm">
-                  <span
-                    className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(
-                      course.status
-                    )}`}
-                  >
-                    {getStatusText(course.status)}
-                  </span>
-                  <span>{course.progress}%</span>
+        {filteredCourses.map((course) => {
+          const enrolled = formatDate(course.enrolledDate);
+          const hasLessons =
+            course.totalLessons !== null && course.totalLessons > 0;
+          return (
+            <div
+              key={course.id}
+              className="relative bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+            >
+              {/* Course Thumbnail */}
+              <div className="relative bg-gray-200 overflow-hidden">
+                <div className="w-full aspect-4/3 sm:aspect-video bg-linear-to-br from-[#D84315] to-[#FF8A50]">
+                  {course.thumbnail ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={coverUrl(course.thumbnail, 480)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover block"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center">
+                      <BookOpen
+                        className="h-10 w-10 text-white/60"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  )}
+                </div>
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3">
+                  <div className="flex items-center justify-between text-white text-sm">
+                    <span
+                      className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(
+                        course.status,
+                      )}`}
+                    >
+                      {getStatusText(course.status)}
+                    </span>
+                    <span>{course.progress}%</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Course Content */}
-            <div className="p-4">
-              <div className="flex items-start justify-between mb-2">
-                <h3 className="font-semibold text-gray-900 line-clamp-2 text-base md:text-lg">
-                  {course.title}
-                </h3>
-              </div>
-
-              <p className="text-sm text-gray-600 mb-3">by {course.By}</p>
-
-              {/* Progress Bar */}
-              <div className="mb-3">
-                <div className="flex justify-between text-xs text-gray-600 mb-1">
-                  <span>
-                    {course.completedLessons}/{course.totalLessons} lessons
-                  </span>
-                  <span>{course.progress}%</span>
+              {/* Course Content */}
+              <div className="p-4">
+                <div className="flex items-start justify-between mb-2">
+                  <h3 className="font-semibold text-gray-900 line-clamp-2 text-base md:text-lg">
+                    {course.title}
+                  </h3>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+
+                {course.tutor && (
+                  <p className="text-sm text-gray-600 mb-3">by {course.tutor}</p>
+                )}
+
+                {/* Progress Bar */}
+                <div className="mb-3">
+                  <div className="flex justify-between text-xs text-gray-600 mb-1">
+                    <span>
+                      {hasLessons
+                        ? `${course.completedLessons ?? 0}/${course.totalLessons} lessons`
+                        : "Progress"}
+                    </span>
+                    <span>{course.progress}%</span>
+                  </div>
                   <div
-                    className="bg-[#D84315] h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${course.progress}%` }}
-                  ></div>
+                    className="w-full bg-gray-200 rounded-full h-2"
+                    aria-hidden="true"
+                  >
+                    <div
+                      className="bg-[#D84315] h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${course.progress}%` }}
+                    ></div>
+                  </div>
                 </div>
-              </div>
 
-              {/* Course Meta */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-gray-500 mb-4 gap-2">
-                <div className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  <span className="text-xs">{course.duration}</span>
-                </div>
-                <span className="text-xs">
-                  Enrolled {new Date(course.enrolledDate).toLocaleDateString()}
-                </span>
-              </div>
+                {/* Course Meta */}
+                {(course.duration || enrolled) && (
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-gray-500 mb-4 gap-2">
+                    {course.duration ? (
+                      <div className="flex items-center gap-1">
+                        <Clock className="h-4 w-4" aria-hidden="true" />
+                        <span className="text-xs">{course.duration}</span>
+                      </div>
+                    ) : (
+                      <span />
+                    )}
+                    {enrolled && (
+                      <span className="text-xs">Bought {enrolled}</span>
+                    )}
+                  </div>
+                )}
 
-              {/* Action Button */}
-              <ActionButton course={course} token={token} />
+                {/* Action Button */}
+                <ActionButton course={course} />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      {filteredCourses.length === 0 && (
+      {!loading && !error && token && filteredCourses.length === 0 && (
         <div className="text-center py-12">
-          <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">
-            No courses found
-          </h3>
-          <p className="text-gray-600">
-            Try adjusting your search or filter criteria
-          </p>
+          <BookOpen
+            className="h-12 w-12 text-gray-400 mx-auto mb-4"
+            aria-hidden="true"
+          />
+          {courses.length === 0 ? (
+            <>
+              <h2 className="text-lg font-medium text-gray-900 mb-2">
+                You haven&apos;t bought a course yet
+              </h2>
+              <p className="text-gray-600">
+                Buy a course once and keep it for good.
+              </p>
+              <Link
+                href="/courses"
+                className="mt-4 inline-block px-4 py-2 bg-[#D84315] text-white text-sm font-medium rounded-lg hover:bg-[#BF360C]"
+              >
+                Browse courses
+              </Link>
+            </>
+          ) : (
+            <>
+              <h2 className="text-lg font-medium text-gray-900 mb-2">
+                No courses match your search
+              </h2>
+              <p className="text-gray-600">
+                Try a different search or filter.
+              </p>
+            </>
+          )}
         </div>
       )}
     </div>

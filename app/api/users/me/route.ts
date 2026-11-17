@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -26,7 +27,7 @@ export async function GET() {
     const res = await fetch(`${API_BASE}/api/v1/users/me`, {
       method: "GET",
       headers: {
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders()),
         Authorization: `Bearer ${accessToken}`,
       },
     });
@@ -72,7 +73,7 @@ export async function PATCH(req: Request) {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders(req)),
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify(body),
@@ -116,7 +117,7 @@ export async function DELETE() {
     const res = await fetch(`${API_BASE}/api/v1/users/me`, {
       method: "DELETE",
       headers: {
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders()),
         Authorization: `Bearer ${accessToken}`,
       },
     });

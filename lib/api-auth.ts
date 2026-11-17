@@ -1,3 +1,4 @@
+import { backendHeaders } from "./backend";
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -35,7 +36,7 @@ export async function verifyAuth(
     const response = await fetch(`${API_BASE}/api/v1/users/me`, {
       method: "GET",
       headers: {
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders(request)),
         Authorization: `Bearer ${accessToken}`,
       },
     });

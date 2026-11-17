@@ -1,5 +1,8 @@
 import { Users, Lightbulb, MessageCircle, ArrowRight } from "lucide-react";
 
+const SUPPORT_EMAIL =
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "help@alcancetech.com";
+
 const expertisePoints = [
   {
     icon: Users,
@@ -59,8 +62,10 @@ export default function InstructorsExpertise() {
         </div>
 
         <div className="text-center">
-          <button
-            type="button"
+          <a
+            href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+              "Teaching on AlcanceNG"
+            )}`}
             className="inline-flex items-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
             style={{ borderColor: "#D84315", color: "#D84315" }}
             onMouseEnter={(e) => {
@@ -72,7 +77,7 @@ export default function InstructorsExpertise() {
           >
             Teach on AlcanceNG
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </div>
     </section>

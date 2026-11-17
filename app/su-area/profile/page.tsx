@@ -24,9 +24,6 @@ export default function SUProfilePage() {
     phone: "",
     location: "",
     bio: "",
-    totalCourses: 0,
-    completedCourses: 0,
-    totalHours: 0,
     createdAt: "",
     updatedAt: "",
   });
@@ -68,17 +65,22 @@ export default function SUProfilePage() {
   };
 
   const handleSave = async () => {
+    const name = profile.name.trim();
+    if (!name) {
+      setError("Please enter your name.");
+      return;
+    }
     try {
       setIsSaving(true);
       setError(null);
 
       const updateData = {
-        name: profile.name,
+        name,
         metadata: {
           ...profile.metadata,
-          phone: profile.phone,
-          location: profile.location,
-          bio: profile.bio,
+          phone: profile.phone.trim(),
+          location: profile.location.trim(),
+          bio: profile.bio.trim(),
         },
       };
 

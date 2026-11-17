@@ -1,11 +1,13 @@
 "use client";
 
+import { Suspense } from "react";
+
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import SignupModal from "../../../app/components/SignupModal";
 import { storeEnrollmentIntent } from "../../../lib/enrollment-intent";
 
-export default function Page() {
+function PageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -34,5 +36,14 @@ export default function Page() {
         />
       </div>
     </div>
+  );
+}
+
+// Reads the URL query, so it renders inside Suspense (required for prerendering).
+export default function Page(props: any) {
+  return (
+    <Suspense fallback={null}>
+      <PageInner {...props} />
+    </Suspense>
   );
 }

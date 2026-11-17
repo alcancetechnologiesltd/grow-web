@@ -86,30 +86,60 @@ if [[ -n "$ENV_FILE" ]]; then
   cp "$ENV_FILE" .env.local
 fi
 
+# Dependencies first, while the running app still serves the old build.
+echo "Installing dependencies..."
+"$PNPM_BIN" install --frozen-lockfile || "$PNPM_BIN" install
+
+STAGE=""
 if [[ -n "$BUILD_ARTIFACT" ]]; then
   if [[ ! -f "$BUILD_ARTIFACT" ]]; then
     echo "BUILD_ARTIFACT was provided but does not exist: $BUILD_ARTIFACT"
     exit 1
   fi
 
-  echo "Installing uploaded build..."
-  rm -rf .next
-  rm -f public/sw.js public/sw.js.map public/workbox-*.js public/workbox-*.js.map
-  tar -xzf "$BUILD_ARTIFACT" -C "$DEPLOY_PATH"
+  # Unpack beside the live build; never delete .next under a running server
+  # (requests mid-deploy crashed with "Cannot read properties of undefined").
+  echo "Unpacking uploaded build..."
+  STAGE="$(mktemp -d "$DEPLOY_PATH/.deploy-stage.XXXXXX")"
+  tar -xzf "$BUILD_ARTIFACT" -C "$STAGE"
+  if [[ ! -f "$STAGE/.next/BUILD_ID" ]]; then
+    echo "Uploaded build has no .next/BUILD_ID."
+    rm -rf "$STAGE"
+    exit 1
+  fi
+
+  # Keep the previous builds' JS/CSS chunks (up to 14 days old) so tabs and
+  # cached pages opened before this deploy can still load their code instead
+  # of failing with "Application error: a client-side exception".
+  if [[ -d .next/static ]]; then
+    cp -rpn .next/static/. "$STAGE/.next/static/" 2>/dev/null || true
+    find "$STAGE/.next/static" -type f -mtime +14 -delete 2>/dev/null || true
+  fi
 fi
 
-if [[ ! -d .next ]]; then
+if [[ -z "$STAGE" && ! -d .next ]]; then
   echo "Missing .next build output. Run pnpm run deploy from your local machine first."
   exit 1
 fi
 
-echo "Installing dependencies..."
-"$PNPM_BIN" install --frozen-lockfile || "$PNPM_BIN" install
-
 echo "Restarting $APP_NAME with PM2..."
-"$PM2_BIN" stop "$APP_NAME" || true
-"$PM2_BIN" delete "$APP_NAME" || true
-PORT="$APP_PORT" "$PM2_BIN" start "$PNPM_BIN" --name "$APP_NAME" -- start
+if [[ -n "$STAGE" ]]; then
+  # Swap in one step, right before the restart.
+  rm -rf .next.previous
+  [[ -d .next ]] && mv .next .next.previous
+  mv "$STAGE/.next" .next
+  rm -f public/sw.js public/sw.js.map public/workbox-*.js public/workbox-*.js.map
+  if [[ -d "$STAGE/public" ]]; then
+    cp -rp "$STAGE/public/." public/
+  fi
+  rm -rf "$STAGE"
+fi
+if "$PM2_BIN" describe "$APP_NAME" >/dev/null 2>&1; then
+  PORT="$APP_PORT" "$PM2_BIN" restart "$APP_NAME" --update-env
+else
+  PORT="$APP_PORT" "$PM2_BIN" start "$PNPM_BIN" --name "$APP_NAME" -- start
+fi
 "$PM2_BIN" save
+rm -rf .next.previous
 
 echo "Deploy complete."

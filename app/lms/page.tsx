@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { BookOpen, Loader2, PlayCircle, ShoppingCart } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { useLmsBase } from "./LmsShell";
 import { fetchMyCourses, HUB_URL, MyCourse } from "../../lib/lms";
+import { coverUrl } from "../../lib/image";
 import {
   checkoutPath,
   coursePriceUsd,
@@ -28,28 +29,51 @@ export default function MyLearningPage() {
   const base = useLmsBase();
   const router = useRouter();
   const [mine, setMine] = useState<MyCourse[] | null>(null);
-  const [catalog, setCatalog] = useState<CatalogCourse[]>([]);
+  // null until the catalogue has loaded successfully.
+  const [catalog, setCatalog] = useState<CatalogCourse[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const token = auth?.token;
+  const authReady = auth.authReady;
+  const load = useCallback(async () => {
+    // Stay in the loading state until the session has been read.
+    if (!authReady || !token) return;
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const [m, c] = await Promise.all([
+        fetchMyCourses(token),
+        fetch("/api/courses?skip=0&take=100", { cache: "no-store" }).then(
+          async (r) => {
+            if (!r.ok) throw new Error(`Request failed (${r.status})`);
+            const d = await r.json();
+            return (d?.items ?? []) as CatalogCourse[];
+          },
+        ),
+      ]);
+      setMine(m);
+      setCatalog(c);
+    } catch (err) {
+      setLoadError(
+        (err as Error).message || "Couldn't load your courses.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [token, authReady]);
+
   useEffect(() => {
-    if (!auth?.token) return;
-    Promise.all([
-      fetchMyCourses(auth.token),
-      fetch("/api/courses?skip=0&take=100", { cache: "no-store" })
-        .then((r) => r.json())
-        .then((d) => (d?.items ?? []) as CatalogCourse[]),
-    ])
-      .then(([m, c]) => {
-        setMine(m);
-        setCatalog(c);
-      })
-      .catch((err) => setError((err as Error).message));
-  }, [auth?.token]);
+    load();
+  }, [load]);
 
   const courseHref = (id: string) => `${base}/courses/${id}`;
   const enrolledIds = new Set((mine ?? []).map((c) => c.id));
-  const others = catalog.filter((c) => !enrolledIds.has(c.id));
+  const others = (catalog ?? []).filter((c) => !enrolledIds.has(c.id));
+  const ownsEverything =
+    catalog !== null && catalog.length > 0 && others.length === 0;
 
   const start = async (id: string) => {
     setStarting(id);
@@ -80,7 +104,19 @@ export default function MyLearningPage() {
         </div>
       )}
 
-      {mine === null ? (
+      {loadError ? (
+        <div className="mt-8 rounded border border-red-100 bg-red-50 p-4 text-sm text-red-800">
+          <p>Couldn&apos;t load your courses. {loadError}</p>
+          <button
+            type="button"
+            onClick={load}
+            disabled={loading}
+            className="mt-3 rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C] disabled:opacity-60"
+          >
+            {loading ? "Retrying…" : "Try again"}
+          </button>
+        </div>
+      ) : mine === null || loading ? (
         <div className="mt-10 flex items-center gap-2 text-gray-600">
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Loading your
           courses…
@@ -132,7 +168,9 @@ export default function MyLearningPage() {
             </p>
             {others.length === 0 ? (
               <p className="mt-4 text-sm text-gray-600">
-                You own every course. New ones are on the way.
+                {ownsEverything
+                  ? "You own every course. New ones are on the way."
+                  : "No courses are on sale right now. New ones are on the way."}
               </p>
             ) : (
               <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -211,7 +249,7 @@ function Cover({ url, title }: { url?: string | null; title: string }) {
   return url ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={url}
+      src={coverUrl(url, 480)}
       alt=""
       loading="lazy"
       className="aspect-video w-full object-cover"

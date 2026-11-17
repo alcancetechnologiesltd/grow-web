@@ -1,7 +1,12 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { Rocket, Users } from "lucide-react";
+import { LMS_URL } from "../../lib/lms";
+import { BRAND } from "../../lib/share-progress";
+
+const noopSubscribe = () => () => {};
 
 /**
  * `FinalCTA` — final call to action before footer
@@ -10,7 +15,14 @@ import { Rocket, Users } from "lucide-react";
  * @returns {JSX.Element} The final CTA section
  */
 export default function FinalCTA() {
-  const { openSignup } = useAuth();
+  const { token } = useAuth();
+  // Only show the signed-in link after hydration, so server HTML matches.
+  const hydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+  const signedIn = hydrated && !!token;
 
   return (
     <section
@@ -30,11 +42,14 @@ export default function FinalCTA() {
           </p>
 
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => openSignup()}
+            <a
+              href={signedIn ? LMS_URL : "/courses"}
               data-ga-event="finalcta_start_learning"
-              data-ga-label="Start Learning for Free - Final CTA"
+              data-ga-label={
+                signedIn
+                  ? "Go to my courses - Final CTA"
+                  : "Browse courses - Final CTA"
+              }
               className="inline-flex items-center gap-2 rounded bg-white px-8 py-4 text-base font-medium transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
               style={{ color: "#D84315" }}
               onMouseEnter={(e) => {
@@ -45,10 +60,12 @@ export default function FinalCTA() {
               }}
             >
               <Rocket className="h-5 w-5" aria-hidden="true" />
-              Start Learning for Free
-            </button>
-            <button
-              type="button"
+              {signedIn ? "Go to my courses" : "Browse courses"}
+            </a>
+            <a
+              href={BRAND.links.x}
+              target="_blank"
+              rel="noopener noreferrer"
               data-ga-event="finalcta_join_community"
               data-ga-label="Join the AlcanceNG Community"
               className="inline-flex items-center gap-2 rounded border-2 border-white px-8 py-4 text-base font-medium text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
@@ -62,7 +79,8 @@ export default function FinalCTA() {
             >
               <Users className="h-5 w-5" aria-hidden="true" />
               Join the AlcanceNG Community
-            </button>
+              <span className="sr-only"> on X (opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </div>

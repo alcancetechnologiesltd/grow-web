@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -32,7 +33,7 @@ async function proxy(
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const headers: Record<string, string> = { "X-API-Key": API_KEY };
+  const headers: Record<string, string> = await backendHeaders(req);
   const authHeader = req.headers.get("authorization");
   const cookieToken = (await cookies()).get("accessToken")?.value;
   if (authHeader) headers.Authorization = authHeader;

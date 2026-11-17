@@ -1,4 +1,6 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
@@ -13,12 +15,14 @@ export async function GET(req: Request) {
 
   try {
     const headers: Record<string, string> = {
-      "X-API-Key": API_KEY,
+      ...(await backendHeaders(req)),
     };
 
     // Forward any Authorization header provided by the client (Bearer token)
     const authHeader = req.headers.get("authorization");
+    const cookieToken = (await cookies()).get("accessToken")?.value;
     if (authHeader) headers.Authorization = authHeader;
+    else if (cookieToken) headers.Authorization = `Bearer ${cookieToken}`;
 
     // Preserve query string
     const url = new URL(req.url);

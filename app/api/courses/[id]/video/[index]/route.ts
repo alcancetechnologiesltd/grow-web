@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -7,7 +8,7 @@ const API_BASE =
   "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
 
-export async function GET(_: Request, context: { params: any }) {
+export async function GET(req: Request, context: { params: any }) {
   if (!API_KEY) {
     return NextResponse.json(
       { error: "Server misconfiguration: API_KEY missing" },
@@ -25,7 +26,7 @@ export async function GET(_: Request, context: { params: any }) {
   }
 
   try {
-    const headers: Record<string, string> = { "X-API-Key": API_KEY };
+    const headers: Record<string, string> = await backendHeaders(req);
     // Forward the viewer's login so the API can sign protected media for
     // enrolled users (it returns no URL for protected media otherwise).
     const accessToken = (await cookies()).get("accessToken")?.value;

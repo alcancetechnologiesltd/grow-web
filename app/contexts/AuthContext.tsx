@@ -21,6 +21,8 @@ interface AuthContextType {
   verificationEmail: string;
   token: string | null;
   user: any | null;
+  /** True once the stored session has been read on the client. */
+  authReady: boolean;
   openLogin: () => void;
   openSignup: () => void;
   openForgotPassword: () => void;
@@ -47,31 +49,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [showEmailVerificationModal, setShowEmailVerificationModal] =
     useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
-  const [token, setToken] = useState<string | null>(() => {
+  // Start signed out on both server and client so the first client render
+  // matches the server HTML; the stored session is read after mount.
+  // `authReady` turns true once it has been read: until then, don't treat a
+  // missing token as "signed out" (no redirects, no sign-in buttons).
+  const [token, setToken] = useState<string | null>(null);
+  const [user, setUser] = useState<any | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    let storedToken: string | null = null;
+    let storedUser: any | null = null;
     try {
-      if (typeof window === "undefined") return null;
       const stored = localStorage.getItem("grow_auth");
       const parsed = stored ? JSON.parse(stored) : null;
-      // Signed in on the other alcance.ng site (hub/LMS): use the shared cookie.
-      return parsed?.token || readAuthCookie() || null;
+      storedToken = parsed?.token || null;
+      storedUser = parsed?.user || null;
     } catch (e) {
       console.warn("Failed to read auth from storage", e);
-      return readAuthCookie();
     }
-  });
-
-  const [user, setUser] = useState<any | null>(() => {
-    try {
-      if (typeof window === "undefined") return null;
-      const stored = localStorage.getItem("grow_auth");
-      if (!stored) return null;
-      const parsed = JSON.parse(stored);
-      return parsed.user || null;
-    } catch (e) {
-      console.warn("Failed to read auth user from storage", e);
-      return null;
-    }
-  });
+    // Signed in on the other alcance.ng site (hub/LMS): use the shared cookie.
+    if (!storedToken) storedToken = readAuthCookie();
+    setToken(storedToken);
+    setUser(storedToken ? storedUser : null);
+    setAuthReady(true);
+  }, []);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const login = (newToken: string, newUser?: any) => {
@@ -162,7 +164,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setVerificationEmail("");
   };
 
-  // Listen for global unauthorized events (401 responses)
   // Keep the shared cookie in sync (also upgrades older host-only cookies),
   // and load the profile when we only have a token (e.g. arriving on the LMS).
   useEffect(() => {
@@ -195,46 +196,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [token, user]);
 
-  // When a 401 is detected:
-  // 1. Clear the local authentication session
-  // 2. Remove all auth tokens and cached data
-  // 3. Redirect to login page with optional redirect query parameter
+  // A same-origin API call that carried our token got a 401 (see
+  // Providers): the session is gone. Clear it, and on protected pages go to
+  // sign in (detail.redirectTo, already pointing back to this page).
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const handler = (e: CustomEvent) => {
+      const detail = (e.detail || {}) as { redirectTo?: string };
+
+      setToken(null);
+      setUser(null);
       try {
-        const detail = e.detail || {};
+        localStorage.removeItem("grow_auth");
+      } catch {
+        // ignore
+      }
+      try {
+        clearAuthCookie();
+      } catch {
+        // ignore
+      }
 
-        // Clear authentication state immediately
-        setToken(null);
-        setUser(null);
-
-        // Clear localStorage
-        try {
-          localStorage.removeItem("grow_auth");
-        } catch (err) {
-          console.warn("Failed to remove auth from localStorage", err);
-        }
-
-        // Clear the accessToken cookie
-        try {
-          clearAuthCookie();
-        } catch (err) {
-          console.warn("Failed to clear cookie", err);
-        }
-
-        // Redirect to login page
-        if (detail.shouldRedirect) {
-          const loginUrl = detail.redirectPath
-            ? `/auth/login?redirect=${encodeURIComponent(detail.redirectPath)}`
-            : "/auth/login";
-
-          // Use replace to prevent back navigation to the unauthorized page
-          window.location.replace(loginUrl);
-        }
-      } catch (err) {
-        console.error("Error handling unauthorized event", err);
+      if (detail.redirectTo) {
+        // replace: Back should not return to the page that failed
+        window.location.replace(detail.redirectTo);
       }
     };
 
@@ -254,6 +240,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         verificationEmail,
         token,
         user,
+        authReady,
         openLogin,
         openSignup,
         openForgotPassword,

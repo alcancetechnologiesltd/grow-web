@@ -14,6 +14,11 @@
 import { useEffect, useState } from "react";
 import { hasVersionChanged, markVersionSeen } from "./pwa-version";
 
+/** Development-only logging; silent in production. */
+function debugLog(...args: unknown[]) {
+  if (process.env.NODE_ENV !== "production") console.log(...args);
+}
+
 interface UsePWAUpdateReturn {
   updateAvailable: boolean;
   applyUpdate: () => void;
@@ -69,13 +74,13 @@ export function usePWAUpdate(): UsePWAUpdateReturn {
     // Listen for Service Worker controller changes
     // This fires when a new SW takes control
     const handleControllerChange = () => {
-      console.log("[PWA Update] New service worker activated");
+      debugLog("[PWA Update] New service worker activated");
 
       // Check if version changed as additional signal
       const versionChanged = hasVersionChanged();
 
       if (versionChanged) {
-        console.log("[PWA Update] App version changed");
+        debugLog("[PWA Update] App version changed");
       }
 
       // Mark update as available
@@ -103,14 +108,14 @@ export function usePWAUpdate(): UsePWAUpdateReturn {
         const newWorker = registration.installing;
 
         if (newWorker) {
-          console.log("[PWA Update] New service worker installing");
+          debugLog("[PWA Update] New service worker installing");
 
           newWorker.addEventListener("statechange", () => {
             if (
               newWorker.state === "installed" &&
               navigator.serviceWorker.controller
             ) {
-              console.log("[PWA Update] New service worker installed");
+              debugLog("[PWA Update] New service worker installed");
               // Update will be available after it activates
               // controllerchange will handle the notification
             }

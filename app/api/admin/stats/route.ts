@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextRequest, NextResponse } from "next/server";
 import { withRoles } from "@/lib/api-auth";
 
@@ -10,7 +11,7 @@ const API_KEY = process.env.API_KEY;
  */
 export const GET = withRoles(
   ["ADMIN", "SUPERADMIN"],
-  async (_request: NextRequest, { token }) => {
+  async (request: NextRequest, { token }) => {
     if (!API_KEY) {
       return NextResponse.json(
         { error: "Server misconfiguration: API_KEY missing" },
@@ -19,7 +20,7 @@ export const GET = withRoles(
     }
     try {
       const res = await fetch(`${API_BASE}/api/v1/admin/overview`, {
-        headers: { "X-API-Key": API_KEY, Authorization: `Bearer ${token}` },
+        headers: { ...(await backendHeaders(request)), Authorization: `Bearer ${token}` },
         cache: "no-store",
       });
       const data = await res.json().catch(() => ({}));

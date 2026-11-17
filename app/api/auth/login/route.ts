@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders(req)),
       },
       body: JSON.stringify(body),
     });

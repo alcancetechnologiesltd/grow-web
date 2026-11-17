@@ -1,10 +1,11 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
 
-export async function GET(_: Request, context: { params: any }) {
+export async function GET(req: Request, context: { params: any }) {
   if (!API_KEY) {
     return NextResponse.json(
       { error: "Server misconfiguration: API_KEY missing" },
@@ -24,7 +25,7 @@ export async function GET(_: Request, context: { params: any }) {
     const accessToken = cookieStore.get("accessToken")?.value;
 
     const headers: Record<string, string> = {
-      "X-API-Key": API_KEY,
+      ...(await backendHeaders(req)),
     };
 
     if (accessToken) {

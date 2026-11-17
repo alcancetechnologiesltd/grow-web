@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders(req)),
       },
       body: JSON.stringify(body),
     });

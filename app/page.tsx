@@ -1,4 +1,9 @@
 import HomeContent from "./components/HomeContentClient";
+import { apiKeyHeaders } from "@/lib/backend";
+
+/** The home page is static, refreshed from the API at most this often. */
+const REVALIDATE_SECONDS = 300;
+export const revalidate = 300;
 
 // Simple page-level SEO metadata and Open Graph (edit canonical to your site URL)
 export const metadata = {
@@ -24,44 +29,31 @@ export default async function Home() {
    *
    * @returns {JSX.Element} The home page component.
    */
-  // fetch categories from backend; base URL can be set with env var
-  const base =
-    process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL || "";
-  const path = "/api/v1/categories?skip=0&take=10";
-  const url = base ? `${base.replace(/\/$/, "")}${path}` : path;
+  const base = (
+    process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL || ""
+  ).replace(/\/$/, "");
+  const headers = apiKeyHeaders();
 
-  let categories: any[] = [];
-  try {
-    const headers: Record<string, string> = {};
-    if (process.env.API_KEY) headers["X-API-Key"] = process.env.API_KEY;
-    const res = await fetch(url, { cache: "no-store", headers });
-    if (res.ok) {
+  // Nothing here is per visitor, so the page is rendered statically and
+  // refreshed every few minutes; both lists are fetched in parallel.
+  const getItems = async (path: string): Promise<any[]> => {
+    try {
+      const res = await fetch(`${base}${path}`, {
+        headers,
+        next: { revalidate: REVALIDATE_SECONDS },
+      });
+      if (!res.ok) return [];
       const data = await res.json();
-      categories = data?.items ?? [];
+      return data?.items ?? [];
+    } catch {
+      return [];
     }
-  } catch (e) {
-    // swallow and use fallback empty array
-    // console.error("Failed to fetch categories", e);
-  }
-
-  // Fetch a small set of featured courses for the landing page.
-  const coursesPath = "/api/v1/courses?skip=0&take=8";
-  const coursesUrl = base
-    ? `${base.replace(/\/$/, "")}${coursesPath}`
-    : coursesPath;
-
-  let courses: any[] = [];
-  try {
-    const headers: Record<string, string> = {};
-    if (process.env.API_KEY) headers["X-API-Key"] = process.env.API_KEY;
-    const res = await fetch(coursesUrl, { cache: "no-store", headers });
-    if (res.ok) {
-      const data = await res.json();
-      courses = data?.items ?? [];
-    }
-  } catch (e) {
-    // keep empty list on error
-  }
+  };
+  const [categories, fetchedCourses] = await Promise.all([
+    getItems("/api/v1/categories?skip=0&take=10"),
+    getItems("/api/v1/courses?skip=0&take=8"),
+  ]);
+  let courses = fetchedCourses;
 
   // Attach category objects to courses so frontend components can read
   // `course.category.name` like they expect. Match by `categoryId` or

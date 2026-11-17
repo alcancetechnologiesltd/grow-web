@@ -1,10 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
+import Header from "../../components/Header";
 import { learningUrl, verifyPayment } from "../../../lib/purchases-api";
 
 type State =
@@ -19,6 +20,15 @@ type State =
  * course for good.
  */
 export default function CheckoutStatusPage() {
+  // useSearchParams needs a Suspense boundary.
+  return (
+    <Suspense>
+      <CheckoutStatus />
+    </Suspense>
+  );
+}
+
+function CheckoutStatus() {
   const searchParams = useSearchParams();
   const auth = useAuth();
   const reference =
@@ -61,7 +71,9 @@ export default function CheckoutStatusPage() {
   }, [reference, auth?.token]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
+    <div className="min-h-screen bg-gray-50">
+    <Header />
+    <div className="flex items-center justify-center px-4 py-16">
       <div className="w-full max-w-md rounded-lg bg-white p-6 text-center shadow">
         {state.kind === "checking" && (
           <>
@@ -72,7 +84,7 @@ export default function CheckoutStatusPage() {
             <h1 className="mt-4 text-lg font-semibold text-gray-900">
               Confirming your payment…
             </h1>
-            {!auth?.token && (
+            {auth.authReady && !auth.token && (
               <p className="mt-2 text-sm text-gray-600">
                 Sign in with the account you paid with to finish.{" "}
                 <button
@@ -158,6 +170,7 @@ export default function CheckoutStatusPage() {
           <p className="mt-6 text-xs text-gray-400">Reference: {reference}</p>
         )}
       </div>
+    </div>
     </div>
   );
 }

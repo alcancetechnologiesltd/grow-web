@@ -1,8 +1,6 @@
 "use client";
 
-import { useAuth } from "@/app/contexts/AuthContext";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   BookOpen,
@@ -14,13 +12,10 @@ import {
   ListChecks,
   User,
 } from "lucide-react";
-import { handleEnrollmentClick } from "@/lib/enrollment-intent";
-import Modal from "../../components/Modal";
-import LoginModal from "../../components/LoginModal";
-import SignupModal from "../../components/SignupModal";
-import ForgotPasswordModal from "../../components/ForgotPasswordModal";
-import EmailVerificationModal from "../../components/EmailVerificationModal";
+import Header from "../../components/Header";
+import BuyCourseLink from "../../components/BuyCourseLink";
 import { lmsCourseUrl } from "@/lib/lms";
+import { coverUrl } from "@/lib/image";
 import {
   coursePriceUsd,
   formatUsd,
@@ -66,19 +61,6 @@ type Props = {
 };
 
 export default function CourseDetailClient({ course }: Props) {
-  const {
-    openSignup,
-    token,
-    user,
-    showLoginModal,
-    showSignupModal,
-    showForgotPasswordModal,
-    showEmailVerificationModal,
-    verificationEmail,
-    openLogin,
-    closeModals,
-  } = useAuth();
-  const router = useRouter();
   // One-time price in USD (paid in naira at checkout).
   const priceUsd = coursePriceUsd(course);
   const formatPrice = (): string => priceLabel(course);
@@ -87,26 +69,11 @@ export default function CourseDetailClient({ course }: Props) {
       ? formatUsd(course.priceUsd)
       : null;
 
-  // Handle enrollment CTA with intent preservation
-  const handleEnroll = () => {
-    handleEnrollmentClick(
-      course.id,
-      !!token,
-      (checkoutUrl) => {
-        // User is authenticated - go to checkout
-        router.push(checkoutUrl);
-      },
-      () => {
-        // User needs to authenticate - open signup modal
-        openSignup();
-      }
-    );
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header/Breadcrumb */}
-      <div className="bg-white shadow-sm">
+      <Header />
+      {/* Breadcrumb */}
+      <div className="border-b border-gray-200 bg-white">
         <div className="container mx-auto px-4 py-4">
           <Link
             href="/courses"
@@ -158,14 +125,18 @@ export default function CourseDetailClient({ course }: Props) {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-4">
+            <div className="sticky top-24">
               {/* Price Card */}
               <div className="rounded-lg bg-white p-6 shadow-md">
                 {/* Course cover (gradient placeholder when none is set) */}
                 {course.thumbnailUrl ? (
                   <img
-                    src={course.thumbnailUrl}
+                    src={coverUrl(course.thumbnailUrl, 960)}
                     alt={`Course cover: ${course.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={960}
+                    height={540}
                     className="mb-6 aspect-video w-full rounded-lg object-cover"
                   />
                 ) : (
@@ -206,31 +177,30 @@ export default function CourseDetailClient({ course }: Props) {
 
                 {/* CTA Button */}
                 {course.isEnrolled ? (
-                  <button
-                    type="button"
-                    onClick={() => window.location.assign(lmsCourseUrl(course.id))}
-                    className="w-full rounded bg-gray-700 px-6 py-3 text-base font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2"
+                  <a
+                    href={lmsCourseUrl(course.id)}
+                    className="block w-full rounded bg-gray-700 px-6 py-3 text-center text-base font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2"
                     aria-label={`Continue ${course.title}`}
                   >
-                    Continue
-                  </button>
+                    Continue learning
+                  </a>
+                ) : priceUsd === null ? (
+                  <p className="w-full rounded bg-gray-100 px-6 py-3 text-center text-base font-bold text-gray-500">
+                    Coming soon
+                  </p>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={handleEnroll}
-                    disabled={priceUsd === null}
-                    className="w-full rounded bg-[#D84315] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  <BuyCourseLink
+                    courseId={course.id}
+                    className="block w-full rounded bg-[#D84315] px-6 py-3 text-center text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
                   >
-                    {priceUsd === null
-                      ? "Coming soon"
-                      : priceUsd === 0
-                        ? "Start free course"
-                        : `Buy course · ${formatUsd(priceUsd)}`}
-                  </button>
+                    {priceUsd === 0
+                      ? "Start free course"
+                      : `Buy course · ${formatUsd(priceUsd)}`}
+                  </BuyCourseLink>
                 )}
 
                 {/* Course Info */}
-                <div className="mt-6 space-y-3 border-t pt-6">
+                <div className="mt-6 space-y-3 border-t border-gray-200 pt-6">
                   <div className="flex items-center gap-3 text-sm text-gray-600">
                     <BookOpen className="h-5 w-5" aria-hidden="true" />
                     <span>
@@ -269,26 +239,6 @@ export default function CourseDetailClient({ course }: Props) {
         </div>
       </div>
 
-      {/* Auth Modals */}
-      <Modal isOpen={showLoginModal} onClose={closeModals}>
-        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
-      </Modal>
-
-      <Modal isOpen={showSignupModal} onClose={closeModals}>
-        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
-        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
-        <EmailVerificationModal
-          email={verificationEmail}
-          onVerify={openLogin}
-          onClose={openSignup}
-        />
-      </Modal>
     </div>
   );
 }

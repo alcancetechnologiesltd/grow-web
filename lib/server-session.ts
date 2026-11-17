@@ -1,3 +1,4 @@
+import { backendHeaders } from "./backend";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDefaultRouteForRole, hasRouteAccess } from "./rbac";
@@ -29,7 +30,7 @@ export async function getSession(): Promise<Session> {
   if (!API_KEY) return { status: "unavailable" };
   try {
     const res = await fetch(`${API_BASE}/api/v1/users/me`, {
-      headers: { "X-API-Key": API_KEY, Authorization: `Bearer ${token}` },
+      headers: await backendHeaders(undefined, { Authorization: `Bearer ${token}` }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });

@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse, type NextRequest } from "next/server";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
@@ -22,7 +23,7 @@ export async function GET(req: NextRequest, context: { params: any }) {
     const res = await fetch(`${API_BASE}/api/v1/users/${id}`, {
       method: "GET",
       headers: {
-        "X-API-Key": API_KEY,
+        ...(await backendHeaders(req)),
       },
     });
 

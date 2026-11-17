@@ -31,10 +31,6 @@ export default function ProfilePage() {
     phone: "",
     location: "",
     bio: "",
-    // Stats (these might come from a different endpoint)
-    totalCourses: 0,
-    completedCourses: 0,
-    totalHours: 0,
     createdAt: "",
     updatedAt: "",
   });
@@ -73,10 +69,6 @@ export default function ProfilePage() {
         phone: userData.metadata?.phone || "",
         location: userData.metadata?.location || "",
         bio: userData.metadata?.bio || "",
-        // Keep existing stats for now (these might come from a different endpoint)
-        totalCourses: profile.totalCourses,
-        completedCourses: profile.completedCourses,
-        totalHours: profile.totalHours,
         createdAt: userData.createdAt || "",
         updatedAt: userData.updatedAt || "",
       });
@@ -89,18 +81,23 @@ export default function ProfilePage() {
   };
 
   const handleSave = async () => {
+    const name = profile.name.trim();
+    if (!name) {
+      setError("Please enter your name.");
+      return;
+    }
     try {
       setIsSaving(true);
       setError(null);
 
       // Prepare update data
       const updateData = {
-        name: profile.name,
+        name,
         metadata: {
           ...profile.metadata,
-          phone: profile.phone,
-          location: profile.location,
-          bio: profile.bio,
+          phone: profile.phone.trim(),
+          location: profile.location.trim(),
+          bio: profile.bio.trim(),
         },
       };
 
@@ -138,9 +135,6 @@ export default function ProfilePage() {
       }));
 
       // Update auth context if user data changed
-      if (login && updatedUser) {
-        login(token!, updatedUser);
-      }
       if (login && updatedUser) {
         login(token!, updatedUser);
       }

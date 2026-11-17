@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowDown,
@@ -50,11 +50,14 @@ export default function LessonEditor({
   token,
   onChanged,
   onDeleted,
+  onDirtyChange,
 }: {
   lesson: BuilderLesson;
   token?: string | null;
   onChanged: () => void;
   onDeleted: () => void;
+  /** Told whenever the editor gains or loses unsaved changes. */
+  onDirtyChange?: (dirty: boolean) => void;
 }) {
   const api = builderApi(token);
   const [title, setTitle] = useState(lesson.title);
@@ -97,6 +100,19 @@ export default function LessonEditor({
     setMessage(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id]);
+
+  // Unsaved edits: content, quiz, or a title typed but not yet saved (blur).
+  const titleDirty = !!title.trim() && title.trim() !== lesson.title;
+  const dirty = blocksDirty || quizDirty || titleDirty;
+  const dirtyCbRef = useRef(onDirtyChange);
+  useEffect(() => {
+    dirtyCbRef.current = onDirtyChange;
+  }, [onDirtyChange]);
+  useEffect(() => {
+    dirtyCbRef.current?.(dirty);
+  }, [dirty]);
+  // Leaving (lesson deleted or switched): nothing unsaved remains here.
+  useEffect(() => () => dirtyCbRef.current?.(false), []);
 
   const run = async (label: string, fn: () => Promise<unknown>, ok: string) => {
     setBusy(label);
@@ -577,21 +593,9 @@ function QuizEditor({
           <span className="text-sm font-medium text-gray-700">
             Pass mark (%)
           </span>
-          <input
-            type="number"
-            min={1}
-            max={100}
+          <PassMarkInput
             value={quiz.passThreshold}
-            onChange={(e) =>
-              onChange({
-                ...quiz,
-                passThreshold: Math.min(
-                  100,
-                  Math.max(1, Number(e.target.value) || 70),
-                ),
-              })
-            }
-            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm text-gray-900"
+            onChange={(passThreshold) => onChange({ ...quiz, passThreshold })}
           />
         </label>
       </div>
@@ -774,9 +778,47 @@ function IconButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="rounded p-1.5 text-gray-600 hover:bg-gray-100 disabled:opacity-30"
+      className="rounded p-2 text-gray-600 hover:bg-gray-100 disabled:opacity-30"
     >
       {children}
     </button>
+  );
+}
+
+/**
+ * Pass mark (1–100). Keeps what is typed, so clearing the field to type a new
+ * number doesn't snap back; clamps (or restores the last valid value) on blur.
+ */
+function PassMarkInput({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+}) {
+  const [raw, setRaw] = useState(String(value));
+  const clamp = (n: number) => Math.min(100, Math.max(1, Math.round(n)));
+  return (
+    <input
+      type="number"
+      min={1}
+      max={100}
+      inputMode="numeric"
+      value={raw}
+      onChange={(e) => {
+        setRaw(e.target.value);
+        const n = Number(e.target.value);
+        if (e.target.value.trim() !== "" && Number.isFinite(n) && n >= 1 && n <= 100)
+          onChange(Math.round(n));
+      }}
+      onBlur={() => {
+        const n = Number(raw);
+        const next =
+          raw.trim() !== "" && Number.isFinite(n) ? clamp(n) : value;
+        setRaw(String(next));
+        if (next !== value) onChange(next);
+      }}
+      className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm text-gray-900"
+    />
   );
 }

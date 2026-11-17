@@ -1,7 +1,19 @@
 export const dynamic = "force-dynamic";
 
-import { Trophy, Target, TrendingUp, Award, Clock } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, CheckCircle2, PlayCircle, Trophy } from "lucide-react";
 import { verifyAuth } from "@/lib/api-auth";
+import { backendHeaders } from "@/lib/backend";
+import { lmsCourseUrl } from "@/lib/lms";
+
+type Enrolment = {
+  id: string;
+  title: string;
+  /** 0–100, already clamped. */
+  progress: number;
+  /** Enrolment (purchase) date. */
+  boughtAt: string | null;
+};
 
 const MONTH_NAMES = [
   "Jan",
@@ -18,35 +30,19 @@ const MONTH_NAMES = [
   "Dec",
 ];
 
-function timeAgo(iso?: string | null) {
-  if (!iso) return "Unknown";
-  try {
-    const then = new Date(iso).getTime();
-    const diff = Date.now() - then;
-    const mins = Math.floor(diff / 60000);
-    if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"} ago`;
-    const hours = Math.floor(mins / 60);
-    if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
-    const days = Math.floor(hours / 24);
-    return `${days} day${days === 1 ? "" : "s"} ago`;
-  } catch (e) {
-    return "Unknown";
-  }
-}
+const clamp = (n: number) => Math.min(100, Math.max(0, n));
 
 async function fetchEnrolments(
   token?: string | null
-): Promise<{ items: any[]; total: number }> {
-  if (!token) return { items: [], total: 0 };
+): Promise<{ items: Enrolment[]; total: number; ok: boolean }> {
+  if (!token) return { items: [], total: 0, ok: false };
 
   try {
     const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
-    const API_KEY = process.env.API_KEY;
 
     const proxiedUrl = `${API_BASE}/api/v1/enrolments/my-enrolments`;
 
-    const headers: Record<string, string> = {};
-    if (API_KEY) headers["X-API-Key"] = API_KEY;
+    const headers = await backendHeaders();
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     const res = await fetch(proxiedUrl, {
@@ -55,7 +51,7 @@ async function fetchEnrolments(
       cache: "no-store",
     });
 
-    if (!res.ok) return { items: [], total: 0 };
+    if (!res.ok) return { items: [], total: 0, ok: false };
 
     const data = await res.json().catch(() => null);
     let items: any[] = [];
@@ -64,7 +60,7 @@ async function fetchEnrolments(
     else if (data && Array.isArray(data.enrolments)) items = data.enrolments;
     else if (data && Array.isArray(data.items)) items = data.items;
 
-    const normalized = items.map((e: any) => {
+    const normalized: Enrolment[] = items.map((e: any) => {
       const c = e.course || e;
       const courseProgress = c.courseProgress || e.courseProgress || null;
       const progress =
@@ -81,9 +77,8 @@ async function fetchEnrolments(
           e._id ??
           "",
         title: c.title || c.name || "Untitled",
-        progress: Math.round(Number(progress) || 0),
-        lastAccessed: e.enrolledAt || c.enrolledAt || c.enrolledDate || null,
-        By: c.tutorName || c.instructor || c.author || "Unknown",
+        progress: clamp(Math.round(Number(progress) || 0)),
+        boughtAt: e.enrolledAt || c.enrolledAt || c.enrolledDate || null,
       };
     });
 
@@ -97,14 +92,17 @@ async function fetchEnrolments(
     return {
       items: normalized,
       total: Number(totalFromApi || normalized.length),
+      ok: true,
     };
-  } catch (err) {
-    return { items: [], total: 0 };
+  } catch {
+    return { items: [], total: 0, ok: false };
   }
 }
 
 /**
- * Server component: shows learning progress using server-side data.
+ * Server component: the learner's real progress on the courses they own.
+ * Only shows numbers the API actually has (course progress and purchase
+ * dates); no estimated hours, streaks or invented achievements.
  */
 export default async function ProgressPage() {
   const { user, token } = await verifyAuth();
@@ -122,94 +120,78 @@ export default async function ProgressPage() {
     );
   }
 
-  const { items: enrolments, total } = await fetchEnrolments(token);
-  const totalCourses = total || enrolments.length;
-  const hoursLearned = Math.round(
-    enrolments.reduce((acc, e) => acc + ((e.progress ?? 0) / 100) * 10, 0)
-  );
-  const certificates = enrolments.filter(
-    (e) => (e.progress ?? 0) >= 100
+  const { items: enrolments, total, ok } = await fetchEnrolments(token);
+
+  if (!ok) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Learning Progress
+          </h1>
+        </div>
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+        >
+          <p>We couldn&apos;t load your progress right now.</p>
+          <Link
+            href="/member-area/progress"
+            prefetch={false}
+            className="mt-3 inline-block rounded bg-[#D84315] px-4 py-2 font-medium text-white hover:bg-[#BF360C]"
+          >
+            Try again
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const totalCourses = Math.max(total, enrolments.length);
+  const completed = enrolments.filter((e) => e.progress >= 100);
+  const inProgress = enrolments.filter(
+    (e) => e.progress > 0 && e.progress < 100,
   ).length;
 
-  const daysSinceLast = (() => {
-    if (enrolments.length === 0) return Infinity;
-    const days = enrolments
-      .map((e) =>
-        e.lastAccessed
-          ? Math.floor(
-              (Date.now() - new Date(e.lastAccessed).getTime()) / 86400000
-            )
-          : Infinity
-      )
-      .reduce((min, d) => Math.min(min, d), Infinity);
-    return days;
-  })();
-
-  // Streak calculation removed — endpoint will be provided later
-  const currentStreak = "N/A";
-
-  // Weekly aggregation (Mon..Sun)
-  const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const weeklyBuckets = weekdays.map((d) => ({ day: d, hours: 0 }));
+  // Courses bought per month (last 6 months with purchases).
+  const monthsMap = new Map<string, { key: number; bought: number }>();
   enrolments.forEach((e) => {
-    if (!e.lastAccessed) return;
-    const dt = new Date(e.lastAccessed);
-    const jsDay = dt.getDay(); // 0 Sun..6 Sat
-    // map to Mon..Sun index
-    const idx = jsDay === 0 ? 6 : jsDay - 1;
-    const estimatedHours = ((e.progress ?? 0) / 100) * 10;
-    weeklyBuckets[idx].hours += estimatedHours;
+    if (!e.boughtAt) return;
+    const dt = new Date(e.boughtAt);
+    if (Number.isNaN(dt.getTime())) return;
+    const label = `${MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear()}`;
+    const prev = monthsMap.get(label) || {
+      key: dt.getFullYear() * 12 + dt.getMonth(),
+      bought: 0,
+    };
+    prev.bought += 1;
+    monthsMap.set(label, prev);
   });
-
-  // Monthly aggregation (last 6 months)
-  const monthsMap = new Map<string, { courses: number; hours: number }>();
-  enrolments.forEach((e) => {
-    if (!e.lastAccessed) return;
-    const dt = new Date(e.lastAccessed);
-    const key = `${MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear()}`;
-    const prev = monthsMap.get(key) || { courses: 0, hours: 0 };
-    prev.courses += 1;
-    prev.hours += ((e.progress ?? 0) / 100) * 10;
-    monthsMap.set(key, prev);
-  });
-
   const monthlyStats = Array.from(monthsMap.entries())
+    .sort((a, b) => a[1].key - b[1].key)
     .slice(-6)
-    .map(([month, v]) => ({
-      month,
-      courses: v.courses,
-      hours: Math.round(v.hours),
-    }));
+    .map(([month, v]) => ({ month, bought: v.bought }));
 
-  const achievements = [
+  const byProgress = [...enrolments].sort((a, b) => b.progress - a.progress);
+
+  const statCards = [
     {
-      title: "First Course Completed",
-      description: "Completed your first course",
-      icon: Trophy,
-      earned: certificates > 0,
-      date:
-        enrolments.find((e) => (e.progress ?? 0) >= 100)?.lastAccessed ?? null,
+      label: "Courses owned",
+      value: totalCourses,
+      icon: BookOpen,
+      tint: "bg-blue-100 text-blue-600",
     },
     {
-      title: "Week Warrior",
-      description: "7 days learning streak",
-      icon: Target,
-      earned: daysSinceLast <= 7,
-      date: daysSinceLast <= 7 ? new Date().toISOString() : null,
+      label: "In progress",
+      value: inProgress,
+      icon: PlayCircle,
+      tint: "bg-orange-100 text-orange-600",
     },
     {
-      title: "Month Master",
-      description: "30 days learning streak",
-      icon: Award,
-      earned: daysSinceLast <= 30,
-      progress: Math.min(30, Math.max(0, 30 - daysSinceLast)),
-    },
-    {
-      title: "Speed Learner",
-      description: "Complete 5 courses in a month",
-      icon: TrendingUp,
-      earned: monthlyStats.some((m) => m.courses >= 5),
-      progress: monthlyStats.find((m) => m.courses >= 1)?.courses ?? 0,
+      label: "Completed",
+      value: completed.length,
+      icon: CheckCircle2,
+      tint: "bg-green-100 text-green-600",
     },
   ];
 
@@ -217,202 +199,142 @@ export default async function ProgressPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Learning Progress</h1>
-        <p className="text-gray-600">
-          Track your achievements and learning journey
-        </p>
+        <p className="text-gray-600">How far you are in each course you own</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-blue-100 rounded-lg">
-              <Trophy className="h-6 w-6 text-blue-600" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-600">Total Courses</p>
-              <p className="text-2xl font-bold text-gray-900">{totalCourses}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-green-100 rounded-lg">
-              <Clock className="h-6 w-6 text-green-600" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-600">Hours Learned</p>
-              <p className="text-2xl font-bold text-gray-900">{hoursLearned}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-yellow-100 rounded-lg">
-              <Award className="h-6 w-6 text-yellow-600" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-600">Certificates</p>
-              <p className="text-2xl font-bold text-gray-900">{certificates}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-purple-100 rounded-lg">
-              <Target className="h-6 w-6 text-purple-600" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-600">
-                Current Streak
-              </p>
-              <p className="text-2xl font-bold text-gray-900">
-                {currentStreak}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">
-          Weekly Learning Hours
-        </h2>
-        <div className="flex items-end gap-2 h-32">
-          {weeklyBuckets.map((day, index) => (
-            <div
-              key={index}
-              className="flex-1 flex flex-col items-center gap-2"
-            >
-              <div
-                className="w-full bg-[#D84315] rounded-t transition-all duration-300 hover:bg-[#BF360C]"
-                style={{ height: `${(day.hours / 4) * 100}%` }}
-              ></div>
-              <span className="text-xs text-gray-600">{day.day}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 text-center">
-          <p className="text-sm text-gray-600">
-            Total this week:{" "}
-            <span className="font-semibold">
-              {weeklyBuckets.reduce((s, d) => s + d.hours, 0).toFixed(1)} hours
-            </span>
-          </p>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">
-          Monthly Progress
-        </h2>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-3 px-4 font-semibold text-gray-900">
-                  Month
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900">
-                  Courses Completed
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900">
-                  Hours Learned
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900">
-                  Avg. Daily
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {monthlyStats.length === 0 && (
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4" colSpan={4}>
-                    No monthly data
-                  </td>
-                </tr>
-              )}
-              {monthlyStats.map((stat, index) => (
-                <tr key={index} className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-medium">{stat.month}</td>
-                  <td className="py-3 px-4">{stat.courses}</td>
-                  <td className="py-3 px-4">{stat.hours}h</td>
-                  <td className="py-3 px-4">{(stat.hours / 30).toFixed(1)}h</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Achievements</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {achievements.map((achievement, index) => (
-            <div
-              key={index}
-              className={`p-4 rounded-lg border-2 transition-all ${
-                achievement.earned
-                  ? "border-[#D84315] bg-orange-50"
-                  : "border-gray-200 bg-gray-50"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className={`p-2 rounded-lg ${
-                    achievement.earned ? "bg-[#D84315]" : "bg-gray-300"
-                  }`}
-                >
-                  <achievement.icon
-                    className={`h-5 w-5 ${
-                      achievement.earned ? "text-white" : "text-gray-500"
-                    }`}
-                  />
-                </div>
-                <div className="flex-1">
-                  <h3
-                    className={`font-semibold ${
-                      achievement.earned ? "text-gray-900" : "text-gray-500"
-                    }`}
-                  >
-                    {achievement.title}
-                  </h3>
-                  <p
-                    className={`text-sm ${
-                      achievement.earned ? "text-gray-600" : "text-gray-400"
-                    }`}
-                  >
-                    {achievement.description}
-                  </p>
-                  {achievement.earned && achievement.date && (
-                    <p className="text-xs text-[#D84315] mt-1">
-                      Earned on{" "}
-                      {new Date(achievement.date).toLocaleDateString()}
-                    </p>
-                  )}
-                  {!achievement.earned &&
-                    achievement.progress !== undefined && (
-                      <div className="mt-2">
-                        <div className="flex justify-between text-xs text-gray-500 mb-1">
-                          <span>Progress</span>
-                          <span>{achievement.progress}/30</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div
-                            className="bg-[#D84315] h-2 rounded-full transition-all duration-300"
-                            style={{
-                              width: `${(achievement.progress / 30) * 100}%`,
-                            }}
-                          ></div>
-                        </div>
-                      </div>
-                    )}
-                </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {statCards.map((s) => (
+          <div key={s.label} className="bg-white rounded-lg shadow-sm p-6">
+            <div className="flex items-center gap-3">
+              <div className={`p-3 rounded-lg ${s.tint}`}>
+                <s.icon className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-600">{s.label}</p>
+                <p className="text-2xl font-bold text-gray-900">{s.value}</p>
               </div>
             </div>
-          ))}
+          </div>
+        ))}
+      </div>
+
+      <div className="bg-white rounded-lg shadow-sm p-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">
+          Progress by course
+        </h2>
+        {byProgress.length === 0 ? (
+          <div className="text-sm text-gray-600">
+            <p>You don&apos;t own any courses yet.</p>
+            <Link
+              href="/courses"
+              className="mt-3 inline-block rounded bg-[#D84315] px-4 py-2 font-medium text-white hover:bg-[#BF360C]"
+            >
+              Browse courses
+            </Link>
+          </div>
+        ) : (
+          <ul className="space-y-4">
+            {byProgress.map((e) => (
+              <li key={e.id || e.title}>
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  {e.id ? (
+                    <a
+                      href={lmsCourseUrl(e.id)}
+                      className="font-medium text-gray-900 hover:text-[#D84315] hover:underline"
+                    >
+                      {e.title}
+                    </a>
+                  ) : (
+                    <span className="font-medium text-gray-900">
+                      {e.title}
+                    </span>
+                  )}
+                  <span className="shrink-0 text-gray-600">{e.progress}%</span>
+                </div>
+                <div
+                  className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200"
+                  role="progressbar"
+                  aria-label={`${e.title} progress`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={e.progress}
+                >
+                  <div
+                    className="h-2 rounded-full bg-[#D84315]"
+                    style={{ width: `${e.progress}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {monthlyStats.length > 0 && (
+        <div className="bg-white rounded-lg shadow-sm p-6">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">
+            Courses bought by month
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="text-left py-3 px-4 font-semibold text-gray-900">
+                    Month
+                  </th>
+                  <th className="text-left py-3 px-4 font-semibold text-gray-900">
+                    Courses bought
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {monthlyStats.map((stat) => (
+                  <tr key={stat.month} className="border-b border-gray-100">
+                    <td className="py-3 px-4 font-medium">{stat.month}</td>
+                    <td className="py-3 px-4">{stat.bought}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      <div className="bg-white rounded-lg shadow-sm p-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Milestones</h2>
+        <div
+          className={`p-4 rounded-lg border-2 ${
+            completed.length > 0
+              ? "border-[#D84315] bg-orange-50"
+              : "border-gray-200 bg-gray-50"
+          }`}
+        >
+          <div className="flex items-start gap-3">
+            <div
+              className={`p-2 rounded-lg ${
+                completed.length > 0 ? "bg-[#D84315]" : "bg-gray-300"
+              }`}
+            >
+              <Trophy
+                className={`h-5 w-5 ${
+                  completed.length > 0 ? "text-white" : "text-gray-500"
+                }`}
+                aria-hidden="true"
+              />
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900">
+                First course completed
+              </h3>
+              <p className="text-sm text-gray-600">
+                {completed.length > 0
+                  ? `Done! You've completed ${completed.length} course${
+                      completed.length === 1 ? "" : "s"
+                    }.`
+                  : "Finish every lesson in a course to reach this."}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

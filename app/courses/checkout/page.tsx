@@ -1,16 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState, useCallback } from "react";
+import { Suspense, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
+import Header from "../../components/Header";
 import { clearEnrollmentIntent } from "../../../lib/enrollment-intent";
-import {
-  fetchCourseById,
-  fetchCourseBySlug,
-  Course,
-} from "../../../lib/courses-api";
+import { fetchCourseById, Course } from "../../../lib/courses-api";
+import { coverUrl } from "../../../lib/image";
 import {
   CourseOffer,
   formatNgn,
@@ -21,13 +19,23 @@ import {
 } from "../../../lib/purchases-api";
 
 /**
- * Buy one course (`/courses/checkout?courseId=...` or `?slug=...`).
+ * Buy one course (`/courses/checkout?courseId=...`; older `?slug=...` links
+ * are looked up the same way).
  *  - Already owned: straight to the course on the LMS.
  *  - Free: added to the learner's courses with one click.
  *  - Paid: a one-time payment on Paystack, then /checkout/status confirms it
  *    and opens the course. Nothing renews and no card is kept.
  */
 export default function CheckoutPage() {
+  // useSearchParams needs a Suspense boundary.
+  return (
+    <Suspense>
+      <Checkout />
+    </Suspense>
+  );
+}
+
+function Checkout() {
   const searchParams = useSearchParams();
   const courseIdParam = searchParams.get("courseId");
   const slug = searchParams.get("slug");
@@ -39,15 +47,15 @@ export default function CheckoutPage() {
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const authReady = auth.authReady;
   const load = useCallback(async () => {
+    // Wait for the stored session: the offer says whether *this* user owns it.
+    if (!authReady) return;
     setLoading(true);
     setError(null);
     try {
-      const c = courseIdParam
-        ? await fetchCourseById(courseIdParam)
-        : slug
-          ? await fetchCourseBySlug(slug)
-          : null;
+      const ref = courseIdParam || slug;
+      const c = ref ? await fetchCourseById(ref) : null;
       if (!c) throw new Error("Pick a course to buy from the catalogue.");
       setCourse(c);
       setOffer(await getCourseOffer(c.id, auth?.token));
@@ -56,7 +64,7 @@ export default function CheckoutPage() {
     } finally {
       setLoading(false);
     }
-  }, [courseIdParam, slug, auth?.token]);
+  }, [courseIdParam, slug, auth?.token, authReady]);
 
   useEffect(() => {
     clearEnrollmentIntent();
@@ -107,17 +115,20 @@ export default function CheckoutPage() {
   }
 
   const usd = offer?.usd ?? null;
-  const buyLabel = !auth?.token
-    ? "Sign in to continue"
-    : offer?.free
-      ? "Start free course"
-      : offer?.ngn
-        ? `Pay ${formatNgn(offer.ngn)}`
-        : "Buy course";
+  const buyLabel = !authReady
+    ? "Buy course"
+    : !auth?.token
+      ? "Sign in to continue"
+      : offer?.free
+        ? "Start free course"
+        : offer?.ngn
+          ? `Pay ${formatNgn(offer.ngn)}`
+          : "Buy course";
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-12">
-      <div className="mx-auto max-w-4xl">
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      <div className="mx-auto max-w-4xl px-4 py-12">
         <header>
           <h1 className="text-2xl font-bold text-gray-900">
             {offer?.free ? "Get this free course" : "Buy this course"}
@@ -185,7 +196,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={handleBuy}
-                    disabled={paying}
+                    disabled={paying || !authReady}
                     className="inline-flex items-center gap-2 rounded bg-[#D84315] px-5 py-3 font-medium text-white hover:bg-[#BF360C] disabled:opacity-60"
                   >
                     {paying && (
@@ -194,7 +205,7 @@ export default function CheckoutPage() {
                     {buyLabel}
                   </button>
                   <Link
-                    href={course?.slug ? `/courses/${course.slug}` : "/courses"}
+                    href={course ? `/courses/${course.id}` : "/courses"}
                     className="text-sm text-gray-600 hover:text-gray-900"
                   >
                     Back
@@ -219,8 +230,10 @@ export default function CheckoutPage() {
                 {course.thumbnailUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={course.thumbnailUrl}
+                    src={coverUrl(course.thumbnailUrl, 480)}
                     alt=""
+                    width={480}
+                    height={270}
                     className="mb-4 aspect-video w-full rounded object-cover"
                   />
                 )}

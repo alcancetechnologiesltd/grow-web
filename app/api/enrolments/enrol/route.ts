@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
 
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      "X-API-Key": API_KEY,
+      ...(await backendHeaders(req)),
     };
 
     // Forward the Authorization header, else the access token cookie
@@ -36,7 +37,6 @@ export async function POST(req: Request) {
     else if (cookieToken) headers.Authorization = `Bearer ${cookieToken}`;
 
     const proxiedUrl = `${API_BASE}/api/v1/enrolments/enrol`;
-    console.debug("Proxying enrolment to:", proxiedUrl);
 
     const res = await fetch(proxiedUrl, {
       method: "POST",

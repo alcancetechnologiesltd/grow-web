@@ -1,11 +1,7 @@
-import CourseStatsPage from "../../components/staff/CourseStatsPage";
+import { redirect } from "next/navigation";
 
+// Tutors see learner progress on "My Courses" (same data), so this old
+// address forwards there instead of showing a duplicate page.
 export default function ProgressPage() {
-  return (
-    <CourseStatsPage
-      title="Learner progress"
-      intro="How learners are doing on the courses you teach, live."
-      canEdit={false}
-    />
-  );
+  redirect("/tutor-area/courses");
 }

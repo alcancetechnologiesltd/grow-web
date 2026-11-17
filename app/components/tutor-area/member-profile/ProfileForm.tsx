@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { User, Mail, Phone, MapPin } from "lucide-react";
 
 type Props = {
@@ -10,6 +10,13 @@ type Props = {
 };
 
 export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
+  const uid = useId();
+  const ids = {
+    name: `${uid}-name`,
+    phone: `${uid}-phone`,
+    location: `${uid}-location`,
+    bio: `${uid}-bio`,
+  };
   return (
     <div className="lg:col-span-2">
       <div className="bg-white rounded-lg shadow-sm p-6">
@@ -19,12 +26,19 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
 
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <label
+              htmlFor={ids.name}
+              className="block text-sm font-medium text-black mb-2"
+            >
               Full Name
             </label>
             {isEditing ? (
               <input
                 type="text"
+                id={ids.name}
+                required
+                aria-required="true"
+                autoComplete="name"
                 value={profile.name}
                 onChange={(e) =>
                   setProfile({ ...profile, name: e.target.value })
@@ -42,11 +56,11 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <p className="block text-sm font-medium text-black mb-2">
               Email Address
-            </label>
+            </p>
             <div className="flex items-center gap-2 px-3 py-2 bg-gray-100 rounded-lg">
-              <Mail className="h-4 w-4 text-gray-400" />
+              <Mail className="h-4 w-4 text-gray-400" aria-hidden="true" />
               <span className="text-gray-600">{profile.email}</span>
             </div>
             <p className="text-sm text-gray-500 mt-1">
@@ -55,12 +69,16 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <label
+              htmlFor={ids.phone}
+              className="block text-sm font-medium text-black mb-2"
+            >
               Phone Number
             </label>
             {isEditing ? (
               <input
                 type="tel"
+                id={ids.phone}
                 value={profile.phone}
                 onChange={(e) =>
                   setProfile({ ...profile, phone: e.target.value })
@@ -78,12 +96,16 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <label
+              htmlFor={ids.location}
+              className="block text-sm font-medium text-black mb-2"
+            >
               Location
             </label>
             {isEditing ? (
               <input
                 type="text"
+                id={ids.location}
                 value={profile.location}
                 onChange={(e) =>
                   setProfile({ ...profile, location: e.target.value })
@@ -101,11 +123,15 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <label
+              htmlFor={ids.bio}
+              className="block text-sm font-medium text-black mb-2"
+            >
               Bio
             </label>
             {isEditing ? (
               <textarea
+                id={ids.bio}
                 value={profile.bio}
                 onChange={(e) =>
                   setProfile({ ...profile, bio: e.target.value })

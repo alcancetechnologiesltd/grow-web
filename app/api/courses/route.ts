@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -20,7 +21,7 @@ export async function GET(req: Request) {
     const accessToken = cookieStore.get("accessToken")?.value;
 
     const headers: Record<string, string> = {
-      "X-API-Key": API_KEY,
+      ...(await backendHeaders(req)),
     };
 
     // Prefer Authorization header sent by the client (e.g. from `fetch` with

@@ -12,6 +12,7 @@ export default function ProfileCard({ profile }: Props) {
       <div className="bg-white rounded-lg shadow-sm p-6">
         <div className="text-center">
           {profile.avatarUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={profile.avatarUrl}
               alt={profile.name || "User"}
@@ -26,6 +27,7 @@ export default function ProfileCard({ profile }: Props) {
                       .map((n: string) => n[0])
                       .join("")
                       .toUpperCase()
+                      .slice(0, 2)
                   : "U"}
               </span>
             </div>
@@ -57,28 +59,6 @@ export default function ProfileCard({ profile }: Props) {
         </div>
 
         <div className="mt-6 space-y-4">
-          <div className="flex justify-between items-center py-2 border-b border-gray-100">
-            <span className="text-sm text-gray-700 font-medium">
-              Total Courses
-            </span>
-            <span className="font-semibold text-gray-900">
-              {profile.totalCourses}
-            </span>
-          </div>
-          <div className="flex justify-between items-center py-2 border-b border-gray-100">
-            <span className="text-sm text-gray-700 font-medium">Completed</span>
-            <span className="font-semibold text-gray-900">
-              {profile.completedCourses}
-            </span>
-          </div>
-          <div className="flex justify-between items-center py-2 border-b border-gray-100">
-            <span className="text-sm text-gray-700 font-medium">
-              Hours Learned
-            </span>
-            <span className="font-semibold text-gray-900">
-              {profile.totalHours}h
-            </span>
-          </div>
           <div className="flex justify-between items-center py-2">
             <span className="text-sm text-gray-700 font-medium">
               Member Since

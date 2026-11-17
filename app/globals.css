@@ -30,7 +30,8 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Geist (next/font, app/layout.tsx), as the @theme --font-sans above. */
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Focus-visible outlines for keyboard users */

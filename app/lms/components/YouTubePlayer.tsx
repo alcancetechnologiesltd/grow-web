@@ -64,15 +64,23 @@ export default function YouTubePlayer({
   videoId,
   startSeconds = 0,
   onProgress,
+  onError,
 }: {
   videoId: string;
   startSeconds?: number;
   onProgress: (p: PlaybackProgress) => void;
+  /**
+   * Called when the video can't play here: `blocked` when the owner doesn't
+   * allow embedding (YouTube errors 101/150), `error` for anything else.
+   */
+  onError?: (reason: "blocked" | "error") => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(onProgress);
   progressRef.current = onProgress;
-  const [blocked, setBlocked] = useState(false);
+  const errorRef = useRef(onError);
+  errorRef.current = onError;
+  const [failure, setFailure] = useState<"blocked" | "error" | null>(null);
 
   useEffect(() => {
     let player: YTPlayer | null = null;
@@ -121,9 +129,13 @@ export default function YouTubePlayer({
               timer = null;
             }
           },
-          // 101/150: the owner doesn't allow embedding.
+          // 101/150: the owner doesn't allow embedding. Other codes: bad id,
+          // removed video, or the HTML5 player failed.
           onError: (e) => {
-            if (e.data === 101 || e.data === 150) setBlocked(true);
+            const reason =
+              e.data === 101 || e.data === 150 ? "blocked" : "error";
+            setFailure(reason);
+            errorRef.current?.(reason);
           },
         },
       });
@@ -147,9 +159,13 @@ export default function YouTubePlayer({
         ref={hostRef}
         className="absolute inset-0 [&>iframe]:h-full [&>iframe]:w-full"
       />
-      {blocked && (
+      {failure && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 p-6 text-center text-white">
-          <p>This video can&apos;t be played here.</p>
+          <p>
+            {failure === "blocked"
+              ? "This video can\u2019t be played here."
+              : "This video couldn\u2019t be loaded."}
+          </p>
           <a
             href={`https://www.youtube.com/watch?v=${videoId}`}
             target="_blank"

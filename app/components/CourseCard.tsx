@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Star, LucideIcon } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
-import { handleEnrollmentClick } from "../../lib/enrollment-intent";
+import BuyCourseLink from "./BuyCourseLink";
+import { coverUrl } from "../../lib/image";
 
 interface CourseCardProps {
   title: string;
@@ -44,36 +44,16 @@ export default function CourseCard({
    * @param {CourseCardProps} props - The properties for the CourseCard component.
    * @returns {JSX.Element} The rendered CourseCard component.
    */
-  const { token, openSignup } = useAuth();
-  const router = useRouter();
-
-  const handleEnroll = (e: React.MouseEvent) => {
-    e.preventDefault();
-
-    // If courseId is not provided, fall back to old behavior
-    if (!courseId) {
-      openSignup();
-      return;
-    }
-
-    // Use the enrollment intent handler
-    handleEnrollmentClick(
-      courseId,
-      !!token,
-      (checkoutUrl) => {
-        // User is authenticated - go to checkout
-        router.push(checkoutUrl);
-      },
-      () => {
-        // User needs to authenticate - open signup modal
-        openSignup();
-      }
-    );
-  };
+  const { openSignup } = useAuth();
+  const ctaLabel =
+    price === "Free" ? "Start free" : price === "Coming soon" ? "View course" : "Buy course";
+  const ctaClass =
+    "relative z-10 block w-full rounded bg-[#D84315] px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2";
+  const detailHref = courseId ? `/courses/${courseId}` : href;
 
   const cardContent = (
     <article
-      className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2"
+      className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#D84315] focus-within:ring-offset-2"
       aria-label={`Course: ${title}`}
     >
       <div className="flex h-full flex-col focus:outline-none">
@@ -81,9 +61,12 @@ export default function CourseCard({
         <div className="relative aspect-video w-full overflow-hidden bg-gray-200">
           {imageUrl ? (
             <img
-              src={imageUrl}
-              alt={`Course cover: ${title}`}
+              src={coverUrl(imageUrl, 640)}
+              alt=""
               loading="lazy"
+              decoding="async"
+              width={640}
+              height={360}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
@@ -115,7 +98,17 @@ export default function CourseCard({
         {/* Course Details */}
         <div className="flex flex-1 flex-col p-4">
           <h3 className="mb-2 line-clamp-2 text-base font-bold text-gray-900 group-hover:text-[#D84315]">
-            {title}
+            {detailHref ? (
+              // Stretched link: the whole card opens the course.
+              <Link
+                href={detailHref}
+                className="after:absolute after:inset-0 focus:outline-none"
+              >
+                {title}
+              </Link>
+            ) : (
+              title
+            )}
           </h3>
           <p className="mb-1 text-sm" style={{ color: "#666666" }}>
             {instructor}
@@ -184,28 +177,24 @@ export default function CourseCard({
             )}
           </div>
 
-          {/* CTA Button */}
-          <button
-            type="button"
-            className="w-full rounded bg-[#D84315] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
-            onClick={handleEnroll}
-          >
-            {price === "Free" ? "Start free" : price === "Coming soon" ? "View course" : "Buy course"}
-          </button>
+          {/* CTA */}
+          {courseId && price !== "Coming soon" ? (
+            <BuyCourseLink courseId={courseId} className={ctaClass}>
+              {ctaLabel}
+            </BuyCourseLink>
+          ) : detailHref ? (
+            <Link href={detailHref} className={ctaClass}>
+              {ctaLabel}
+            </Link>
+          ) : (
+            <button type="button" onClick={openSignup} className={ctaClass}>
+              {ctaLabel}
+            </button>
+          )}
         </div>
       </div>
     </article>
   );
 
-  // If courseId is provided, wrap in Link for navigation to detail page
-  if (courseId) {
-    return (
-      <Link href={`/courses/${courseId}`} className="block h-full">
-        {cardContent}
-      </Link>
-    );
-  }
-
-  // Otherwise, render just the card (for static/demo cards)
   return cardContent;
 }

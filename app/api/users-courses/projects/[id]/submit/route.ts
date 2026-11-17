@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextRequest, NextResponse } from "next/server";
 import { withAuth } from "../../../../../../lib/api-auth";
 
@@ -27,7 +28,7 @@ export const POST = withAuth(async (request: NextRequest, context: any) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-API-Key": process.env.API_KEY || "",
+          ...(await backendHeaders(request)),
           Authorization: `Bearer ${token}`,
         },
         body: body ? JSON.stringify(body) : undefined,

@@ -28,14 +28,14 @@
       "short_name": "Courses",
       "description": "View your enrolled courses",
       "url": "/member-area/users-courses",
-      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/images/icons/alcance-in-192x192.png", "sizes": "192x192" }]
     },
     {
       "name": "Dashboard",
       "short_name": "Dashboard",
       "description": "Go to your dashboard",
       "url": "/member-area",
-      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/images/icons/alcance-in-192x192.png", "sizes": "192x192" }]
     }
   ]
 }

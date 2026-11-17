@@ -104,40 +104,8 @@ export async function fetchCourses(
 }
 
 /**
- * Fetch a single course by slug
- * @param slug - The course slug
- * @param token - Optional authentication token
- * @returns Promise with the course data
- */
-export async function fetchCourseBySlug(
-  slug: string,
-  token?: string
-): Promise<Course> {
-  const url = `${PROXY_BASE}/api/courses/${encodeURIComponent(slug)}`;
-
-  const headers: HeadersInit = {
-    "Content-Type": "application/json",
-  };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-
-  const response = await fetch(url, {
-    method: "GET",
-    headers,
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch course: ${response.statusText}`);
-  }
-
-  return response.json();
-}
-
-/**
- * Fetch a single course by id
+ * Fetch a single course by id (the canonical reference; links use
+ * /courses/<id>, not the slug)
  * @param id - The course id
  * @param token - Optional authentication token
  * @returns Promise with the course data

@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Home,
   BookOpen,
-  BarChart3,
   User,
   Settings,
   LogOut,
@@ -12,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import BrandLogo from "../components/BrandLogo";
 import LogoutModal from "../components/LogoutModal";
 import ProtectedRoute from "../components/ProtectedRoute";
 import { useAuth } from "../contexts/AuthContext";
@@ -25,7 +24,6 @@ interface MemberLayoutProps {
 const navigation = [
   { name: "Dashboard", href: "/tutor-area", icon: Home },
   { name: "My Courses", href: "/tutor-area/courses", icon: BookOpen },
-  { name: "Progress", href: "/tutor-area/progress", icon: BarChart3 },
   { name: "Profile", href: "/tutor-area/profile", icon: User },
   { name: "Settings", href: "/tutor-area/settings", icon: Settings },
 ];
@@ -39,6 +37,32 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const auth = useAuth();
   const pathname = usePathname();
+
+  const u = auth.user;
+  const displayName: string =
+    (typeof u?.name === "string" && u.name.trim()) ||
+    [u?.firstName, u?.lastName].filter(Boolean).join(" ") ||
+    u?.email ||
+    "User";
+  const avatarUrl: string | undefined = u?.avatarUrl || u?.avatar || undefined;
+  const initials =
+    displayName
+      .split(/[\s@.]+/)
+      .filter(Boolean)
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2) || "U";
+
+  // Close the mobile sidebar on Escape.
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [sidebarOpen]);
 
   return (
     <ProtectedRoute>
@@ -57,36 +81,16 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
         >
           <div className="flex flex-col h-full overflow-y-auto">
             <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200">
-              <Link href="/" className="flex items-center gap-2">
-                <Image
-                  src="/images/icons/alcance-in.png"
-                  alt="Alcance Technologies Logo"
-                  width={120}
-                  height={40}
-                  priority
-                  className="h-6 w-auto"
-                />
-                <div className="flex flex-col leading-none">
-                  <span
-                    className="text-lg font-bold leading-none"
-                    style={{ color: "#D84315" }}
-                  >
-                    Grow
-                  </span>
-                  <span
-                    className="text-xs leading-none"
-                    style={{ color: "#666666" }}
-                  >
-                    with AlcanceNG
-                  </span>
-                </div>
+              <Link href="/" aria-label="Grow with AlcanceNG home">
+                <BrandLogo size="sm" />
               </Link>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="lg:hidden p-1 rounded-md text-gray-400 hover:text-gray-600"
+                aria-label="Close menu"
+                className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600"
               >
-                <X className="h-6 w-6" />
+                <X className="h-6 w-6" aria-hidden="true" />
               </button>
             </div>
 
@@ -131,9 +135,11 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={sidebarOpen}
                 className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100"
               >
-                <Menu className="h-6 w-6" />
+                <Menu className="h-6 w-6" aria-hidden="true" />
               </button>
 
               <div className="flex items-center gap-4 ml-auto">
@@ -142,14 +148,13 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                   className="flex items-center gap-2 hover:opacity-80 transition-opacity"
                 >
                   <span className="text-sm font-medium text-gray-700">
-                    {auth.user?.name ||
-                      auth.user?.firstName + " " + auth.user?.lastName ||
-                      "User"}
+                    {displayName}
                   </span>
-                  {auth.user?.avatar ? (
-                    <Image
-                      src={auth.user.avatar}
-                      alt="Profile"
+                  {avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={avatarUrl}
+                      alt=""
                       width={32}
                       height={32}
                       className="w-8 h-8 rounded-full object-cover"
@@ -157,19 +162,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                   ) : (
                     <div className="w-8 h-8 bg-[#D84315] rounded-full flex items-center justify-center">
                       <span className="text-white text-sm font-medium">
-                        {(() => {
-                          const name: string =
-                            auth.user?.name ||
-                            auth.user?.firstName + " " + auth.user?.lastName ||
-                            "User";
-                          const initials = name
-                            .split(" ")
-                            .map((n: string) => n[0])
-                            .join("")
-                            .toUpperCase()
-                            .slice(0, 2);
-                          return initials || "U";
-                        })()}
+                        {initials}
                       </span>
                     </div>
                   )}

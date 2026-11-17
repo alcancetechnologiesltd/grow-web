@@ -11,11 +11,6 @@ import InstructorsExpertise from "./InstructorsExpertise";
 import CommunityBelonging from "./CommunityBelonging";
 import FinalCTA from "./FinalCTA";
 import Footer from "./Footer";
-import Modal from "./Modal";
-import LoginModal from "./LoginModal";
-import SignupModal from "./SignupModal";
-import ForgotPasswordModal from "./ForgotPasswordModal";
-import EmailVerificationModal from "./EmailVerificationModal";
 import { useAuth } from "../contexts/AuthContext";
 
 // JSON-LD structured data: the organization, the site, and the real courses
@@ -51,8 +46,8 @@ function buildJsonLd(courses: any[] = []) {
           "@type": "Course",
           name: c.title,
           ...(c.description ? { description: c.description } : {}),
-          ...(c.slug
-            ? { url: `https://grow.alcance.ng/courses/${c.slug}` }
+          ...(c.id
+            ? { url: `https://grow.alcance.ng/courses/${c.id}` }
             : {}),
           provider,
         })),
@@ -102,26 +97,6 @@ export default function HomeContent({ categories, courses }: Props) {
         <Footer />
       </div>
 
-      {/* Auth Modals */}
-      <Modal isOpen={showLoginModal} onClose={closeModals}>
-        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
-      </Modal>
-
-      <Modal isOpen={showSignupModal} onClose={closeModals}>
-        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
-        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
-        <EmailVerificationModal
-          email={verificationEmail}
-          onVerify={openLogin}
-          onClose={openSignup}
-        />
-      </Modal>
     </>
   );
 }

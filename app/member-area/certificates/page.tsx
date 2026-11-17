@@ -1,18 +1,31 @@
+import Link from "next/link";
+import { Award } from "lucide-react";
+
 export default function CertificatesPage() {
   return (
-    <div className="p-6">
-      <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-sm p-6">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Certificates</h1>
-        <p className="text-sm text-gray-600 mb-4">
-          This page will list your earned certificates. Integration with the
-          certificates API will be added later.
-        </p>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Certificates</h1>
+        <p className="text-gray-600">Proof of the courses you finish.</p>
+      </div>
 
-        <div className="border border-dashed border-gray-200 rounded-md p-6 text-center">
-          <p className="text-gray-500">
-            No certificates to show yet — coming soon.
-          </p>
+      <div className="bg-white rounded-lg shadow-sm p-8 text-center">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-orange-50">
+          <Award className="h-7 w-7 text-[#D84315]" aria-hidden="true" />
         </div>
+        <h2 className="text-lg font-semibold text-gray-900">
+          Certificates are coming soon
+        </h2>
+        <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
+          When you finish a course, you&apos;ll get a certificate for it.
+          Your certificates will appear here to download and share.
+        </p>
+        <Link
+          href="/member-area/users-courses"
+          className="mt-6 inline-block rounded-lg bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C]"
+        >
+          Continue my courses
+        </Link>
       </div>
     </div>
   );

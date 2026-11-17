@@ -2,25 +2,12 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
-import { handleEnrollmentClick } from "../../lib/enrollment-intent";
-import { fetchCourses } from "../../lib/courses-api";
-import Modal from "../components/Modal";
-import LoginModal from "../components/LoginModal";
-import SignupModal from "../components/SignupModal";
-import ForgotPasswordModal from "../components/ForgotPasswordModal";
-import EmailVerificationModal from "../components/EmailVerificationModal";
-import {
-  ArrowLeft,
-  Search,
-  Filter,
-  BookOpen,
-  Clock,
-  Star,
-  TrendingUp,
-} from "lucide-react";
+import { coverUrl } from "../../lib/image";
+import Header from "../components/Header";
+import BuyCourseLink from "../components/BuyCourseLink";
+import { Search, Filter, BookOpen, Clock, TrendingUp } from "lucide-react";
 import { lmsCourseUrl } from "../../lib/lms";
 import {
   coursePriceUsd,
@@ -63,24 +50,35 @@ type Props = {
   courses: Course[];
 };
 
+/** Course ids from /api/enrolments/my-enrolments, whatever its shape. */
+function enrolledCourseIds(data: unknown): Set<string> {
+  const d = data as Record<string, unknown> | unknown[] | null;
+  const list: unknown[] = Array.isArray(d)
+    ? d
+    : (["data", "enrolments", "items"]
+        .map((k) => (d as Record<string, unknown>)?.[k])
+        .find(Array.isArray) as unknown[] | undefined) ?? [];
+  const ids = new Set<string>();
+  for (const e of list as Array<Record<string, any>>) {
+    const id = e?.course?.id ?? e?.courseId ?? e?.course_id;
+    if (id) ids.add(String(id));
+  }
+  return ids;
+}
+
 export default function CoursesClient({ categories, courses }: Props) {
-  const {
-    openSignup,
-    token,
-    user,
-    showLoginModal,
-    showSignupModal,
-    showForgotPasswordModal,
-    showEmailVerificationModal,
-    verificationEmail,
-    openLogin,
-    closeModals,
-  } = useAuth();
+  const { token, authReady } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [clientCourses, setClientCourses] = useState<Course[]>(courses);
+  // Ids of courses the signed-in user owns (null until known).
+  const [enrolledIds, setEnrolledIds] = useState<Set<string> | null>(null);
+
+  // The header search sends visitors here with ?q=...
+  useEffect(() => {
+    setSearchTerm(searchParams?.get("q") ?? "");
+  }, [searchParams]);
 
   // Initialize selected category from the `category` query param (id or slug)
   useEffect(() => {
@@ -112,25 +110,42 @@ export default function CoursesClient({ categories, courses }: Props) {
     setSelectedCategory(param);
   }, [searchParams, categories]);
 
-  // Refresh courses client-side so we can optionally forward the user's token
-  // to the proxy and receive `isEnrolled` flags for the current user.
+  // The server list is the catalogue; it is never replaced here. When the
+  // visitor is signed in, fetch just their enrolments and mark those courses
+  // (the server may already have, when it had their cookie). On any error the
+  // server list stands as it is.
   useEffect(() => {
-    let mounted = true;
-    const load = async () => {
-      try {
-        const res = await fetchCourses({}, token ?? undefined);
-        if (!mounted) return;
-        setClientCourses(res.items || []);
-      } catch (err) {
-        // ignore — fallback to server-provided `courses`
-      }
-    };
-
-    load();
+    if (!authReady || !token) {
+      setEnrolledIds(null);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/enrolments/my-enrolments", {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        setEnrolledIds(enrolledCourseIds(data));
+      })
+      .catch(() => undefined);
     return () => {
-      mounted = false;
+      cancelled = true;
     };
-  }, [token]);
+  }, [authReady, token]);
+
+  const clientCourses = useMemo(
+    () =>
+      enrolledIds
+        ? courses.map((c) =>
+            enrolledIds.has(c.id) && !c.isEnrolled
+              ? { ...c, isEnrolled: true }
+              : c,
+          )
+        : courses,
+    [courses, enrolledIds],
+  );
 
   // Filter and search courses
   const filteredCourses = useMemo(() => {
@@ -172,19 +187,10 @@ export default function CoursesClient({ categories, courses }: Props) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header Section */}
-      <div className="bg-white shadow-sm">
+      <Header />
+
+      <div className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-4">
-            <button
-              type="button"
-              onClick={() => router.push("/")}
-              className="inline-flex items-center rounded-md px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100"
-            >
-              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
-              Back
-            </button>
-          </div>
           <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
             Explore Our Courses
           </h1>
@@ -231,12 +237,10 @@ export default function CoursesClient({ categories, courses }: Props) {
                     Categories
                   </h3>
                   <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCategory("all");
-                        router.push("/courses");
-                      }}
+                    <Link
+                      href="/courses"
+                      scroll={false}
+                      aria-current={selectedCategory === "all" ? "page" : undefined}
                       className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                         selectedCategory === "all"
                           ? "bg-[#D84315] text-white"
@@ -245,31 +249,26 @@ export default function CoursesClient({ categories, courses }: Props) {
                     >
                       All Courses (
                       {clientCourses.filter((c) => c.published).length})
-                    </button>
+                    </Link>
                     {categories.map((category) => {
                       const count = clientCourses.filter(
                         (c) => c.published && c.categoryId === category.id
                       ).length;
+                      const active = selectedCategory === category.id;
                       return (
-                        <button
-                          type="button"
+                        <Link
                           key={category.id}
-                          onClick={() => {
-                            setSelectedCategory(category.id);
-                            router.push(
-                              `/courses?category=${encodeURIComponent(
-                                category.id
-                              )}`
-                            );
-                          }}
+                          href={`/courses?category=${encodeURIComponent(category.id)}`}
+                          scroll={false}
+                          aria-current={active ? "page" : undefined}
                           className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                            selectedCategory === category.id
+                            active
                               ? "bg-[#D84315] text-white"
                               : "text-gray-700 hover:bg-gray-100"
                           }`}
                         >
                           {category.name} ({count})
-                        </button>
+                        </Link>
                       );
                     })}
                   </div>
@@ -311,62 +310,57 @@ export default function CoursesClient({ categories, courses }: Props) {
                     course.category?.name ||
                     "Uncategorized";
 
+                  const href = course.isEnrolled
+                    ? lmsCourseUrl(course.id)
+                    : `/courses/${course.id}`;
+
                   return (
-                    <Link
+                    <article
                       key={course.id}
-                      href={`/courses/${course.id}`}
-                      onClick={(e: any) => {
-                        // If the API indicates the current user is already enrolled,
-                        // redirect them to the learning page for that course.
-                        if (course.isEnrolled) {
-                          e.preventDefault();
-                          window.location.assign(lmsCourseUrl(course.id));
-                        }
-                      }}
-                      className="group block overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
+                      className="group relative flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-all focus-within:ring-2 focus-within:ring-[#D84315] hover:shadow-md"
                     >
                       {/* Course cover (gradient placeholder when none is set) */}
-                      <div className="relative h-48 overflow-hidden bg-linear-to-br from-[#D84315] to-[#FF6F3C] p-6">
-                        {course.thumbnailUrl && (
-                          <>
-                            <img
-                              src={course.thumbnailUrl}
-                              alt={`Course cover: ${course.title}`}
-                              loading="lazy"
-                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            />
-                            <div
-                              className="absolute inset-0 bg-linear-to-b from-black/30 to-transparent"
-                              aria-hidden="true"
-                            />
-                          </>
-                        )}
-                        <div className="relative flex h-full flex-col justify-between">
-                          <div>
-                            <span className="inline-block rounded bg-white/20 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                      {/* Course cover: 16:9 like the cover art, so its text isn't cropped. */}
+                      <div className="relative aspect-video overflow-hidden bg-linear-to-br from-[#D84315] to-[#FF6F3C]">
+                        {course.thumbnailUrl ? (
+                          <img
+                            src={coverUrl(course.thumbnailUrl, 640)}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            width={640}
+                            height={360}
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="flex h-full flex-col justify-between p-6">
+                            <span className="inline-block self-start rounded bg-white/20 px-2 py-1 text-xs font-semibold text-white">
                               {categoryName}
                             </span>
-                            {course.isDiscountActive && (
-                              <span className="ml-2 inline-block rounded bg-green-500 px-2 py-1 text-xs font-semibold text-white">
-                                NEW
-                              </span>
-                            )}
+                            <BookOpen
+                              className="h-12 w-12 text-white/30"
+                              aria-hidden="true"
+                            />
                           </div>
-                          {!course.thumbnailUrl && (
-                            <div>
-                              <BookOpen
-                                className="h-12 w-12 text-white/30"
-                                aria-hidden="true"
-                              />
-                            </div>
-                          )}
-                        </div>
+                        )}
                       </div>
 
                       {/* Course Content */}
-                      <div className="p-5">
+                      <div className="flex flex-1 flex-col p-5">
                         <h3 className="mb-2 text-lg font-bold text-gray-900 group-hover:text-[#D84315]">
-                          {course.title}
+                          {/* The whole card opens the course; the buy link sits above it. */}
+                          <a
+                            href={href}
+                            onClick={(e) => {
+                              if (course.isEnrolled) return; // LMS is another site
+                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                              e.preventDefault();
+                              router.push(href);
+                            }}
+                            className="after:absolute after:inset-0 focus:outline-none"
+                          >
+                            {course.title}
+                          </a>
                         </h3>
                         <p className="mb-4 line-clamp-2 text-sm text-gray-600">
                           {course.description}
@@ -395,21 +389,18 @@ export default function CoursesClient({ categories, courses }: Props) {
                           )}
                         </div>
 
-                        {/* Enrollment (ratings hidden). Ratings UI intentionally disabled. */}
-                        {course.enrollmentCount && (
-                          <div className="mb-4 flex items-center gap-4 text-xs">
-                            <div className="flex items-center text-gray-600">
-                              <TrendingUp
-                                className="mr-1 h-3 w-3"
-                                aria-hidden="true"
-                              />
-                              {course.enrollmentCount.toLocaleString()} enrolled
-                            </div>
+                        {(course.enrollmentCount ?? 0) > 0 && (
+                          <div className="mb-4 flex items-center text-xs text-gray-600">
+                            <TrendingUp
+                              className="mr-1 h-3 w-3"
+                              aria-hidden="true"
+                            />
+                            {course.enrollmentCount!.toLocaleString()} enrolled
                           </div>
                         )}
 
                         {/* Price */}
-                        <div className="flex items-center justify-between border-t pt-4">
+                        <div className="mt-auto flex items-center justify-between border-t border-gray-200 pt-4">
                           <div>
                             <span className="text-xl font-bold text-gray-900">
                               {formatPrice(course)}
@@ -421,66 +412,29 @@ export default function CoursesClient({ categories, courses }: Props) {
                             )}
                           </div>
                           {course.isEnrolled ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                window.location.assign(lmsCourseUrl(course.id));
-                              }}
-                              className="text-sm font-semibold text-white bg-gray-700 rounded px-3 py-1 hover:opacity-95"
+                            <a
+                              href={lmsCourseUrl(course.id)}
+                              className="relative z-10 rounded bg-gray-700 px-3 py-1 text-sm font-semibold text-white hover:opacity-95"
                               aria-label={`Continue ${course.title}`}
                             >
                               Continue
-                            </button>
+                            </a>
+                          ) : coursePriceUsd(course) === null ? (
+                            <span className="relative z-10 text-sm font-medium text-gray-500">
+                              Coming soon
+                            </span>
                           ) : (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-
-                                console.log("[CoursesClient] Enroll clicked", {
-                                  courseId: course.id,
-                                  isAuthenticated: !!token,
-                                  hasToken: !!token,
-                                });
-
-                                // Use enrollment intent handler for seamless checkout flow
-                                handleEnrollmentClick(
-                                  course.id,
-                                  !!token,
-                                  (checkoutUrl) => {
-                                    console.log(
-                                      "[CoursesClient] Authenticated - navigating to checkout:",
-                                      checkoutUrl
-                                    );
-                                    // User is authenticated - go to checkout
-                                    router.push(checkoutUrl);
-                                  },
-                                  () => {
-                                    console.log(
-                                      "[CoursesClient] Unauthenticated - opening signup modal"
-                                    );
-                                    // User needs to authenticate - open signup modal
-                                    openSignup();
-                                  }
-                                );
-                              }}
-                              onAuxClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                              }}
-                              disabled={coursePriceUsd(course) === null}
-                              className="text-sm font-semibold text-white bg-[#D84315] rounded px-3 py-1 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
-                              aria-label={`${buyLabel(course)}: ${course.title}`}
+                            <BuyCourseLink
+                              courseId={course.id}
+                              ariaLabel={`${buyLabel(course)}: ${course.title}`}
+                              className="relative z-10 rounded bg-[#D84315] px-3 py-1 text-sm font-semibold text-white hover:bg-[#BF360C]"
                             >
                               {buyLabel(course)}
-                            </button>
+                            </BuyCourseLink>
                           )}
                         </div>
                       </div>
-                    </Link>
+                    </article>
                   );
                 })}
               </div>
@@ -489,26 +443,6 @@ export default function CoursesClient({ categories, courses }: Props) {
         </div>
       </div>
 
-      {/* Auth Modals */}
-      <Modal isOpen={showLoginModal} onClose={closeModals}>
-        <LoginModal onClose={closeModals} onSwitchToSignup={openSignup} />
-      </Modal>
-
-      <Modal isOpen={showSignupModal} onClose={closeModals}>
-        <SignupModal onClose={closeModals} onSwitchToLogin={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showForgotPasswordModal} onClose={closeModals}>
-        <ForgotPasswordModal onClose={closeModals} onSuccess={openLogin} />
-      </Modal>
-
-      <Modal isOpen={showEmailVerificationModal} onClose={closeModals}>
-        <EmailVerificationModal
-          email={verificationEmail}
-          onVerify={openLogin}
-          onClose={openSignup}
-        />
-      </Modal>
     </div>
   );
 }

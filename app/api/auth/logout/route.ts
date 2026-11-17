@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
 
   try {
     const headers: Record<string, string> = {
-      "X-API-Key": API_KEY,
+      ...(await backendHeaders(req)),
     };
 
     // Get token from cookie for the logout request
