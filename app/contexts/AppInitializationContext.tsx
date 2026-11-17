@@ -33,6 +33,7 @@ import {
 } from "react";
 import { useAuth } from "./AuthContext";
 import { usePathname, useRouter } from "next/navigation";
+import { getPostAuthRedirect } from "../../lib/enrollment-intent";
 
 interface AppInitializationContextType {
   isInitializing: boolean;
@@ -145,11 +146,13 @@ export function AppInitializationProvider({
     const isMemberRoute = pathname.startsWith("/member-area");
 
     if (auth.token && isPublicRoute) {
-      // Authenticated user on public route - redirect to member area
-      router.replace("/member-area");
+      // Signed in on the home or auth pages: go where they were headed
+      // (?redirect=...), else to their own area by role (/dashboard decides
+      // on the server).
+      router.replace(getPostAuthRedirect());
     } else if (!auth.token && isMemberRoute) {
       // Unauthenticated user on member route - redirect to login
-      router.replace("/auth/login");
+      router.replace(`/auth/login?redirect=${encodeURIComponent(pathname)}`);
     }
   }, [isInitializing, initializationError, auth.token, pathname, router]);
 

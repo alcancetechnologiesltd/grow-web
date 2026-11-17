@@ -44,7 +44,9 @@ export async function verifyAuth(
       return { user: null, token: null };
     }
 
-    const user = await response.json();
+    // grow-be answers { user: {...} }
+    const data = await response.json();
+    const user = (data?.user ?? data) as AuthenticatedUser;
     return { user, token: accessToken };
   } catch (error) {
     console.error("Auth verification error:", error);

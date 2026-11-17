@@ -8,6 +8,7 @@ import type { NextRequest } from "next/server";
 
 // Define protected route patterns
 const PROTECTED_ROUTES = [
+  "/dashboard",
   "/member-area",
   "/tutor-area",
   "/admin-area",

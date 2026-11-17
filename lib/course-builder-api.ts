@@ -50,6 +50,8 @@ export type BuilderCourse = {
   thumbnailUrl?: string | null;
   tutorName?: string | null;
   categoryId?: string | null;
+  /** Tutor account linked to the course (sees it in the tutor area). */
+  tutorId?: string | null;
   /** One-time price in USD; 0 = free, null = not on sale yet. */
   priceUsd?: number | null;
   discountedPriceUsd?: number | null;
@@ -136,6 +138,7 @@ export const builderApi = (token?: string | null) => ({
       priceUsd: number | null;
       discountedPriceUsd: number | null;
       isDiscountActive: boolean;
+      tutorId: string | null;
     }>,
   ) => call<unknown>(`courses/${id}`, "PATCH", data, token),
   addModule: (courseId: string, title: string) =>

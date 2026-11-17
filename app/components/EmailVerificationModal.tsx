@@ -58,7 +58,7 @@ export default function EmailVerificationModal({
 
           // Check for enrollment intent and redirect accordingly
           const redirectUrl = getPostAuthRedirect();
-          const hasEnrollmentIntent = redirectUrl !== "/member-area";
+          const hasEnrollmentIntent = redirectUrl !== "/dashboard";
           clearEnrollmentIntent();
 
           // If there's a custom redirect, use it instead of the default onVerify callback

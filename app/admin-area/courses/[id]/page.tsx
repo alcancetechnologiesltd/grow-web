@@ -25,6 +25,7 @@ import {
 import { uploadFile } from "../../../../lib/upload";
 import { lmsCourseUrl } from "../../../../lib/lms";
 import LessonEditor from "./LessonEditor";
+import { AdminUser, fetchUsers } from "../../../../lib/admin-api";
 
 export default function CourseEditorPage() {
   const { id } = useParams<{ id: string }>();
@@ -355,7 +356,16 @@ function CourseDetails({
     discountedPriceUsd:
       course.discountedPriceUsd == null ? "" : String(course.discountedPriceUsd),
     isDiscountActive: !!course.isDiscountActive,
+    tutorId: course.tutorId ?? "",
   });
+  // Tutor accounts that can be linked to this course.
+  const [tutors, setTutors] = useState<AdminUser[]>([]);
+  useEffect(() => {
+    if (!token) return;
+    fetchUsers(token, { role: "TUTOR", limit: 100 })
+      .then((r) => setTutors(r.items))
+      .catch(() => undefined);
+  }, [token]);
   const [open, setOpen] = useState(lessonCount === 0);
   const [saving, setSaving] = useState(false);
   const [uploadPct, setUploadPct] = useState<number | null>(null);
@@ -385,6 +395,7 @@ function CourseDetails({
         priceUsd: price,
         discountedPriceUsd: discount,
         isDiscountActive: form.isDiscountActive,
+        tutorId: form.tutorId || null,
         title: form.title.trim(),
         description: form.description.trim(),
         ...(form.categoryId ? { categoryId: form.categoryId } : {}),
@@ -515,6 +526,39 @@ function CourseDetails({
                     </option>
                   ))}
                 </select>
+              </Field>
+              <Field label="Tutor account">
+                <select
+                  value={form.tutorId}
+                  onChange={(e) => {
+                    const t = tutors.find((x) => x.id === e.target.value);
+                    setForm({
+                      ...form,
+                      tutorId: e.target.value,
+                      // Default the displayed name to the tutor's name.
+                      tutorName:
+                        t && !form.tutorName.trim()
+                          ? (t.name ?? form.tutorName)
+                          : form.tutorName,
+                    });
+                  }}
+                  className={`${inputCls} bg-white`}
+                >
+                  <option value="">No tutor account</option>
+                  {form.tutorId && !tutors.some((t) => t.id === form.tutorId) && (
+                    <option value={form.tutorId}>Current tutor</option>
+                  )}
+                  {tutors.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name || t.email}
+                    </option>
+                  ))}
+                </select>
+                <span className="mt-1 block text-xs text-gray-500">
+                  {tutors.length
+                    ? "This tutor sees the course and its learners in their tutor area."
+                    : "No tutor accounts yet: make someone a Tutor in User Management first."}
+                </span>
               </Field>
               <Field label="Tutor / author shown">
                 <input

@@ -74,7 +74,7 @@ export function hasEnrollmentIntent(): boolean {
  * 2. Enrollment intent from sessionStorage (from course enrollment flow)
  * 3. Default redirect (typically /member-area)
  *
- * @param defaultRedirect - The default URL to redirect to if no intent exists (default: "/member-area")
+ * @param defaultRedirect - The default URL to redirect to if no intent exists (default: "/dashboard", which redirects by role)
  * @returns The URL to redirect to after authentication
  */
 /**
@@ -95,7 +95,8 @@ export function isSafeRedirect(target: string): boolean {
 }
 
 export function getPostAuthRedirect(
-  defaultRedirect: string = "/member-area"
+  // /dashboard redirects on the server to the user's own area by role.
+  defaultRedirect: string = "/dashboard"
 ): string {
   // Check for redirect query parameter first (highest priority)
   if (typeof window !== "undefined") {

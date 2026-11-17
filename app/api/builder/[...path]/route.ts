@@ -9,6 +9,9 @@ const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 /** Routes the course editor may call, as "METHOD path" patterns. */
 const ALLOWED: RegExp[] = [
   new RegExp(`^GET admin/courses(/${UUID})?$`),
+  /^GET admin\/overview$/,
+  /^GET admin\/users$/,
+  new RegExp(`^PATCH admin/users/${UUID}/role$`),
   new RegExp(`^POST admin/courses/${UUID}/modules$`),
   new RegExp(`^PUT admin/courses/${UUID}/order$`),
   new RegExp(`^(PATCH|DELETE) admin/modules/${UUID}$`),
