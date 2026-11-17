@@ -12,10 +12,12 @@ import {
   CourseListItem,
   fetchCategories,
 } from "../../../lib/course-builder-api";
+import { useCourseEditorBase } from "../../../lib/staff-area";
 
 export default function AdminCoursesPage() {
   const auth = useAuth();
   const router = useRouter();
+  const base = useCourseEditorBase();
   const [courses, setCourses] = useState<CourseListItem[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +60,7 @@ export default function AdminCoursesPage() {
         categoryId: form.categoryId || undefined,
         tutorName: "AlcanceNG Team",
       });
-      router.push(`/admin-area/courses/${created.id}`);
+      router.push(`${base}/${created.id}`);
     } catch (err) {
       setError((err as Error).message);
       setSaving(false);
@@ -171,7 +173,7 @@ export default function AdminCoursesPage() {
           {courses.map((c) => (
             <Link
               key={c.id}
-              href={`/admin-area/courses/${c.id}`}
+              href={`${base}/${c.id}`}
               className="group overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
             >
               {c.thumbnailUrl ? (

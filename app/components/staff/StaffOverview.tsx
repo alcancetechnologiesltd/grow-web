@@ -72,7 +72,8 @@ export default function StaffOverview({
   const firstName =
     auth?.user?.firstName || auth?.user?.name?.split(" ")[0] || "there";
   const platform = data?.scope === "platform" ? data : null;
-  const editorBase = "/admin-area/courses";
+  const editorBase =
+    area === "/su-area" ? "/su-area/courses" : "/admin-area/courses";
 
   return (
     <div className="space-y-6">

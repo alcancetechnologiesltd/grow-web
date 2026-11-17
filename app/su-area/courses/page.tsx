@@ -1,6 +1,2 @@
-import { redirect } from "next/navigation";
-
-// Courses are managed in the admin area's course editor.
-export default function SuCoursesPage() {
-  redirect("/admin-area/courses");
-}
+// Same course manager as the admin area, inside the super admin shell.
+export { default } from "../../admin-area/courses/page";

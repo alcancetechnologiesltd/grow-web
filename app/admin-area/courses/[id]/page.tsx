@@ -16,6 +16,7 @@ import {
   ListChecks,
 } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
+import { useCourseEditorBase } from "../../../../lib/staff-area";
 import {
   builderApi,
   BuilderCourse,
@@ -30,6 +31,7 @@ import { AdminUser, fetchUsers } from "../../../../lib/admin-api";
 export default function CourseEditorPage() {
   const { id } = useParams<{ id: string }>();
   const auth = useAuth();
+  const base = useCourseEditorBase();
   const api = builderApi(auth?.token);
   const [course, setCourse] = useState<BuilderCourse | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -118,7 +120,7 @@ export default function CourseEditorPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
-            href="/admin-area/courses"
+            href={base}
             className="text-sm text-gray-600 hover:text-gray-900"
           >
             ← All courses
