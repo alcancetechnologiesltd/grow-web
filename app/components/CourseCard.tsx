@@ -14,6 +14,8 @@ interface CourseCardProps {
   reviewCount: number;
   price: string;
   originalPrice?: string;
+  /** e.g. "99% off", shown beside the struck-through price. */
+  discountLabel?: string;
   icon: LucideIcon;
   badge?: string;
   href?: string;
@@ -30,6 +32,7 @@ export default function CourseCard({
   reviewCount,
   price,
   originalPrice,
+  discountLabel,
   icon: Icon,
   badge,
   href,
@@ -180,6 +183,11 @@ export default function CourseCard({
                 style={{ color: "#666666" }}
               >
                 {originalPrice}
+              </span>
+            )}
+            {discountLabel && (
+              <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
+                {discountLabel}
               </span>
             )}
           </div>

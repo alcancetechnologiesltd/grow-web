@@ -1056,7 +1056,11 @@ function NotOwned({
     <Notice
       title={offer.title}
       text={`Buy this course once for ${formatUsd(offer.usd)}${
-        offer.ngn ? ` (${formatNgn(offer.ngn)} today)` : ""
+        offer.discounted && offer.listPriceUsd
+          ? ` (usually ${formatUsd(offer.listPriceUsd)})`
+          : ""
+      }${
+        offer.ngn ? `, ${formatNgn(offer.ngn)} today,` : ""
       } and keep it for good. Nothing renews.`}
       action={
         <a href={`${HUB_URL}${checkoutPath(courseId)}`} className={btn}>

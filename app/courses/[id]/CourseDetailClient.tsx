@@ -22,7 +22,13 @@ import SignupModal from "../../components/SignupModal";
 import ForgotPasswordModal from "../../components/ForgotPasswordModal";
 import EmailVerificationModal from "../../components/EmailVerificationModal";
 import { lmsCourseUrl } from "@/lib/lms";
-import { coursePriceUsd, formatUsd, priceLabel } from "@/lib/purchases-api";
+import {
+  coursePriceUsd,
+  formatUsd,
+  OFF_BADGE_CLS,
+  percentOffLabel,
+  priceLabel,
+} from "@/lib/purchases-api";
 
 type CourseContent = {
   id?: string;
@@ -549,6 +555,11 @@ export default function CourseDetailClient({ course }: Props) {
                     {getOriginalPrice() && (
                       <span className="text-lg text-gray-500 line-through">
                         {getOriginalPrice()}
+                      </span>
+                    )}
+                    {percentOffLabel(course) && (
+                      <span className={OFF_BADGE_CLS}>
+                        {percentOffLabel(course)}
                       </span>
                     )}
                   </div>

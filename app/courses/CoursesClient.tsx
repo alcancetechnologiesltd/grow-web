@@ -22,7 +22,13 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { lmsCourseUrl } from "../../lib/lms";
-import { coursePriceUsd, formatUsd, priceLabel } from "../../lib/purchases-api";
+import {
+  coursePriceUsd,
+  formatUsd,
+  OFF_BADGE_CLS,
+  percentOffLabel,
+  priceLabel,
+} from "../../lib/purchases-api";
 
 type Category = {
   id: string;
@@ -414,6 +420,11 @@ export default function CoursesClient({ categories, courses }: Props) {
                             {getOriginalPrice(course) && (
                               <span className="ml-2 text-sm text-gray-500 line-through">
                                 {getOriginalPrice(course)}
+                              </span>
+                            )}
+                            {percentOffLabel(course) && (
+                              <span className={`ml-2 ${OFF_BADGE_CLS}`}>
+                                {percentOffLabel(course)}
                               </span>
                             )}
                           </div>

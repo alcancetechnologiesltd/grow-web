@@ -6,6 +6,7 @@ import CourseCard from "./CourseCard";
 import {
   coursePriceUsd,
   formatUsd,
+  percentOffLabel,
   priceLabel,
 } from "../../lib/purchases-api";
 import {
@@ -192,6 +193,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                       ? formatUsd(course.priceUsd)
                       : undefined
                   }
+                  discountLabel={percentOffLabel(course) ?? undefined}
                   icon={iconForCategory(course.category)}
                   badge={course.badge}
                   href={course.slug ? `/courses/${course.slug}` : course.href}

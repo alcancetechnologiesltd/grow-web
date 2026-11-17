@@ -16,6 +16,8 @@ import {
   formatNgn,
   formatUsd,
   getCourseOffer,
+  OFF_BADGE_CLS,
+  percentOffLabel,
   learningUrl,
   startCourseCheckout,
 } from "../../../lib/purchases-api";
@@ -149,6 +151,19 @@ export default function CheckoutPage() {
                   {offer.discounted && offer.listPriceUsd !== null && (
                     <span className="text-lg text-gray-500 line-through">
                       {formatUsd(offer.listPriceUsd)}
+                    </span>
+                  )}
+                  {percentOffLabel({
+                    priceUsd: offer.listPriceUsd,
+                    discountedPriceUsd: offer.usd,
+                    isDiscountActive: offer.discounted,
+                  }) && (
+                    <span className={`self-center ${OFF_BADGE_CLS}`}>
+                      {percentOffLabel({
+                        priceUsd: offer.listPriceUsd,
+                        discountedPriceUsd: offer.usd,
+                        isDiscountActive: offer.discounted,
+                      })}
                     </span>
                   )}
                   {!offer.free && (
