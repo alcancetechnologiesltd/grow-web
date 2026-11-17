@@ -24,8 +24,6 @@ import { lmsCourseUrl } from "@/lib/lms";
 import {
   coursePriceUsd,
   formatUsd,
-  OFF_BADGE_CLS,
-  percentOffLabel,
   priceLabel,
 } from "@/lib/purchases-api";
 
@@ -194,11 +192,6 @@ export default function CourseDetailClient({ course }: Props) {
                     {getOriginalPrice() && (
                       <span className="text-lg text-gray-500 line-through">
                         {getOriginalPrice()}
-                      </span>
-                    )}
-                    {percentOffLabel(course) && (
-                      <span className={OFF_BADGE_CLS}>
-                        {percentOffLabel(course)}
                       </span>
                     )}
                   </div>

@@ -145,18 +145,6 @@ export function coursePriceUsd(c: PricedCourse): number | null {
   return c.priceUsd;
 }
 
-/** "99% off" while a discount is on, else null. */
-export function percentOffLabel(c: PricedCourse): string | null {
-  const usd = coursePriceUsd(c);
-  if (usd === null || !c.priceUsd || usd >= c.priceUsd) return null;
-  const pct = Math.round((1 - usd / c.priceUsd) * 100);
-  return pct > 0 ? `${pct}% off` : null;
-}
-
-/** Small "99% off" badge (sits beside the struck-through list price). */
-export const OFF_BADGE_CLS =
-  "rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800";
-
 /** "$15", "Free" or "Coming soon". */
 export function priceLabel(c: PricedCourse): string {
   const usd = coursePriceUsd(c);
