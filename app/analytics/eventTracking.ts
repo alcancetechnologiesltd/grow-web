@@ -1,7 +1,9 @@
 /**
- * Google Analytics Event Tracking Utilities
+ * Google Analytics 4 event tracking (the Google tag is loaded by GTM)
  * Provides functions for tracking user interactions, scrolls, clicks, and custom events
  */
+
+import { GA_MEASUREMENT_ID } from "./Analytics";
 
 declare global {
   interface Window {
@@ -11,7 +13,8 @@ declare global {
 }
 
 /**
- * Check if Google Analytics is loaded and consent is granted
+ * True once the visitor has accepted analytics and the Google tag (loaded by
+ * Google Tag Manager) is available. Events are only sent with consent.
  */
 export const isGAReady = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -22,15 +25,16 @@ export const isGAReady = (): boolean => {
   return consent === "granted" && typeof window.gtag === "function";
 };
 
-/**
- * Track a custom event
- */
+/** Send a custom event to the GA4 property (through GTM's Google tag). */
 export const trackEvent = (
   eventName: string,
   eventParams?: Record<string, any>
 ) => {
   if (!isGAReady()) return;
-  window.gtag!("event", eventName, eventParams);
+  window.gtag!("event", eventName, {
+    ...eventParams,
+    send_to: GA_MEASUREMENT_ID,
+  });
 };
 
 /**

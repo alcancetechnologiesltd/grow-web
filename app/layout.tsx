@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./Providers";
-import RouteTracker from "./analytics/RouteTracker";
-import Analytics from "./analytics/Analytics";
+import { GtmHead, GtmNoScript } from "./analytics/Analytics";
 import ScrollTracker from "./analytics/ScrollTracker";
 import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
@@ -60,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <GtmHead />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#D84315" />
         <link rel="apple-touch-icon" href="/images/icons/alcance-in-192x192.png" />
@@ -70,12 +70,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
+        <GtmNoScript />
         <Providers>
           {children}
-          <RouteTracker />
           <ScrollTracker />
           <InteractionTracker />
-          <Analytics />
           <CookieConsent />
         </Providers>
       </body>

@@ -1,48 +1,66 @@
-"use client";
+/**
+ * Google Tag Manager and Google Analytics 4, with Google Consent Mode v2.
+ *
+ * GTM container GTM-T8BPCGGJ loads on every page (so Tag Manager and Tag
+ * Assistant can find it) and fires the GA4 tag for measurement ID
+ * G-7J5XRZMHX2. Analytics and ads storage start "denied" and switch to
+ * "granted" only when the visitor accepts analytics in the cookie banner
+ * (the ga_consent cookie), or straight away on later visits once accepted.
+ *
+ * Rendered in the root layout's <head> so it is in the first HTML response.
+ */
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-T8BPCGGJ";
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_ID || "G-7J5XRZMHX2";
 
-import { useEffect, useState } from "react";
-import Script from "next/script";
-import { getConsentFromCookie } from "../lib/consent";
+const bootstrap = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+var granted = /(^|;)\\s*ga_consent=granted/.test(document.cookie);
+gtag('consent', 'default', {
+  analytics_storage: granted ? 'granted' : 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+});
+gtag('js', new Date());
+window.addEventListener('ga_consent_change', function (e) {
+  var v = e.detail === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'update', { analytics_storage: v });
+  dataLayer.push({ event: 'consent_update', analytics_consent: v });
+});
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');
+`;
 
-export default function Analytics() {
-  const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-  const [consent, setConsent] = useState(getConsentFromCookie());
-  const [injected, setInjected] = useState(false);
-
-  useEffect(() => {
-    const handler = (e: any) => setConsent(e.detail || getConsentFromCookie());
-    window.addEventListener("ga_consent_change", handler as EventListener);
-    return () =>
-      window.removeEventListener("ga_consent_change", handler as EventListener);
-  }, []);
-
-  useEffect(() => {
-    // If consent granted and we haven't injected the scripts yet, mark that we should render them
-    if (consent === "granted" && GA_ID && !injected) {
-      setInjected(true);
-    }
-  }, [consent, GA_ID, injected]);
-
-  if (!GA_ID || consent !== "granted") return null;
-
+/** The GTM loader, for <head>. */
+export function GtmHead() {
+  if (!GTM_ID) return null;
   return (
-    <>
-      {/* Load the gtag script and initialize */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
+    <script
+      id="gtm-bootstrap"
+      dangerouslySetInnerHTML={{ __html: bootstrap }}
+    />
+  );
+}
+
+/** GTM's fallback for browsers without JavaScript, right after <body>. */
+export function GtmNoScript() {
+  if (!GTM_ID) return null;
+  return (
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+        height="0"
+        width="0"
+        style={{ display: "none", visibility: "hidden" }}
+        title="Google Tag Manager"
       />
-      <Script id="gtag-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}', {
-            page_path: window.location.pathname,
-            send_page_view: true
-          });
-        `}
-      </Script>
-    </>
+    </noscript>
   );
 }
