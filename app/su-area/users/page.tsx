@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Loader2, Search, Users } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { useVerifiedUser } from "../../components/VerifiedSession";
@@ -204,7 +205,12 @@ export default function SuUsersPage() {
               data?.items.map((u) => (
                 <tr key={u.id} className="border-t">
                   <td className="py-3 pr-4 text-gray-900">
-                    {u.name || "—"}
+                    <Link
+                      href={`/su-area/users/${u.id}`}
+                      className="font-medium hover:text-[#D84315] hover:underline"
+                    >
+                      {u.name || u.email || "—"}
+                    </Link>
                     {u.id === me?.id && (
                       <span className="ml-2 text-xs text-gray-500">(you)</span>
                     )}

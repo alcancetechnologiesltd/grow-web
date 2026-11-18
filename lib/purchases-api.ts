@@ -20,6 +20,11 @@ export type CourseOffer = {
   ngn: number | null;
   usdToNgn: number | null;
   owned: boolean;
+  /** The discount code asked about, if any: the new price, or why not. */
+  coupon?:
+    | { ok: true; code: string; discountUsd: number; finalUsd: number; finalNgn: number; label: string }
+    | { ok: false; code: string; message: string }
+    | null;
 };
 
 export type Payment = {
@@ -83,8 +88,8 @@ async function call<T>(
   return data as T;
 }
 
-export const getCourseOffer = (courseId: string, token?: string | null) =>
-  call<CourseOffer>(`courses/${courseId}`, {}, token);
+export const getCourseOffer = (courseId: string, token?: string | null, coupon?: string) =>
+  call<CourseOffer>(`courses/${courseId}${coupon ? `?coupon=${encodeURIComponent(coupon)}` : ""}`, {}, token);
 export const getMyPayments = (token?: string | null) =>
   call<{ payments: Payment[] }>("me", {}, token);
 export const startCourseCheckout = (
@@ -93,6 +98,7 @@ export const startCourseCheckout = (
   token?: string | null,
   /** GA4 browser ids, so grow-be can report the purchase to the same visitor. */
   ga?: { clientId?: string; sessionId?: string },
+  coupon?: string,
 ) =>
   call<CheckoutResult>(
     "checkout",
@@ -101,6 +107,7 @@ export const startCourseCheckout = (
       body: JSON.stringify({
         courseId,
         callbackUrl,
+        ...(coupon ? { coupon } : {}),
         ...(ga?.clientId ? { gaClientId: ga.clientId } : {}),
         ...(ga?.sessionId ? { gaSessionId: ga.sessionId } : {}),
       }),

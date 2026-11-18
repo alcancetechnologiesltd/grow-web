@@ -9,6 +9,7 @@ import { priceLabel } from "@/lib/purchases-api";
 import {
   POPULAR_SEARCHES,
   highlightParts,
+  logSearch,
   searchCourses,
   type SearchOutline,
 } from "@/lib/course-search";
@@ -163,6 +164,7 @@ export default function HeaderSearch({
   }
 
   function openCourse(c: SearchCourse) {
+    logSearch(term, results.length, "header");
     trackEvent("search_suggestion_click", {
       search_term: term,
       course_id: c.id,

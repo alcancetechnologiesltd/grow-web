@@ -291,3 +291,16 @@ export const POPULAR_SEARCHES = [
   "Digital marketing",
   "Content creation",
 ];
+
+/** Records a search (term and result count only) for search insights. */
+export function logSearch(term: string, results: number, source: "catalogue" | "header" = "catalogue") {
+  const t = term.trim();
+  if (t.length < 2 || typeof window === "undefined") return;
+  const body = JSON.stringify({ term: t.slice(0, 200), results, source });
+  try {
+    if (navigator.sendBeacon?.("/api/search-log", new Blob([body], { type: "application/json" }))) return;
+  } catch {
+    /* fall through */
+  }
+  fetch("/api/search-log", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => undefined);
+}

@@ -11,6 +11,16 @@ import {
   Menu,
   X,
   Users,
+  Mail,
+  CreditCard,
+  History,
+  ClipboardCheck,
+  Award,
+  Activity,
+  FileWarning,
+  Lightbulb,
+  TicketPercent,
+  Megaphone,
 } from "lucide-react";
 import Link from "next/link";
 import BrandLogo from "../components/BrandLogo";
@@ -23,13 +33,24 @@ interface MemberLayoutProps {
   children: React.ReactNode;
 }
 
-const navigation = [
+/** The sidebar, grouped so the tools are easy to find. */
+const navigation: { section?: string; name: string; href: string; icon: typeof Home }[] = [
   { name: "Dashboard", href: "/su-area", icon: Home },
-  { name: "Courses", href: "/su-area/courses", icon: BookOpen },
-  { name: "User Management", href: "/su-area/users", icon: Users },
-  { name: "Analytics", href: "/su-area/analytics", icon: BarChart3 },
-  { name: "Profile", href: "/su-area/profile", icon: User },
+  { section: "Learners", name: "User Management", href: "/su-area/users", icon: Users },
+  { name: "Project reviews", href: "/su-area/reviews", icon: ClipboardCheck },
+  { name: "Certificates", href: "/su-area/certificates", icon: Award },
+  { section: "Sales", name: "Payments", href: "/su-area/payments", icon: CreditCard },
+  { name: "Coupons", href: "/su-area/coupons", icon: TicketPercent },
+  { section: "Marketing", name: "Email", href: "/su-area/emails", icon: Mail },
+  { name: "Site banner", href: "/su-area/site", icon: Megaphone },
+  { section: "Content", name: "Courses", href: "/su-area/courses", icon: BookOpen },
+  { name: "Content health", href: "/su-area/content", icon: FileWarning },
+  { section: "Numbers", name: "Analytics", href: "/su-area/analytics", icon: BarChart3 },
+  { name: "Insights", href: "/su-area/insights", icon: Lightbulb },
+  { section: "System", name: "System health", href: "/su-area/health", icon: Activity },
+  { name: "Audit log", href: "/su-area/audit", icon: History },
   { name: "System Settings", href: "/su-area/settings", icon: Settings },
+  { name: "Profile", href: "/su-area/profile", icon: User },
 ];
 
 export default function SUMemberLayout({ children }: MemberLayoutProps) {
@@ -101,15 +122,20 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
             <nav
               role="navigation"
               aria-label="Super admin navigation"
-              className="flex-1 px-4 py-6 space-y-2"
+              className="flex-1 px-4 py-4 space-y-1"
             >
               {navigation.map((item) => {
                 const isActive =
                   pathname === item.href ||
                   (item.href !== "/su-area" && pathname.startsWith(`${item.href}/`));
                 return (
+                  <div key={item.name}>
+                  {item.section && (
+                    <p className="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                      {item.section}
+                    </p>
+                  )}
                   <Link
-                    key={item.name}
                     href={item.href}
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                       isActive
@@ -127,6 +153,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
                     <item.icon className="h-5 w-5" />
                     {item.name}
                   </Link>
+                  </div>
                 );
               })}
             </nav>

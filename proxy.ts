@@ -31,6 +31,42 @@ async function roleFor(request: NextRequest, token: string): Promise<string | "i
   }
 }
 
+// ─── Maintenance mode (Super admin › Site banner & maintenance) ─────────────
+
+type SiteStatus = { maintenance: { message: string; endsAt: string | null } | null };
+let siteStatus: { value: SiteStatus | null; at: number } = { value: null, at: 0 };
+
+/** The site status from grow-be, cached 30 s; null (site open) if unknown. */
+async function getSiteStatus(): Promise<SiteStatus | null> {
+  if (Date.now() - siteStatus.at < 30_000) return siteStatus.value;
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/site/status`, {
+      headers: API_KEY ? { "X-API-Key": API_KEY } : {},
+      cache: "no-store",
+      signal: AbortSignal.timeout(2500),
+    });
+    siteStatus = { value: res.ok ? ((await res.json()) as SiteStatus) : null, at: Date.now() };
+  } catch {
+    siteStatus = { value: null, at: Date.now() }; // never lock the site out by accident
+  }
+  return siteStatus.value;
+}
+
+/** Still open during maintenance, so admins can sign in and switch it off. */
+const MAINTENANCE_OPEN = [
+  "/maintenance",
+  "/auth",
+  "/su-area",
+  "/admin-area",
+  "/api/auth",
+  "/api/builder",
+  "/api/users/me",
+  "/api/site-status",
+  "/robots.txt",
+  "/manifest.json",
+  "/sw.js",
+];
+
 /**
  * Next.js Proxy for server-side route protection
  * This replaces the deprecated middleware.ts convention.
@@ -164,6 +200,10 @@ const NOINDEX_PREFIXES = [
   "/checkout",
   "/lms",
   "/unauthorized",
+  "/unsubscribe",
+  "/subscribe",
+  "/certificates",
+  "/maintenance",
 ];
 
 const LMS_ROBOTS_TXT = "User-agent: *\nDisallow: /\n";
@@ -201,6 +241,25 @@ async function route(request: NextRequest): Promise<NextResponse> {
     pathname.match(/\.(ico|png|jpg|jpeg|svg|gif|webp|woff|woff2|ttf|eot)$/)
   ) {
     return NextResponse.next();
+  }
+
+  // Maintenance mode: everyone but admins sees the maintenance page.
+  const status = await getSiteStatus();
+  if (status?.maintenance && !MAINTENANCE_OPEN.some((p) => matchesRoute(pathname, p))) {
+    const token = request.cookies.get("accessToken")?.value;
+    const role = token ? await roleFor(request, token) : null;
+    if (role !== "SUPERADMIN" && role !== "ADMIN") {
+      if (pathname.startsWith("/api/")) {
+        return NextResponse.json(
+          { message: status.maintenance.message || "Grow is down for maintenance. Please try again soon." },
+          { status: 503, headers: { "Retry-After": "600" } },
+        );
+      }
+      const url = request.nextUrl.clone();
+      url.pathname = "/maintenance";
+      url.search = "";
+      return NextResponse.rewrite(url, { status: 503, headers: { "Retry-After": "600" } });
+    }
   }
 
   // Learning site (lms.alcance.ng, or /lms on the hub)

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KeyRound, UserCog } from "lucide-react";
 import PaymentSettings from "../../admin-area/settings/PaymentSettings";
 import PrivacyAnalytics from "../../admin-area/settings/PrivacyAnalytics";
+import EmailPreferences from "../EmailPreferences";
 
 /** Settings that actually do something, for the staff areas. */
 export default function StaffSettings({
@@ -41,6 +42,8 @@ export default function StaffSettings({
           />
         </div>
       </div>
+
+      <EmailPreferences />
 
       <PrivacyAnalytics />
     </div>

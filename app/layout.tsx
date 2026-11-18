@@ -6,6 +6,7 @@ import { GtmHead, GtmNoScript } from "./analytics/Analytics";
 import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
 import { DEFAULT_OG_IMAGE, OG_DEFAULTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
+import SiteBanner from "./components/SiteBanner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -71,6 +72,7 @@ export default function RootLayout({
       >
         <GtmNoScript />
         <Providers>
+          <SiteBanner />
           {children}
           <InteractionTracker />
           <CookieConsent />

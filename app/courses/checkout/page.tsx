@@ -52,6 +52,11 @@ function Checkout() {
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Discount code: what was typed, and the one applied to the price.
+  const [codeOpen, setCodeOpen] = useState(() => !!searchParams.get("code"));
+  const [codeInput, setCodeInput] = useState(() => searchParams.get("code") ?? "");
+  const [applied, setApplied] = useState<string>("");
+  const [codeBusy, setCodeBusy] = useState(false);
 
   const authReady = auth.authReady;
   const load = useCallback(async () => {
@@ -64,13 +69,40 @@ function Checkout() {
       const c = ref ? await fetchCourseById(ref) : null;
       if (!c) throw new Error("Pick a course to buy from the catalogue.");
       setCourse(c);
-      setOffer(await getCourseOffer(c.id, auth?.token));
+      // A code from a link (?code=LAUNCH20) is tried straight away.
+      const linkCode = searchParams.get("code")?.trim();
+      const o = await getCourseOffer(c.id, auth?.token, linkCode || undefined);
+      setOffer(o);
+      if (o.coupon?.ok) setApplied(o.coupon.code);
     } catch (err) {
       setError((err as Error).message || "Could not load checkout");
     } finally {
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courseIdParam, slug, auth?.token, authReady]);
+
+  const applyCode = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!offer || !codeInput.trim()) return;
+    setCodeBusy(true);
+    try {
+      const o = await getCourseOffer(offer.courseId, auth?.token, codeInput.trim());
+      setOffer(o);
+      setApplied(o.coupon?.ok ? o.coupon.code : "");
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setCodeBusy(false);
+    }
+  };
+  const removeCode = async () => {
+    if (!offer) return;
+    setApplied("");
+    setCodeInput("");
+    setOffer(await getCourseOffer(offer.courseId, auth?.token).catch(() => offer));
+  };
+  const couponOk = offer?.coupon?.ok ? offer.coupon : null;
 
   useEffect(() => {
     clearEnrollmentIntent();
@@ -115,6 +147,7 @@ function Checkout() {
         callback.toString(),
         auth.token,
         gaIds(),
+        applied || undefined,
       );
       if (res.free) {
         if (item) trackFreeEnrol(item);
@@ -147,9 +180,13 @@ function Checkout() {
       ? "Sign in to continue"
       : offer?.free
         ? "Start free course"
-        : offer?.ngn
-          ? `Pay ${formatNgn(offer.ngn)}`
-          : "Buy course";
+        : offer?.coupon?.ok && offer.coupon.finalUsd === 0
+          ? "Get it free with your code"
+          : offer?.coupon?.ok
+            ? `Pay ${formatNgn(offer.coupon.finalNgn)}`
+            : offer?.ngn
+              ? `Pay ${formatNgn(offer.ngn)}`
+              : "Buy course";
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -181,9 +218,11 @@ function Checkout() {
               <>
                 <div className="flex flex-wrap items-baseline gap-2">
                   <span className="text-4xl font-bold text-gray-900">
-                    {offer.free ? "Free" : formatUsd(usd)}
+                    {offer.free || couponOk?.finalUsd === 0 ? "Free" : formatUsd(couponOk ? couponOk.finalUsd : usd)}
                   </span>
-                  {offer.discounted && offer.listPriceUsd !== null && (
+                  {couponOk ? (
+                    <span className="text-lg text-gray-500 line-through">{formatUsd(usd)}</span>
+                  ) : offer.discounted && offer.listPriceUsd !== null && (
                     <span className="text-lg text-gray-500 line-through">
                       {formatUsd(offer.listPriceUsd)}
                     </span>
@@ -192,11 +231,52 @@ function Checkout() {
                     <span className="text-gray-600">one-time payment</span>
                   )}
                 </div>
-                {!offer.free && offer.ngn && offer.usdToNgn && (
+                {!offer.free && offer.ngn && offer.usdToNgn && (couponOk ? couponOk.finalUsd > 0 : true) && (
                   <p className="mt-1 text-sm text-gray-600">
-                    You pay {formatNgn(offer.ngn)} today ({formatUsd(1)} ={" "}
+                    You pay {formatNgn(couponOk ? couponOk.finalNgn : offer.ngn)} today ({formatUsd(1)} ={" "}
                     {formatNgn(offer.usdToNgn)}).
                   </p>
+                )}
+
+                {!offer.free && (
+                  <div className="mt-4">
+                    {couponOk ? (
+                      <p className="flex items-start gap-2 text-sm text-green-800" role="status">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                        <span>
+                          Code <strong>{couponOk.code}</strong> applied: {couponOk.label} (you save {formatUsd(couponOk.discountUsd)}).{" "}
+                        </span>
+                        <button type="button" onClick={removeCode} className="text-gray-600 underline hover:text-gray-900">
+                          Remove
+                        </button>
+                      </p>
+                    ) : !codeOpen ? (
+                      <button type="button" onClick={() => setCodeOpen(true)} className="text-sm font-medium text-[#D84315] hover:underline">
+                        Have a discount code?
+                      </button>
+                    ) : (
+                      <form onSubmit={applyCode} className="flex max-w-sm flex-wrap items-start gap-2">
+                        <label htmlFor="coupon" className="sr-only">Discount code</label>
+                        <input
+                          id="coupon"
+                          value={codeInput}
+                          onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+                          placeholder="DISCOUNT CODE"
+                          autoComplete="off"
+                          maxLength={30}
+                          aria-invalid={offer.coupon && !offer.coupon.ok ? true : undefined}
+                          aria-describedby={offer.coupon && !offer.coupon.ok ? "coupon-error" : undefined}
+                          className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm uppercase tracking-wide focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]/30"
+                        />
+                        <button type="submit" disabled={codeBusy || !codeInput.trim()} className="rounded border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 disabled:opacity-50">
+                          {codeBusy ? "Checking…" : "Apply"}
+                        </button>
+                        {offer.coupon && !offer.coupon.ok && (
+                          <p id="coupon-error" role="alert" className="w-full text-sm text-red-700">{offer.coupon.message}</p>
+                        )}
+                      </form>
+                    )}
+                  </div>
                 )}
 
                 <ul className="mt-6 space-y-3 text-sm text-gray-800">

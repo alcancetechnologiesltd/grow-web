@@ -10,6 +10,7 @@ import {
 import { useState, useMemo, useEffect, useRef } from "react";
 import {
   POPULAR_SEARCHES,
+  logSearch,
   searchCourses,
   type SearchOutline,
 } from "@/lib/course-search";
@@ -238,7 +239,10 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
     const t = setTimeout(() => {
       trackViewItemList(filteredCourses.map(asItem), listName);
       const term = searchTerm.trim();
-      if (term) trackSearch(term, filteredCourses.length);
+      if (term) {
+        trackSearch(term, filteredCourses.length);
+        logSearch(term, filteredCourses.length);
+      }
     }, 1200);
     return () => clearTimeout(t);
     // Re-sent only when the visible list changes.

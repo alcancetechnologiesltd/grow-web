@@ -1,5 +1,6 @@
 import { Twitter, Instagram, Facebook, Linkedin, Github } from "lucide-react";
 import Link from "next/link";
+import NewsletterSignup from "./NewsletterSignup";
 
 const socialLinks = [
   {
@@ -92,6 +93,8 @@ export default function Footer() {
             ))}
           </div>
         </nav>
+
+        <NewsletterSignup />
 
         {/* Bottom Section */}
         <div className="mt-12 border-t border-gray-800 pt-8">

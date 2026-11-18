@@ -46,7 +46,10 @@ async function proxy(
   }
 
   try {
-    const res = await fetch(`${API_BASE}/api/v1/purchases/${sub}`, {
+    // The course price can carry a discount code (?coupon=CODE).
+    const coupon = new URL(req.url).searchParams.get("coupon");
+    const query = req.method === "GET" && coupon ? `?coupon=${encodeURIComponent(coupon.slice(0, 30))}` : "";
+    const res = await fetch(`${API_BASE}/api/v1/purchases/${sub}${query}`, {
       method: req.method,
       headers,
       body: body || undefined,
