@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./Providers";
 import { GtmHead, GtmNoScript } from "./analytics/Analytics";
-import ScrollTracker from "./analytics/ScrollTracker";
 import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
 import { DEFAULT_OG_IMAGE, OG_DEFAULTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
@@ -73,7 +72,6 @@ export default function RootLayout({
         <GtmNoScript />
         <Providers>
           {children}
-          <ScrollTracker />
           <InteractionTracker />
           <CookieConsent />
         </Providers>

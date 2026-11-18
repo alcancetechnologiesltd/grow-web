@@ -12,6 +12,7 @@ import {
   readAuthCookie,
   setAuthCookie,
 } from "../../lib/auth-cookie";
+import { setAnalyticsUser } from "../analytics/eventTracking";
 
 interface AuthContextType {
   showLoginModal: boolean;
@@ -194,6 +195,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
+  }, [token, user]);
+
+  // Analytics: tie hits to the signed-in account (id and role only), and
+  // again when the visitor accepts analytics later in the session.
+  useEffect(() => {
+    const apply = () => {
+      const u = user?.user ?? user;
+      setAnalyticsUser(token && u?.id ? { id: u.id, role: u.role } : null);
+    };
+    apply();
+    window.addEventListener("ga_consent_change", apply);
+    return () => window.removeEventListener("ga_consent_change", apply);
   }, [token, user]);
 
   // A same-origin API call that carried our token got a 401 (see

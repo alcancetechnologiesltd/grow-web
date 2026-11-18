@@ -20,6 +20,8 @@ interface CourseCardProps {
   courseId?: string;
   /** Cover image; falls back to the gradient and icon when absent. */
   imageUrl?: string | null;
+  /** Called when the card is opened (for analytics). */
+  onSelect?: () => void;
 }
 
 export default function CourseCard({
@@ -35,6 +37,7 @@ export default function CourseCard({
   href,
   courseId,
   imageUrl,
+  onSelect,
 }: CourseCardProps) {
   /**
    * CourseCard component displays course information including title, instructor,
@@ -103,6 +106,7 @@ export default function CourseCard({
               // Stretched link: the whole card opens the course.
               <Link
                 href={detailHref}
+                onClick={onSelect}
                 className="after:absolute after:inset-0 focus:outline-none"
               >
                 {title}

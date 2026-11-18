@@ -52,6 +52,10 @@ import {
 } from "../../../../lib/purchases-api";
 import { submitProject } from "../../../../lib/users-courses-api";
 import { sanitizeHtml } from "../../../../lib/sanitize-html";
+import {
+  setLearningContext,
+  trackLearning,
+} from "../../../analytics/eventTracking";
 
 /** Share of a video that counts as watched. */
 const COMPLETE_AT = 90;
@@ -109,6 +113,32 @@ function CoursePlayerPageInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flat, requested]);
   const current = currentIndex >= 0 ? flat[currentIndex] : null;
+
+  // Analytics: the open course and lesson travel with every learning and
+  // video event; a lesson_start is sent each time a lesson is opened.
+  const courseStarted = useRef(false);
+  const onProject = search.get("project") === "1";
+  useEffect(() => {
+    if (!course) return;
+    const base = { course_id: course.id, course_title: course.title };
+    if (onProject || !current) {
+      setLearningContext({ ...base, lesson_title: "Final project" });
+      return;
+    }
+    setLearningContext({
+      ...base,
+      module_title: current.module.title,
+      lesson_id: current.lesson.id,
+      lesson_title: current.lesson.title,
+    });
+    if (!courseStarted.current) {
+      courseStarted.current = true;
+      if (!Object.values(completed).some(Boolean)) trackLearning("course_start");
+    }
+    trackLearning("lesson_start", { lesson_number: currentIndex + 1 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id, current?.lesson.id, onProject]);
+  useEffect(() => () => setLearningContext(null), []);
 
   // Lessons are real URLs (pushed, not replaced) so browser Back steps
   // through them instead of leaving the course.
@@ -247,10 +277,21 @@ function CoursePlayerPageInner() {
     if (completed[lessonId]) return;
     const next = { ...completed, [lessonId]: true };
     setCompleted(next);
+    const done = flat.find((x) => x.lesson.id === lessonId);
+    trackLearning("lesson_complete", {
+      lesson_id: lessonId,
+      lesson_title: done?.lesson.title,
+      module_title: done?.module.title,
+      progress: progress !== undefined ? Math.round(progress) : undefined,
+    });
     // Finishing the last open lesson of a module is worth celebrating.
     const m = sortedModules.find((x) => x.lessons.some((l) => l.id === lessonId));
     if (m && !moduleDone(m, completed) && moduleDone(m, next)) {
+      trackLearning("module_complete", { module_title: m.title });
       setCelebration(milestoneFor(m.id, next));
+    }
+    if (flat.length && flat.every((x) => next[x.lesson.id])) {
+      trackLearning("course_complete", { lessons: flat.length });
     }
   };
 
@@ -764,6 +805,7 @@ function ContentBlock({
         {yt ? (
           <YouTubePlayer
             videoId={yt}
+            title={content.title ?? undefined}
             startSeconds={resumeAt}
             onProgress={onPlayback}
             onError={onVideoError}
@@ -926,6 +968,11 @@ function QuizPanel({
         token,
       );
       setResult(r);
+      trackLearning("quiz_submit", {
+        quiz_title: quiz.title,
+        score: r.score,
+        passed: r.passed,
+      });
       if (r.passed) onPassed(r);
     } catch (err) {
       setError((err as Error).message);
@@ -1055,6 +1102,7 @@ function ProjectPanel({
       await submitProject(project.id, urls, undefined, token ?? undefined);
       setLinks([""]);
       setSuccess(true);
+      trackLearning("project_submit", { links: urls.length });
       onSubmitted();
     } catch (err) {
       setError((err as Error).message);

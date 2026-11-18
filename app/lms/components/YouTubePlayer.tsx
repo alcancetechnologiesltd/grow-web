@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackVideo } from "../../analytics/eventTracking";
 
 /* Minimal typings for the YouTube IFrame Player API. */
 type YTPlayer = {
@@ -62,11 +63,14 @@ export type PlaybackProgress = {
  */
 export default function YouTubePlayer({
   videoId,
+  title,
   startSeconds = 0,
   onProgress,
   onError,
 }: {
   videoId: string;
+  /** For analytics events. */
+  title?: string;
   startSeconds?: number;
   onProgress: (p: PlaybackProgress) => void;
   /**
@@ -88,6 +92,24 @@ export default function YouTubePlayer({
     let furthest = 0;
     let lastReport = 0;
     let cancelled = false;
+    // Analytics: start once, progress at each milestone once, complete once.
+    const MILESTONES = [10, 25, 50, 75, 90];
+    const sent = new Set<number>();
+    let started = false;
+    let finished = false;
+    const videoTitle = title?.replace(/^Video:\s*/, "");
+    const milestones = () => {
+      const duration = player?.getDuration() || 0;
+      const pct = duration
+        ? ((player?.getCurrentTime() || 0) / duration) * 100
+        : 0;
+      for (const m of MILESTONES) {
+        if (pct >= m && !sent.has(m)) {
+          sent.add(m);
+          trackVideo("video_progress", { id: videoId, title: videoTitle, percent: m, duration });
+        }
+      }
+    };
 
     const report = (ended = false) => {
       if (!player) return;
@@ -117,13 +139,36 @@ export default function YouTubePlayer({
         },
         events: {
           onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING && !started) {
+              started = true;
+              trackVideo("video_start", {
+                id: videoId,
+                title: videoTitle,
+                duration: player?.getDuration(),
+              });
+            }
             if (e.data === YT.PlayerState.PLAYING && !timer) {
               timer = setInterval(() => {
+                milestones();
                 if (Date.now() - lastReport >= 15000) report();
               }, 5000);
             }
-            if (e.data === YT.PlayerState.PAUSED) report();
-            if (e.data === YT.PlayerState.ENDED) report(true);
+            if (e.data === YT.PlayerState.PAUSED) {
+              milestones();
+              report();
+            }
+            if (e.data === YT.PlayerState.ENDED) {
+              report(true);
+              if (!finished) {
+                finished = true;
+                trackVideo("video_complete", {
+                  id: videoId,
+                  title: videoTitle,
+                  percent: 100,
+                  duration: player?.getDuration(),
+                });
+              }
+            }
             if (e.data !== YT.PlayerState.PLAYING && timer) {
               clearInterval(timer);
               timer = null;

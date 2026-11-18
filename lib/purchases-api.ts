@@ -51,6 +51,8 @@ export type VerifyResult = {
   courseId: string;
   courseTitle: string;
   courseUrl: string;
+  /** USD paid; set by grow-be for analytics. */
+  usd?: number;
 };
 
 async function call<T>(
@@ -89,10 +91,20 @@ export const startCourseCheckout = (
   courseId: string,
   callbackUrl: string,
   token?: string | null,
+  /** GA4 browser ids, so grow-be can report the purchase to the same visitor. */
+  ga?: { clientId?: string; sessionId?: string },
 ) =>
   call<CheckoutResult>(
     "checkout",
-    { method: "POST", body: JSON.stringify({ courseId, callbackUrl }) },
+    {
+      method: "POST",
+      body: JSON.stringify({
+        courseId,
+        callbackUrl,
+        ...(ga?.clientId ? { gaClientId: ga.clientId } : {}),
+        ...(ga?.sessionId ? { gaSessionId: ga.sessionId } : {}),
+      }),
+    },
     token,
   );
 export const verifyPayment = (reference: string, token?: string | null) =>

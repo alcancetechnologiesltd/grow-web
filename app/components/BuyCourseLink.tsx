@@ -29,6 +29,8 @@ export default function BuyCourseLink({
     <Link
       href={checkoutHref(courseId)}
       aria-label={ariaLabel}
+      data-ga-event="buy_course_click"
+      data-ga-label={courseId}
       className={className}
       onClick={(e) => {
         if (token) return;

@@ -7,6 +7,7 @@ import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import Header from "../../components/Header";
 import { learningUrl, verifyPayment } from "../../../lib/purchases-api";
+import { trackPurchase } from "../../analytics/eventTracking";
 
 type State =
   | { kind: "checking" }
@@ -51,6 +52,20 @@ function CheckoutStatus() {
         const res = await verifyPayment(reference, auth.token);
         setCourseId(res.courseId);
         if (res.status === "confirmed" || res.status === "already_confirmed") {
+          // Analytics: once per payment in this browser (GA4 also keeps one
+          // purchase per transaction id, and grow-be reports it server-side).
+          try {
+            const key = `ga_purchase_${reference}`;
+            if (!localStorage.getItem(key)) {
+              trackPurchase(
+                { id: res.courseId, title: res.courseTitle, price: res.usd ?? null },
+                reference,
+              );
+              localStorage.setItem(key, "1");
+            }
+          } catch {
+            // storage blocked: GA4 de-duplicates by transaction id anyway
+          }
           setState({
             kind: "success",
             courseId: res.courseId,

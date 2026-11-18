@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  gaIds,
+  trackAddPaymentInfo,
+  trackBeginCheckout,
+  trackFreeEnrol,
+} from "../../analytics/eventTracking";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
@@ -76,6 +82,22 @@ function Checkout() {
     if (offer?.owned) window.location.replace(learningUrl(offer.courseId));
   }, [offer]);
 
+  // Analytics: checkout opened for a course this user doesn't own yet.
+  const asItem = () =>
+    offer
+      ? {
+          id: offer.courseId,
+          title: offer.title,
+          price: offer.usd,
+          listPrice: offer.listPriceUsd,
+        }
+      : null;
+  useEffect(() => {
+    const item = asItem();
+    if (item && !offer?.owned && offer?.onSale) trackBeginCheckout(item);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [offer?.courseId, offer?.owned]);
+
   const handleBuy = async () => {
     if (!offer) return;
     if (!auth?.token) {
@@ -86,12 +108,16 @@ function Checkout() {
     setError(null);
     try {
       const callback = new URL("/checkout/status", window.location.origin);
+      const item = asItem();
+      if (item && !offer.free) trackAddPaymentInfo(item);
       const res = await startCourseCheckout(
         offer.courseId,
         callback.toString(),
         auth.token,
+        gaIds(),
       );
       if (res.free) {
+        if (item) trackFreeEnrol(item);
         window.location.assign(learningUrl(res.courseId));
         return;
       }

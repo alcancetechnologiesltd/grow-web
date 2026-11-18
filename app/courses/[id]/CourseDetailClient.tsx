@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackViewItem } from "../../analytics/eventTracking";
 import Link from "next/link";
 import {
   BookOpen,
@@ -63,6 +64,18 @@ type Props = {
 export default function CourseDetailClient({ course }: Props) {
   // One-time price in USD (paid in naira at checkout).
   const priceUsd = coursePriceUsd(course);
+
+  // Analytics: this course was viewed (once per course page).
+  useEffect(() => {
+    trackViewItem({
+      id: course.id,
+      title: course.title,
+      category: course.category ?? null,
+      price: priceUsd,
+      listPrice: course.priceUsd ?? null,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course.id]);
   const formatPrice = (): string => priceLabel(course);
   const getOriginalPrice = (): string | null =>
     priceUsd !== null && course.priceUsd != null && priceUsd < course.priceUsd

@@ -1,5 +1,11 @@
 "use client";
 import { coursePath } from "@/lib/seo";
+import {
+  trackSearch,
+  trackSelectItem,
+  trackViewItemList,
+  type AnalyticsCourse,
+} from "../analytics/eventTracking";
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
@@ -173,6 +179,30 @@ export default function CoursesClient({ categories, courses }: Props) {
     return filtered;
   }, [clientCourses, selectedCategory, searchTerm]);
 
+  // Analytics: the list shown (once it settles) and what was searched for.
+  const listName =
+    selectedCategory === "all"
+      ? "All courses"
+      : `Category: ${categories.find((c) => c.id === selectedCategory)?.name ?? selectedCategory}`;
+  const asItem = (c: Course): AnalyticsCourse => ({
+    id: c.id,
+    title: c.title,
+    category:
+      categories.find((k) => k.id === c.categoryId) ?? c.category ?? null,
+    price: coursePriceUsd(c),
+    listPrice: c.priceUsd ?? null,
+  });
+  useEffect(() => {
+    const t = setTimeout(() => {
+      trackViewItemList(filteredCourses.map(asItem), listName);
+      const term = searchTerm.trim();
+      if (term) trackSearch(term, filteredCourses.length);
+    }, 1200);
+    return () => clearTimeout(t);
+    // Re-sent only when the visible list changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredCourses, listName]);
+
   // One-time price in USD (paid in naira at checkout).
   const formatPrice = (course: Course): string => priceLabel(course);
   const getOriginalPrice = (course: Course): string | null => {
@@ -305,7 +335,7 @@ export default function CoursesClient({ categories, courses }: Props) {
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredCourses.map((course) => {
+                {filteredCourses.map((course, index) => {
                   const categoryName =
                     categories.find((c) => c.id === course.categoryId)?.name ||
                     course.category?.name ||
@@ -353,6 +383,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                           <a
                             href={href}
                             onClick={(e) => {
+                              trackSelectItem(asItem(course), listName, index);
                               if (course.isEnrolled) return; // LMS is another site
                               if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                               e.preventDefault();

@@ -5,6 +5,11 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import CourseCard from "./CourseCard";
 import {
+  trackSelectItem,
+  trackViewItemList,
+  type AnalyticsCourse,
+} from "../analytics/eventTracking";
+import {
   coursePriceUsd,
   formatUsd,
   priceLabel,
@@ -70,6 +75,30 @@ export default function FeaturedCourses({ courses, categories }: Props) {
     startIndex,
     startIndex + coursesPerPage
   );
+
+  // Analytics: the featured courses shown, and which one is opened.
+  const LIST = "Home: featured courses";
+  const asItem = (c: any): AnalyticsCourse => ({
+    id: c.id,
+    title: c.title,
+    category: c.category?.name ? c.category : null,
+    price: coursePriceUsd(c),
+    listPrice: c.priceUsd ?? null,
+  });
+  const shownKey = displayedCourses.map((c: any) => c.id).join(",");
+  useEffect(() => {
+    if (!shownKey) return;
+    const t = setTimeout(
+      () =>
+        trackViewItemList(
+          displayedCourses.filter((c: any) => c.id).map(asItem),
+          LIST,
+        ),
+      1200,
+    );
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shownKey]);
 
   const handlePrevious = () => {
     setCurrentPage((prev) => Math.max(0, prev - 1));
@@ -168,7 +197,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
 
           {/* Course Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {displayedCourses.map((course) => {
+            {displayedCourses.map((course, i) => {
               const iconForCategory = (cat?: any) => {
                 const catName = cat?.name || String(cat || "");
                 if (catName.includes("Automation")) return Workflow;
@@ -198,6 +227,10 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   href={course.id ? coursePath(course) : course.href}
                   courseId={course.id}
                   imageUrl={course.thumbnailUrl /* CourseCard resizes it */}
+                  onSelect={() =>
+                    course.id &&
+                    trackSelectItem(asItem(course), LIST, startIndex + i)
+                  }
                 />
               );
             })}

@@ -108,6 +108,8 @@ export default function Header() {
               <button
                 type="button"
                 onClick={openLogin}
+                data-ga-event="cta_click"
+                data-ga-label="header_log_in"
                 className="hidden rounded border-2 border-gray-900 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 md:block"
               >
                 Log in
@@ -115,6 +117,8 @@ export default function Header() {
               <button
                 type="button"
                 onClick={openSignup}
+                data-ga-event="cta_click"
+                data-ga-label="header_sign_up"
                 className="hidden rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 md:block"
               >
                 Sign up
@@ -184,6 +188,8 @@ export default function Header() {
                       closeMenu();
                       openLogin();
                     }}
+                    data-ga-event="cta_click"
+                    data-ga-label="mobile_menu_log_in"
                     className="w-full rounded border-2 border-gray-900 px-4 py-3 text-base font-medium text-gray-900 hover:bg-gray-100"
                   >
                     Log in
@@ -194,6 +200,8 @@ export default function Header() {
                       closeMenu();
                       openSignup();
                     }}
+                    data-ga-event="cta_click"
+                    data-ga-label="mobile_menu_sign_up"
                     className="w-full rounded bg-[#D84315] px-4 py-3 text-base font-medium text-white hover:bg-[#BF360C]"
                   >
                     Sign up
