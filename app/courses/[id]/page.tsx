@@ -4,10 +4,19 @@ export const dynamic = "force-dynamic";
 
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
 import { backendHeaders } from "@/lib/backend";
 import CourseDetailClient from "./CourseDetailClient";
+import {
+  OG_DEFAULTS,
+  SITE_URL,
+  courseJsonLd,
+  coursePath,
+  jsonLdString,
+  metaDescription,
+  organizationJsonLd,
+} from "@/lib/seo";
 
 type CourseContent = {
   id?: string;
@@ -30,6 +39,9 @@ type CourseDetailData = {
   discountedPrice?: number;
   isDiscountActive?: boolean;
   categoryId?: string;
+  thumbnailUrl?: string | null;
+  priceUsd?: number | null;
+  discountedPriceUsd?: number | null;
   category?: {
     id: string;
     name: string;
@@ -91,20 +103,34 @@ export async function generateMetadata({
   const result = await getCourse(id);
   if (result.status === "ok") {
     const { course } = result;
+    const description = metaDescription(course.description);
+    const path = coursePath(course);
+    const images = course.thumbnailUrl
+      ? [{ url: course.thumbnailUrl, width: 1280, height: 720, alt: course.title }]
+      : OG_DEFAULTS.images;
     return {
-      title: `${course.title} | Grow Learning Platform`,
-      description: course.description,
+      title: course.title,
+      description,
+      alternates: { canonical: path },
       openGraph: {
+        ...OG_DEFAULTS,
         title: course.title,
-        description: course.description,
-        type: "website",
+        description,
+        url: path,
+        images,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: course.title,
+        description,
+        images: images.map((i) => i.url),
       },
     };
   }
-  return {
-    title: "Course Details | Grow Learning Platform",
-    description: "Explore our courses and expand your knowledge",
-  };
+  if (result.status === "not-found") {
+    return { title: "Course not found", robots: { index: false } };
+  }
+  return { title: "Course", robots: { index: false } };
 }
 
 export default async function CourseDetailPage({
@@ -131,5 +157,35 @@ export default async function CourseDetailPage({
     );
   }
 
-  return <CourseDetailClient course={result.course} />;
+  const { course } = result;
+  // One URL per course: /courses/<id> (old links) moves to /courses/<slug>.
+  if (course.slug && decodeURIComponent(id) !== course.slug) {
+    permanentRedirect(coursePath(course));
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      courseJsonLd(course),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Courses", item: `${SITE_URL}/courses` },
+          { "@type": "ListItem", position: 3, name: course.title, item: `${SITE_URL}${coursePath(course)}` },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
+      <CourseDetailClient course={course} />
+    </>
+  );
 }

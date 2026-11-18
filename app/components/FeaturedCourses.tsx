@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/seo";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -194,7 +195,7 @@ export default function FeaturedCourses({ courses, categories }: Props) {
                   }
                   icon={iconForCategory(course.category)}
                   badge={course.badge}
-                  href={course.id ? `/courses/${course.id}` : course.href}
+                  href={course.id ? coursePath(course) : course.href}
                   courseId={course.id}
                   imageUrl={course.thumbnailUrl /* CourseCard resizes it */}
                 />

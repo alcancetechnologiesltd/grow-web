@@ -4,8 +4,8 @@
   "description": "Learn Anything, Anytime. Build real, AI-powered skills for careers and businesses through expert-led courses.",
   "start_url": "/member-area",
   "display": "standalone",
-  "background_color": "#f4f4f4",
-  "theme_color": "#f4f4f4",
+  "background_color": "#ffffff",
+  "theme_color": "#D84315",
   "orientation": "portrait-primary",
   "icons": [
     {

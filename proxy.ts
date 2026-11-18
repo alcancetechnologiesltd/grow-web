@@ -147,7 +147,49 @@ function handleLms(request: NextRequest): NextResponse | null {
   return NextResponse.next();
 }
 
+/**
+ * Pages search engines should never index: anything behind a login, checkout,
+ * sign-in itself, and the whole learning site. Sent as an X-Robots-Tag header
+ * so it also covers client-rendered pages and redirects.
+ */
+const NOINDEX_PREFIXES = [
+  "/api",
+  "/auth",
+  "/dashboard",
+  "/member-area",
+  "/tutor-area",
+  "/admin-area",
+  "/su-area",
+  "/courses/checkout",
+  "/checkout",
+  "/lms",
+  "/unauthorized",
+];
+
+const LMS_ROBOTS_TXT = "User-agent: *\nDisallow: /\n";
+
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  // The learning site is private: nothing on it is for search engines.
+  if (isLmsHost(request) && pathname === "/robots.txt") {
+    return new NextResponse(LMS_ROBOTS_TXT, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+  const res = await route(request);
+  if (
+    isLmsHost(request) ||
+    NOINDEX_PREFIXES.some((p) => matchesRoute(pathname, p))
+  ) {
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return res;
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
 
   // Allow static files and Next.js internals

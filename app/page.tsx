@@ -1,25 +1,16 @@
+import type { Metadata } from "next";
 import HomeContent from "./components/HomeContentClient";
 import { apiKeyHeaders } from "@/lib/backend";
+import { OG_DEFAULTS } from "@/lib/seo";
 
 /** The home page is static, refreshed from the API at most this often. */
 const REVALIDATE_SECONDS = 300;
 export const revalidate = 300;
 
-// Simple page-level SEO metadata and Open Graph (edit canonical to your site URL)
-export const metadata = {
-  title: "Grow with AlcanceNG — Practical AI Skills for the AI Generation",
-  description:
-    "Grow with AlcanceNG helps learners across Africa and beyond build real, AI-powered skills for careers and businesses through short, hands-on, expert-led learning.",
-  alternates: { canonical: "https://alcance.ng/" },
-  openGraph: {
-    title: "Grow with AlcanceNG — Practical AI Skills",
-    description:
-      "Practical, project-based AI courses — automation, content creation, and prompt engineering.",
-    url: "https://grow.alcance.ng/",
-    images: [{ url: "/og-home.svg", width: 1200, height: 630 }],
-    siteName: "Grow with AlcanceNG",
-  },
-  twitter: { card: "summary_large_image" },
+export const metadata: Metadata = {
+  title: { absolute: "Grow with AlcanceNG: practical AI, data, web and marketing courses" },
+  alternates: { canonical: "/" },
+  openGraph: { ...OG_DEFAULTS, url: "/" },
 };
 
 export default async function Home() {

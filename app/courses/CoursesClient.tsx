@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/seo";
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
@@ -312,7 +313,7 @@ export default function CoursesClient({ categories, courses }: Props) {
 
                   const href = course.isEnrolled
                     ? lmsCourseUrl(course.id)
-                    : `/courses/${course.id}`;
+                    : coursePath(course);
 
                   return (
                     <article

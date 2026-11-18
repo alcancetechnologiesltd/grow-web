@@ -133,8 +133,9 @@ export default function CourseDetailClient({ course }: Props) {
                   <img
                     src={coverUrl(course.thumbnailUrl, 960)}
                     alt={`Course cover: ${course.title}`}
-                    loading="lazy"
-                    decoding="async"
+                    // The page's main image: load it first, not lazily.
+                    loading="eager"
+                    fetchPriority="high"
                     width={960}
                     height={540}
                     className="mb-6 aspect-video w-full rounded-lg object-cover"

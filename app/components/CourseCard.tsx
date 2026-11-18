@@ -49,7 +49,8 @@ export default function CourseCard({
     price === "Free" ? "Start free" : price === "Coming soon" ? "View course" : "Buy course";
   const ctaClass =
     "relative z-10 block w-full rounded bg-[#D84315] px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2";
-  const detailHref = courseId ? `/courses/${courseId}` : href;
+  // A given href (the course slug URL) wins over the id URL.
+  const detailHref = href ?? (courseId ? `/courses/${courseId}` : undefined);
 
   const cardContent = (
     <article

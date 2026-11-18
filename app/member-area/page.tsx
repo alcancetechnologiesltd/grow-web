@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/seo";
 
 import Link from "next/link";
 import { BookOpen, CheckCircle2, PlayCircle } from "lucide-react";
@@ -147,7 +148,7 @@ function CoursesRow({
           displayedCourses.map((course: any) => {
             const href = course.isEnrolled
               ? lmsCourseUrl(course.id)
-              : `/courses/${course.id}`;
+              : coursePath(course);
             return (
               <article
                 key={course.id}

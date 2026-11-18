@@ -12,45 +12,47 @@ import CommunityBelonging from "./CommunityBelonging";
 import FinalCTA from "./FinalCTA";
 import Footer from "./Footer";
 import { useAuth } from "../contexts/AuthContext";
+import {
+  SITE_NAME,
+  SITE_URL,
+  coursePath,
+  jsonLdString,
+  organizationJsonLd,
+} from "../../lib/seo";
 
 // JSON-LD structured data: the organization, the site, and the real courses
 // passed in from the API (none when the catalogue is empty).
 function buildJsonLd(courses: any[] = []) {
-  const provider = {
-    "@type": "Organization",
-    name: "Alcance Technologies Ltd",
-    sameAs: "https://alcance.ng/",
-  };
-  return JSON.stringify({
+  const listed = courses.filter((c) => c?.title && (c.slug || c.id));
+  return jsonLdString({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        name: "Alcance Technologies Ltd",
-        url: "https://alcance.ng/",
-        logo: "https://alcance.ng/og-home.svg",
-        sameAs: [
-          "https://twitter.com/alcanceNG",
-          "https://instagram.com/alcanceNG",
-          "https://linkedin.com/company/alcanceNG",
-        ],
-      },
+      organizationJsonLd(),
       {
         "@type": "WebSite",
-        name: "Grow with AlcanceNG",
-        url: "https://grow.alcance.ng/",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        publisher: { "@id": "https://alcance.ng/#organization" },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${SITE_URL}/courses?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
       },
-      ...courses
-        .filter((c) => c?.title)
-        .map((c) => ({
-          "@type": "Course",
-          name: c.title,
-          ...(c.description ? { description: c.description } : {}),
-          ...(c.id
-            ? { url: `https://grow.alcance.ng/courses/${c.id}` }
-            : {}),
-          provider,
-        })),
+      ...(listed.length
+        ? [
+            {
+              "@type": "ItemList",
+              itemListElement: listed.map((c, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `${SITE_URL}${coursePath(c)}`,
+                name: c.title,
+              })),
+            },
+          ]
+        : []),
     ],
   });
 }

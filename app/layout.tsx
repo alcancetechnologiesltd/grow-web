@@ -7,6 +7,7 @@ import Analytics from "./analytics/Analytics";
 import ScrollTracker from "./analytics/ScrollTracker";
 import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
+import { DEFAULT_OG_IMAGE, OG_DEFAULTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,12 +22,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Grow with Alcance - Online Courses - Learn Anything, Anytime",
-  description:
-    "Grow with AlcanceNG helps learners across Africa and beyond build real, AI-powered skills for careers and businesses through short, hands-on, expert-led learning.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://grow.alcance.ng"
-  ),
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Grow with AlcanceNG: practical AI, data, web and marketing courses",
+    template: "%s | Grow with AlcanceNG",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: OG_DEFAULTS,
+  twitter: {
+    card: "summary_large_image",
+    site: "@alcanceNG",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport = {
@@ -52,7 +61,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="theme-color" content="#D84315" />
         <link rel="apple-touch-icon" href="/images/icons/alcance-in-192x192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />

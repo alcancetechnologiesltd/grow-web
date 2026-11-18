@@ -5,7 +5,25 @@ export const dynamic = "force-dynamic";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import CoursesClient from "./CoursesClient";
+import type { Metadata } from "next";
 import { backendHeaders } from "@/lib/backend";
+import { OG_DEFAULTS } from "@/lib/seo";
+
+const DESCRIPTION =
+  "Browse Grow with AlcanceNG courses in AI automation, prompt engineering, data analysis with Power BI, web development and digital marketing. Pay once per course and learn at your own pace.";
+
+// Filtered views (?category=, ?q=) all point search engines at /courses.
+export const metadata: Metadata = {
+  title: "Online courses in AI, data, web development and marketing",
+  description: DESCRIPTION,
+  alternates: { canonical: "/courses" },
+  openGraph: {
+    ...OG_DEFAULTS,
+    title: "Courses | Grow with AlcanceNG",
+    description: DESCRIPTION,
+    url: "/courses",
+  },
+};
 
 export default async function CoursesPage() {
   const base = (
