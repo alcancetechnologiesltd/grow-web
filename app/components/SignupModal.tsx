@@ -246,8 +246,10 @@ export default function SignupModal(props: SignupModalProps) {
           <label htmlFor="terms" className="ml-2 text-sm text-gray-600">
             I agree to the{" "}
             <a
-              href="#"
-              className="font-medium text-[#D84315] hover:text-[#BF360C]"
+              href="/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#D84315] hover:text-[#BF360C] hover:underline"
               onClick={() => {
                 try {
                   trackEvent("open_terms", {});
@@ -258,8 +260,10 @@ export default function SignupModal(props: SignupModalProps) {
             </a>{" "}
             and{" "}
             <a
-              href="#"
-              className="font-medium text-[#D84315] hover:text-[#BF360C]"
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#D84315] hover:text-[#BF360C] hover:underline"
               onClick={() => {
                 try {
                   trackEvent("open_privacy", {});

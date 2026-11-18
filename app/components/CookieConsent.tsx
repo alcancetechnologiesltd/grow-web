@@ -1,54 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getConsentFromCookie, setConsentCookie } from "../lib/consent";
+import Link from "next/link";
+import { useSyncExternalStore } from "react";
+import {
+  getConsentFromCookie,
+  setConsentCookie,
+  type Consent,
+} from "../lib/consent";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("ga_consent_change", callback);
+  return () => window.removeEventListener("ga_consent_change", callback);
+}
+
+function getSnapshot(): Consent {
+  return getConsentFromCookie();
+}
+
+function getServerSnapshot(): Consent {
+  return "unset";
+}
 
 export default function CookieConsent() {
-  const [open, setOpen] = useState(false);
-  const [consent, setConsent] = useState(getConsentFromCookie());
+  const consent = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
-    if (consent === "unset") setOpen(true);
-  }, [consent]);
-
-  function accept() {
-    setConsentCookie("granted");
-    setConsent("granted");
-    setOpen(false);
-  }
-
-  // function reject() {
-  //   setConsentCookie("denied");
-  //   setConsent("denied");
-  //   setOpen(false);
-  // }
-
-  if (!open) return null;
+  if (consent !== "unset") return null;
 
   return (
     <div className="fixed inset-x-4 bottom-6 z-50">
-      <div className="mx-auto max-w-3xl rounded-lg bg-white shadow-lg p-4 border border-gray-200">
+      <div className="mx-auto max-w-3xl rounded-lg bg-white p-4 shadow-lg border border-gray-200">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <p className="text-sm text-gray-800">
-              We use cookies and analytics to improve the site. By accepting,
-              you agree to anonymous analytics (Google Analytics). You can
-              change this later in your account settings.
+              We use essential cookies to keep you signed in and, with your
+              permission, Google Analytics to understand how Grow is used. You
+              can change your choice later in your account settings. Read our{" "}
+              <Link
+                href="/privacy"
+                className="font-medium text-[#D84315] hover:underline"
+              >
+                Privacy Policy
+              </Link>
+              .
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* <button
-              onClick={reject}
-              className="px-4 py-2 rounded-md bg-gray-100 text-gray-800 text-sm"
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setConsentCookie("denied")}
+              className="rounded-md bg-gray-100 px-4 py-2 text-sm text-gray-800 hover:bg-gray-200"
             >
               Reject
-            </button> */}
+            </button>
             <button
-              onClick={accept}
-              className="px-4 py-2 rounded-md bg-[#D84315] text-white text-sm"
+              type="button"
+              onClick={() => setConsentCookie("granted")}
+              className="rounded-md bg-[#D84315] px-4 py-2 text-sm text-white hover:bg-[#BF360C]"
             >
-              Ok
+              Accept analytics
             </button>
           </div>
         </div>

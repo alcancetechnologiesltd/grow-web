@@ -57,6 +57,13 @@ const footerColumns: {
     title: "Support",
     links: [{ name: "Help & Support", href: `mailto:${SUPPORT_EMAIL}` }],
   },
+  {
+    title: "Legal",
+    links: [
+      { name: "Terms of Service", href: "/terms" },
+      { name: "Privacy Policy", href: "/privacy" },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -71,7 +78,7 @@ export default function Footer() {
       <div className="mx-auto max-w-335 px-6 py-12">
         {/* Top Section */}
         <nav aria-label="Footer navigation">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
             {footerColumns.map((column) => (
               <div key={column.title}>
                 <h3 className="mb-4 text-sm font-bold text-white">
