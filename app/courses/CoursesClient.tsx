@@ -7,14 +7,20 @@ import {
   type AnalyticsCourse,
 } from "../analytics/eventTracking";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import {
+  POPULAR_SEARCHES,
+  searchCourses,
+  type SearchOutline,
+} from "@/lib/course-search";
+import { SEARCH_EVENT } from "../components/HeaderSearch";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { coverUrl } from "../../lib/image";
 import Header from "../components/Header";
 import BuyCourseLink from "../components/BuyCourseLink";
-import { Search, Filter, BookOpen, Clock, TrendingUp } from "lucide-react";
+import { Search, Filter, BookOpen, Clock, TrendingUp, X } from "lucide-react";
 import { lmsCourseUrl } from "../../lib/lms";
 import {
   coursePriceUsd,
@@ -55,6 +61,8 @@ type Course = {
 type Props = {
   categories: Category[];
   courses: Course[];
+  /** Category and module/lesson titles per course id, for search. */
+  outlines?: Record<string, SearchOutline>;
 };
 
 /** Course ids from /api/enrolments/my-enrolments, whatever its shape. */
@@ -73,19 +81,49 @@ function enrolledCourseIds(data: unknown): Set<string> {
   return ids;
 }
 
-export default function CoursesClient({ categories, courses }: Props) {
+export default function CoursesClient({ categories, courses, outlines }: Props) {
   const { token, authReady } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState("");
+  const urlQuery = searchParams?.get("q") ?? "";
+  const [searchTerm, setSearchTerm] = useState(urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   // Ids of courses the signed-in user owns (null until known).
   const [enrolledIds, setEnrolledIds] = useState<Set<string> | null>(null);
 
-  // The header search sends visitors here with ?q=...
+  // ?q= is the search: set by the header search, links, Back/Forward, and
+  // by this page's own box (written back after a pause in typing, so
+  // results can be shared and survive a reload).
+  const writtenQuery = useRef(urlQuery);
   useEffect(() => {
-    setSearchTerm(searchParams?.get("q") ?? "");
-  }, [searchParams]);
+    if (urlQuery === writtenQuery.current) return;
+    writtenQuery.current = urlQuery;
+    setSearchTerm(urlQuery);
+  }, [urlQuery]);
+  useEffect(() => {
+    const q = searchTerm.trim();
+    if (q === writtenQuery.current) return;
+    const t = setTimeout(() => {
+      writtenQuery.current = q;
+      const params = new URLSearchParams(window.location.search);
+      if (q) params.set("q", q);
+      else params.delete("q");
+      const qs = params.toString();
+      router.replace(qs ? `/courses?${qs}` : "/courses", { scroll: false });
+      window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: q }));
+    }, 400);
+    return () => clearTimeout(t);
+  }, [searchTerm, router]);
+
+  /** A category link that keeps the current search. */
+  const categoryHref = (id: string | null) => {
+    const params = new URLSearchParams();
+    if (id) params.set("category", id);
+    const q = searchTerm.trim();
+    if (q) params.set("q", q);
+    const qs = params.toString();
+    return qs ? `/courses?${qs}` : "/courses";
+  };
 
   // Initialize selected category from the `category` query param (id or slug)
   useEffect(() => {
@@ -154,30 +192,34 @@ export default function CoursesClient({ categories, courses }: Props) {
     [courses, enrolledIds],
   );
 
-  // Filter and search courses
-  const filteredCourses = useMemo(() => {
-    let filtered = clientCourses.filter((course) => course.published);
-
-    // Filter by category
-    if (selectedCategory !== "all") {
-      filtered = filtered.filter(
-        (course) => course.categoryId === selectedCategory
-      );
-    }
-
-    // Filter by search term
-    if (searchTerm.trim()) {
-      const search = searchTerm.toLowerCase();
-      filtered = filtered.filter(
-        (course) =>
-          course.title.toLowerCase().includes(search) ||
-          course.description?.toLowerCase().includes(search) ||
-          course.tutorName?.toLowerCase().includes(search)
-      );
-    }
-
-    return filtered;
-  }, [clientCourses, selectedCategory, searchTerm]);
+  // Search across every published course (best match first), then the
+  // category filter. The category counts follow the search.
+  const term = searchTerm.trim();
+  const searchResults = useMemo(() => {
+    const published = clientCourses
+      .filter((course) => course.published)
+      .map((c) => ({
+        ...c,
+        category: categories.find((k) => k.id === c.categoryId) ?? c.category,
+      }));
+    return searchCourses(published, term, outlines);
+  }, [clientCourses, categories, outlines, term]);
+  const coversById = useMemo(
+    () => new Map(searchResults.map((r) => [r.course.id, r.covers])),
+    [searchResults],
+  );
+  const matched = useMemo(
+    () => searchResults.map((r) => r.course),
+    [searchResults],
+  );
+  const filteredCourses = useMemo(
+    () =>
+      selectedCategory === "all"
+        ? matched
+        : matched.filter((course) => course.categoryId === selectedCategory),
+    [matched, selectedCategory],
+  );
+  const clearSearch = () => setSearchTerm("");
 
   // Analytics: the list shown (once it settles) and what was searched for.
   const listName =
@@ -253,13 +295,32 @@ export default function CoursesClient({ categories, courses }: Props) {
                     aria-hidden="true"
                   />
                   <input
-                    type="text"
+                    type="search"
                     id="search"
-                    placeholder="Search courses..."
+                    placeholder="Search courses, skills or tools"
+                    autoComplete="off"
+                    enterKeyHint="search"
+                    maxLength={200}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape" && searchTerm) {
+                        e.preventDefault();
+                        clearSearch();
+                      }
+                    }}
+                    className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-9 focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] [&::-webkit-search-cancel-button]:hidden"
                   />
+                  {searchTerm && (
+                    <button
+                      type="button"
+                      onClick={clearSearch}
+                      aria-label="Clear search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
 
                 {/* Category Filter */}
@@ -269,7 +330,7 @@ export default function CoursesClient({ categories, courses }: Props) {
                   </h3>
                   <div className="space-y-2">
                     <Link
-                      href="/courses"
+                      href={categoryHref(null)}
                       scroll={false}
                       aria-current={selectedCategory === "all" ? "page" : undefined}
                       className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
@@ -278,18 +339,17 @@ export default function CoursesClient({ categories, courses }: Props) {
                           : "text-gray-700 hover:bg-gray-100"
                       }`}
                     >
-                      All Courses (
-                      {clientCourses.filter((c) => c.published).length})
+                      All Courses ({matched.length})
                     </Link>
                     {categories.map((category) => {
-                      const count = clientCourses.filter(
-                        (c) => c.published && c.categoryId === category.id
+                      const count = matched.filter(
+                        (c) => c.categoryId === category.id
                       ).length;
                       const active = selectedCategory === category.id;
                       return (
                         <Link
                           key={category.id}
-                          href={`/courses?category=${encodeURIComponent(category.id)}`}
+                          href={categoryHref(category.id)}
                           scroll={false}
                           aria-current={active ? "page" : undefined}
                           className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
@@ -311,12 +371,32 @@ export default function CoursesClient({ categories, courses }: Props) {
           {/* Courses Grid */}
           <main className="lg:col-span-3">
             {/* Results Count */}
-            <div className="mb-6 flex items-center justify-between">
-              <p className="text-sm text-gray-600">
-                Showing{" "}
-                <span className="font-semibold">{filteredCourses.length}</span>{" "}
-                {filteredCourses.length === 1 ? "course" : "courses"}
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-gray-600" aria-live="polite">
+                {term ? (
+                  <>
+                    <span className="font-semibold">{filteredCourses.length}</span>{" "}
+                    {filteredCourses.length === 1 ? "course matches" : "courses match"}{" "}
+                    <span className="font-semibold text-gray-900">“{term}”</span>
+                  </>
+                ) : (
+                  <>
+                    Showing{" "}
+                    <span className="font-semibold">{filteredCourses.length}</span>{" "}
+                    {filteredCourses.length === 1 ? "course" : "courses"}
+                  </>
+                )}
               </p>
+              {term && (
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  className="inline-flex items-center gap-1 rounded text-sm font-medium text-[#D84315] hover:underline focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  Clear search
+                </button>
+              )}
             </div>
 
             {/* Courses Grid */}
@@ -327,11 +407,48 @@ export default function CoursesClient({ categories, courses }: Props) {
                   aria-hidden="true"
                 />
                 <h3 className="mt-4 text-lg font-semibold text-gray-900">
-                  No courses found
+                  {term ? `No courses match “${term}”` : "No courses found"}
                 </h3>
-                <p className="mt-2 text-gray-600">
-                  Try adjusting your search or filter criteria
-                </p>
+                {term && selectedCategory !== "all" && matched.length > 0 ? (
+                  <p className="mt-2 text-gray-600">
+                    {matched.length} {matched.length === 1 ? "course matches" : "courses match"} in
+                    other categories.{" "}
+                    <Link
+                      href={categoryHref(null)}
+                      scroll={false}
+                      className="font-medium text-[#D84315] hover:underline"
+                    >
+                      Search all categories
+                    </Link>
+                  </p>
+                ) : (
+                  <p className="mt-2 text-gray-600">
+                    {term
+                      ? "Check the spelling, use fewer words, or try one of these:"
+                      : "Try a different category."}
+                  </p>
+                )}
+                {term && (
+                  <div className="mt-5 flex flex-wrap justify-center gap-2">
+                    {POPULAR_SEARCHES.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setSearchTerm(p)}
+                        className="rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:border-[#D84315] hover:text-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+                      >
+                        {p}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={clearSearch}
+                      className="rounded-full bg-[#D84315] px-3 py-1 text-sm font-semibold text-white hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
+                    >
+                      Show all courses
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -397,6 +514,12 @@ export default function CoursesClient({ categories, courses }: Props) {
                         <p className="mb-4 line-clamp-2 text-sm text-gray-600">
                           {course.description}
                         </p>
+                        {(coversById.get(course.id)?.length ?? 0) > 0 && (
+                          <p className="-mt-2 mb-4 line-clamp-2 text-xs text-gray-700">
+                            <span className="font-semibold text-[#D84315]">Covers: </span>
+                            {coversById.get(course.id)!.join(" · ")}
+                          </p>
+                        )}
 
                         {/* Course Meta */}
                         <div className="mb-4 flex items-center gap-4 text-xs text-gray-500">

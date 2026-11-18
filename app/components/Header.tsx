@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Menu, X, LogOut } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { LMS_URL } from "../../lib/lms";
 import BrandLogo from "./BrandLogo";
 import AuthModals from "./AuthModals";
+import HeaderSearch from "./HeaderSearch";
 
 /**
  * The public site header (home, catalogue, course pages, checkout, legal).
@@ -25,13 +26,6 @@ export default function Header() {
 
   const closeMenu = () => setMobileMenuOpen(false);
 
-  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
-    closeMenu();
-    router.push(q ? `/courses?q=${encodeURIComponent(q)}` : "/courses");
-  };
-
   const handleSignOut = async () => {
     closeMenu();
     await logout();
@@ -45,23 +39,7 @@ export default function Header() {
   const onCourses = pathname === "/courses" || pathname.startsWith("/courses/");
 
   const searchForm = (id: string) => (
-    <form role="search" onSubmit={handleSearch} className="relative w-full">
-      <label htmlFor={id} className="sr-only">
-        Search courses
-      </label>
-      <Search
-        className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
-        aria-hidden="true"
-      />
-      <input
-        id={id}
-        name="q"
-        type="search"
-        placeholder="Search courses"
-        enterKeyHint="search"
-        className="w-full rounded-full border border-gray-300 bg-white py-2.5 pl-12 pr-4 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
-      />
-    </form>
+    <HeaderSearch id={id} onNavigate={closeMenu} />
   );
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, Play, Clock, BookOpen } from "lucide-react";
+import { matchesSearch as matchesSearchTerm } from "@/lib/course-search";
 import { useState, useEffect, useCallback, useId } from "react";
 import Link from "next/link";
 import { useAuth } from "../../contexts/AuthContext";
@@ -189,12 +190,12 @@ export default function MyCourses() {
     };
   }, [load]);
 
-  const term = searchTerm.trim().toLowerCase();
   const filteredCourses = courses.filter((course) => {
-    const matchesSearch =
-      !term ||
-      course.title.toLowerCase().includes(term) ||
-      (course.tutor ?? "").toLowerCase().includes(term);
+    const matchesSearch = matchesSearchTerm(
+      searchTerm,
+      course.title,
+      course.tutor,
+    );
     const matchesFilter = filter === "all" || course.status === filter;
     return matchesSearch && matchesFilter;
   });

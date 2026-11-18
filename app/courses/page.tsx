@@ -8,6 +8,7 @@ import CoursesClient from "./CoursesClient";
 import type { Metadata } from "next";
 import { backendHeaders } from "@/lib/backend";
 import { OG_DEFAULTS } from "@/lib/seo";
+import type { SearchOutline } from "@/lib/course-search";
 
 const DESCRIPTION =
   "Browse Grow with AlcanceNG courses in AI automation, prompt engineering, data analysis with Power BI, web development and digital marketing. Pay once per course and learn at your own pace.";
@@ -57,15 +58,24 @@ export default async function CoursesPage() {
     }
   };
 
-  const [categories, courses] = await Promise.all([
+  const [categories, courses, index] = await Promise.all([
     getItems("/api/v1/categories?skip=0&take=50"),
     getItems("/api/v1/courses?skip=0&take=100"),
+    // Outline titles for search; without them search uses the cards alone.
+    getItems("/api/v1/courses/search-index"),
   ]);
+  const outlines: Record<string, SearchOutline> = Object.fromEntries(
+    index.map((i: any) => [i.id, { category: i.category, modules: i.modules }]),
+  );
 
   // CoursesClient reads useSearchParams (?q=, ?category=).
   return (
     <Suspense>
-      <CoursesClient categories={categories} courses={courses} />
+      <CoursesClient
+        categories={categories}
+        courses={courses}
+        outlines={outlines}
+      />
     </Suspense>
   );
 }
