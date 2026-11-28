@@ -17,6 +17,7 @@ import { createContext, useContext, useEffect, ReactNode } from "react";
 import { useAuth } from "./AuthContext";
 import { usePathname, useRouter } from "next/navigation";
 import { getPostAuthRedirect } from "../../lib/enrollment-intent";
+import { sessionExpiredInUrl } from "../../lib/auth-cookie";
 
 interface AppInitializationContextType {
   isInitializing: boolean;
@@ -48,10 +49,30 @@ export function AppInitializationProvider({
     const isMemberRoute = pathname.startsWith("/member-area");
 
     if (auth.token && isPublicRoute) {
+      // The server just signed this person out: stay on sign-in. The
+      // sign-in page does its own (checked) redirect after signing in.
+      if (sessionExpiredInUrl() || pathname === "/auth/login") return;
       // Signed in on the home or auth pages: go where they were headed
       // (?redirect=...), else to their own area by role (/dashboard decides
-      // on the server).
-      router.replace(getPostAuthRedirect());
+      // on the server). Check with the server first: a token the browser
+      // kept may have expired or been revoked, and sending that to the
+      // dashboard bounces straight back here.
+      let cancelled = false;
+      fetch("/api/users/me", {
+        headers: { Authorization: `Bearer ${auth.token}` },
+        cache: "no-store",
+      })
+        .then((res) => {
+          // 401: Providers' fetch watcher clears the session; stay here.
+          if (!cancelled && res.status !== 401) router.replace(getPostAuthRedirect());
+        })
+        .catch(() => {
+          // Offline or the API is down: carry on as before.
+          if (!cancelled) router.replace(getPostAuthRedirect());
+        });
+      return () => {
+        cancelled = true;
+      };
     } else if (!auth.token && isMemberRoute) {
       router.replace(`/auth/login?redirect=${encodeURIComponent(pathname)}`);
     }

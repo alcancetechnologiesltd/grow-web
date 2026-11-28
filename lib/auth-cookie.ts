@@ -43,3 +43,32 @@ export function readAuthCookie(): string | null {
     return null;
   }
 }
+
+/**
+ * True when a JWT's `exp` has passed (with a little slack for clock skew).
+ * Unreadable tokens count as expired. Only a hint: the server decides.
+ */
+export function tokenExpired(token: string, skewSeconds = 30): boolean {
+  try {
+    const part = token.split(".")[1];
+    if (!part) return true;
+    const json = atob(part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "="));
+    const exp = (JSON.parse(json) as { exp?: number }).exp;
+    return typeof exp === "number" ? exp * 1000 < Date.now() - skewSeconds * 1000 : false;
+  } catch {
+    return true;
+  }
+}
+
+/** The server marks a sign-in page it sent someone to because their session died. */
+export const SESSION_EXPIRED_PARAM = "session";
+export const SESSION_EXPIRED_VALUE = "expired";
+
+export function sessionExpiredInUrl(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return new URLSearchParams(window.location.search).get(SESSION_EXPIRED_PARAM) === SESSION_EXPIRED_VALUE;
+  } catch {
+    return false;
+  }
+}

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { getSession } from "../../lib/server-session";
 import { getDefaultRouteForRole } from "../../lib/rbac";
 
@@ -9,7 +10,12 @@ import { getDefaultRouteForRole } from "../../lib/rbac";
  */
 export default async function DashboardRedirect() {
   const session = await getSession();
-  if (session.status === "signed-out") redirect("/auth/login");
+  if (session.status === "signed-out") {
+    // A cookie that grow-be refused: tell the browser to drop its copy, or
+    // sign-in would send the person straight back here.
+    const hadToken = !!(await cookies()).get("accessToken")?.value;
+    redirect(hadToken ? "/auth/login?session=expired" : "/auth/login");
+  }
   if (session.status === "unavailable") redirect("/member-area");
   redirect(getDefaultRouteForRole(session.user.role));
 }

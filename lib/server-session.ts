@@ -55,7 +55,10 @@ export async function getSession(): Promise<Session> {
 export async function requireArea(area: string): Promise<SessionUser | null> {
   const session = await getSession();
   if (session.status === "signed-out") {
-    redirect(`/auth/login?redirect=${encodeURIComponent(area)}`);
+    const hadToken = !!(await cookies()).get("accessToken")?.value;
+    redirect(
+      `/auth/login?redirect=${encodeURIComponent(area)}${hadToken ? "&session=expired" : ""}`,
+    );
   }
   if (session.status === "unavailable") return null; // client guard + API still protect
   if (!hasRouteAccess(session.user.role, area)) {

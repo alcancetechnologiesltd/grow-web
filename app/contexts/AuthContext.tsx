@@ -11,6 +11,7 @@ import {
   clearAuthCookie,
   readAuthCookie,
   setAuthCookie,
+  tokenExpired,
 } from "../../lib/auth-cookie";
 import { setAnalyticsUser } from "../analytics/eventTracking";
 
@@ -71,6 +72,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     // Signed in on the other alcance.ng site (hub/LMS): use the shared cookie.
     if (!storedToken) storedToken = readAuthCookie();
+    // An expired token is dropped here: keeping it would send people back
+    // and forth between their dashboard and sign-in. (Revoked tokens are
+    // caught by the server check before any redirect; see the sign-in page
+    // and AppInitializationContext.)
+    if (storedToken && tokenExpired(storedToken)) {
+      storedToken = null;
+      storedUser = null;
+      try {
+        localStorage.removeItem("grow_auth");
+      } catch {
+        // ignore
+      }
+      try {
+        clearAuthCookie();
+      } catch {
+        // ignore
+      }
+    }
     setToken(storedToken);
     setUser(storedToken ? storedUser : null);
     setAuthReady(true);

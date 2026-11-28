@@ -296,22 +296,25 @@ async function route(request: NextRequest): Promise<NextResponse> {
       return NextResponse.redirect(loginUrl);
     }
 
+    // /dashboard only picks the user's area: do it here in one step, and
+    // end a dead session here, so sign-in and the dashboard can never send
+    // someone back and forth.
+    if (matchesRoute(pathname, "/dashboard")) {
+      const role = await roleFor(request, accessToken.value);
+      if (role === "invalid") return endSession(request, null);
+      if (role) {
+        return NextResponse.redirect(new URL(getDefaultRouteForRole(role), request.url));
+      }
+      return NextResponse.next(); // grow-be unreachable: the page decides
+    }
+
     // Dashboard areas: check the token and role with grow-be now, so a bad
     // session gets a real redirect before any of the page is rendered.
     const area = AREAS.find((a) => matchesRoute(pathname, a));
     if (area) {
       const role = await roleFor(request, accessToken.value);
       if (role === "invalid") {
-        const loginUrl = new URL("/auth/login", request.url);
-        loginUrl.searchParams.set("redirect", `${pathname}${request.nextUrl.search}`);
-        const res = NextResponse.redirect(loginUrl);
-        res.cookies.set("accessToken", "", { path: "/", maxAge: 0 });
-        res.cookies.set("accessToken", "", {
-          path: "/",
-          maxAge: 0,
-          domain: ".alcance.ng",
-        });
-        return res;
+        return endSession(request, `${pathname}${request.nextUrl.search}`);
       }
       if (role && !hasRouteAccess(role, pathname)) {
         return NextResponse.redirect(
@@ -326,6 +329,22 @@ async function route(request: NextRequest): Promise<NextResponse> {
 
   // Public routes
   return NextResponse.next();
+}
+
+/**
+ * The token was expired or revoked: clear both copies of the cookie (the
+ * host-only one the sign-in route sets, which the browser can't remove, and
+ * the shared .alcance.ng one) and go to sign in, marked ?session=expired so
+ * the browser drops its stored copy too. `back` is where to return after.
+ */
+function endSession(request: NextRequest, back: string | null): NextResponse {
+  const loginUrl = new URL("/auth/login", request.url);
+  if (back) loginUrl.searchParams.set("redirect", back);
+  loginUrl.searchParams.set("session", "expired");
+  const res = NextResponse.redirect(loginUrl);
+  res.cookies.set("accessToken", "", { path: "/", maxAge: 0 });
+  res.cookies.set("accessToken", "", { path: "/", maxAge: 0, domain: ".alcance.ng" });
+  return res;
 }
 
 // Configure which routes should run the proxy
