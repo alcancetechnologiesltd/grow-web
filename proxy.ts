@@ -342,8 +342,14 @@ function endSession(request: NextRequest, back: string | null): NextResponse {
   if (back) loginUrl.searchParams.set("redirect", back);
   loginUrl.searchParams.set("session", "expired");
   const res = NextResponse.redirect(loginUrl);
+  // Next keeps one cookie per name, so a second cookies.set() would replace
+  // the first: clear the host-only one through the API and add the shared
+  // .alcance.ng one as its own header.
   res.cookies.set("accessToken", "", { path: "/", maxAge: 0 });
-  res.cookies.set("accessToken", "", { path: "/", maxAge: 0, domain: ".alcance.ng" });
+  res.headers.append(
+    "Set-Cookie",
+    "accessToken=; Path=/; Max-Age=0; Domain=.alcance.ng; SameSite=Lax; Secure",
+  );
   return res;
 }
 
