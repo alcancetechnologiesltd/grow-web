@@ -34,8 +34,8 @@ export default function SignupModal(props: SignupModalProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
-  // New accounts get course news unless they tick this box.
-  const [noNews, setNoNews] = useState(false);
+  // Course news: ticked by default; unticking it opts the account out.
+  const [wantsNews, setWantsNews] = useState(true);
   const [error, setError] = useState("");
 
   const { openEmailVerification } = useAuth();
@@ -89,7 +89,7 @@ export default function SignupModal(props: SignupModalProps) {
           name: cleanName,
           password: cleanPassword,
           metadata,
-          marketingOptOut: noNews,
+          marketingOptOut: !wantsNews,
         }),
       });
 
@@ -98,7 +98,7 @@ export default function SignupModal(props: SignupModalProps) {
       if (res.ok) {
         // registration accepted — navigate to verification flow
         try {
-          trackEvent("signup_success", { email_opt_in: !noNews });
+          trackEvent("signup_success", { email_opt_in: wantsNews });
         } catch (err) {}
         if (onOpenEmailVerification) {
           onOpenEmailVerification(email);
@@ -275,17 +275,17 @@ export default function SignupModal(props: SignupModalProps) {
           </label>
         </div>
 
-        {/* Course news: on for new accounts, with an opt-out */}
+        {/* Course news: ticked by default; untick to opt out */}
         <div className="flex items-start">
           <input
-            id="signup-no-news"
+            id="signup-news"
             type="checkbox"
-            checked={noNews}
-            onChange={(e) => setNoNews(e.target.checked)}
+            checked={wantsNews}
+            onChange={(e) => setWantsNews(e.target.checked)}
             className="mt-1 h-4 w-4 rounded border-gray-300 text-[#D84315] focus:ring-2 focus:ring-[#D84315]"
           />
-          <label htmlFor="signup-no-news" className="ml-2 text-sm text-gray-600">
-            Don&apos;t send me course news and offers
+          <label htmlFor="signup-news" className="ml-2 text-sm text-gray-600">
+            Send me course news and offers (you can unsubscribe any time)
           </label>
         </div>
 

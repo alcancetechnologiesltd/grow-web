@@ -174,8 +174,8 @@ export default function PrivacyPage() {
                   messages such as verification codes, payment receipts and
                   course updates. Basis: contract. When you create an
                   account we also send you news about new courses, learning
-                  tips and offers, unless you tick &ldquo;Don&apos;t send me
-                  course news and offers&rdquo; at sign-up. You can
+                  tips and offers, unless you untick &ldquo;Send me course
+                  news and offers&rdquo; at sign-up. You can
                   unsubscribe from any of these emails with one click, or in
                   your account settings, and we will not add you back. Basis:
                   our legitimate interest in telling our learners about our
