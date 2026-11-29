@@ -18,6 +18,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { timeAgo } from "../../../lib/admin-api";
 import {
   AUDIENCE_LABEL,
+  addAllAccounts,
   adminUnsubscribe,
   createCampaign,
   deleteSubscriber,
@@ -276,7 +277,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
     setNotice(null);
     try {
       await fn();
-      setNotice(message);
+      if (message) setNotice(message);
       await load();
       onChange();
     } catch (e) {
@@ -317,6 +318,25 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
             <option value="">Everyone</option>
           </select>
         </label>
+        <button
+          type="button"
+          disabled={busy === "accounts"}
+          onClick={() => {
+            if (!window.confirm("Add every Grow account that isn't on the list yet? Each verified person gets a short email saying they'll now receive course news, with an unsubscribe link. People who unsubscribed before are never added back.")) return;
+            run(
+              "accounts",
+              async () => {
+                const r = await addAllAccounts(token);
+                setNotice(`Added ${r.added} account${r.added === 1 ? "" : "s"} and emailed ${r.notified} of them.${r.skipped ? ` ${r.skipped} already had a choice on record and were left alone.` : ""}`);
+              },
+              "",
+            );
+          }}
+          className="inline-flex items-center gap-2 rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
+        >
+          <UserPlus className="h-4 w-4" aria-hidden />
+          Add every account
+        </button>
         <button
           type="button"
           onClick={() =>

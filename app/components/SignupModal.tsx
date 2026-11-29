@@ -34,8 +34,8 @@ export default function SignupModal(props: SignupModalProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
-  // Marketing email is a separate, optional choice (unticked by default).
-  const [wantsNews, setWantsNews] = useState(false);
+  // New accounts get course news unless they tick this box.
+  const [noNews, setNoNews] = useState(false);
   const [error, setError] = useState("");
 
   const { openEmailVerification } = useAuth();
@@ -89,7 +89,7 @@ export default function SignupModal(props: SignupModalProps) {
           name: cleanName,
           password: cleanPassword,
           metadata,
-          marketingOptIn: wantsNews,
+          marketingOptOut: noNews,
         }),
       });
 
@@ -98,7 +98,7 @@ export default function SignupModal(props: SignupModalProps) {
       if (res.ok) {
         // registration accepted — navigate to verification flow
         try {
-          trackEvent("signup_success", { email_opt_in: wantsNews });
+          trackEvent("signup_success", { email_opt_in: !noNews });
         } catch (err) {}
         if (onOpenEmailVerification) {
           onOpenEmailVerification(email);
@@ -275,18 +275,17 @@ export default function SignupModal(props: SignupModalProps) {
           </label>
         </div>
 
-        {/* Optional marketing email */}
+        {/* Course news: on for new accounts, with an opt-out */}
         <div className="flex items-start">
           <input
-            id="signup-news"
+            id="signup-no-news"
             type="checkbox"
-            checked={wantsNews}
-            onChange={(e) => setWantsNews(e.target.checked)}
+            checked={noNews}
+            onChange={(e) => setNoNews(e.target.checked)}
             className="mt-1 h-4 w-4 rounded border-gray-300 text-[#D84315] focus:ring-2 focus:ring-[#D84315]"
           />
-          <label htmlFor="signup-news" className="ml-2 text-sm text-gray-600">
-            Email me new courses, learning tips and offers (optional; you can
-            unsubscribe any time)
+          <label htmlFor="signup-no-news" className="ml-2 text-sm text-gray-600">
+            Don&apos;t send me course news and offers
           </label>
         </div>
 
@@ -309,6 +308,10 @@ export default function SignupModal(props: SignupModalProps) {
 
       {/* Social Signup */}
       <GoogleSignInButton text="signup_with" />
+      <p className="mt-3 text-center text-xs text-gray-500">
+        We&apos;ll email you new courses, learning tips and offers. You can
+        unsubscribe from any email or in your settings.
+      </p>
 
       {/* Login Link */}
       <div className="mt-6 text-center text-sm text-gray-600">

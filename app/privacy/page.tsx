@@ -172,9 +172,16 @@ export default function PrivacyPage() {
                 <li>
                   <strong>To communicate with you:</strong> send service
                   messages such as verification codes, payment receipts and
-                  course updates. Basis: contract. We only send marketing
-                  emails if you have opted in, and you can unsubscribe at any
-                  time. Basis: consent.
+                  course updates. Basis: contract. When you create an
+                  account we also send you news about new courses, learning
+                  tips and offers, unless you tick &ldquo;Don&apos;t send me
+                  course news and offers&rdquo; at sign-up. You can
+                  unsubscribe from any of these emails with one click, or in
+                  your account settings, and we will not add you back. Basis:
+                  our legitimate interest in telling our learners about our
+                  courses. If you subscribe in the website footer without an
+                  account, we email you only after you confirm. Basis:
+                  consent.
                 </li>
                 <li>
                   <strong>To keep the Service secure:</strong> detect fraud,

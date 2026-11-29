@@ -189,6 +189,13 @@ export async function downloadSubscribersCsv(
 export const inviteSubscriber = (token: string | null | undefined, email: string) =>
   admin<{ ok: true }>("subscribers", token, { method: "POST", body: { email } });
 
+export const addAllAccounts = (token: string | null | undefined) =>
+  admin<{ checked: number; added: number; notified: number; skipped: number }>(
+    "subscribers/add-accounts",
+    token,
+    { method: "POST" },
+  );
+
 export const adminUnsubscribe = (token: string | null | undefined, id: string) =>
   admin<{ ok: true }>(`subscribers/${id}/unsubscribe`, token, { method: "POST" });
 

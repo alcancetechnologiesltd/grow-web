@@ -44,7 +44,7 @@ const ALLOWED: RegExp[] = [
   /^(GET|PUT) admin\/site$/,
   // Super admin: marketing email (subscribers and campaigns).
   /^GET admin\/email\/(overview|audience|subscribers|subscribers\/export|campaigns)$/,
-  /^POST admin\/email\/(subscribers|campaigns|campaigns\/preview)$/,
+  /^POST admin\/email\/(subscribers|subscribers\/add-accounts|campaigns|campaigns\/preview)$/,
   new RegExp(`^POST admin/email/subscribers/${UUID}/unsubscribe$`),
   new RegExp(`^DELETE admin/email/subscribers/${UUID}$`),
   new RegExp(`^(GET|PATCH|DELETE) admin/email/campaigns/${UUID}$`),
