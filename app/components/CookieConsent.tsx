@@ -31,7 +31,7 @@ export default function CookieConsent() {
   if (consent !== "unset") return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-6 z-50">
+    <div className="fixed inset-x-4 bottom-6 z-50 print:hidden">
       <div className="mx-auto max-w-3xl rounded-lg bg-white p-4 shadow-lg border border-gray-200">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
