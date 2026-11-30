@@ -43,7 +43,9 @@ const ALLOWED: RegExp[] = [
   new RegExp(`^GET admin/coupons/${UUID}/redemptions$`),
   /^(GET|PUT) admin\/site$/,
   // Super admin: marketing email (subscribers and campaigns).
-  /^GET admin\/email\/(overview|audience|subscribers|subscribers\/export|campaigns)$/,
+  /^GET admin\/email\/(overview|audience|subscribers|subscribers\/export|campaigns|inactive-learners|auto-reminders|auto-reminders\/preview)$/,
+  /^PUT admin\/email\/auto-reminders$/,
+  /^POST admin\/email\/auto-reminders\/run$/,
   /^POST admin\/email\/(subscribers|subscribers\/add-accounts|campaigns|campaigns\/preview)$/,
   new RegExp(`^POST admin/email/subscribers/${UUID}/unsubscribe$`),
   new RegExp(`^DELETE admin/email/subscribers/${UUID}$`),

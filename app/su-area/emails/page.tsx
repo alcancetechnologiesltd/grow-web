@@ -34,6 +34,7 @@ import {
   type SubscriberPage,
 } from "../../../lib/marketing-api";
 import { CampaignBadge, SubscriberBadge } from "./badges";
+import AutoReminders from "./AutoReminders";
 
 const PAGE_SIZE = 25;
 
@@ -57,7 +58,9 @@ export default function EmailsPage() {
 function Emails() {
   const auth = useAuth();
   const router = useRouter();
-  const tab = useSearchParams()?.get("tab") === "subscribers" ? "subscribers" : "campaigns";
+  const tabParam = useSearchParams()?.get("tab");
+  const tab =
+    tabParam === "subscribers" || tabParam === "reminders" ? tabParam : "campaigns";
   const [overview, setOverview] = useState<EmailOverview | null>(null);
 
   const loadOverview = useCallback(() => {
@@ -69,7 +72,7 @@ function Emails() {
   const tabClass = (active: boolean) =>
     `border-b-2 px-1 pb-3 text-sm font-medium ${
       active
-        ? "border-[#D84315] text-[#D84315]"
+        ? "border-[#BF360C] text-[#BF360C]"
         : "border-transparent text-gray-600 hover:text-gray-900"
     }`;
 
@@ -80,7 +83,7 @@ function Emails() {
         <div>
           <h1 className="text-xl font-bold">Email</h1>
           <p className="text-sm text-gray-600">
-            Course news and offers, sent only to people who opted in.
+            Course news and offers to people who opted in, and reminders to enrolled learners.
           </p>
         </div>
       </div>
@@ -113,10 +116,20 @@ function Emails() {
         >
           Subscribers
         </button>
+        <button
+          role="tab"
+          aria-selected={tab === "reminders"}
+          className={tabClass(tab === "reminders")}
+          onClick={() => router.replace("/su-area/emails?tab=reminders")}
+        >
+          Automatic reminders
+        </button>
       </div>
 
       {tab === "campaigns" ? (
         <Campaigns token={auth?.token} />
+      ) : tab === "reminders" ? (
+        <AutoReminders token={auth?.token} />
       ) : (
         <Subscribers token={auth?.token} onChange={loadOverview} />
       )}

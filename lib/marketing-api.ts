@@ -314,3 +314,47 @@ export const AUDIENCE_LABEL: Record<Audience, string> = {
   NOT_COURSE: "Subscribers who don't own a specific course",
   COURSE_INACTIVE: "Course reminder: learners inactive in a course",
 };
+
+// ─── Automatic course reminders ──────────────────────────────────────────
+
+export type AutoReminderSettings = {
+  enabled: boolean;
+  days: number;
+  maxPerSpell: number;
+  subject: string;
+  preheader: string;
+  body: string;
+  ctaLabel: string;
+};
+
+export type AutoReminderRun = {
+  at: string;
+  trigger: "schedule" | "manual";
+  courses: { courseId: string; title: string; queued: number; campaignId: string | null }[];
+  queued: number;
+  error?: string;
+};
+
+export type AutoReminderState = {
+  settings: AutoReminderSettings;
+  lastRun: AutoReminderRun | null;
+  runTime: string;
+  followUpGapDays: number;
+};
+
+export const fetchAutoReminders = (token?: string | null) =>
+  admin<AutoReminderState>("auto-reminders", token);
+
+export const saveAutoReminders = (
+  token: string | null | undefined,
+  body: Partial<AutoReminderSettings>,
+) => admin<AutoReminderState>("auto-reminders", token, { method: "PUT", body });
+
+export const previewAutoReminders = (token?: string | null) =>
+  admin<{
+    due: number;
+    courses: { courseId: string; title: string; inactive: number; due: number }[];
+  }>("auto-reminders/preview", token);
+
+export const runAutoReminders = (token?: string | null) =>
+  admin<AutoReminderRun>("auto-reminders/run", token, { method: "POST" });
