@@ -20,11 +20,14 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * The site is designed light-only: no component has dark styles, so the
+ * page must not switch its colours when the device is in dark mode (it
+ * used to flip the body text to near-white on white cards). `color-scheme`
+ * also keeps native inputs, selects and scrollbars light.
+ */
+:root {
+  color-scheme: light;
 }
 
 body {

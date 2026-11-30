@@ -9,6 +9,7 @@ import { backendHeaders } from "@/lib/backend";
  * POST /api/marketing/unsubscribe?t=… is also the one-click unsubscribe URL
  * in every campaign's List-Unsubscribe header: Gmail and Apple Mail POST
  * "List-Unsubscribe=One-Click" to it, with the token in the query string.
+ * POST /api/marketing/reminders/stop?t=… is the same for course reminders.
  */
 const API_BASE = (
   process.env.API_BASE_URL || "https://grow-api.alcance.ng"
@@ -22,7 +23,13 @@ const ALLOWED = new Set([
   "POST resubscribe",
   "GET me",
   "PUT me",
+  "GET reminders",
+  "POST reminders/stop",
+  "POST reminders/resume",
 ]);
+
+/** Endpoints a mail app may POST to with the token in the URL. */
+const ONE_CLICK = new Set(["unsubscribe", "reminders/stop"]);
 
 async function proxy(
   req: Request,
@@ -40,7 +47,7 @@ async function proxy(
   if (req.method !== "GET") {
     const queryToken = url.searchParams.get("t");
     const type = req.headers.get("content-type") || "";
-    if (sub === "unsubscribe" && queryToken && !type.includes("json")) {
+    if (ONE_CLICK.has(sub) && queryToken && !type.includes("json")) {
       // One-click from a mail app (form-encoded body, token in the URL).
       body = JSON.stringify({ token: queryToken });
     } else {
@@ -60,7 +67,7 @@ async function proxy(
     headers.Authorization = token;
   }
   const query =
-    sub === "preferences"
+    sub === "preferences" || sub === "reminders"
       ? `?token=${encodeURIComponent(url.searchParams.get("t") ?? "")}`
       : "";
 

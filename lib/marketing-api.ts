@@ -67,6 +67,8 @@ export const resubscribe = (token: string) =>
 export type MyEmailPreference = {
   email: string;
   marketing: boolean;
+  /** Course reminder emails (service emails, separate from marketing). */
+  courseReminders: boolean;
   status: SubscriberStatus | null;
   pendingConfirmation: boolean;
   since: string | null;
@@ -75,11 +77,27 @@ export type MyEmailPreference = {
 export const myEmailPreference = (token?: string | null) =>
   request<MyEmailPreference>("/api/marketing/me", { token });
 
-export const setMyEmailPreference = (marketing: boolean, token?: string | null) =>
+export const setMyEmailPreference = (
+  change: { marketing?: boolean; courseReminders?: boolean },
+  token?: string | null,
+) =>
   request<MyEmailPreference>("/api/marketing/me", {
     method: "PUT",
-    body: { marketing },
+    body: change,
     token,
+  });
+
+// ─── Course reminders (link at the bottom of every reminder) ─────────────
+
+export type ReminderStatus = { email: string; reminders: boolean };
+
+export const reminderStatus = (token: string) =>
+  request<ReminderStatus>(`/api/marketing/reminders?t=${encodeURIComponent(token)}`);
+
+export const setReminders = (token: string, on: boolean) =>
+  request<ReminderStatus>(`/api/marketing/reminders/${on ? "resume" : "stop"}`, {
+    method: "POST",
+    body: { token },
   });
 
 // ─── Super admin ─────────────────────────────────────────────────────────
@@ -123,7 +141,13 @@ export type SubscriberPage = {
   limit: number;
 };
 
-export type Audience = "ALL" | "LEARNERS" | "NO_COURSE" | "COURSE" | "NOT_COURSE";
+export type Audience =
+  | "ALL"
+  | "LEARNERS"
+  | "NO_COURSE"
+  | "COURSE"
+  | "NOT_COURSE"
+  | "COURSE_INACTIVE";
 export type CampaignStatus = "DRAFT" | "SENDING" | "SENT" | "CANCELLED";
 
 export type CampaignFields = {
@@ -135,6 +159,8 @@ export type CampaignFields = {
   ctaUrl: string | null;
   audience: Audience;
   audienceCourseId: string | null;
+  /** COURSE_INACTIVE only: days without activity in the course. */
+  audienceInactiveDays: number | null;
 };
 
 export type Campaign = CampaignFields & {
@@ -206,7 +232,40 @@ export const audienceCount = (
   token: string | null | undefined,
   audience: Audience,
   courseId?: string | null,
-) => admin<{ count: number }>(`audience${qs({ audience, courseId: courseId ?? undefined })}`, token);
+  days?: number | null,
+) =>
+  admin<{ count: number }>(
+    `audience${qs({ audience, courseId: courseId ?? undefined, days: days ?? undefined })}`,
+    token,
+  );
+
+export type InactiveLearner = {
+  userId: string;
+  name: string | null;
+  email: string | null;
+  enrolledAt: string | null;
+  /** Last lesson opened or completed in the course; null if never started. */
+  lastActive: string | null;
+  progress: number;
+  completedLessons: number;
+  /** Gets the reminder; otherwise `blocked` says why not. */
+  reachable: boolean;
+  blocked: "reminders_off" | "unverified" | "suspended" | null;
+};
+
+/** Learners who haven't finished a course and have gone quiet in it. */
+export const fetchInactiveLearners = (
+  token: string | null | undefined,
+  courseId: string,
+  days?: number | null,
+) =>
+  admin<{ days: number; total: number; reachable: number; items: InactiveLearner[] }>(
+    `inactive-learners${qs({ courseId, days: days ?? undefined })}`,
+    token,
+  );
+
+export const DEFAULT_INACTIVE_DAYS = 3;
+export const INACTIVE_DAY_OPTIONS = [1, 2, 3, 5, 7, 14, 30];
 
 export const fetchCampaigns = (token?: string | null) =>
   admin<{ items: Campaign[] }>("campaigns", token);
@@ -253,4 +312,5 @@ export const AUDIENCE_LABEL: Record<Audience, string> = {
   NO_COURSE: "Subscribers without a course yet",
   COURSE: "Owners of a specific course",
   NOT_COURSE: "Subscribers who don't own a specific course",
+  COURSE_INACTIVE: "Course reminder: learners inactive in a course",
 };

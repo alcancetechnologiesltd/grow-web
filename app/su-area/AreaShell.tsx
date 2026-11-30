@@ -91,7 +91,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-50 lg:flex">
+      <div className="min-h-screen bg-gray-50 text-gray-900 [color-scheme:light] lg:flex">
         {sidebarOpen && (
           <div
             className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
@@ -113,7 +113,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
                 type="button"
                 onClick={() => setSidebarOpen(false)}
                 aria-label="Close menu"
-                className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600"
+                className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700"
               >
                 <X className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -131,7 +131,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
                 return (
                   <div key={item.name}>
                   {item.section && (
-                    <p className="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <p className="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
                       {item.section}
                     </p>
                   )}
@@ -180,7 +180,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={sidebarOpen}
-                className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100"
               >
                 <Menu className="h-6 w-6" aria-hidden="true" />
               </button>

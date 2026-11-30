@@ -16,6 +16,8 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { useVerifiedUser } from "../../../components/VerifiedSession";
 import {
   AUDIENCE_LABEL,
+  DEFAULT_INACTIVE_DAYS,
+  INACTIVE_DAY_OPTIONS,
   audienceCount,
   cancelCampaign,
   deleteCampaign,
@@ -30,15 +32,17 @@ import {
   type CampaignFields,
 } from "../../../../lib/marketing-api";
 import { CampaignBadge } from "../badges";
+import InactiveLearners from "../InactiveLearners";
 
 const AUDIENCES = Object.keys(AUDIENCE_LABEL) as Audience[];
-const NEEDS_COURSE: Audience[] = ["COURSE", "NOT_COURSE"];
+const NEEDS_COURSE: Audience[] = ["COURSE", "NOT_COURSE", "COURSE_INACTIVE"];
+const LMS = "https://lms.alcance.ng";
 
 const FIELDS: (keyof CampaignFields)[] = [
-  "name", "subject", "preheader", "body", "ctaLabel", "ctaUrl", "audience", "audienceCourseId",
+  "name", "subject", "preheader", "body", "ctaLabel", "ctaUrl", "audience", "audienceCourseId", "audienceInactiveDays",
 ];
 const pick = (c: Campaign): CampaignFields =>
-  Object.fromEntries(FIELDS.map((k) => [k, c[k] ?? (k === "audience" ? "ALL" : k === "audienceCourseId" ? null : "")])) as CampaignFields;
+  Object.fromEntries(FIELDS.map((k) => [k, c[k] ?? (k === "audience" ? "ALL" : k === "audienceCourseId" || k === "audienceInactiveDays" ? null : "")])) as CampaignFields;
 
 const input =
   "mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]/30 disabled:bg-gray-50 disabled:text-gray-600";
@@ -96,6 +100,12 @@ export default function CampaignPage() {
   }, [campaign?.status, load]);
 
   const editable = campaign?.status === "DRAFT";
+  const inactive = form?.audience === "COURSE_INACTIVE";
+  const noun = (n: number) =>
+    inactive ? (n === 1 ? "learner" : "learners") : n === 1 ? "subscriber" : "subscribers";
+  const inactiveDays = inactive
+    ? form?.audienceInactiveDays || DEFAULT_INACTIVE_DAYS
+    : null;
   const dirty = useMemo(
     () => !!form && !!saved && FIELDS.some((k) => (form[k] ?? "") !== (saved[k] ?? "")),
     [form, saved],
@@ -117,10 +127,10 @@ export default function CampaignPage() {
       setAudienceSize(null);
       return;
     }
-    audienceCount(token, form.audience, form.audienceCourseId)
+    audienceCount(token, form.audience, form.audienceCourseId, inactiveDays)
       .then((r) => setAudienceSize(r.count))
       .catch(() => setAudienceSize(null));
-  }, [form?.audience, form?.audienceCourseId, token, editable]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [form?.audience, form?.audienceCourseId, form?.audienceInactiveDays, token, editable]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Warn before leaving with unsaved changes.
   const dirtyRef = useRef(false);
@@ -135,6 +145,18 @@ export default function CampaignPage() {
 
   const set = <K extends keyof CampaignFields>(k: K, v: CampaignFields[K]) =>
     setForm((f) => (f ? { ...f, [k]: v } : f));
+
+  /** A reminder's button goes straight back to the course, unless set by hand. */
+  const chooseCourse = (courseId: string | null) =>
+    setForm((f) => {
+      if (!f) return f;
+      const next = { ...f, audienceCourseId: courseId };
+      const auto = !f.ctaUrl || f.ctaUrl === LMS || f.ctaUrl.startsWith(`${LMS}/courses/`);
+      if (f.audience === "COURSE_INACTIVE" && courseId && auto) {
+        next.ctaUrl = `${LMS}/courses/${courseId}`;
+      }
+      return next;
+    });
 
   const act = async (key: string, fn: () => Promise<unknown>, message?: string) => {
     setBusy(key);
@@ -173,7 +195,7 @@ export default function CampaignPage() {
     const n = audienceSize ?? 0;
     if (
       !window.confirm(
-        `Send “${form?.subject}” to ${n.toLocaleString()} subscriber${n === 1 ? "" : "s"} now?\n\nIt goes out in the background (about ${campaign?.limits?.perMinute ?? 40} a minute). You can stop it while it's sending, but emails already sent can't be recalled.`,
+        `Send “${form?.subject}” to ${n.toLocaleString()} ${noun(n)} now?\n\nIt goes out in the background (about ${campaign?.limits?.perMinute ?? 40} a minute). You can stop it while it's sending, but emails already sent can't be recalled.`,
       )
     )
       return;
@@ -257,7 +279,7 @@ export default function CampaignPage() {
                 {campaign.status === "SENDING"
                   ? `Sending… ${done.toLocaleString()} of ${campaign.recipientCount.toLocaleString()}`
                   : campaign.status === "SENT"
-                    ? `Sent to ${campaign.sentCount.toLocaleString()} of ${campaign.recipientCount.toLocaleString()} subscribers`
+                    ? `Sent to ${campaign.sentCount.toLocaleString()} of ${campaign.recipientCount.toLocaleString()} ${campaign.audience === "COURSE_INACTIVE" ? "learners" : "subscribers"}`
                     : `Stopped after ${campaign.sentCount.toLocaleString()} of ${campaign.recipientCount.toLocaleString()}`}
               </p>
               <p className="text-sm text-gray-600">
@@ -267,7 +289,7 @@ export default function CampaignPage() {
               </p>
               <p className="mt-1 text-xs text-gray-500">
                 {campaign.failedCount > 0 && `${campaign.failedCount} failed · `}
-                {(progress.SKIPPED ?? 0) > 0 && `${progress.SKIPPED} skipped (unsubscribed or stopped) · `}
+                {(progress.SKIPPED ?? 0) > 0 && `${progress.SKIPPED} skipped (${campaign.audience === "COURSE_INACTIVE" ? "reminders turned off" : "unsubscribed"} or stopped) · `}
                 Sends about {campaign.limits?.perMinute ?? 40} a minute, up to {campaign.limits?.perDay?.toLocaleString() ?? "1,500"} a day; past the daily limit it carries on the next day.
               </p>
             </div>
@@ -355,7 +377,7 @@ export default function CampaignPage() {
               {needsCourse && (
                 <label className="block">
                   <span className="text-sm font-medium text-gray-900">Course</span>
-                  <select className={`${input} bg-white`} value={form.audienceCourseId ?? ""} onChange={(e) => set("audienceCourseId", e.target.value || null)}>
+                  <select className={`${input} bg-white`} value={form.audienceCourseId ?? ""} onChange={(e) => chooseCourse(e.target.value || null)}>
                     <option value="">Choose a course</option>
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>{c.title}</option>
@@ -363,15 +385,42 @@ export default function CampaignPage() {
                   </select>
                 </label>
               )}
+              {inactive && (
+                <label className="block">
+                  <span className="text-sm font-medium text-gray-900">Inactive for at least</span>
+                  <select
+                    className={`${input} bg-white`}
+                    value={inactiveDays ?? DEFAULT_INACTIVE_DAYS}
+                    onChange={(e) => set("audienceInactiveDays", Number(e.target.value))}
+                  >
+                    {INACTIVE_DAY_OPTIONS.map((d) => (
+                      <option key={d} value={d}>{d} day{d === 1 ? "" : "s"}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </div>
+            {inactive && (
+              <div className="rounded border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900">
+                <p>
+                  A course reminder goes to <strong>every learner enrolled</strong> for longer than this who hasn&apos;t finished the course and hasn&apos;t opened or completed a lesson in it since, whether or not they get marketing emails. It&apos;s counted again when you press Send.
+                </p>
+                <p className="mt-1">
+                  Keep it about this course only. Mentioning other courses, offers or discounts makes it marketing, which needs the learner&apos;s consent.
+                </p>
+              </div>
+            )}
             {editable && (
               <p className="text-sm text-gray-700">
                 {needsCourse && !form.audienceCourseId
                   ? "Choose a course to see who this goes to."
                   : audienceSize === null
-                    ? "Counting subscribers…"
-                    : `${audienceSize.toLocaleString()} subscriber${audienceSize === 1 ? "" : "s"} will get this email.`}
+                    ? "Counting…"
+                    : `${audienceSize.toLocaleString()} ${noun(audienceSize)} will get this email.`}
               </p>
+            )}
+            {editable && inactive && form.audienceCourseId && (
+              <InactiveLearners token={token} courseId={form.audienceCourseId} days={inactiveDays ?? DEFAULT_INACTIVE_DAYS} />
             )}
           </fieldset>
 
@@ -386,10 +435,10 @@ export default function CampaignPage() {
                   type="button"
                   onClick={send}
                   disabled={!!busy || !form.subject.trim() || !form.body.trim() || !audienceSize}
-                  className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-sm font-semibold text-white hover:bg-[#BF360C] disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded bg-[#BF360C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#A62F0A] disabled:opacity-50"
                 >
                   {busy === "send" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
-                  Send to {audienceSize?.toLocaleString() ?? "…"} subscriber{audienceSize === 1 ? "" : "s"}
+                  Send to {audienceSize?.toLocaleString() ?? "…"} {noun(audienceSize ?? 0)}
                 </button>
               </div>
               <div className="flex flex-wrap items-end gap-2">

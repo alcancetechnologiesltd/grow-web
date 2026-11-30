@@ -140,7 +140,7 @@ function Payments() {
       <div className="flex flex-wrap gap-3">
         <label className="relative min-w-0 flex-1 sm:max-w-sm">
           <span className="sr-only">Search by reference, name or email</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Reference, name or email" className={`${field} w-full pl-9`} />
         </label>
         <label>
@@ -195,7 +195,7 @@ function Payments() {
                     </td>
                     <td className="py-3 pr-4 text-gray-700">
                       {p.courseTitle ?? (p.channel ? p.channel.toLowerCase().replace(/_/g, " ") : "–")}
-                      <p className="font-mono text-xs text-gray-400">{p.reference}</p>
+                      <p className="font-mono text-xs text-gray-500">{p.reference}</p>
                     </td>
                     <td className="py-3 pr-4 text-right tabular-nums">
                       {naira(p.amountNgn)}

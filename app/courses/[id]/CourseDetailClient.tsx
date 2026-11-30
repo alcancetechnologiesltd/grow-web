@@ -354,7 +354,7 @@ function Curriculum({ course }: { course: CourseDetailData }) {
                           key={j}
                           className="flex gap-2 text-sm text-gray-600"
                         >
-                          <span className="w-5 shrink-0 text-right tabular-nums text-gray-400">
+                          <span className="w-5 shrink-0 text-right tabular-nums text-gray-500">
                             {j + 1}.
                           </span>
                           <span>{l.title}</span>

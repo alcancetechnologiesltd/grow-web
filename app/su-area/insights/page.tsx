@@ -241,7 +241,7 @@ function Learning() {
                   {detail.lessons.map((l, i) => (
                     <HBar
                       key={l.lessonId}
-                      label={<span><span className="text-gray-400">{i + 1}.</span> {l.title}</span>}
+                      label={<span><span className="text-gray-500">{i + 1}.</span> {l.title}</span>}
                       value={l.completed}
                       max={maxDone}
                       display={String(l.completed)}

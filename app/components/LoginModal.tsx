@@ -156,7 +156,7 @@ export default function LoginModal({
           </label>
           <div className="relative">
             <Mail
-              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
               aria-hidden="true"
             />
             <input
@@ -181,7 +181,7 @@ export default function LoginModal({
           </label>
           <div className="relative">
             <Lock
-              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
               aria-hidden="true"
             />
             <input
@@ -196,7 +196,7 @@ export default function LoginModal({
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 focus:outline-none"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? (

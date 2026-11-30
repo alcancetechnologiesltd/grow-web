@@ -60,7 +60,7 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
               Email Address
             </p>
             <div className="flex items-center gap-2 px-3 py-2 bg-gray-100 rounded-lg">
-              <Mail className="h-4 w-4 text-gray-400" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-gray-500" aria-hidden="true" />
               <span className="text-gray-600">{profile.email}</span>
             </div>
             <p className="text-sm text-gray-500 mt-1">
@@ -87,7 +87,7 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
               />
             ) : (
               <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-lg">
-                <Phone className="h-4 w-4 text-gray-400" />
+                <Phone className="h-4 w-4 text-gray-500" />
                 <span className="text-black">
                   {profile.phone || "Not provided"}
                 </span>
@@ -114,7 +114,7 @@ export default function ProfileForm({ profile, isEditing, setProfile }: Props) {
               />
             ) : (
               <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-lg">
-                <MapPin className="h-4 w-4 text-gray-400" />
+                <MapPin className="h-4 w-4 text-gray-500" />
                 <span className="text-black">
                   {profile.location || "Not provided"}
                 </span>

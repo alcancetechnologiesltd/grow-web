@@ -106,7 +106,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                 type="button"
                 onClick={() => setSidebarOpen(false)}
                 aria-label="Close menu"
-                className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600"
+                className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700"
               >
                 <X className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -159,7 +159,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={sidebarOpen}
-                className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100"
               >
                 <Menu className="h-6 w-6" aria-hidden="true" />
               </button>

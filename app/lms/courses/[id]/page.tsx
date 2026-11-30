@@ -395,7 +395,7 @@ function CoursePlayerPageInner() {
                           />
                         ) : (
                           <Circle
-                            className="mt-0.5 h-4 w-4 shrink-0 text-gray-300"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-gray-500"
                             aria-hidden
                           />
                         )}

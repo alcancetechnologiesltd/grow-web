@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

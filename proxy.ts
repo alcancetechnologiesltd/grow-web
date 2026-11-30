@@ -201,6 +201,7 @@ const NOINDEX_PREFIXES = [
   "/lms",
   "/unauthorized",
   "/unsubscribe",
+  "/reminders",
   "/subscribe",
   "/certificates",
   "/maintenance",

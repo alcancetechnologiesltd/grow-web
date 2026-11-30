@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import {
+  BellRing,
   Download,
   Loader2,
   Mail,
@@ -148,15 +149,34 @@ function Campaigns({ token }: { token?: string | null }) {
       .catch((e) => setError((e as Error).message));
   }, [token]);
 
-  const create = async () => {
+  const today = () =>
+    new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const create = async (kind: "blank" | "reminder" = "blank") => {
     setCreating(true);
     try {
-      const c = await createCampaign(token, {
-        name: `Campaign ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`,
-        body: "Hi {{first_name}},\n\n",
-        ctaLabel: "Browse courses",
-        ctaUrl: "https://grow.alcance.ng/courses",
-      });
+      const c = await createCampaign(
+        token,
+        kind === "reminder"
+          ? {
+              name: `Inactive learner reminder ${today()}`,
+              subject: "Pick up where you left off",
+              body:
+                "Hi {{first_name}},\n\n" +
+                "We noticed you haven't been back to your course for a few days. A short lesson today is enough to keep your momentum going.\n\n" +
+                "Your progress is saved, so you can continue exactly where you stopped.\n\n" +
+                "If something is getting in the way, just reply to this email and we'll help.",
+              ctaLabel: "Continue learning",
+              ctaUrl: "https://lms.alcance.ng",
+              audience: "COURSE_INACTIVE",
+              audienceInactiveDays: 3,
+            }
+          : {
+              name: `Campaign ${today()}`,
+              body: "Hi {{first_name}},\n\n",
+              ctaLabel: "Browse courses",
+              ctaUrl: "https://grow.alcance.ng/courses",
+            },
+      );
       router.push(`/su-area/emails/${c.id}`);
     } catch (e) {
       setError((e as Error).message);
@@ -166,12 +186,21 @@ function Campaigns({ token }: { token?: string | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
+      <div className="flex flex-wrap justify-end gap-2">
         <button
           type="button"
-          onClick={create}
+          onClick={() => create("reminder")}
           disabled={creating}
-          className="inline-flex items-center gap-2 rounded bg-[#D84315] px-4 py-2 text-sm font-semibold text-white hover:bg-[#BF360C] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 disabled:opacity-60"
+        >
+          <BellRing className="h-4 w-4" aria-hidden />
+          Remind inactive learners
+        </button>
+        <button
+          type="button"
+          onClick={() => create()}
+          disabled={creating}
+          className="inline-flex items-center gap-2 rounded bg-[#BF360C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#A62F0A] disabled:opacity-60"
         >
           {creating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
           New campaign
@@ -294,7 +323,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
       <div className="flex flex-wrap items-center gap-3">
         <label className="relative min-w-0 flex-1 sm:max-w-sm">
           <span className="sr-only">Search by name or email</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}

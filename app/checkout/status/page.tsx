@@ -182,7 +182,7 @@ function CheckoutStatus() {
         )}
 
         {reference && (
-          <p className="mt-6 text-xs text-gray-400">Reference: {reference}</p>
+          <p className="mt-6 text-xs text-gray-500">Reference: {reference}</p>
         )}
       </div>
     </div>

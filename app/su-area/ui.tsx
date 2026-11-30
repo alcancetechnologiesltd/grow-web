@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 export const btn =
   "inline-flex items-center justify-center gap-2 rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#D84315]/40 disabled:opacity-50";
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded bg-[#D84315] px-3 py-2 text-sm font-semibold text-white hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315]/40 focus:ring-offset-2 disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded bg-[#BF360C] px-3 py-2 text-sm font-semibold text-white hover:bg-[#A62F0A] focus:outline-none focus:ring-2 focus:ring-[#D84315]/40 focus:ring-offset-2 disabled:opacity-50";
 export const btnDanger =
   "inline-flex items-center justify-center gap-2 rounded border border-red-200 bg-white px-3 py-2 text-sm text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-300 disabled:opacity-50";
 export const field =

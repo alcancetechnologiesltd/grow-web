@@ -342,7 +342,7 @@ function RecentActivity({ items }: { items: Overview["activity"] }) {
             return (
               <li key={i} className="flex gap-2 text-sm">
                 <Icon
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gray-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gray-500"
                   aria-hidden
                 />
                 <div className="min-w-0">
@@ -433,7 +433,7 @@ export function CourseTable({
                     {c.listPriceUsd !== null &&
                       c.priceUsd !== null &&
                       c.priceUsd < c.listPriceUsd && (
-                        <span className="ml-1 text-xs text-gray-400 line-through">
+                        <span className="ml-1 text-xs text-gray-500 line-through">
                           {formatUsd(c.listPriceUsd)}
                         </span>
                       )}
