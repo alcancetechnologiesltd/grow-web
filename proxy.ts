@@ -34,22 +34,89 @@ async function roleFor(request: NextRequest, token: string): Promise<string | "i
 // ─── Maintenance mode (Super admin › Site banner & maintenance) ─────────────
 
 type SiteStatus = { maintenance: { message: string; endsAt: string | null } | null };
-let siteStatus: { value: SiteStatus | null; at: number } = { value: null, at: 0 };
 
-/** The site status from grow-be, cached 30 s; null (site open) if unknown. */
-async function getSiteStatus(): Promise<SiteStatus | null> {
-  if (Date.now() - siteStatus.at < 30_000) return siteStatus.value;
+/**
+ * What grow-be says about the site. `reachable` is false only when grow-be
+ * can't serve requests at all (down, unreachable, or its database is down);
+ * then every visitor gets the maintenance page.
+ */
+type SiteState = { status: SiteStatus | null; reachable: boolean };
+
+const UP_TTL_MS = 30_000; // how long a good answer is trusted
+const DOWN_TTL_MS = 10_000; // recheck sooner while down, so the site comes back fast
+
+let siteState: { value: SiteState; at: number } = {
+  value: { status: null, reachable: true },
+  at: 0,
+};
+let siteStateCheck: Promise<SiteState> | null = null;
+
+/** grow-be's public health check: 200 only when it and its database answer. */
+async function backendHealthy(): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/health`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function checkSiteState(): Promise<SiteState> {
   try {
     const res = await fetch(`${API_BASE}/api/v1/site/status`, {
       headers: API_KEY ? { "X-API-Key": API_KEY } : {},
       cache: "no-store",
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(4000),
     });
-    siteStatus = { value: res.ok ? ((await res.json()) as SiteStatus) : null, at: Date.now() };
+    if (res.ok) return { status: (await res.json()) as SiteStatus, reachable: true };
   } catch {
-    siteStatus = { value: null, at: Date.now() }; // never lock the site out by accident
+    /* confirmed below */
   }
-  return siteStatus.value;
+  // One failed request is not an outage: only call grow-be down when the
+  // health check fails too. Otherwise keep the site open (never lock it out
+  // over a bug in the status endpoint).
+  return { status: null, reachable: await backendHealthy() };
+}
+
+/** The site state, cached; concurrent requests share one check. */
+async function getSiteState(): Promise<SiteState> {
+  const ttl = siteState.value.reachable ? UP_TTL_MS : DOWN_TTL_MS;
+  if (Date.now() - siteState.at < ttl) return siteState.value;
+  siteStateCheck ??= checkSiteState()
+    .then((value) => {
+      siteState = { value, at: Date.now() };
+      if (!value.reachable) console.error(`[Proxy] grow-be unreachable at ${API_BASE}: showing the maintenance page`);
+      return value;
+    })
+    .finally(() => {
+      siteStateCheck = null;
+    });
+  return siteStateCheck;
+}
+
+/** Served even while grow-be is unreachable. */
+const OUTAGE_OPEN = ["/maintenance", "/robots.txt", "/manifest.json", "/sw.js"];
+
+const OUTAGE_MESSAGE =
+  "Grow is down for maintenance and will be back shortly. Your courses and progress are safe.";
+
+function maintenanceResponse(
+  request: NextRequest,
+  message: string,
+  retryAfter: number,
+  outage: boolean,
+): NextResponse {
+  const headers = { "Retry-After": String(retryAfter), "Cache-Control": "no-store" };
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json({ message }, { status: 503, headers });
+  }
+  const url = request.nextUrl.clone();
+  url.pathname = "/maintenance";
+  url.search = outage ? "?reason=unavailable" : "";
+  return NextResponse.rewrite(url, { status: 503, headers });
 }
 
 /** Still open during maintenance, so admins can sign in and switch it off. */
@@ -244,22 +311,25 @@ async function route(request: NextRequest): Promise<NextResponse> {
     return NextResponse.next();
   }
 
+  const { status, reachable } = await getSiteState();
+
+  // grow-be unreachable: nothing works without it, so everyone (admins
+  // included: they can't sign in either) sees the maintenance page.
+  if (!reachable && !OUTAGE_OPEN.some((p) => matchesRoute(pathname, p))) {
+    return maintenanceResponse(request, OUTAGE_MESSAGE, 120, true);
+  }
+
   // Maintenance mode: everyone but admins sees the maintenance page.
-  const status = await getSiteStatus();
   if (status?.maintenance && !MAINTENANCE_OPEN.some((p) => matchesRoute(pathname, p))) {
     const token = request.cookies.get("accessToken")?.value;
     const role = token ? await roleFor(request, token) : null;
     if (role !== "SUPERADMIN" && role !== "ADMIN") {
-      if (pathname.startsWith("/api/")) {
-        return NextResponse.json(
-          { message: status.maintenance.message || "Grow is down for maintenance. Please try again soon." },
-          { status: 503, headers: { "Retry-After": "600" } },
-        );
-      }
-      const url = request.nextUrl.clone();
-      url.pathname = "/maintenance";
-      url.search = "";
-      return NextResponse.rewrite(url, { status: 503, headers: { "Retry-After": "600" } });
+      return maintenanceResponse(
+        request,
+        status.maintenance.message || "Grow is down for maintenance. Please try again soon.",
+        600,
+        false,
+      );
     }
   }
 
