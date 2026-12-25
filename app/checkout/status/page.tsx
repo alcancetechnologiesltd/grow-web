@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 import { learningUrl, verifyPayment } from "../../../lib/purchases-api";
 import { trackPurchase } from "../../analytics/eventTracking";
 
@@ -86,9 +87,9 @@ function CheckoutStatus() {
   }, [reference, auth?.token]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex min-h-screen flex-col bg-gray-50">
     <Header />
-    <div className="flex items-center justify-center px-4 py-16">
+    <div className="flex flex-1 items-center justify-center px-4 py-16">
       <div className="w-full max-w-md rounded-lg bg-white p-6 text-center shadow">
         {state.kind === "checking" && (
           <>
@@ -186,6 +187,7 @@ function CheckoutStatus() {
         )}
       </div>
     </div>
+    <Footer />
     </div>
   );
 }

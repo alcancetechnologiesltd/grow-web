@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 import { clearEnrollmentIntent } from "../../../lib/enrollment-intent";
 import { fetchCourseById, Course } from "../../../lib/courses-api";
 import { coverUrl } from "../../../lib/image";
@@ -371,6 +372,7 @@ function Checkout() {
           </aside>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
