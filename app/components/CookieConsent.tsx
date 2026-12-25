@@ -30,8 +30,10 @@ export default function CookieConsent() {
 
   if (consent !== "unset") return null;
 
+  // Pages with a fixed bottom bar (the course page's Buy bar on phones) set
+  // --bottom-bar-h on <html>; the banner sits above it. Elsewhere it is 0.
   return (
-    <div className="fixed inset-x-4 bottom-6 z-50 print:hidden">
+    <div className="fixed inset-x-4 bottom-[calc(1.5rem+var(--bottom-bar-h,0px))] z-50 print:hidden">
       <div className="mx-auto max-w-3xl rounded-lg bg-white p-4 shadow-lg border border-gray-200">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>

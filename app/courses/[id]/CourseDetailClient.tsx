@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackViewItem } from "../../analytics/eventTracking";
 import Link from "next/link";
 import {
@@ -14,6 +14,7 @@ import {
   User,
 } from "lucide-react";
 import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 import BuyCourseLink from "../../components/BuyCourseLink";
 import { lmsCourseUrl } from "@/lib/lms";
 import { coverUrl } from "@/lib/image";
@@ -81,6 +82,25 @@ export default function CourseDetailClient({ course }: Props) {
     priceUsd !== null && course.priceUsd != null && priceUsd < course.priceUsd
       ? formatUsd(course.priceUsd)
       : null;
+
+  // The phone Buy bar's height, as --bottom-bar-h on <html>: the cookie
+  // banner sits above it and the page ends with room for it. 0 at lg and
+  // up, where the bar is hidden. Cleared when leaving the page.
+  const buyBar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = buyBar.current;
+    if (!bar) return;
+    const root = document.documentElement;
+    const set = () =>
+      root.style.setProperty("--bottom-bar-h", `${bar.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--bottom-bar-h");
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -190,28 +210,7 @@ export default function CourseDetailClient({ course }: Props) {
                 </div>
 
                 {/* CTA Button */}
-                {course.isEnrolled ? (
-                  <a
-                    href={lmsCourseUrl(course.id)}
-                    className="block w-full rounded bg-gray-700 px-6 py-3 text-center text-base font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2"
-                    aria-label={`Continue ${course.title}`}
-                  >
-                    Continue learning
-                  </a>
-                ) : priceUsd === null ? (
-                  <p className="w-full rounded bg-gray-100 px-6 py-3 text-center text-base font-bold text-gray-500">
-                    Coming soon
-                  </p>
-                ) : (
-                  <BuyCourseLink
-                    courseId={course.id}
-                    className="block w-full rounded bg-[#D84315] px-6 py-3 text-center text-base font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2"
-                  >
-                    {priceUsd === 0
-                      ? "Start free course"
-                      : `Buy course · ${formatUsd(priceUsd)}`}
-                  </BuyCourseLink>
-                )}
+                <CourseCta course={course} priceUsd={priceUsd} />
 
                 {/* Course Info */}
                 <div className="mt-6 space-y-3 border-t border-gray-200 pt-6">
@@ -253,7 +252,103 @@ export default function CourseDetailClient({ course }: Props) {
         </div>
       </div>
 
+      <Footer />
+      {/* Room under the footer for the phone Buy bar. */}
+      <div aria-hidden="true" className="h-(--bottom-bar-h,5rem) bg-gray-900 lg:hidden" />
+
+      {/* Phones and tablets: the price card comes after the curriculum, so
+          price and Buy stay on screen in a bar at the bottom. */}
+      <div
+        ref={buyBar}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(0,0,0,0.08)] lg:hidden print:hidden"
+      >
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-gray-900">
+                {formatPrice()}
+              </span>
+              {getOriginalPrice() && (
+                <span className="text-sm text-gray-500 line-through">
+                  <span className="sr-only">Was </span>
+                  {getOriginalPrice()}
+                </span>
+              )}
+            </div>
+            <p className="truncate text-xs text-gray-600">
+              {priceUsd === null
+                ? "Not on sale yet"
+                : course.isEnrolled
+                  ? "You own this course"
+                  : priceUsd === 0
+                    ? "Free to start"
+                    : "One-time payment"}
+            </p>
+          </div>
+          <div className="shrink-0">
+            <CourseCta course={course} priceUsd={priceUsd} compact />
+          </div>
+        </div>
+      </div>
     </div>
+  );
+}
+
+/**
+ * The course's call to action: Continue when owned, Coming soon when not on
+ * sale, otherwise Buy (BuyCourseLink, with its sign-up and analytics). Used
+ * by the price card and, compact, by the phone Buy bar.
+ */
+function CourseCta({
+  course,
+  priceUsd,
+  compact = false,
+}: {
+  course: CourseDetailData;
+  priceUsd: number | null;
+  compact?: boolean;
+}) {
+  const size = compact
+    ? "inline-flex min-h-11 items-center justify-center px-5 py-2 text-sm"
+    : "block w-full px-6 py-3 text-base";
+  if (course.isEnrolled) {
+    return (
+      <a
+        href={lmsCourseUrl(course.id)}
+        className={`${size} rounded bg-gray-700 text-center font-bold text-white transition-colors hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2`}
+        aria-label={`Continue ${course.title}`}
+      >
+        {compact ? "Continue" : "Continue learning"}
+      </a>
+    );
+  }
+  if (priceUsd === null) {
+    return (
+      <p
+        className={`${size} rounded bg-gray-100 text-center font-bold text-gray-500`}
+      >
+        Coming soon
+      </p>
+    );
+  }
+  return (
+    <BuyCourseLink
+      courseId={course.id}
+      ariaLabel={
+        compact
+          ? `${priceUsd === 0 ? "Start free course" : "Buy course"}: ${course.title}`
+          : undefined
+      }
+      className={`${size} rounded bg-[#D84315] text-center font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2`}
+    >
+      {priceUsd === 0
+        ? compact
+          ? "Start free"
+          : "Start free course"
+        : compact
+          ? "Buy course"
+          : `Buy course · ${formatUsd(priceUsd)}`}
+    </BuyCourseLink>
   );
 }
 
