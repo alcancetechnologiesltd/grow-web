@@ -15,11 +15,11 @@ import {
   type SearchOutline,
 } from "@/lib/course-search";
 import { SEARCH_EVENT } from "../components/HeaderSearch";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { coverUrl } from "../../lib/image";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 import BuyCourseLink from "../components/BuyCourseLink";
 import { Search, Filter, BookOpen, Clock, TrendingUp, X } from "lucide-react";
 import { lmsCourseUrl } from "../../lib/lms";
@@ -110,11 +110,13 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
       if (q) params.set("q", q);
       else params.delete("q");
       const qs = params.toString();
-      router.replace(qs ? `/courses?${qs}` : "/courses", { scroll: false });
+      // The native history API updates the address (and useSearchParams)
+      // without a server render, so results never wait on the network.
+      window.history.replaceState(null, "", qs ? `/courses?${qs}` : "/courses");
       window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: q }));
     }, 400);
     return () => clearTimeout(t);
-  }, [searchTerm, router]);
+  }, [searchTerm]);
 
   /** A category link that keeps the current search. */
   const categoryHref = (id: string | null) => {
@@ -125,6 +127,38 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
     const qs = params.toString();
     return qs ? `/courses?${qs}` : "/courses";
   };
+
+  /**
+   * Choosing a category filters at once and adds a history entry (so Back
+   * restores the previous filter), with no server round trip. Category
+   * links stay real links: crawlable, shareable, and a modified click
+   * still opens a new tab.
+   */
+  const selectCategory = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string | null,
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const next = id ?? "all";
+    if (next === selectedCategory) return;
+    setSelectedCategory(next);
+    writtenQuery.current = searchTerm.trim();
+    window.history.pushState(null, "", categoryHref(id));
+  };
+
+  // Keep the active chip in view in the mobile row (scrolls the row only,
+  // never the page). Hidden at lg and up, where the row has no width.
+  const chipRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = chipRow.current;
+    if (!row || row.clientWidth === 0) return;
+    const chip = row.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!chip) return;
+    const left = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }, [selectedCategory]);
 
   // Initialize selected category from the `category` query param (id or slug)
   useEffect(() => {
@@ -267,21 +301,103 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
       <Header />
 
       <div className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
+          <h1 className="text-2xl font-bold text-gray-900 sm:text-4xl">
             Explore Our Courses
           </h1>
-          <p className="mt-2 text-lg text-gray-600">
+          <p className="mt-2 hidden text-lg text-gray-600 sm:block">
             Discover practical AI skills to boost your career and business
           </p>
         </div>
       </div>
 
+      {/* Phones and tablets: search and one scrollable row of category
+          chips, kept under the sticky header (h-18) while scrolling. */}
+      <div className="sticky top-18 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-sm lg:hidden">
+        <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6">
+          <div className="relative">
+            <label htmlFor="search-mobile" className="sr-only">
+              Search courses
+            </label>
+            <Search
+              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              id="search-mobile"
+              placeholder="Search courses, skills or tools"
+              autoComplete="off"
+              enterKeyHint="search"
+              maxLength={200}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && searchTerm) {
+                  e.preventDefault();
+                  clearSearch();
+                }
+                if (e.key === "Enter") e.currentTarget.blur();
+              }}
+              className="h-11 w-full rounded-full border border-gray-300 bg-white pl-10 pr-11 text-base focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] [&::-webkit-search-cancel-button]:hidden"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                aria-label="Clear search"
+                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+        <nav aria-label="Course categories">
+          <div
+            ref={chipRow}
+            className="relative flex snap-x snap-proximity scroll-px-4 gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+          >
+            {[{ id: null as string | null, name: "All", count: matched.length }]
+              .concat(
+                categories.map((c) => ({
+                  id: c.id,
+                  name: c.name,
+                  count: matched.filter((m) => m.categoryId === c.id).length,
+                })),
+              )
+              .map((chip) => {
+                const active = selectedCategory === (chip.id ?? "all");
+                return (
+                  <a
+                    key={chip.id ?? "all"}
+                    href={categoryHref(chip.id)}
+                    onClick={(e) => selectCategory(e, chip.id)}
+                    aria-current={active ? "page" : undefined}
+                    className={`inline-flex min-h-11 shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D84315] focus-visible:ring-offset-2 ${
+                      active
+                        ? "border-[#D84315] bg-[#D84315] text-white"
+                        : "border-gray-300 bg-white text-gray-700 hover:border-[#D84315] hover:text-[#D84315]"
+                    }`}
+                  >
+                    {chip.name}
+                    <span
+                      className={`text-xs ${active ? "text-white/85" : "text-gray-500"}`}
+                    >
+                      ({chip.count})
+                    </span>
+                  </a>
+                );
+              })}
+          </div>
+        </nav>
+      </div>
+
       {/* Main Content */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
         <div className="lg:grid lg:grid-cols-4 lg:gap-8">
-          {/* Sidebar Filters */}
-          <aside className="mb-8 lg:col-span-1 lg:mb-0">
+          {/* Sidebar Filters (desktop) */}
+          <aside className="hidden lg:col-span-1 lg:block">
             <div className="rounded-lg bg-white p-6 shadow-sm">
               <div className="mb-6">
                 <h2 className="mb-4 flex items-center text-lg font-semibold text-gray-900">
@@ -333,9 +449,9 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                     Categories
                   </h3>
                   <div className="space-y-2">
-                    <Link
+                    <a
                       href={categoryHref(null)}
-                      scroll={false}
+                      onClick={(e) => selectCategory(e, null)}
                       aria-current={selectedCategory === "all" ? "page" : undefined}
                       className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                         selectedCategory === "all"
@@ -344,17 +460,17 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                       }`}
                     >
                       All Courses ({matched.length})
-                    </Link>
+                    </a>
                     {categories.map((category) => {
                       const count = matched.filter(
                         (c) => c.categoryId === category.id
                       ).length;
                       const active = selectedCategory === category.id;
                       return (
-                        <Link
+                        <a
                           key={category.id}
                           href={categoryHref(category.id)}
-                          scroll={false}
+                          onClick={(e) => selectCategory(e, category.id)}
                           aria-current={active ? "page" : undefined}
                           className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                             active
@@ -363,7 +479,7 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                           }`}
                         >
                           {category.name} ({count})
-                        </Link>
+                        </a>
                       );
                     })}
                   </div>
@@ -375,7 +491,7 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
           {/* Courses Grid */}
           <main className="lg:col-span-3">
             {/* Results Count */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
               <p className="text-sm text-gray-600" aria-live="polite">
                 {term ? (
                   <>
@@ -417,13 +533,13 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                   <p className="mt-2 text-gray-600">
                     {matched.length} {matched.length === 1 ? "course matches" : "courses match"} in
                     other categories.{" "}
-                    <Link
+                    <a
                       href={categoryHref(null)}
-                      scroll={false}
+                      onClick={(e) => selectCategory(e, null)}
                       className="font-medium text-[#D84315] hover:underline"
                     >
                       Search all categories
-                    </Link>
+                    </a>
                   </p>
                 ) : (
                   <p className="mt-2 text-gray-600">
@@ -573,7 +689,7 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                           {course.isEnrolled ? (
                             <a
                               href={lmsCourseUrl(course.id)}
-                              className="relative z-10 rounded bg-gray-700 px-3 py-1 text-sm font-semibold text-white hover:opacity-95"
+                              className="relative z-10 inline-flex min-h-11 items-center rounded bg-gray-700 px-4 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-700 focus-visible:ring-offset-2 lg:min-h-9 lg:px-3"
                               aria-label={`Continue ${course.title}`}
                             >
                               Continue
@@ -586,7 +702,7 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                             <BuyCourseLink
                               courseId={course.id}
                               ariaLabel={`${buyLabel(course)}: ${course.title}`}
-                              className="relative z-10 rounded bg-[#D84315] px-3 py-1 text-sm font-semibold text-white hover:bg-[#BF360C]"
+                              className="relative z-10 inline-flex min-h-11 items-center rounded bg-[#D84315] px-4 text-sm font-semibold text-white hover:bg-[#BF360C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D84315] focus-visible:ring-offset-2 lg:min-h-9 lg:px-3"
                             >
                               {buyLabel(course)}
                             </BuyCourseLink>
@@ -602,6 +718,7 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
         </div>
       </div>
 
+      <Footer />
     </div>
   );
 }
