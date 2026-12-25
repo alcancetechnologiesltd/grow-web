@@ -11,7 +11,7 @@ export const SITE_NAME = "Grow with AlcanceNG";
 /** 1200×630 PNG shared on WhatsApp, X, LinkedIn and Facebook. */
 export const DEFAULT_OG_IMAGE = "/og-home.png";
 export const SITE_DESCRIPTION =
-  "Practical, project-based online courses in AI, data analysis, web development and digital marketing, built for learners and businesses in Nigeria and across Africa.";
+  "Practical, project-based online courses in AI, programming, cyber security, DevOps, data analysis, web development and digital marketing, built for learners in Nigeria and across Africa.";
 
 /**
  * Open Graph defaults. Next.js replaces (does not merge) a parent's
@@ -35,12 +35,17 @@ export const OG_DEFAULTS = {
 
 export const LOGO_URL = `${SITE_URL}/images/icons/alcance-in-512x512.png`;
 
-/** Alcance's real profiles, as linked from alcance.ng. */
-const SAME_AS = [
-  "https://x.com/alcanceNG",
-  "https://instagram.com/alcance.ng",
-  "https://www.linkedin.com/company/alcance-technologies/",
-];
+/** Alcance's real profiles, as linked from alcance.ng (also used by the footer). */
+export const SOCIAL_PROFILES = [
+  { name: "X (Twitter)", href: "https://x.com/alcanceNG" },
+  { name: "Instagram", href: "https://instagram.com/alcance.ng" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/alcance-technologies/",
+  },
+  { name: "GitHub", href: "https://github.com/alcancetechnologiesltd" },
+] as const;
+const SAME_AS = SOCIAL_PROFILES.map((p) => p.href);
 
 type CourseLike = {
   id?: string;
@@ -54,6 +59,7 @@ type CourseLike = {
   isDiscountActive?: boolean;
   moduleCount?: number;
   lessonCount?: number;
+  quizCount?: number;
   category?: { name?: string } | null;
   tutorName?: string | null;
 };
@@ -62,9 +68,50 @@ type CourseLike = {
 export const coursePath = (c: { id?: string; slug?: string | null }) =>
   `/courses/${encodeURIComponent(c.slug || c.id || "")}`;
 
+/** A category's page: /courses/category/<slug>. */
+export const categoryPath = (c: { slug: string }) =>
+  `/courses/category/${encodeURIComponent(c.slug)}`;
+
+/**
+ * A course cover sized for link previews: 1200×630 JPEG. The stored covers
+ * are full-size PNGs (up to 3 MB), which WhatsApp won't preview. Non-
+ * Cloudinary and signed URLs come back unchanged.
+ */
+export function ogImageUrl(url: string): string {
+  const marker = "/image/upload/";
+  const i = url.indexOf(marker);
+  if (!url.includes("res.cloudinary.com") || i < 0) return url;
+  const parts = url.slice(i + marker.length).split("/");
+  // Drop existing transformation segments (e.g. f_auto,q_auto,w_1280).
+  while (
+    parts.length > 1 &&
+    !/^v\d+$/.test(parts[0]) &&
+    parts[0].split(",").every((p) => /^[a-z]{1,3}_[^/]+$/.test(p))
+  ) {
+    parts.shift();
+  }
+  return `${url.slice(0, i + marker.length)}f_jpg,q_auto:good,c_fill,g_auto,w_1200,h_630/${parts.join("/")}`;
+}
+
+/**
+ * Rough study time for Google's course "workload" (ISO 8601 duration):
+ * about 30 minutes per lesson and 15 per quiz, at least one hour.
+ */
+export function courseWorkload(c: {
+  lessonCount?: number;
+  quizCount?: number;
+}) {
+  const minutes = (c.lessonCount ?? 0) * 30 + (c.quizCount ?? 0) * 15;
+  if (minutes <= 0) return undefined;
+  return `PT${Math.max(1, Math.round(minutes / 60))}H`;
+}
+
 /** Plain text for meta descriptions, cut on a word near `max` characters. */
 export function metaDescription(text: string | null | undefined, max = 160) {
-  const plain = (text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const plain = (text || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (plain.length <= max) return plain;
   const cut = plain.slice(0, max - 1);
   return `${cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : cut.length)}…`;
@@ -88,13 +135,14 @@ export function courseJsonLd(c: CourseLike) {
     discountedPriceUsd: c.discountedPriceUsd ?? null,
     isDiscountActive: !!c.isDiscountActive,
   });
+  const workload = courseWorkload(c);
   return {
     "@type": "Course",
     "@id": `${url}#course`,
     name: c.title,
     description: metaDescription(c.description, 500),
     url,
-    ...(c.thumbnailUrl ? { image: c.thumbnailUrl } : {}),
+    ...(c.thumbnailUrl ? { image: ogImageUrl(c.thumbnailUrl) } : {}),
     inLanguage: "en",
     provider: { "@id": "https://alcance.ng/#organization" },
     ...(c.category?.name ? { about: c.category.name } : {}),
@@ -114,6 +162,12 @@ export function courseJsonLd(c: CourseLike) {
       "@type": "CourseInstance",
       // Self-paced: learners start any time and keep access.
       courseMode: "Online",
+      ...(workload ? { courseWorkload: workload } : {}),
+      // A named tutor is a Person; "AlcanceNG Team" and the like are Alcance.
+      instructor:
+        c.tutorName && !/team|alcance/i.test(c.tutorName)
+          ? { "@type": "Person", name: c.tutorName }
+          : { "@id": "https://alcance.ng/#organization" },
     },
   };
 }

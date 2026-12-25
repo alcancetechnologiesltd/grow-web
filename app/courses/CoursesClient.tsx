@@ -1,5 +1,6 @@
 "use client";
-import { coursePath } from "@/lib/seo";
+import Link from "next/link";
+import { categoryPath, coursePath } from "@/lib/seo";
 import {
   trackSearch,
   trackSelectItem,
@@ -16,18 +17,14 @@ import {
 } from "@/lib/course-search";
 import { SEARCH_EVENT } from "../components/HeaderSearch";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useAuth } from "../contexts/AuthContext";
+import { useOwnedCourseIds } from "@/lib/owned-courses";
 import { coverUrl } from "../../lib/image";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BuyCourseLink from "../components/BuyCourseLink";
 import { Search, Filter, BookOpen, Clock, TrendingUp, X } from "lucide-react";
 import { lmsCourseUrl } from "../../lib/lms";
-import {
-  coursePriceUsd,
-  formatUsd,
-  priceLabel,
-} from "../../lib/purchases-api";
+import { coursePriceUsd, formatUsd, priceLabel } from "../../lib/purchases-api";
 
 type Category = {
   id: string;
@@ -49,7 +46,7 @@ type Course = {
   priceUsd?: number | null;
   discountedPriceUsd?: number | null;
   categoryId?: string;
-  category?: Category;
+  category?: Category | null;
   thumbnailUrl?: string | null;
   lessonCount?: number;
   moduleCount?: number;
@@ -66,31 +63,18 @@ type Props = {
   outlines?: Record<string, SearchOutline>;
 };
 
-/** Course ids from /api/enrolments/my-enrolments, whatever its shape. */
-function enrolledCourseIds(data: unknown): Set<string> {
-  const d = data as Record<string, unknown> | unknown[] | null;
-  const list: unknown[] = Array.isArray(d)
-    ? d
-    : (["data", "enrolments", "items"]
-        .map((k) => (d as Record<string, unknown>)?.[k])
-        .find(Array.isArray) as unknown[] | undefined) ?? [];
-  const ids = new Set<string>();
-  for (const e of list as Array<Record<string, any>>) {
-    const id = e?.course?.id ?? e?.courseId ?? e?.course_id;
-    if (id) ids.add(String(id));
-  }
-  return ids;
-}
-
-export default function CoursesClient({ categories, courses, outlines }: Props) {
-  const { token, authReady } = useAuth();
+export default function CoursesClient({
+  categories,
+  courses,
+  outlines,
+}: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlQuery = searchParams?.get("q") ?? "";
   const [searchTerm, setSearchTerm] = useState(urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   // Ids of courses the signed-in user owns (null until known).
-  const [enrolledIds, setEnrolledIds] = useState<Set<string> | null>(null);
+  const enrolledIds = useOwnedCourseIds();
 
   // ?q= is the search: set by the header search, links, Back/Forward, and
   // by this page's own box (written back after a pause in typing, so
@@ -138,7 +122,8 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string | null,
   ) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
     e.preventDefault();
     const next = id ?? "all";
     if (next === selectedCategory) return;
@@ -156,8 +141,13 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
     const chip = row.querySelector<HTMLElement>('[aria-current="page"]');
     if (!chip) return;
     const left = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    row.scrollTo({
+      left: Math.max(0, left),
+      behavior: reduce ? "auto" : "smooth",
+    });
   }, [selectedCategory]);
 
   // Initialize selected category from the `category` query param (id or slug)
@@ -190,30 +180,9 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
     setSelectedCategory(param);
   }, [searchParams, categories]);
 
-  // The server list is the catalogue; it is never replaced here. When the
-  // visitor is signed in, fetch just their enrolments and mark those courses
-  // (the server may already have, when it had their cookie). On any error the
-  // server list stands as it is.
-  useEffect(() => {
-    if (!authReady || !token) {
-      setEnrolledIds(null);
-      return;
-    }
-    let cancelled = false;
-    fetch("/api/enrolments/my-enrolments", {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: "no-store",
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled || !data) return;
-        setEnrolledIds(enrolledCourseIds(data));
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [authReady, token]);
+  // The server list is the catalogue (cached, the same for everyone); it is
+  // never replaced here. The visitor's own courses are marked from their
+  // enrolments; on any error the server list stands as it is.
 
   const clientCourses = useMemo(
     () =>
@@ -293,7 +262,11 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
   };
   const buyLabel = (course: Course): string => {
     const usd = coursePriceUsd(course);
-    return usd === null ? "Coming soon" : usd === 0 ? "Start free" : "Buy course";
+    return usd === null
+      ? "Coming soon"
+      : usd === 0
+        ? "Start free"
+        : "Buy course";
   };
 
   return (
@@ -452,7 +425,9 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                     <a
                       href={categoryHref(null)}
                       onClick={(e) => selectCategory(e, null)}
-                      aria-current={selectedCategory === "all" ? "page" : undefined}
+                      aria-current={
+                        selectedCategory === "all" ? "page" : undefined
+                      }
                       className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                         selectedCategory === "all"
                           ? "bg-[#D84315] text-white"
@@ -463,7 +438,7 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                     </a>
                     {categories.map((category) => {
                       const count = matched.filter(
-                        (c) => c.categoryId === category.id
+                        (c) => c.categoryId === category.id,
                       ).length;
                       const active = selectedCategory === category.id;
                       return (
@@ -495,14 +470,22 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
               <p className="text-sm text-gray-600" aria-live="polite">
                 {term ? (
                   <>
-                    <span className="font-semibold">{filteredCourses.length}</span>{" "}
-                    {filteredCourses.length === 1 ? "course matches" : "courses match"}{" "}
-                    <span className="font-semibold text-gray-900">“{term}”</span>
+                    <span className="font-semibold">
+                      {filteredCourses.length}
+                    </span>{" "}
+                    {filteredCourses.length === 1
+                      ? "course matches"
+                      : "courses match"}{" "}
+                    <span className="font-semibold text-gray-900">
+                      “{term}”
+                    </span>
                   </>
                 ) : (
                   <>
                     Showing{" "}
-                    <span className="font-semibold">{filteredCourses.length}</span>{" "}
+                    <span className="font-semibold">
+                      {filteredCourses.length}
+                    </span>{" "}
                     {filteredCourses.length === 1 ? "course" : "courses"}
                   </>
                 )}
@@ -531,8 +514,9 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                 </h3>
                 {term && selectedCategory !== "all" && matched.length > 0 ? (
                   <p className="mt-2 text-gray-600">
-                    {matched.length} {matched.length === 1 ? "course matches" : "courses match"} in
-                    other categories.{" "}
+                    {matched.length}{" "}
+                    {matched.length === 1 ? "course matches" : "courses match"}{" "}
+                    in other categories.{" "}
                     <a
                       href={categoryHref(null)}
                       onClick={(e) => selectCategory(e, null)}
@@ -622,7 +606,13 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                             onClick={(e) => {
                               trackSelectItem(asItem(course), listName, index);
                               if (course.isEnrolled) return; // LMS is another site
-                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                              if (
+                                e.metaKey ||
+                                e.ctrlKey ||
+                                e.shiftKey ||
+                                e.button !== 0
+                              )
+                                return;
                               e.preventDefault();
                               router.push(href);
                             }}
@@ -636,7 +626,9 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
                         </p>
                         {(coversById.get(course.id)?.length ?? 0) > 0 && (
                           <p className="-mt-2 mb-4 line-clamp-2 text-xs text-gray-700">
-                            <span className="font-semibold text-[#D84315]">Covers: </span>
+                            <span className="font-semibold text-[#D84315]">
+                              Covers:{" "}
+                            </span>
                             {coversById.get(course.id)!.join(" · ")}
                           </p>
                         )}
@@ -716,6 +708,36 @@ export default function CoursesClient({ categories, courses, outlines }: Props) 
             )}
           </main>
         </div>
+
+        {/* A plain link to each category's own page, for visitors and search
+            engines (the chips above filter this page instead). */}
+        <nav
+          aria-labelledby="category-pages-heading"
+          className="mt-12 border-t border-gray-200 pt-8"
+        >
+          <h2
+            id="category-pages-heading"
+            className="text-lg font-bold text-gray-900"
+          >
+            Browse courses by category
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {categories
+              .filter(
+                (k) => k.slug && courses.some((c) => c.categoryId === k.id),
+              )
+              .map((k) => (
+                <li key={k.id}>
+                  <Link
+                    href={categoryPath({ slug: k.slug! })}
+                    className="inline-flex min-h-11 items-center rounded-full border border-gray-300 bg-white px-4 text-sm text-gray-700 hover:border-[#D84315] hover:text-[#D84315]"
+                  >
+                    {k.name} courses
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
       </div>
 
       <Footer />

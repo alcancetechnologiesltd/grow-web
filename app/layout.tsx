@@ -5,7 +5,13 @@ import Providers from "./Providers";
 import { GtmHead, GtmNoScript } from "./analytics/Analytics";
 import InteractionTracker from "./analytics/InteractionTracker";
 import CookieConsent from "./components/CookieConsent";
-import { DEFAULT_OG_IMAGE, OG_DEFAULTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
+import {
+  DEFAULT_OG_IMAGE,
+  OG_DEFAULTS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "../lib/seo";
 import SiteBanner from "./components/SiteBanner";
 
 const geistSans = Geist({
@@ -23,7 +29,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Grow with AlcanceNG: practical AI, data, web and marketing courses",
+    default:
+      "Grow with AlcanceNG: practical AI, programming, security and DevOps courses",
     template: "%s | Grow with AlcanceNG",
   },
   description: SITE_DESCRIPTION,
@@ -35,6 +42,15 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   robots: { index: true, follow: true },
+  // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the
+  // code from its "HTML tag" method (not needed if verified through DNS).
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export const viewport = {
@@ -63,7 +79,10 @@ export default function RootLayout({
         <GtmHead />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#D84315" />
-        <link rel="apple-touch-icon" href="/images/icons/alcance-in-192x192.png" />
+        <link
+          rel="apple-touch-icon"
+          href="/images/icons/alcance-in-192x192.png"
+        />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>

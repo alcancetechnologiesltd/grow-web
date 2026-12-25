@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { trackViewItem } from "../../analytics/eventTracking";
 import Link from "next/link";
 import {
   BookOpen,
   Clock,
   PlayCircle,
-  ChevronLeft,
+  ChevronRight,
   ChevronDown,
   Infinity,
   ListChecks,
@@ -18,11 +18,9 @@ import Footer from "../../components/Footer";
 import BuyCourseLink from "../../components/BuyCourseLink";
 import { lmsCourseUrl } from "@/lib/lms";
 import { coverUrl } from "@/lib/image";
-import {
-  coursePriceUsd,
-  formatUsd,
-  priceLabel,
-} from "@/lib/purchases-api";
+import { categoryPath, coursePath } from "@/lib/seo";
+import { useOwnedCourseIds } from "@/lib/owned-courses";
+import { coursePriceUsd, formatUsd, priceLabel } from "@/lib/purchases-api";
 
 type CurriculumModule = {
   title: string;
@@ -50,7 +48,7 @@ type CourseDetailData = {
     id: string;
     name: string;
     slug?: string;
-  };
+  } | null;
   moduleCount?: number;
   lessonCount?: number;
   videoCount?: number;
@@ -60,9 +58,20 @@ type CourseDetailData = {
 
 type Props = {
   course: CourseDetailData;
+  /** Other courses in the same category. */
+  related?: CourseDetailData[];
 };
 
-export default function CourseDetailClient({ course }: Props) {
+export default function CourseDetailClient({
+  course: cached,
+  related = [],
+}: Props) {
+  // The page is cached for everyone; ownership is the visitor's own.
+  const owned = useOwnedCourseIds();
+  const course = useMemo(
+    () => (owned?.has(cached.id) ? { ...cached, isEnrolled: true } : cached),
+    [cached, owned],
+  );
   // One-time price in USD (paid in naira at checkout).
   const priceUsd = coursePriceUsd(course);
 
@@ -106,17 +115,35 @@ export default function CourseDetailClient({ course }: Props) {
     <div className="min-h-screen bg-gray-50">
       <Header />
       {/* Breadcrumb */}
-      <div className="border-b border-gray-200 bg-white">
-        <div className="container mx-auto px-4 py-4">
-          <Link
-            href="/courses"
-            className="inline-flex items-center text-sm text-gray-600 hover:text-[#D84315] transition-colors"
-          >
-            <ChevronLeft className="h-4 w-4 mr-1" aria-hidden="true" />
-            Back to Courses
-          </Link>
-        </div>
-      </div>
+      <nav
+        aria-label="Breadcrumb"
+        className="border-b border-gray-200 bg-white"
+      >
+        <ol className="container mx-auto flex flex-wrap items-center gap-1 px-4 py-4 text-sm text-gray-600">
+          <li>
+            <Link href="/courses" className="hover:text-[#D84315]">
+              Courses
+            </Link>
+          </li>
+          {course.category?.slug && (
+            <li className="flex items-center gap-1">
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              <Link
+                href={categoryPath({ slug: course.category.slug })}
+                className="hover:text-[#D84315]"
+              >
+                {course.category.name}
+              </Link>
+            </li>
+          )}
+          <li className="flex min-w-0 items-center gap-1">
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span aria-current="page" className="truncate text-gray-900">
+              {course.title}
+            </span>
+          </li>
+        </ol>
+      </nav>
 
       <div className="container mx-auto px-4 py-8">
         <div className="grid gap-8 lg:grid-cols-3">
@@ -125,11 +152,19 @@ export default function CourseDetailClient({ course }: Props) {
             {/* Course Header */}
             <div className="rounded-lg bg-white p-6 shadow-sm mb-6">
               {/* Category Badge */}
-              {course.category && (
-                <span className="inline-block rounded bg-[#FFB700] px-3 py-1 text-xs font-semibold text-gray-900 mb-4">
-                  {course.category.name}
-                </span>
-              )}
+              {course.category &&
+                (course.category.slug ? (
+                  <Link
+                    href={categoryPath({ slug: course.category.slug })}
+                    className="mb-4 inline-block rounded bg-[#FFB700] px-3 py-1 text-xs font-semibold text-gray-900 hover:bg-[#FFA000]"
+                  >
+                    {course.category.name}
+                  </Link>
+                ) : (
+                  <span className="mb-4 inline-block rounded bg-[#FFB700] px-3 py-1 text-xs font-semibold text-gray-900">
+                    {course.category.name}
+                  </span>
+                ))}
 
               {/* Title */}
               <h1 className="text-3xl font-bold text-gray-900 mb-4">
@@ -154,6 +189,12 @@ export default function CourseDetailClient({ course }: Props) {
             </div>
 
             <Curriculum course={course} />
+
+            <Related
+              related={related}
+              owned={owned}
+              category={course.category ?? null}
+            />
           </div>
 
           {/* Sidebar */}
@@ -224,13 +265,17 @@ export default function CourseDetailClient({ course }: Props) {
                   {(course.videoCount ?? 0) > 0 && (
                     <div className="flex items-center gap-3 text-sm text-gray-600">
                       <PlayCircle className="h-5 w-5" aria-hidden="true" />
-                      <span>{plural(course.videoCount ?? 0, "video lesson")}</span>
+                      <span>
+                        {plural(course.videoCount ?? 0, "video lesson")}
+                      </span>
                     </div>
                   )}
                   {(course.quizCount ?? 0) > 0 && (
                     <div className="flex items-center gap-3 text-sm text-gray-600">
                       <ListChecks className="h-5 w-5" aria-hidden="true" />
-                      <span>{plural(course.quizCount ?? 0, "quiz", "quizzes")}</span>
+                      <span>
+                        {plural(course.quizCount ?? 0, "quiz", "quizzes")}
+                      </span>
                     </div>
                   )}
                   <div className="flex items-center gap-3 text-sm text-gray-600">
@@ -254,7 +299,10 @@ export default function CourseDetailClient({ course }: Props) {
 
       <Footer />
       {/* Room under the footer for the phone Buy bar. */}
-      <div aria-hidden="true" className="h-(--bottom-bar-h,5rem) bg-gray-900 lg:hidden" />
+      <div
+        aria-hidden="true"
+        className="h-(--bottom-bar-h,5rem) bg-gray-900 lg:hidden"
+      />
 
       {/* Phones and tablets: the price card comes after the curriculum, so
           price and Buy stay on screen in a bar at the bottom. */}
@@ -435,34 +483,104 @@ function Curriculum({ course }: { course: CourseDetailData }) {
                   aria-hidden="true"
                 />
               </button>
-              {isOpen && (
-                <div id={panelId} className="px-4 pb-4 pl-14">
-                  {m.description && (
-                    <p className="mb-3 text-sm leading-relaxed text-gray-700">
-                      {m.description}
-                    </p>
-                  )}
-                  {m.lessons.length > 0 && (
-                    <ul className="space-y-1.5">
-                      {m.lessons.map((l, j) => (
-                        <li
-                          key={j}
-                          className="flex gap-2 text-sm text-gray-600"
-                        >
-                          <span className="w-5 shrink-0 text-right tabular-nums text-gray-500">
-                            {j + 1}.
-                          </span>
-                          <span>{l.title}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
+              {/* Always in the HTML (so search engines see every lesson
+                  title), hidden while collapsed. */}
+              <div id={panelId} hidden={!isOpen} className="px-4 pb-4 pl-14">
+                {m.description && (
+                  <p className="mb-3 text-sm leading-relaxed text-gray-700">
+                    {m.description}
+                  </p>
+                )}
+                {m.lessons.length > 0 && (
+                  <ul className="space-y-1.5">
+                    {m.lessons.map((l, j) => (
+                      <li key={j} className="flex gap-2 text-sm text-gray-600">
+                        <span className="w-5 shrink-0 text-right tabular-nums text-gray-500">
+                          {j + 1}.
+                        </span>
+                        <span>{l.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </li>
           );
         })}
       </ol>
+    </section>
+  );
+}
+
+/** "More in <category>": up to three other courses, linked for visitors and search. */
+function Related({
+  related,
+  owned,
+  category,
+}: {
+  related: CourseDetailData[];
+  owned: Set<string> | null;
+  category: CourseDetailData["category"] | null;
+}) {
+  if (related.length === 0 || !category) return null;
+  return (
+    <section
+      aria-labelledby="related-heading"
+      className="mt-6 rounded-lg bg-white p-6 shadow-sm"
+    >
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="related-heading" className="text-xl font-bold text-gray-900">
+          More in {category.name}
+        </h2>
+        {category.slug && (
+          <Link
+            href={categoryPath({ slug: category.slug })}
+            className="text-sm font-medium text-[#D84315] hover:underline"
+          >
+            All {category.name} courses
+          </Link>
+        )}
+      </div>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {related.map((c) => {
+          const isOwned = owned?.has(c.id);
+          const price = coursePriceUsd(c);
+          return (
+            <li key={c.id}>
+              <Link
+                href={isOwned ? lmsCourseUrl(c.id) : coursePath(c)}
+                className="group block h-full overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              >
+                {c.thumbnailUrl ? (
+                  <img
+                    src={coverUrl(c.thumbnailUrl, 480)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={480}
+                    height={270}
+                    className="aspect-video w-full object-cover"
+                  />
+                ) : (
+                  <div className="aspect-video w-full bg-linear-to-br from-[#D84315] to-[#FF6F3C]" />
+                )}
+                <div className="p-3">
+                  <p className="line-clamp-2 text-sm font-semibold text-gray-900 group-hover:text-[#D84315]">
+                    {c.title}
+                  </p>
+                  <p className="mt-1 text-sm text-gray-600">
+                    {isOwned
+                      ? "Continue"
+                      : price === null
+                        ? "Coming soon"
+                        : priceLabel(c)}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

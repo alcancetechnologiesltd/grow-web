@@ -1,39 +1,30 @@
-import { Twitter, Instagram, Facebook, Linkedin, Github } from "lucide-react";
+import {
+  Twitter,
+  Instagram,
+  Linkedin,
+  Github,
+  type LucideIcon,
+} from "lucide-react";
+import { SOCIAL_PROFILES } from "@/lib/seo";
 import Link from "next/link";
 import NewsletterSignup from "./NewsletterSignup";
 
-const socialLinks = [
-  {
-    name: "X (Twitter)",
-    icon: Twitter,
-    href: "https://twitter.com/alcanceNG",
-    color: "#B0B0B0",
-  },
-  {
-    name: "Instagram",
-    icon: Instagram,
-    href: "https://instagram.com/alcanceNG",
-    color: "#B0B0B0",
-  },
-  {
-    name: "Facebook",
-    icon: Facebook,
-    href: "https://facebook.com/alcanceNG",
-    color: "#B0B0B0",
-  },
-  {
-    name: "LinkedIn",
-    icon: Linkedin,
-    href: "https://linkedin.com/company/alcanceNG",
-    color: "#B0B0B0",
-  },
-  {
-    name: "GitHub",
-    icon: Github,
-    href: "https://github.com/alcancetechnologiesltd",
-    color: "#B0B0B0",
-  },
-];
+const SOCIAL_ICONS: Record<
+  (typeof SOCIAL_PROFILES)[number]["name"],
+  LucideIcon
+> = {
+  "X (Twitter)": Twitter,
+  Instagram,
+  LinkedIn: Linkedin,
+  GitHub: Github,
+};
+
+/** Alcance's real profiles, the same list the structured data uses. */
+const socialLinks = SOCIAL_PROFILES.map((p) => ({
+  ...p,
+  icon: SOCIAL_ICONS[p.name],
+  color: "#B0B0B0",
+}));
 
 const SUPPORT_EMAIL =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "help@alcancetech.com";
@@ -45,9 +36,7 @@ const footerColumns: {
 }[] = [
   {
     title: "Learn",
-    links: [
-      { name: "Courses", href: "/courses" },
-    ],
+    links: [{ name: "Courses", href: "/courses" }],
   },
   {
     title: "Company",

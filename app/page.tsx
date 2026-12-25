@@ -8,7 +8,10 @@ const REVALIDATE_SECONDS = 300;
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: "Grow with AlcanceNG: practical AI, data, web and marketing courses" },
+  title: {
+    absolute:
+      "Grow with AlcanceNG: practical AI, programming, security and DevOps courses",
+  },
   alternates: { canonical: "/" },
   openGraph: { ...OG_DEFAULTS, url: "/" },
 };
@@ -21,7 +24,9 @@ export default async function Home() {
    * @returns {JSX.Element} The home page component.
    */
   const base = (
-    process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL || ""
+    process.env.NEXT_PUBLIC_API_BASE_URL ||
+    process.env.API_BASE_URL ||
+    ""
   ).replace(/\/$/, "");
   const headers = apiKeyHeaders();
 

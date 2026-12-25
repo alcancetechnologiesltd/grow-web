@@ -14,17 +14,25 @@ const AREAS = ["/member-area", "/tutor-area", "/admin-area", "/su-area"];
  * is rejected, or null when it can't be checked right now (the area layout
  * and the API still check).
  */
-async function roleFor(request: NextRequest, token: string): Promise<string | "invalid" | null> {
+async function roleFor(
+  request: NextRequest,
+  token: string,
+): Promise<string | "invalid" | null> {
   if (!API_KEY) return null;
   try {
     const res = await fetch(`${API_BASE}/api/v1/users/me`, {
-      headers: await backendHeaders(request, { Authorization: `Bearer ${token}` }),
+      headers: await backendHeaders(request, {
+        Authorization: `Bearer ${token}`,
+      }),
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
     if (res.status === 401 || res.status === 404) return "invalid";
     if (!res.ok) return null;
-    const data = (await res.json()) as { user?: { role?: string }; role?: string };
+    const data = (await res.json()) as {
+      user?: { role?: string };
+      role?: string;
+    };
     return data.user?.role ?? data.role ?? null;
   } catch {
     return null;
@@ -33,7 +41,9 @@ async function roleFor(request: NextRequest, token: string): Promise<string | "i
 
 // ─── Maintenance mode (Super admin › Site banner & maintenance) ─────────────
 
-type SiteStatus = { maintenance: { message: string; endsAt: string | null } | null };
+type SiteStatus = {
+  maintenance: { message: string; endsAt: string | null } | null;
+};
 
 /**
  * What grow-be says about the site. `reachable` is false only when grow-be
@@ -71,7 +81,8 @@ async function checkSiteState(): Promise<SiteState> {
       cache: "no-store",
       signal: AbortSignal.timeout(4000),
     });
-    if (res.ok) return { status: (await res.json()) as SiteStatus, reachable: true };
+    if (res.ok)
+      return { status: (await res.json()) as SiteStatus, reachable: true };
   } catch {
     /* confirmed below */
   }
@@ -88,7 +99,10 @@ async function getSiteState(): Promise<SiteState> {
   siteStateCheck ??= checkSiteState()
     .then((value) => {
       siteState = { value, at: Date.now() };
-      if (!value.reachable) console.error(`[Proxy] grow-be unreachable at ${API_BASE}: showing the maintenance page`);
+      if (!value.reachable)
+        console.error(
+          `[Proxy] grow-be unreachable at ${API_BASE}: showing the maintenance page`,
+        );
       return value;
     })
     .finally(() => {
@@ -109,7 +123,10 @@ function maintenanceResponse(
   retryAfter: number,
   outage: boolean,
 ): NextResponse {
-  const headers = { "Retry-After": String(retryAfter), "Cache-Control": "no-store" };
+  const headers = {
+    "Retry-After": String(retryAfter),
+    "Cache-Control": "no-store",
+  };
   if (request.nextUrl.pathname.startsWith("/api/")) {
     return NextResponse.json({ message }, { status: 503, headers });
   }
@@ -232,7 +249,10 @@ function handleLms(request: NextRequest): NextResponse | null {
   // Hub paths people (and old links) use on the learning site, which has no
   // such pages: send them to the LMS home rather than a 404.
   if (onLmsHost && LMS_HOME_ALIASES.has(pathname.toLowerCase())) {
-    return NextResponse.redirect(`https://${request.headers.get("host")}/`, 307);
+    return NextResponse.redirect(
+      `https://${request.headers.get("host")}/`,
+      307,
+    );
   }
 
   const isLmsPage = onLmsHost
@@ -288,6 +308,15 @@ const NOINDEX_PREFIXES = [
   "/maintenance",
 ];
 
+/**
+ * Vercel preview and project URLs (*.vercel.app) copy the live site; only
+ * grow.alcance.ng should be in search results.
+ */
+function isPreviewHost(request: NextRequest): boolean {
+  const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
+  return host.endsWith(".vercel.app");
+}
+
 const LMS_ROBOTS_TXT = "User-agent: *\nDisallow: /\n";
 
 export async function proxy(request: NextRequest) {
@@ -304,6 +333,7 @@ export async function proxy(request: NextRequest) {
   const res = await route(request);
   if (
     isLmsHost(request) ||
+    isPreviewHost(request) ||
     NOINDEX_PREFIXES.some((p) => matchesRoute(pathname, p))
   ) {
     res.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -339,13 +369,17 @@ async function route(request: NextRequest): Promise<NextResponse> {
   }
 
   // Maintenance mode: everyone but admins sees the maintenance page.
-  if (status?.maintenance && !MAINTENANCE_OPEN.some((p) => matchesRoute(pathname, p))) {
+  if (
+    status?.maintenance &&
+    !MAINTENANCE_OPEN.some((p) => matchesRoute(pathname, p))
+  ) {
     const token = request.cookies.get("accessToken")?.value;
     const role = token ? await roleFor(request, token) : null;
     if (role !== "SUPERADMIN" && role !== "ADMIN") {
       return maintenanceResponse(
         request,
-        status.maintenance.message || "Grow is down for maintenance. Please try again soon.",
+        status.maintenance.message ||
+          "Grow is down for maintenance. Please try again soon.",
         600,
         false,
       );
@@ -393,7 +427,9 @@ async function route(request: NextRequest): Promise<NextResponse> {
       const role = await roleFor(request, accessToken.value);
       if (role === "invalid") return endSession(request, null);
       if (role) {
-        return NextResponse.redirect(new URL(getDefaultRouteForRole(role), request.url));
+        return NextResponse.redirect(
+          new URL(getDefaultRouteForRole(role), request.url),
+        );
       }
       return NextResponse.next(); // grow-be unreachable: the page decides
     }

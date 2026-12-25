@@ -46,10 +46,8 @@ server {
         proxy_set_header X-Forwarded-Proto \$scheme;
 
         proxy_cache_bypass \$http_upgrade;
-
-        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
-        add_header Pragma "no-cache" always;
-        add_header Expires "0" always;
+        # No Cache-Control here: Next.js sends the right one per response
+        # (see grow-web/scripts/nginx-cache-headers.sh).
     }
 }
 EOF

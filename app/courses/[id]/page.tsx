@@ -1,98 +1,35 @@
-// Per visitor: the signed-in user's token is forwarded so an owner's page
-// comes back with isEnrolled and shows "Continue" instead of "Buy course".
-export const dynamic = "force-dynamic";
-
-import { cache } from "react";
-import { cookies } from "next/headers";
+// The same page for every visitor, rebuilt from the API every few minutes.
+// Whether the visitor owns the course (Continue instead of Buy) is looked up
+// in the browser by CourseDetailClient.
+//
+// A backend failure throws (lib/catalog): Next keeps serving the last good
+// copy, or answers 5xx on a first build. It never serves a "not available"
+// page that search engines would index or drop the course for.
 import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
-import { backendHeaders } from "@/lib/backend";
 import CourseDetailClient from "./CourseDetailClient";
+import { CATALOG_REVALIDATE, getCourse, getCourses } from "@/lib/catalog";
 import {
   OG_DEFAULTS,
   SITE_URL,
+  categoryPath,
   courseJsonLd,
   coursePath,
   jsonLdString,
   metaDescription,
+  ogImageUrl,
   organizationJsonLd,
 } from "@/lib/seo";
 
-type CourseContent = {
-  id?: string;
-  title: string;
-  text?: string;
-  contentType: string;
-  mediaUrl?: string;
-  order: number;
-};
+export const revalidate = 300; // = CATALOG_REVALIDATE (must be a literal)
 
-type CourseDetailData = {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  price: number;
-  published: boolean;
-  tutorId: string;
-  tutorName: string;
-  discountedPrice?: number;
-  isDiscountActive?: boolean;
-  categoryId?: string;
-  thumbnailUrl?: string | null;
-  priceUsd?: number | null;
-  discountedPriceUsd?: number | null;
-  category?: {
-    id: string;
-    name: string;
-    slug?: string;
-  };
-  contents?: CourseContent[];
-};
+/** Every course page is built on its first visit, then cached. */
+export function generateStaticParams() {
+  return [];
+}
 
-type CourseResult =
-  | { status: "ok"; course: CourseDetailData }
-  | { status: "not-found" }
-  | { status: "error"; message: string };
-
-/**
- * The course as the current visitor sees it. Wrapped in React cache() so
- * generateMetadata and the page share one request.
- */
-const getCourse = cache(async (id: string): Promise<CourseResult> => {
-  const base = (
-    process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL || ""
-  ).replace(/\/$/, "");
-  const url = `${base}/api/v1/courses/${encodeURIComponent(id)}`;
-  try {
-    const token = (await cookies()).get("accessToken")?.value;
-    const publicHeaders = await backendHeaders();
-    let res = await fetch(url, {
-      cache: "no-store",
-      headers: token
-        ? { ...publicHeaders, Authorization: `Bearer ${token}` }
-        : publicHeaders,
-    });
-    // An expired token must not hide the page: retry signed out.
-    if (token && (res.status === 401 || res.status === 403)) {
-      res = await fetch(url, { cache: "no-store", headers: publicHeaders });
-    }
-    if (res.status === 404) return { status: "not-found" };
-    if (!res.ok) {
-      return {
-        status: "error",
-        message: `Failed to load course: ${res.statusText}`,
-      };
-    }
-    return { status: "ok", course: (await res.json()) as CourseDetailData };
-  } catch (e) {
-    console.error("Error fetching course:", e);
-    return {
-      status: "error",
-      message: "An error occurred while loading the course.",
-    };
-  }
-});
+/** Up to this many other courses from the same category are shown. */
+const RELATED_MAX = 3;
 
 export async function generateMetadata({
   params,
@@ -100,37 +37,39 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const result = await getCourse(id);
-  if (result.status === "ok") {
-    const { course } = result;
-    const description = metaDescription(course.description);
-    const path = coursePath(course);
-    const images = course.thumbnailUrl
-      ? [{ url: course.thumbnailUrl, width: 1280, height: 720, alt: course.title }]
-      : OG_DEFAULTS.images;
-    return {
+  const course = await getCourse(decodeURIComponent(id));
+  if (!course) return { title: "Course not found", robots: { index: false } };
+
+  const description = metaDescription(course.description);
+  const path = coursePath(course);
+  const images = course.thumbnailUrl
+    ? [
+        {
+          url: ogImageUrl(course.thumbnailUrl),
+          width: 1200,
+          height: 630,
+          alt: course.title,
+        },
+      ]
+    : OG_DEFAULTS.images;
+  return {
+    title: course.title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      ...OG_DEFAULTS,
       title: course.title,
       description,
-      alternates: { canonical: path },
-      openGraph: {
-        ...OG_DEFAULTS,
-        title: course.title,
-        description,
-        url: path,
-        images,
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: course.title,
-        description,
-        images: images.map((i) => i.url),
-      },
-    };
-  }
-  if (result.status === "not-found") {
-    return { title: "Course not found", robots: { index: false } };
-  }
-  return { title: "Course", robots: { index: false } };
+      url: path,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: course.title,
+      description,
+      images: images.map((i) => i.url),
+    },
+  };
 }
 
 export default async function CourseDetailPage({
@@ -139,29 +78,36 @@ export default async function CourseDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const result = await getCourse(id);
-  if (result.status === "not-found") notFound();
+  const [course, all] = await Promise.all([
+    getCourse(decodeURIComponent(id)),
+    getCourses(),
+  ]);
+  if (!course) notFound();
 
-  if (result.status !== "ok") {
-    return (
-      <div className="min-h-screen bg-gray-50 py-12">
-        <div className="container mx-auto px-4">
-          <div className="rounded-lg bg-white p-12 text-center shadow-sm">
-            <h2 className="text-2xl font-bold text-gray-900">
-              Course Not Available
-            </h2>
-            <p className="mt-4 text-gray-600">{result.message}</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const { course } = result;
   // One URL per course: /courses/<id> (old links) moves to /courses/<slug>.
   if (course.slug && decodeURIComponent(id) !== course.slug) {
     permanentRedirect(coursePath(course));
   }
+
+  const related = course.categoryId
+    ? all
+        .filter((c) => c.categoryId === course.categoryId && c.id !== course.id)
+        .slice(0, RELATED_MAX)
+    : [];
+
+  const crumbs = [
+    { name: "Home", item: `${SITE_URL}/` },
+    { name: "Courses", item: `${SITE_URL}/courses` },
+    ...(course.category?.slug
+      ? [
+          {
+            name: course.category.name,
+            item: `${SITE_URL}${categoryPath(course.category)}`,
+          },
+        ]
+      : []),
+    { name: course.title, item: `${SITE_URL}${coursePath(course)}` },
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -170,11 +116,11 @@ export default async function CourseDetailPage({
       courseJsonLd(course),
       {
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Courses", item: `${SITE_URL}/courses` },
-          { "@type": "ListItem", position: 3, name: course.title, item: `${SITE_URL}${coursePath(course)}` },
-        ],
+        itemListElement: crumbs.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          ...c,
+        })),
       },
     ],
   };
@@ -185,7 +131,14 @@ export default async function CourseDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
-      <CourseDetailClient course={course} />
+      <CourseDetailClient
+        // Never trust a cached isEnrolled: it is looked up per visitor.
+        course={{ ...course, isEnrolled: false }}
+        related={related.map((c) => ({ ...c, isEnrolled: false }))}
+      />
     </>
   );
 }
+
+// Keep the literal above in step with lib/catalog.
+void (CATALOG_REVALIDATE satisfies 300);
