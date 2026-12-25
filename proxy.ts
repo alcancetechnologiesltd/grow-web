@@ -199,6 +199,14 @@ function isProductionHub(request: NextRequest): boolean {
  * development keeps using /lms). Learning needs a login; without one, send
  * the user to sign in on the hub, which returns them here afterwards.
  */
+const LMS_HOME_ALIASES = new Set([
+  "/courses",
+  "/dashboard",
+  "/my-learning",
+  "/learning",
+  "/home",
+]);
+
 function handleLms(request: NextRequest): NextResponse | null {
   const { pathname, search } = request.nextUrl;
   const onLmsHost = isLmsHost(request);
@@ -219,6 +227,12 @@ function handleLms(request: NextRequest): NextResponse | null {
       `https://${request.headers.get("host")}${rest}${search}`,
       308,
     );
+  }
+
+  // Hub paths people (and old links) use on the learning site, which has no
+  // such pages: send them to the LMS home rather than a 404.
+  if (onLmsHost && LMS_HOME_ALIASES.has(pathname.toLowerCase())) {
+    return NextResponse.redirect(`https://${request.headers.get("host")}/`, 307);
   }
 
   const isLmsPage = onLmsHost
@@ -306,7 +320,12 @@ async function route(request: NextRequest): Promise<NextResponse> {
     pathname.startsWith("/static") ||
     pathname.includes("/images/") ||
     pathname.includes("/fonts/") ||
-    pathname.match(/\.(ico|png|jpg|jpeg|svg|gif|webp|woff|woff2|ttf|eot)$/)
+    pathname.match(/\.(ico|png|jpg|jpeg|svg|gif|webp|woff|woff2|ttf|eot)$/) ||
+    // PWA files live at the root on both hosts (the lms host maps every
+    // other path onto /lms, where these don't exist).
+    pathname === "/manifest.json" ||
+    pathname === "/sw.js" ||
+    /^\/(workbox|fallback)-[\w-]+\.js$/.test(pathname)
   ) {
     return NextResponse.next();
   }

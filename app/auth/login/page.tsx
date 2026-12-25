@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { keepRedirect } from "@/lib/auth-redirect";
 import { useEffect, useState } from "react";
 import { sessionExpiredInUrl } from "../../../lib/auth-cookie";
 import LoginModal from "../../../app/components/LoginModal";
@@ -53,8 +54,8 @@ export default function Page() {
         )}
         <LoginModal
           onClose={() => router.push("/")}
-          onSwitchToSignup={() => router.push("/auth/signup")}
-          onForgotPassword={() => router.push("/auth/forgot-password")}
+          onSwitchToSignup={() => router.push(keepRedirect("/auth/signup"))}
+          onForgotPassword={() => router.push(keepRedirect("/auth/forgot-password"))}
           isStandalone={true}
         />
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { keepRedirect } from "@/lib/auth-redirect";
 import { useRouter, useSearchParams } from "next/navigation";
 import EmailVerificationModal from "../../../app/components/EmailVerificationModal";
 import {
@@ -33,7 +34,7 @@ export default function VerifyEmailClient() {
           initialCode={otp || undefined}
           autoSubmit={Boolean(otp)}
           onVerify={handleVerify}
-          onClose={() => router.push("/auth/signup")}
+          onClose={() => router.push(keepRedirect("/auth/signup"))}
         />
       </div>
     </div>

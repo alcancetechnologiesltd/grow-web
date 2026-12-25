@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
+import { keepRedirect } from "@/lib/auth-redirect";
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -29,9 +30,9 @@ function PageInner() {
       <div className="w-full max-w-md bg-white rounded-lg shadow-sm p-6">
         <SignupModal
           onClose={() => router.push("/")}
-          onSwitchToLogin={() => router.push("/auth/login")}
+          onSwitchToLogin={() => router.push(keepRedirect("/auth/login"))}
           onOpenEmailVerification={(email: string) =>
-            router.push(`/auth/verify-email?email=${encodeURIComponent(email)}`)
+            router.push(keepRedirect(`/auth/verify-email?email=${encodeURIComponent(email)}`))
           }
         />
       </div>

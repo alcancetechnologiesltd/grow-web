@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HUB_URL } from "@/lib/lms";
 import { useSyncExternalStore } from "react";
 import {
   getConsentFromCookie,
@@ -42,7 +43,7 @@ export default function CookieConsent() {
               permission, Google Analytics to understand how Grow is used. You
               can change your choice later in your account settings. Read our{" "}
               <Link
-                href="/privacy"
+                href={`${HUB_URL}/privacy`}
                 className="font-medium text-[#D84315] hover:underline"
               >
                 Privacy Policy

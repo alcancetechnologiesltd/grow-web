@@ -44,6 +44,10 @@ export function AppInitializationProvider({
   // Redirects that depend on the client session, once it has been read.
   useEffect(() => {
     if (!auth.authReady || !pathname) return;
+    // On lms.alcance.ng the browser path has no /lms prefix, so "/" is the
+    // LMS home, not the hub's. Sending a signed-in learner from there to
+    // /dashboard landed on lms.alcance.ng/dashboard, which doesn't exist.
+    if (window.location.hostname.startsWith("lms.")) return;
 
     const isPublicRoute = pathname === "/" || pathname.startsWith("/auth");
     const isMemberRoute = pathname.startsWith("/member-area");
