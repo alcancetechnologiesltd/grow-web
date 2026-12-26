@@ -12,13 +12,25 @@
       "src": "/images/icons/alcance-in-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/images/icons/alcance-in-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icons/alcance-in-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/icons/alcance-in-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "categories": ["education", "productivity"],
@@ -28,14 +40,24 @@
       "short_name": "Courses",
       "description": "View your enrolled courses",
       "url": "/member-area/users-courses",
-      "icons": [{ "src": "/images/icons/alcance-in-192x192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/images/icons/alcance-in-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Dashboard",
       "short_name": "Dashboard",
       "description": "Go to your dashboard",
       "url": "/member-area",
-      "icons": [{ "src": "/images/icons/alcance-in-192x192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/images/icons/alcance-in-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

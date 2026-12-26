@@ -306,6 +306,7 @@ const NOINDEX_PREFIXES = [
   "/subscribe",
   "/certificates",
   "/maintenance",
+  "/offline",
 ];
 
 /**
@@ -355,6 +356,8 @@ async function route(request: NextRequest): Promise<NextResponse> {
     // other path onto /lms, where these don't exist).
     pathname === "/manifest.json" ||
     pathname === "/sw.js" ||
+    // The offline page is precached by the service worker on both hosts.
+    pathname === "/offline" ||
     /^\/(workbox|fallback)-[\w-]+\.js$/.test(pathname)
   ) {
     return NextResponse.next();

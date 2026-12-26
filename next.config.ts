@@ -70,6 +70,14 @@ const runtimeCaching = [
       cacheName: "pages",
       networkTimeoutSeconds: 4,
       expiration: { maxEntries: 32, maxAgeSeconds: 24 * 60 * 60 },
+      // Offline and not cached: show the precached offline page.
+      plugins: [
+        {
+          handlerDidError: async () =>
+            (await caches.match("/offline", { ignoreSearch: true })) ??
+            Response.error(),
+        },
+      ],
     },
   },
   {
@@ -157,10 +165,24 @@ const pwaOptions = {
     "!icons/**/*",
     "!images/icons/alcance-in.png",
     "!images/icons/alcance-out*.png",
+    "!images/icons/alcance-in-maskable-*.png",
     "!*.svg",
     "!**/*.md",
   ],
   runtimeCaching,
+  // Precache the offline page (see the "pages" rule). Done here rather than
+  // with next-pwa's `fallbacks`, which needs babel-loader to build its worker.
+  // proxy.ts serves /offline on both hosts.
+  manifestTransforms: [
+    async (entries: { url: string; revision: string | null }[]) => ({
+      manifest: [
+        ...entries,
+        // New revision each build: its HTML names that build's chunks.
+        { url: "/offline", revision: String(Date.now()) },
+      ],
+      warnings: [],
+    }),
+  ],
   // Customize service worker scope and behavior
   scope: "/",
   sw: "sw.js",
