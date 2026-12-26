@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Home,
   BookOpen,
@@ -36,6 +36,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
    * Protected by RBAC - accessible to ADMIN and SUPERADMIN roles only.
    */
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const auth = useAuth();
   const pathname = usePathname();
@@ -60,7 +61,9 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
   useEffect(() => {
     if (!sidebarOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSidebarOpen(false);
+      if (e.key !== "Escape") return;
+      setSidebarOpen(false);
+      menuButton.current?.focus();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -77,8 +80,8 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
         )}
 
         <div
-          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none lg:h-screen ${
-            sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-[transform,visibility] duration-300 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none lg:h-screen ${
+            sidebarOpen ? "translate-x-0" : "-translate-x-full max-lg:invisible"
           }`}
         >
           <div className="flex flex-col h-full overflow-y-auto">
@@ -136,6 +139,7 @@ export default function MemberLayout({ children }: MemberLayoutProps) {
             <div className="flex items-center h-16 px-4 sm:px-6">
               <button
                 type="button"
+                ref={menuButton}
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={sidebarOpen}
