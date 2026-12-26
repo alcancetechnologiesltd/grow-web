@@ -29,7 +29,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "baseline-browser-mapping": "^2.9.11",
     "eslint": "^9",
-    "eslint-config-next": "16.5.3",
+    "eslint-config-next": "16.0.11",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",

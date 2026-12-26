@@ -2,3 +2,9 @@ allowBuilds:
   '@tailwindcss/oxide': true
   sharp: true
   unrs-resolver: true
+
+# Releases from the last day fail pnpm's minimumReleaseAge check on the
+# server. Pinned to versions from 2026-12-22 (2026-12-26). Remove when stale.
+overrides:
+  minimatch@11: 11.0.22
+  '@isaacs/nonrecursive-glob-match': 1.1.10
