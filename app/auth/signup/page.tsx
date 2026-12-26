@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import { keepRedirect } from "@/lib/auth-redirect";
+import { authLinkFragment } from "@/lib/auth-link-params";
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -32,7 +33,9 @@ function PageInner() {
           onClose={() => router.push("/")}
           onSwitchToLogin={() => router.push(keepRedirect("/auth/login"))}
           onOpenEmailVerification={(email: string) =>
-            router.push(keepRedirect(`/auth/verify-email?email=${encodeURIComponent(email)}`))
+            router.push(
+              `${keepRedirect("/auth/verify-email")}${authLinkFragment({ email })}`,
+            )
           }
         />
       </div>

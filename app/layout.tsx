@@ -4,6 +4,7 @@ import "./globals.css";
 import Providers from "./Providers";
 import { GtmHead, GtmNoScript } from "./analytics/Analytics";
 import InteractionTracker from "./analytics/InteractionTracker";
+import GtmRouteGate from "./analytics/GtmRouteGate";
 import CookieConsent from "./components/CookieConsent";
 import {
   DEFAULT_OG_IMAGE,
@@ -101,6 +102,7 @@ export default function RootLayout({
             {children}
           </div>
           <InteractionTracker />
+          <GtmRouteGate />
           <CookieConsent />
         </Providers>
       </body>

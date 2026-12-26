@@ -106,10 +106,13 @@ export default function SignupModal(props: SignupModalProps) {
           openEmailVerification(email);
         }
       } else {
+        // grow-be limits sign-ups per IP (429); its message is not for people.
         const msg =
-          json?.message ||
-          json?.error ||
-          `Registration failed (status ${res.status})`;
+          res.status === 429
+            ? "Too many attempts. Please try again later."
+            : json?.message ||
+              json?.error ||
+              `Registration failed (status ${res.status})`;
         setError(msg);
         try {
           trackEvent("signup_failure", { error: msg });

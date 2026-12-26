@@ -6,6 +6,8 @@ import GoogleSignInButton from "./GoogleSignInButton";
 import { useAuth } from "../contexts/AuthContext";
 import { validateEmail, validatePassword } from "../../lib/validation";
 import { useRouter } from "next/navigation";
+import { keepRedirect } from "../../lib/auth-redirect";
+import { authLinkFragment } from "../../lib/auth-link-params";
 import { trackEvent, trackButtonClick } from "../analytics/eventTracking";
 import {
   getPostAuthRedirect,
@@ -95,12 +97,14 @@ export default function LoginModal({
         const msg = json?.message || json?.error || "Login failed";
         if (typeof msg === "string" && msg.includes("Email not verified")) {
           // Open verification page with email (and otp if provided)
-          const params = new URLSearchParams();
-          params.set("email", cleanEmail);
+          // In the fragment, never the query (see lib/auth-link-params).
           const otp = json?.otp || json?.code || json?.verification_code;
-          if (otp) params.set("otp", String(otp));
-
-          router.push(`/auth/verify-email?${params.toString()}`);
+          router.push(
+            `${keepRedirect("/auth/verify-email")}${authLinkFragment({
+              email: cleanEmail,
+              otp: otp ? String(otp) : "",
+            })}`,
+          );
           return;
         }
 
@@ -240,7 +244,10 @@ export default function LoginModal({
       </div>
 
       {/* Social Login */}
-      <GoogleSignInButton text="continue_with" onSignedIn={isStandalone ? undefined : onClose} />
+      <GoogleSignInButton
+        text="continue_with"
+        onSignedIn={isStandalone ? undefined : onClose}
+      />
 
       {/* Sign Up Link */}
       <div className="mt-6 text-center text-sm text-gray-600">

@@ -2,7 +2,8 @@
 
 import React from "react";
 import { keepRedirect } from "@/lib/auth-redirect";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useAuthLinkParams } from "@/lib/auth-link-params";
 import EmailVerificationModal from "../../../app/components/EmailVerificationModal";
 import {
   getPostAuthRedirect,
@@ -11,9 +12,9 @@ import {
 
 export default function VerifyEmailClient() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const email = searchParams?.get("email") || "";
-  const otp = searchParams?.get("otp") || "";
+  // From the email's link or sign-up (#email=…&otp=…, or the older
+  // ?email=…&otp=…); cleared from the address bar once read.
+  const link = useAuthLinkParams();
 
   const handleVerify = () => {
     // Check for enrollment intent and redirect accordingly
@@ -25,6 +26,9 @@ export default function VerifyEmailClient() {
       router.replace(redirectUrl);
     }, 100);
   };
+
+  if (!link) return null;
+  const { email, otp } = link;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-white p-4 text-gray-900">
