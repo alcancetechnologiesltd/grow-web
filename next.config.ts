@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { execSync } from "node:child_process";
 import withPWA from "next-pwa";
+import { SECURITY_HEADERS } from "./lib/security-headers";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -28,6 +29,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   deploymentId: deploymentId(),
+  poweredByHeader: false,
+  // HSTS, CSP, framing and the rest, on every response of both hosts
+  // (lib/security-headers.ts). Set here rather than in proxy.ts because
+  // the proxy skips /_next/static and images.
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   // Learning paths were retired; send old links to the course catalogue.
   async redirects() {
     return [
@@ -42,6 +50,7 @@ const nextConfig: NextConfig = {
  * below are serialized into sw.js, so they must not use outside variables.
  *
  *  - /api/* is never cached: responses are per user.
+ *  - Private pages (lms, dashboards, checkout, /auth) are never cached.
  *  - Page navigations and RSC payloads always go to the network first, so a
  *    page from an older build (pointing at deleted chunks) is never served
  *    while the server is reachable.
@@ -61,6 +70,26 @@ const runtimeCaching = [
       (url.searchParams.has("_rsc") || request.headers.get("RSC") === "1"),
     handler: "NetworkOnly",
     options: { cacheName: "rsc-network-only" },
+  },
+  {
+    // Signed-in and sign-in pages are never stored: the whole learning
+    // site, the dashboards, checkout and /auth. Offline, the offline page.
+    urlPattern: ({ url, request }: { url: URL; request: Request }) =>
+      request.mode === "navigate" &&
+      (url.hostname.startsWith("lms.") ||
+        /^\/(?:lms|admin-area|member-area|tutor-area|su-area|dashboard|auth|courses\/checkout|checkout|certificates|unsubscribe|reminders)(?:\/|$)/.test(
+          url.pathname,
+        )),
+    handler: "NetworkOnly",
+    options: {
+      plugins: [
+        {
+          handlerDidError: async () =>
+            (await caches.match("/offline", { ignoreSearch: true })) ??
+            Response.error(),
+        },
+      ],
+    },
   },
   {
     urlPattern: ({ request }: { request: Request }) =>
