@@ -82,7 +82,7 @@ function CoursePlayerPageInner() {
   const load = useCallback(async () => {
     setError(null);
     try {
-      const c = await fetchLearnerCourse(courseId, auth?.token);
+      const c = await fetchLearnerCourse(courseId);
       setCourse(c);
       setCourseProgress(c.progress?.progress ?? 0);
       const done: Record<string, boolean> = {};
@@ -94,14 +94,14 @@ function CoursePlayerPageInner() {
       const e = err as Error & { status?: number };
       setError({ status: e.status, message: e.message });
     }
-  }, [courseId, auth?.token]);
+  }, [courseId, auth?.signedIn]);
 
-  // Until authReady the token may not have been read yet: keep showing the
+  // Until authReady the session may not have been read yet: keep showing the
   // loading state (course stays null) rather than a signed-out/empty view.
   const authReady = auth.authReady;
   useEffect(() => {
-    if (authReady && auth?.token) load();
-  }, [authReady, auth?.token, load]);
+    if (authReady && auth?.signedIn) load();
+  }, [authReady, auth?.signedIn, load]);
 
   const flat = useMemo(() => (course ? orderedLessons(course) : []), [course]);
   const requested = search.get("lesson");
@@ -309,7 +309,7 @@ function CoursePlayerPageInner() {
       return (
         <NotOwned
           courseId={courseId}
-          token={auth?.token}
+          signedIn={auth?.signedIn}
           onStarted={load}
           onError={(message) => setError({ message })}
         />
@@ -536,7 +536,7 @@ function CoursePlayerPageInner() {
               <ProjectPanel
                 key={course.project.id}
                 project={course.project}
-                token={auth?.token}
+                signedIn={auth?.signedIn}
                 isStaff={isStaff}
                 onSubmitted={load}
               />
@@ -575,7 +575,7 @@ function CoursePlayerPageInner() {
                 key={current.lesson.id}
                 lesson={current.lesson}
                 isComplete={!!completed[current.lesson.id]}
-                token={auth?.token}
+                signedIn={auth?.signedIn}
                 onCompleted={(progress) =>
                   markDone(current.lesson.id, progress)
                 }
@@ -693,13 +693,13 @@ function CoursePlayerPageInner() {
 function LessonView({
   lesson,
   isComplete,
-  token,
+  signedIn,
   onCompleted,
   onQuizPassed,
 }: {
   lesson: Lesson;
   isComplete: boolean;
-  token?: string | null;
+  signedIn?: boolean;
   onCompleted: (courseProgress?: number) => void;
   onQuizPassed: (
     quizId: string,
@@ -729,7 +729,7 @@ function LessonView({
       completed?: boolean;
     }): Promise<boolean> => {
       try {
-        const res = await saveLessonProgress(lesson.id, p, token);
+        const res = await saveLessonProgress(lesson.id, p);
         if (res.completed && !completedRef.current)
           onCompleted(res.courseProgress);
         return true;
@@ -738,7 +738,7 @@ function LessonView({
         return false;
       }
     },
-    [lesson.id, token, onCompleted],
+    [lesson.id, onCompleted],
   );
 
   const onPlayback = (p: PlaybackProgress) => {
@@ -810,7 +810,7 @@ function LessonView({
         <QuizPanel
           key={q.id}
           quiz={q}
-          token={token}
+          signedIn={signedIn}
           onPassed={(result) => onQuizPassed(q.id, result)}
         />
       ))}
@@ -972,11 +972,11 @@ function NativeVideo({
 
 function QuizPanel({
   quiz,
-  token,
+  signedIn,
   onPassed,
 }: {
   quiz: Quiz;
-  token?: string | null;
+  signedIn?: boolean;
   onPassed: (result: { score: number; passed: boolean }) => void;
 }) {
   const questions = [...quiz.questions].sort(
@@ -1001,7 +1001,6 @@ function QuizPanel({
           questionId,
           optionId,
         })),
-        token,
       );
       setResult(r);
       trackLearning("quiz_submit", {
@@ -1086,12 +1085,12 @@ function QuizPanel({
 /** The course's final project: brief, submission form and past submissions. */
 function ProjectPanel({
   project,
-  token,
+  signedIn,
   isStaff,
   onSubmitted,
 }: {
   project: CourseProject;
-  token?: string | null;
+  signedIn?: boolean;
   isStaff: boolean;
   onSubmitted: () => void;
 }) {
@@ -1135,7 +1134,7 @@ function ProjectPanel({
 
     setBusy(true);
     try {
-      await submitProject(project.id, urls, undefined, token ?? undefined);
+      await submitProject(project.id, urls, undefined);
       setLinks([""]);
       setSuccess(true);
       trackLearning("project_submit", { links: urls.length });
@@ -1221,7 +1220,7 @@ function ProjectPanel({
             <button
               type="button"
               onClick={submit}
-              disabled={busy || !token}
+              disabled={busy || !signedIn}
               className="rounded bg-[#D84315] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
             >
               {busy ? "Submitting…" : "Submit project"}
@@ -1296,12 +1295,12 @@ function SubmissionRow({ submission }: { submission: ProjectSubmission }) {
 /** Shown when the learner doesn't own this course: buy it, or start it if free. */
 function NotOwned({
   courseId,
-  token,
+  signedIn,
   onStarted,
   onError,
 }: {
   courseId: string;
-  token?: string | null;
+  signedIn?: boolean;
   onStarted: () => void;
   onError: (message: string) => void;
 }) {
@@ -1313,7 +1312,7 @@ function NotOwned({
 
   useEffect(() => {
     let cancelled = false;
-    getCourseOffer(courseId, token)
+    getCourseOffer(courseId)
       .then((o) => {
         if (!cancelled) setOffer(o);
       })
@@ -1323,7 +1322,7 @@ function NotOwned({
     return () => {
       cancelled = true;
     };
-  }, [courseId, token, attempt]);
+  }, [courseId, attempt]);
 
   const btn =
     "mt-6 inline-block rounded bg-[#D84315] px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60";
@@ -1376,7 +1375,7 @@ function NotOwned({
             onClick={async () => {
               setBusy(true);
               try {
-                await enrolInFreeCourse(courseId, token);
+                await enrolInFreeCourse(courseId);
                 onStarted();
               } catch (err) {
                 setBusy(false);

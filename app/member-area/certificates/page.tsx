@@ -14,15 +14,15 @@ export default function CertificatesPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!auth?.authReady || !auth.token) return;
-    fetch("/api/certificates/mine", { headers: { Authorization: `Bearer ${auth.token}` }, cache: "no-store" })
+    if (!auth?.authReady || !auth.signedIn) return;
+    fetch("/api/certificates/mine", { cache: "no-store" })
       .then(async (r) => {
         if (!r.ok) throw new Error("We couldn't load your certificates.");
         return r.json();
       })
       .then((d) => setItems(d.items ?? []))
       .catch((e) => setError((e as Error).message));
-  }, [auth?.authReady, auth?.token]);
+  }, [auth?.authReady, auth?.signedIn]);
 
   return (
     <div className="space-y-6">

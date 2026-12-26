@@ -26,18 +26,15 @@ export function enrolledCourseIds(data: unknown): Set<string> {
 
 /** The ids of the visitor's courses; null while unknown or signed out. */
 export function useOwnedCourseIds(): Set<string> | null {
-  const { token, authReady } = useAuth();
+  const { signedIn, authReady } = useAuth();
   const [ids, setIds] = useState<Set<string> | null>(null);
   useEffect(() => {
-    if (!authReady || !token) {
+    if (!authReady || !signedIn) {
       setIds(null);
       return;
     }
     let cancelled = false;
-    fetch("/api/enrolments/my-enrolments", {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: "no-store",
-    })
+    fetch("/api/enrolments/my-enrolments", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data) setIds(enrolledCourseIds(data));
@@ -46,6 +43,6 @@ export function useOwnedCourseIds(): Set<string> | null {
     return () => {
       cancelled = true;
     };
-  }, [authReady, token]);
+  }, [authReady, signedIn]);
   return ids;
 }

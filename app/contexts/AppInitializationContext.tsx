@@ -52,20 +52,17 @@ export function AppInitializationProvider({
     const isPublicRoute = pathname === "/" || pathname.startsWith("/auth");
     const isMemberRoute = pathname.startsWith("/member-area");
 
-    if (auth.token && isPublicRoute) {
+    if (auth.signedIn && isPublicRoute) {
       // The server just signed this person out: stay on sign-in. The
       // sign-in page does its own (checked) redirect after signing in.
       if (sessionExpiredInUrl() || pathname === "/auth/login") return;
       // Signed in on the home or auth pages: go where they were headed
       // (?redirect=...), else to their own area by role (/dashboard decides
-      // on the server). Check with the server first: a token the browser
-      // kept may have expired or been revoked, and sending that to the
+      // on the server). Check with the server first: a session the browser
+      // remembers may have expired or been revoked, and sending that to the
       // dashboard bounces straight back here.
       let cancelled = false;
-      fetch("/api/users/me", {
-        headers: { Authorization: `Bearer ${auth.token}` },
-        cache: "no-store",
-      })
+      fetch("/api/users/me", { cache: "no-store" })
         .then((res) => {
           // 401: Providers' fetch watcher clears the session; stay here.
           if (!cancelled && res.status !== 401) router.replace(getPostAuthRedirect());
@@ -77,10 +74,10 @@ export function AppInitializationProvider({
       return () => {
         cancelled = true;
       };
-    } else if (!auth.token && isMemberRoute) {
+    } else if (!auth.signedIn && isMemberRoute) {
       router.replace(`/auth/login?redirect=${encodeURIComponent(pathname)}`);
     }
-  }, [auth.authReady, auth.token, pathname, router]);
+  }, [auth.authReady, auth.signedIn, pathname, router]);
 
   return (
     <AppInitializationContext.Provider

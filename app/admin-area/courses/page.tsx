@@ -36,11 +36,11 @@ export default function AdminCoursesPage() {
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setLoadError(null);
     try {
       const [list, cats] = await Promise.all([
-        builderApi(auth.token).listCourses(),
+        builderApi().listCourses(),
         fetchCategories(),
       ]);
       setCourses(list);
@@ -48,7 +48,7 @@ export default function AdminCoursesPage() {
     } catch (err) {
       setLoadError((err as Error).message || "Couldn't load courses.");
     }
-  }, [auth?.token]);
+  }, [auth?.signedIn]);
 
   useEffect(() => {
     load();
@@ -60,7 +60,7 @@ export default function AdminCoursesPage() {
     setSaving(true);
     setError(null);
     try {
-      const created = await builderApi(auth?.token).createCourse({
+      const created = await builderApi().createCourse({
         title: form.title.trim(),
         slug: courseSlug(form.title),
         description: form.description.trim() || undefined,

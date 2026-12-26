@@ -53,7 +53,7 @@ export default function CampaignPage() {
   const router = useRouter();
   const auth = useAuth();
   const me = useVerifiedUser();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
 
   const [campaign, setCampaign] = useState<Campaign | null>(null);
   const [form, setForm] = useState<CampaignFields | null>(null);
@@ -67,16 +67,16 @@ export default function CampaignPage() {
   const [testTo, setTestTo] = useState("");
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     try {
-      const c = await fetchCampaign(token, id);
+      const c = await fetchCampaign(id);
       setCampaign(c);
       setForm((f) => (f && c.status === "DRAFT" ? f : pick(c)));
       setSaved(pick(c));
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [token, id]);
+  }, [signedIn, id]);
   useEffect(() => {
     load();
   }, [load]);
@@ -113,24 +113,24 @@ export default function CampaignPage() {
 
   // Live preview and audience size, shortly after typing stops.
   useEffect(() => {
-    if (!form || !token) return;
+    if (!form || !signedIn) return;
     const t = setTimeout(() => {
-      previewCampaign(token, form)
+      previewCampaign(form)
         .then((r) => setPreview(r.html))
         .catch(() => undefined);
     }, 500);
     return () => clearTimeout(t);
-  }, [form, token]);
+  }, [form, signedIn]);
   useEffect(() => {
-    if (!form || !token || !editable) return;
+    if (!form || !signedIn || !editable) return;
     if (NEEDS_COURSE.includes(form.audience) && !form.audienceCourseId) {
       setAudienceSize(null);
       return;
     }
-    audienceCount(token, form.audience, form.audienceCourseId, inactiveDays)
+    audienceCount(form.audience, form.audienceCourseId, inactiveDays)
       .then((r) => setAudienceSize(r.count))
       .catch(() => setAudienceSize(null));
-  }, [form?.audience, form?.audienceCourseId, form?.audienceInactiveDays, token, editable]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [form?.audience, form?.audienceCourseId, form?.audienceInactiveDays, signedIn, editable]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Warn before leaving with unsaved changes.
   const dirtyRef = useRef(false);
@@ -176,7 +176,7 @@ export default function CampaignPage() {
 
   const save = () =>
     act("save", async () => {
-      const c = await updateCampaign(token, id, form!);
+      const c = await updateCampaign(id, form!);
       setCampaign(c);
       setSaved(pick(c));
       setForm(pick(c));
@@ -185,7 +185,7 @@ export default function CampaignPage() {
   const sendTest = async () => {
     if (dirty && !(await save())) return;
     await act("test", async () => {
-      const r = await sendTestCampaign(token, id, testTo.trim() || undefined);
+      const r = await sendTestCampaign(id, testTo.trim() || undefined);
       setNotice(`Test sent to ${r.to}. Check the inbox (and spam folder).`);
     });
   };
@@ -199,7 +199,7 @@ export default function CampaignPage() {
       )
     )
       return;
-    await act("send", async () => setCampaign(await startCampaign(token, id)), "Sending has started.");
+    await act("send", async () => setCampaign(await startCampaign(id)), "Sending has started.");
   };
 
   if (!campaign || !form) {
@@ -241,7 +241,7 @@ export default function CampaignPage() {
             disabled={!!busy}
             onClick={() =>
               act("dup", async () => {
-                const c = await duplicateCampaign(token, id);
+                const c = await duplicateCampaign(id);
                 router.push(`/su-area/emails/${c.id}`);
               })
             }
@@ -256,7 +256,7 @@ export default function CampaignPage() {
               onClick={() => {
                 if (window.confirm("Delete this draft?"))
                   act("delete", async () => {
-                    await deleteCampaign(token, id);
+                    await deleteCampaign(id);
                     router.push("/su-area/emails");
                   });
               }}
@@ -299,7 +299,7 @@ export default function CampaignPage() {
                 disabled={!!busy}
                 onClick={() => {
                   if (window.confirm("Stop sending? Emails already sent stay sent."))
-                    act("cancel", async () => setCampaign(await cancelCampaign(token, id)), "Sending stopped.");
+                    act("cancel", async () => setCampaign(await cancelCampaign(id)), "Sending stopped.");
                 }}
                 className="inline-flex items-center gap-2 rounded border border-red-200 bg-white px-3 py-2 text-sm text-red-700 hover:bg-red-50"
               >
@@ -420,7 +420,7 @@ export default function CampaignPage() {
               </p>
             )}
             {editable && inactive && form.audienceCourseId && (
-              <InactiveLearners token={token} courseId={form.audienceCourseId} days={inactiveDays ?? DEFAULT_INACTIVE_DAYS} />
+              <InactiveLearners signedIn={signedIn} courseId={form.audienceCourseId} days={inactiveDays ?? DEFAULT_INACTIVE_DAYS} />
             )}
           </fieldset>
 

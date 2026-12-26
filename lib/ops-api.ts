@@ -5,12 +5,10 @@
 
 export async function opsCall<T>(
   path: string,
-  token?: string | null,
   init: { method?: string; body?: unknown } = {},
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (init.body !== undefined) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(`/api/builder/${path}`, {
     method: init.method ?? "GET",
     headers,
@@ -47,9 +45,8 @@ export type AuditEntry = {
 };
 
 export const fetchAudit = (
-  token: string | null | undefined,
   q: { action?: string; targetType?: string; targetId?: string; page?: number; limit?: number },
-) => opsCall<{ items: AuditEntry[]; total: number; page: number; limit: number }>(`admin/audit${qs(q)}`, token);
+) => opsCall<{ items: AuditEntry[]; total: number; page: number; limit: number }>(`admin/audit${qs(q)}`);
 
 // ─── One user ────────────────────────────────────────────────────────────
 
@@ -98,8 +95,8 @@ export type UserDetail = {
   history: AuditEntry[];
 };
 
-export const fetchUserDetail = (token: string | null | undefined, id: string) =>
-  opsCall<UserDetail>(`admin/users/${id}`, token);
+export const fetchUserDetail = (id: string) =>
+  opsCall<UserDetail>(`admin/users/${id}`);
 
 export type UserAction =
   | "resend-verification"
@@ -110,17 +107,17 @@ export type UserAction =
   | "suspend"
   | "unsuspend";
 
-export const userAction = (token: string | null | undefined, id: string, action: UserAction, reason?: string) =>
-  opsCall<{ ok: true }>(`admin/users/${id}/${action}`, token, { method: "POST", body: reason ? { reason } : {} });
+export const userAction = (id: string, action: UserAction, reason?: string) =>
+  opsCall<{ ok: true }>(`admin/users/${id}/${action}`, { method: "POST", body: reason ? { reason } : {} });
 
-export const grantCourse = (token: string | null | undefined, id: string, courseId: string, note?: string) =>
-  opsCall<{ ok: true }>(`admin/users/${id}/courses`, token, { method: "POST", body: { courseId, note } });
+export const grantCourse = (id: string, courseId: string, note?: string) =>
+  opsCall<{ ok: true }>(`admin/users/${id}/courses`, { method: "POST", body: { courseId, note } });
 
-export const revokeCourse = (token: string | null | undefined, id: string, courseId: string, reason?: string) =>
-  opsCall<{ ok: true }>(`admin/users/${id}/courses/${courseId}/revoke`, token, { method: "POST", body: { reason } });
+export const revokeCourse = (id: string, courseId: string, reason?: string) =>
+  opsCall<{ ok: true }>(`admin/users/${id}/courses/${courseId}/revoke`, { method: "POST", body: { reason } });
 
-export const deleteUserAccount = (token: string | null | undefined, id: string) =>
-  opsCall<{ ok: true }>(`admin/users/${id}`, token, { method: "DELETE" });
+export const deleteUserAccount = (id: string) =>
+  opsCall<{ ok: true }>(`admin/users/${id}`, { method: "DELETE" });
 
 // ─── Payments ────────────────────────────────────────────────────────────
 
@@ -155,25 +152,23 @@ export type PaymentSummary = {
 };
 
 export const fetchPayments = (
-  token: string | null | undefined,
   q: { search?: string; status?: string; days?: number; page?: number; limit?: number },
-) => opsCall<{ items: PaymentRow[]; total: number; page: number; limit: number }>(`admin/payments${qs(q)}`, token);
+) => opsCall<{ items: PaymentRow[]; total: number; page: number; limit: number }>(`admin/payments${qs(q)}`);
 
-export const fetchPaymentSummary = (token: string | null | undefined, days = 30) =>
-  opsCall<PaymentSummary>(`admin/payments-summary${qs({ days })}`, token);
+export const fetchPaymentSummary = (days = 30) =>
+  opsCall<PaymentSummary>(`admin/payments-summary${qs({ days })}`);
 
-export const fetchPayment = (token: string | null | undefined, reference: string) =>
-  opsCall<any>(`admin/payments/${encodeURIComponent(reference)}`, token);
+export const fetchPayment = (reference: string) =>
+  opsCall<any>(`admin/payments/${encodeURIComponent(reference)}`);
 
-export const recheckPayment = (token: string | null | undefined, reference: string) =>
+export const recheckPayment = (reference: string) =>
   opsCall<{ before: string; status: string; provider: string | null }>(
     `admin/payments/${encodeURIComponent(reference)}/recheck`,
-    token,
     { method: "POST" },
   );
 
-export const refundPayment = (token: string | null | undefined, reference: string, reason?: string) =>
-  opsCall<{ ok: true }>(`admin/payments/${encodeURIComponent(reference)}/refund`, token, {
+export const refundPayment = (reference: string, reason?: string) =>
+  opsCall<{ ok: true }>(`admin/payments/${encodeURIComponent(reference)}/refund`, {
     method: "POST",
     body: { reason },
   });
@@ -213,16 +208,14 @@ export type ReviewPage = {
 };
 
 export const fetchReviews = (
-  token: string | null | undefined,
   q: { status?: "pending" | "reviewed"; courseId?: string; page?: number; limit?: number },
-) => opsCall<ReviewPage>(`admin/reviews${qs(q)}`, token);
+) => opsCall<ReviewPage>(`admin/reviews${qs(q)}`);
 
 export const gradeSubmission = (
-  token: string | null | undefined,
   kind: "project" | "milestone",
   id: string,
   body: { grade: number; outcome: "passed" | "needs_work"; feedback: string },
-) => opsCall<{ ok: true }>(`admin/reviews/${kind}/${id}/grade`, token, { method: "POST", body });
+) => opsCall<{ ok: true }>(`admin/reviews/${kind}/${id}/grade`, { method: "POST", body });
 
 // ─── Certificates ────────────────────────────────────────────────────────
 
@@ -238,22 +231,20 @@ export type CertificateRow = {
 };
 
 export const fetchCertificates = (
-  token: string | null | undefined,
   q: { search?: string; status?: string; page?: number; limit?: number },
 ) =>
   opsCall<{ items: CertificateRow[]; total: number; page: number; limit: number; counts: Record<string, number> }>(
     `admin/certificates${qs(q)}`,
-    token,
   );
 
-export const issueCertificate = (token: string | null | undefined, userId: string, courseId: string, note?: string) =>
-  opsCall<{ id: string; serial: string }>("admin/certificates", token, { method: "POST", body: { userId, courseId, note } });
+export const issueCertificate = (userId: string, courseId: string, note?: string) =>
+  opsCall<{ id: string; serial: string }>("admin/certificates", { method: "POST", body: { userId, courseId, note } });
 
-export const revokeCertificate = (token: string | null | undefined, id: string, reason?: string) =>
-  opsCall<{ ok: true }>(`admin/certificates/${id}/revoke`, token, { method: "POST", body: { reason } });
+export const revokeCertificate = (id: string, reason?: string) =>
+  opsCall<{ ok: true }>(`admin/certificates/${id}/revoke`, { method: "POST", body: { reason } });
 
-export const reinstateCertificate = (token: string | null | undefined, id: string) =>
-  opsCall<{ ok: true }>(`admin/certificates/${id}/reinstate`, token, { method: "POST" });
+export const reinstateCertificate = (id: string) =>
+  opsCall<{ ok: true }>(`admin/certificates/${id}/reinstate`, { method: "POST" });
 
 // ─── System health, errors, alerts, content ──────────────────────────────
 
@@ -281,19 +272,19 @@ export type AlertSettings = { recipients: string[]; digest: boolean; instant: bo
 export type ContentIssue = { severity: "error" | "warning" | "info"; type: string; courseId: string; courseTitle: string; where: string; message: string };
 export type ContentReport = { ranAt: string | null; durationMs?: number; coursesChecked?: number; videosChecked?: number; issues: ContentIssue[] };
 
-export const fetchHealth = (token?: string | null) => opsCall<HealthReport>("admin/health", token);
-export const fetchErrors = (token: string | null | undefined, q: { days?: number; includeResolved?: boolean }) =>
-  opsCall<{ items: ErrorRow[] }>(`admin/errors${qs({ days: q.days, includeResolved: q.includeResolved ? "true" : undefined })}`, token);
-export const resolveError = (token: string | null | undefined, id: string) =>
-  opsCall<{ ok: true }>(`admin/errors/${id}/resolve`, token, { method: "POST" });
-export const fetchAlertSettings = (token?: string | null) => opsCall<AlertSettings>("admin/alerts", token);
-export const saveAlertSettings = (token: string | null | undefined, body: Partial<AlertSettings>) =>
-  opsCall<AlertSettings>("admin/alerts", token, { method: "PUT", body });
-export const sendDigestNow = (token?: string | null) =>
-  opsCall<{ sentTo: string[] }>("admin/alerts/digest", token, { method: "POST" });
-export const fetchContentHealth = (token?: string | null) => opsCall<ContentReport>("admin/content-health", token);
-export const runContentHealth = (token?: string | null) =>
-  opsCall<ContentReport>("admin/content-health/run", token, { method: "POST" });
+export const fetchHealth = () => opsCall<HealthReport>("admin/health");
+export const fetchErrors = (q: { days?: number; includeResolved?: boolean }) =>
+  opsCall<{ items: ErrorRow[] }>(`admin/errors${qs({ days: q.days, includeResolved: q.includeResolved ? "true" : undefined })}`);
+export const resolveError = (id: string) =>
+  opsCall<{ ok: true }>(`admin/errors/${id}/resolve`, { method: "POST" });
+export const fetchAlertSettings = () => opsCall<AlertSettings>("admin/alerts");
+export const saveAlertSettings = (body: Partial<AlertSettings>) =>
+  opsCall<AlertSettings>("admin/alerts", { method: "PUT", body });
+export const sendDigestNow = () =>
+  opsCall<{ sentTo: string[] }>("admin/alerts/digest", { method: "POST" });
+export const fetchContentHealth = () => opsCall<ContentReport>("admin/content-health");
+export const runContentHealth = () =>
+  opsCall<ContentReport>("admin/content-health/run", { method: "POST" });
 
 // ─── Insights ────────────────────────────────────────────────────────────
 
@@ -341,12 +332,12 @@ export type SearchReport = {
   empty: { term: string; count: number; last: string }[];
 };
 
-export const fetchFunnel = (token: string | null | undefined, days = 30) => opsCall<FunnelReport>(`admin/insights/funnel${qs({ days })}`, token);
-export const fetchLearning = (token?: string | null) => opsCall<{ items: LearningRow[] }>("admin/insights/learning", token);
-export const fetchCourseLearning = (token: string | null | undefined, courseId: string) =>
-  opsCall<CourseLearning>(`admin/insights/learning/${courseId}`, token);
-export const fetchSearchInsights = (token: string | null | undefined, days = 30) =>
-  opsCall<SearchReport>(`admin/insights/search${qs({ days })}`, token);
+export const fetchFunnel = (days = 30) => opsCall<FunnelReport>(`admin/insights/funnel${qs({ days })}`);
+export const fetchLearning = () => opsCall<{ items: LearningRow[] }>("admin/insights/learning");
+export const fetchCourseLearning = (courseId: string) =>
+  opsCall<CourseLearning>(`admin/insights/learning/${courseId}`);
+export const fetchSearchInsights = (days = 30) =>
+  opsCall<SearchReport>(`admin/insights/search${qs({ days })}`);
 
 export const pct = (v: number | null | undefined) => (v == null ? "–" : `${Math.round(v * 100)}%`);
 
@@ -370,15 +361,14 @@ export type Coupon = {
 };
 export type CouponInput = Partial<Omit<Coupon, "id" | "redemptions" | "discountGivenUsd" | "createdAt">>;
 
-export const fetchCoupons = (token?: string | null) => opsCall<{ items: Coupon[] }>("admin/coupons", token);
-export const createCoupon = (token: string | null | undefined, body: CouponInput) =>
-  opsCall<Coupon>("admin/coupons", token, { method: "POST", body });
-export const updateCoupon = (token: string | null | undefined, id: string, body: CouponInput) =>
-  opsCall<Coupon>(`admin/coupons/${id}`, token, { method: "PATCH", body });
-export const fetchRedemptions = (token: string | null | undefined, id: string) =>
+export const fetchCoupons = () => opsCall<{ items: Coupon[] }>("admin/coupons");
+export const createCoupon = (body: CouponInput) =>
+  opsCall<Coupon>("admin/coupons", { method: "POST", body });
+export const updateCoupon = (id: string, body: CouponInput) =>
+  opsCall<Coupon>(`admin/coupons/${id}`, { method: "PATCH", body });
+export const fetchRedemptions = (id: string) =>
   opsCall<{ items: { id: string; createdAt: string; discountUsd: number; reference: string | null; course: string | null; user: { id: string; name: string | null; email: string | null } }[] }>(
     `admin/coupons/${id}/redemptions`,
-    token,
   );
 
 // ─── Site banner and maintenance ─────────────────────────────────────────
@@ -395,6 +385,6 @@ export type Banner = {
 };
 export type Maintenance = { active: boolean; message: string; endsAt: string | null };
 
-export const fetchSiteSettings = (token?: string | null) => opsCall<{ banner: Banner; maintenance: Maintenance }>("admin/site", token);
-export const saveSiteSettings = (token: string | null | undefined, body: { banner?: Partial<Banner>; maintenance?: Partial<Maintenance> }) =>
-  opsCall<{ banner: Banner; maintenance: Maintenance }>("admin/site", token, { method: "PUT", body });
+export const fetchSiteSettings = () => opsCall<{ banner: Banner; maintenance: Maintenance }>("admin/site");
+export const saveSiteSettings = (body: { banner?: Partial<Banner>; maintenance?: Partial<Maintenance> }) =>
+  opsCall<{ banner: Banner; maintenance: Maintenance }>("admin/site", { method: "PUT", body });

@@ -64,9 +64,9 @@ function Emails() {
   const [overview, setOverview] = useState<EmailOverview | null>(null);
 
   const loadOverview = useCallback(() => {
-    if (!auth?.token) return;
-    fetchEmailOverview(auth.token).then(setOverview).catch(() => undefined);
-  }, [auth?.token]);
+    if (!auth?.signedIn) return;
+    fetchEmailOverview().then(setOverview).catch(() => undefined);
+  }, [auth?.signedIn]);
   useEffect(loadOverview, [loadOverview]);
 
   const tabClass = (active: boolean) =>
@@ -127,11 +127,11 @@ function Emails() {
       </div>
 
       {tab === "campaigns" ? (
-        <Campaigns token={auth?.token} />
+        <Campaigns signedIn={auth?.signedIn} />
       ) : tab === "reminders" ? (
-        <AutoReminders token={auth?.token} />
+        <AutoReminders signedIn={auth?.signedIn} />
       ) : (
-        <Subscribers token={auth?.token} onChange={loadOverview} />
+        <Subscribers signedIn={auth?.signedIn} onChange={loadOverview} />
       )}
     </div>
   );
@@ -149,18 +149,18 @@ function Stat({ label, value, note }: { label: string; value?: number; note?: st
   );
 }
 
-function Campaigns({ token }: { token?: string | null }) {
+function Campaigns({ signedIn }: { signedIn?: boolean }) {
   const router = useRouter();
   const [items, setItems] = useState<Campaign[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
-    fetchCampaigns(token)
+    if (!signedIn) return;
+    fetchCampaigns()
       .then((r) => setItems(r.items))
       .catch((e) => setError((e as Error).message));
-  }, [token]);
+  }, [signedIn]);
 
   const today = () =>
     new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -168,7 +168,6 @@ function Campaigns({ token }: { token?: string | null }) {
     setCreating(true);
     try {
       const c = await createCampaign(
-        token,
         kind === "reminder"
           ? {
               name: `Inactive learner reminder ${today()}`,
@@ -278,7 +277,7 @@ function Campaigns({ token }: { token?: string | null }) {
   );
 }
 
-function Subscribers({ token, onChange }: { token?: string | null; onChange: () => void }) {
+function Subscribers({ signedIn, onChange }: { signedIn?: boolean; onChange: () => void }) {
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("SUBSCRIBED");
@@ -291,17 +290,17 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
   const [invite, setInvite] = useState("");
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     setLoading(true);
     setError(null);
     try {
-      setData(await fetchSubscribers(token, { search: query, status, page, limit: PAGE_SIZE }));
+      setData(await fetchSubscribers({ search: query, status, page, limit: PAGE_SIZE }));
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setLoading(false);
     }
-  }, [token, query, status, page]);
+  }, [signedIn, query, status, page]);
   useEffect(() => {
     load();
   }, [load]);
@@ -368,7 +367,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
             run(
               "accounts",
               async () => {
-                const r = await addAllAccounts(token);
+                const r = await addAllAccounts();
                 setNotice(`Added ${r.added} account${r.added === 1 ? "" : "s"} and emailed ${r.notified} of them.${r.skipped ? ` ${r.skipped} already had a choice on record and were left alone.` : ""}`);
               },
               "",
@@ -382,7 +381,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
         <button
           type="button"
           onClick={() =>
-            downloadSubscribersCsv(token, { search: query, status }).catch((e) =>
+            downloadSubscribersCsv({ search: query, status }).catch((e) =>
               setError((e as Error).message),
             )
           }
@@ -401,7 +400,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
           if (!email) return;
           run(
             "invite",
-            () => inviteSubscriber(token, email),
+            () => inviteSubscriber(email),
             `Confirmation email sent to ${email}. They'll be added once they click the link.`,
           ).then(() => setInvite(""));
         }}
@@ -487,7 +486,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
                           disabled={busy === s.id}
                           onClick={() => {
                             if (window.confirm(`Unsubscribe ${s.email}? They won't get campaigns until they subscribe again themselves.`))
-                              run(s.id, () => adminUnsubscribe(token, s.id), `${s.email} is unsubscribed.`);
+                              run(s.id, () => adminUnsubscribe(s.id), `${s.email} is unsubscribed.`);
                           }}
                           className="rounded border border-gray-200 p-1.5 text-gray-600 hover:bg-gray-50"
                         >
@@ -501,7 +500,7 @@ function Subscribers({ token, onChange }: { token?: string | null; onChange: () 
                         disabled={busy === s.id}
                         onClick={() => {
                           if (window.confirm(`Delete every record of ${s.email} from the email list? Use this for data deletion requests. This can't be undone.`))
-                            run(s.id, () => deleteSubscriber(token, s.id), `${s.email} was deleted from the list.`);
+                            run(s.id, () => deleteSubscriber(s.id), `${s.email} was deleted from the list.`);
                         }}
                         className="rounded border border-gray-200 p-1.5 text-red-600 hover:bg-red-50"
                       >

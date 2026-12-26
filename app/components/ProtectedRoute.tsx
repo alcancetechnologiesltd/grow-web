@@ -29,7 +29,7 @@ export default function ProtectedRoute({
 }: ProtectedRouteProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, token, authReady } = useAuth();
+  const { user, signedIn, authReady } = useAuth();
   const verified = useVerifiedUser();
   const [state, setState] = useState<"checking" | "allowed" | "denied">(
     "checking",
@@ -53,7 +53,7 @@ export default function ProtectedRoute({
     }
     // The stored session hasn't been read yet: don't treat that as signed out.
     if (!authReady) return;
-    if (!token) {
+    if (!signedIn) {
       setState("denied");
       router.replace(`/auth/login?redirect=${encodeURIComponent(pathname)}`);
       return;
@@ -72,7 +72,7 @@ export default function ProtectedRoute({
       return;
     }
     setState("allowed");
-  }, [pathname, role, token, authReady, requiredRoles, router]);
+  }, [pathname, role, signedIn, authReady, requiredRoles, router]);
 
   if (state === "checking") {
     // The server layout already checked this session and role for this

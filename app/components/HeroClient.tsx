@@ -16,9 +16,9 @@ function useHydrated() {
 }
 
 export function HeroActions() {
-  const { token } = useAuth();
+  const auth = useAuth();
   const hydrated = useHydrated();
-  const signedIn = hydrated && !!token;
+  const signedIn = hydrated && auth.signedIn;
   return (
     <>
       <a

@@ -164,14 +164,8 @@ async function json<T>(res: Response): Promise<T> {
   return data as T;
 }
 
-const authHeaders = (token?: string | null): Record<string, string> =>
-  token ? { Authorization: `Bearer ${token}` } : {};
-
-export const fetchLearnerCourse = (courseId: string, token?: string | null) =>
-  fetch(`/api/users-courses/${courseId}`, {
-    headers: authHeaders(token),
-    cache: "no-store",
-  }).then((r) => json<LearnerCourse>(r));
+export const fetchLearnerCourse = (courseId: string) =>
+  fetch(`/api/users-courses/${courseId}`, { cache: "no-store" }).then((r) => json<LearnerCourse>(r));
 
 export const saveLessonProgress = (
   lessonId: string,
@@ -180,11 +174,10 @@ export const saveLessonProgress = (
     watchedPercent?: number;
     completed?: boolean;
   },
-  token?: string | null,
 ) =>
   fetch(`/api/users-courses/lessons/${lessonId}/progress`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...authHeaders(token) },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     keepalive: true, // lets the last update finish when the page closes
   }).then((r) => json<LessonProgressResult>(r));
@@ -192,11 +185,10 @@ export const saveLessonProgress = (
 export const submitQuiz = (
   quizId: string,
   answers: { questionId: string; optionId: string }[],
-  token?: string | null,
 ) =>
   fetch(`/api/users-courses/quizzes/${quizId}/submit`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...authHeaders(token) },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ answers }),
   }).then((r) =>
     json<{ score: number; passed: boolean; attemptNumber: number }>(r),
@@ -212,11 +204,8 @@ export type MyCourse = {
   progress: number;
 };
 
-export const fetchMyCourses = (token?: string | null) =>
-  fetch(`/api/enrolments/my-enrolments`, {
-    headers: authHeaders(token),
-    cache: "no-store",
-  })
+export const fetchMyCourses = () =>
+  fetch(`/api/enrolments/my-enrolments`, { cache: "no-store" })
     .then((r) => json<unknown>(r))
     .then((data) => {
       const list = Array.isArray(data)

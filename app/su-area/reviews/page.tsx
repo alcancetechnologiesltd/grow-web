@@ -11,7 +11,7 @@ import { Loading, Notice, PageTitle, Pill, Stat, btn, btnPrimary, field } from "
 /** Final projects and milestones waiting for a review, oldest first. */
 export default function ReviewsPage() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [status, setStatus] = useState<"pending" | "reviewed">("pending");
   const [data, setData] = useState<ReviewPage | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -19,14 +19,14 @@ export default function ReviewsPage() {
   const [open, setOpen] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     setError(null);
     try {
-      setData(await fetchReviews(token, { status, limit: 50 }));
+      setData(await fetchReviews({ status, limit: 50 }));
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [token, status]);
+  }, [signedIn, status]);
   useEffect(() => {
     load();
   }, [load]);
@@ -74,7 +74,7 @@ export default function ReviewsPage() {
               open={open === r.id}
               onToggle={() => setOpen(open === r.id ? null : r.id)}
               onGrade={async (body) => {
-                await gradeSubmission(token, r.kind, r.id, body);
+                await gradeSubmission(r.kind, r.id, body);
                 setNotice(`Review sent to ${r.user.name || r.user.email}.`);
                 setOpen(null);
                 await load();

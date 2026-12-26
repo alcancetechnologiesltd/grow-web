@@ -87,11 +87,9 @@ async function call<T>(
   path: string,
   method = "GET",
   body?: unknown,
-  token?: string | null,
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(`/api/builder/${path}`, {
     method,
     headers,
@@ -108,11 +106,11 @@ async function call<T>(
   return data as T;
 }
 
-export const builderApi = (token?: string | null) => ({
+export const builderApi = () => ({
   listCourses: () =>
-    call<CourseListItem[]>("admin/courses", "GET", undefined, token),
+    call<CourseListItem[]>("admin/courses", "GET"),
   getCourse: (id: string) =>
-    call<BuilderCourse>(`admin/courses/${id}`, "GET", undefined, token),
+    call<BuilderCourse>(`admin/courses/${id}`, "GET"),
   createCourse: (data: {
     title: string;
     slug: string;
@@ -124,7 +122,6 @@ export const builderApi = (token?: string | null) => ({
       "courses",
       "POST",
       { ...data, price: 0, published: false },
-      token,
     ),
   updateCourse: (
     id: string,
@@ -140,29 +137,27 @@ export const builderApi = (token?: string | null) => ({
       isDiscountActive: boolean;
       tutorId: string | null;
     }>,
-  ) => call<unknown>(`courses/${id}`, "PATCH", data, token),
+  ) => call<unknown>(`courses/${id}`, "PATCH", data),
   addModule: (courseId: string, title: string) =>
     call<BuilderModule>(
       `admin/courses/${courseId}/modules`,
       "POST",
       { title },
-      token,
     ),
   updateModule: (id: string, data: { title?: string; description?: string }) =>
-    call<BuilderModule>(`admin/modules/${id}`, "PATCH", data, token),
+    call<BuilderModule>(`admin/modules/${id}`, "PATCH", data),
   deleteModule: (id: string) =>
-    call<unknown>(`admin/modules/${id}`, "DELETE", undefined, token),
+    call<unknown>(`admin/modules/${id}`, "DELETE"),
   addLesson: (moduleId: string, title: string) =>
     call<BuilderLesson>(
       `admin/modules/${moduleId}/lessons`,
       "POST",
       { title },
-      token,
     ),
   renameLesson: (id: string, title: string) =>
-    call<BuilderLesson>(`admin/lessons/${id}`, "PATCH", { title }, token),
+    call<BuilderLesson>(`admin/lessons/${id}`, "PATCH", { title }),
   deleteLesson: (id: string) =>
-    call<unknown>(`admin/lessons/${id}`, "DELETE", undefined, token),
+    call<unknown>(`admin/lessons/${id}`, "DELETE"),
   saveContents: (lessonId: string, contents: BuilderContent[]) =>
     call<BuilderContent[]>(
       `admin/lessons/${lessonId}/contents`,
@@ -176,7 +171,6 @@ export const builderApi = (token?: string | null) => ({
           ...(c.duration ? { duration: c.duration } : {}),
         })),
       },
-      token,
     ),
   saveQuiz: (
     lessonId: string,
@@ -200,23 +194,19 @@ export const builderApi = (token?: string | null) => ({
           })),
         })),
       },
-      token,
     ),
   deleteQuiz: (lessonId: string) =>
-    call<unknown>(`admin/lessons/${lessonId}/quiz`, "DELETE", undefined, token),
+    call<unknown>(`admin/lessons/${lessonId}/quiz`, "DELETE"),
   reorder: (courseId: string, modules: { id: string; lessonIds: string[] }[]) =>
     call<BuilderCourse>(
       `admin/courses/${courseId}/order`,
       "PUT",
       { modules },
-      token,
     ),
   youtube: (url: string) =>
     call<YouTubeInfo>(
       `admin/youtube?url=${encodeURIComponent(url)}`,
       "GET",
-      undefined,
-      token,
     ),
 });
 

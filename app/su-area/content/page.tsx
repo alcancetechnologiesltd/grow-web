@@ -13,22 +13,22 @@ const SEV = { error: ["Broken", "bad"], warning: ["Fix soon", "warn"], info: ["N
 /** Broken videos, empty lessons, quizzes without answers, missing basics. */
 export default function ContentHealthPage() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [report, setReport] = useState<ContentReport | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [severity, setSeverity] = useState<"" | "error" | "warning" | "info">("");
 
   useEffect(() => {
-    if (!token) return;
-    fetchContentHealth(token).then(setReport).catch((e) => setError((e as Error).message));
-  }, [token]);
+    if (!signedIn) return;
+    fetchContentHealth().then(setReport).catch((e) => setError((e as Error).message));
+  }, [signedIn]);
 
   const run = async () => {
     setRunning(true);
     setError(null);
     try {
-      setReport(await runContentHealth(token));
+      setReport(await runContentHealth());
     } catch (e) {
       setError((e as Error).message);
     } finally {

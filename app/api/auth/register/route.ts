@@ -1,14 +1,21 @@
 import { backendHeaders } from "@/lib/backend";
+import { signInResponse } from "@/lib/session-cookies";
 import { NextResponse } from "next/server";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
 
+/**
+ * Create an account. grow-be normally answers "check your email" without
+ * signing in; if it ever signs in, the token is handled the same way.
+ * Any token grow-be returns goes into the httpOnly sign-in cookies (see
+ * lib/session-cookies.ts) and is removed from the body the page gets.
+ */
 export async function POST(req: Request) {
   if (!API_KEY) {
     return NextResponse.json(
       { error: "Server misconfiguration: API_KEY missing" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
@@ -22,54 +29,17 @@ export async function POST(req: Request) {
         ...(await backendHeaders(req)),
       },
       body: JSON.stringify(body),
+      cache: "no-store",
     });
-
     const text = await res.text();
-    let jsonResponse;
-
-    try {
-      jsonResponse = JSON.parse(text);
-    } catch {
-      jsonResponse = null;
-    }
-
-    const contentType = res.headers.get("content-type") || "application/json";
-
-    // If registration was successful and returned a token, set the cookie
-    if (res.ok && jsonResponse) {
-      const token =
-        jsonResponse?.access_token ||
-        jsonResponse?.accessToken ||
-        jsonResponse?.token;
-
-      if (token) {
-        const response = new NextResponse(text, {
-          status: res.status,
-          headers: { "Content-Type": contentType },
-        });
-
-        // Set HTTP-only cookie with the access token
-        response.cookies.set("accessToken", token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "lax",
-          maxAge: 60 * 60 * 24 * 7, // 7 days
-          path: "/",
-        });
-
-        return response;
-      }
-    }
-
-    return new NextResponse(text, {
-      status: res.status,
-      headers: { "Content-Type": contentType },
-    });
-  } catch (err: any) {
-    console.error("Proxy register error", err);
-    return NextResponse.json(
-      { error: "Proxy request failed" },
-      { status: 502 }
+    return signInResponse(
+      res.status,
+      text,
+      res.headers.get("content-type") || "application/json",
+      req.headers.get("host"),
     );
+  } catch (err) {
+    console.error("Proxy register error", err);
+    return NextResponse.json({ error: "Proxy request failed" }, { status: 502 });
   }
 }

@@ -25,11 +25,11 @@ export default function EmailPreferences() {
   const [saved, setSaved] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!auth?.authReady || !auth.token) return;
-    myEmailPreference(auth.token)
+    if (!auth?.authReady || !auth.signedIn) return;
+    myEmailPreference()
       .then(setPref)
       .catch((e) => setError((e as Error).message));
-  }, [auth?.authReady, auth?.token]);
+  }, [auth?.authReady, auth?.signedIn]);
 
   const toggle = async (key: Key, on: boolean) => {
     const before = pref;
@@ -39,7 +39,7 @@ export default function EmailPreferences() {
     setError(null);
     setSaved(null);
     try {
-      const next = await setMyEmailPreference({ [key]: on }, auth?.token);
+      const next = await setMyEmailPreference({ [key]: on });
       setPref(next);
       if (key === "marketing") {
         setSaved(on ? "You're subscribed to course news." : "You're unsubscribed from course news.");

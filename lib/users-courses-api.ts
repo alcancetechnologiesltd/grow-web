@@ -1,14 +1,13 @@
 /**
  * Client-side helpers for users-courses features.
  * These call our server-side proxy routes which attach the API key
- * and forward the user's JWT from cookies (server) for security.
+ * and attach the user's login from the httpOnly cookies (server-side).
  */
 export type SubmitQuizAnswer = { questionId: string; optionId?: string };
 
 export async function submitQuiz(
   quizId: string,
-  answers: SubmitQuizAnswer[],
-  token?: string
+  answers: SubmitQuizAnswer[]
 ) {
   const res = await fetch(
     `/api/users-courses/quizzes/${encodeURIComponent(quizId)}/submit`,
@@ -16,7 +15,6 @@ export async function submitQuiz(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({ answers }),
     }
@@ -33,8 +31,7 @@ export async function submitQuiz(
 export async function submitProject(
   projectId: string,
   repoUrls: string[],
-  metadata?: any,
-  token?: string
+  metadata?: any
 ) {
   const res = await fetch(
     `/api/users-courses/projects/${encodeURIComponent(projectId)}/submit`,
@@ -42,7 +39,6 @@ export async function submitProject(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({ repoUrls, metadata }),
     }
@@ -59,8 +55,7 @@ export async function submitProject(
 export async function submitMilestone(
   milestoneId: string,
   repoUrls: string[],
-  metadata?: any,
-  token?: string
+  metadata?: any
 ) {
   const res = await fetch(
     `/api/users-courses/milestones/${encodeURIComponent(milestoneId)}/submit`,
@@ -68,7 +63,6 @@ export async function submitMilestone(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({ repoUrls, metadata }),
     }

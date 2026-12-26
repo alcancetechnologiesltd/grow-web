@@ -32,7 +32,7 @@ export default function CourseEditorPage() {
   const { id } = useParams<{ id: string }>();
   const auth = useAuth();
   const base = useCourseEditorBase();
-  const api = builderApi(auth?.token);
+  const api = builderApi();
   const [course, setCourse] = useState<BuilderCourse | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedLesson, setSelectedLesson] = useState<string | null>(null);
@@ -65,13 +65,13 @@ export default function CourseEditorPage() {
   }, [lessonDirty]);
 
   const load = useCallback(async () => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     try {
-      setCourse(await builderApi(auth.token).getCourse(id));
+      setCourse(await builderApi().getCourse(id));
     } catch (err) {
       setError((err as Error).message);
     }
-  }, [auth?.token, id]);
+  }, [auth?.signedIn, id]);
 
   useEffect(() => {
     load();
@@ -185,7 +185,7 @@ export default function CourseEditorPage() {
       <CourseDetails
         course={course}
         categories={categories}
-        token={auth?.token}
+        signedIn={auth?.signedIn}
         lessonCount={lessonCount}
         onSaved={load}
       />
@@ -359,7 +359,7 @@ export default function CourseEditorPage() {
             <LessonEditor
               key={selected.id}
               lesson={selected}
-              token={auth?.token}
+              signedIn={auth?.signedIn}
               onChanged={load}
               onDeleted={() => {
                 setLessonDirty(false);
@@ -381,13 +381,13 @@ export default function CourseEditorPage() {
 function CourseDetails({
   course,
   categories,
-  token,
+  signedIn,
   lessonCount,
   onSaved,
 }: {
   course: BuilderCourse;
   categories: Category[];
-  token?: string | null;
+  signedIn?: boolean;
   lessonCount: number;
   onSaved: () => void;
 }) {
@@ -406,11 +406,11 @@ function CourseDetails({
   // Tutor accounts that can be linked to this course.
   const [tutors, setTutors] = useState<AdminUser[]>([]);
   useEffect(() => {
-    if (!token) return;
-    fetchUsers(token, { role: "TUTOR", limit: 100 })
+    if (!signedIn) return;
+    fetchUsers({ role: "TUTOR", limit: 100 })
       .then((r) => setTutors(r.items))
       .catch(() => undefined);
-  }, [token]);
+  }, [signedIn]);
   const [open, setOpen] = useState(lessonCount === 0);
   const [saving, setSaving] = useState(false);
   const [uploadPct, setUploadPct] = useState<number | null>(null);
@@ -436,7 +436,7 @@ function CourseDetails({
     setSaving(true);
     setMsg(null);
     try {
-      await builderApi(token).updateCourse(course.id, {
+      await builderApi().updateCourse(course.id, {
         priceUsd: price,
         discountedPriceUsd: discount,
         isDiscountActive: form.isDiscountActive,

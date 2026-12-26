@@ -4,10 +4,10 @@ import { ReactNode, useEffect } from "react";
 import { AuthProvider } from "./contexts/AuthContext";
 import { AppInitializationProvider } from "./contexts/AppInitializationContext";
 import AppGate from "./components/AppGate";
-import { readAuthCookie } from "../lib/auth-cookie";
+import { hasSignedInCookie } from "../lib/auth-cookie";
 import { HUB_URL } from "../lib/lms";
 
-/** Pages that need a session; a rejected token there sends the user to sign in. */
+/** Pages that need a session; a rejected session there sends the user to sign in. */
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/member-area",
@@ -44,15 +44,6 @@ function sameOriginPath(input: RequestInfo | URL): string | null {
   }
 }
 
-/** Whether the request carried a login: a Bearer header or the auth cookie. */
-function sentToken(input: RequestInfo | URL, init?: RequestInit): boolean {
-  const auth =
-    new Headers(init?.headers).get("authorization") ??
-    (input instanceof Request ? input.headers.get("authorization") : null);
-  if (auth && /^Bearer\s+\S+/i.test(auth)) return true;
-  return !!readAuthCookie();
-}
-
 /** Where to sign in again, coming back to the current page afterwards. */
 function loginUrl(): string {
   const here = window.location.pathname + window.location.search;
@@ -75,7 +66,8 @@ export default function Providers({ children }: { children: ReactNode }) {
       ...args: Parameters<typeof window.fetch>
     ): ReturnType<typeof window.fetch> => {
       const [input, init] = args;
-      // Decide before sending: the cookie may be cleared while it is in flight.
+      // Decide before sending: the server clears the signedIn hint cookie
+      // in the 401 response. (The login itself is an httpOnly cookie.)
       const path = sameOriginPath(input);
       const watch =
         path !== null &&
@@ -83,7 +75,7 @@ export default function Providers({ children }: { children: ReactNode }) {
         // A wrong password (or expired reset code) is a 401 too; it is not
         // a lost session.
         !path.startsWith("/api/auth/") &&
-        sentToken(input, init);
+        hasSignedInCookie();
 
       const res = await originalFetch(...args);
       if (watch && res.status === 401 && !isRedirecting) {

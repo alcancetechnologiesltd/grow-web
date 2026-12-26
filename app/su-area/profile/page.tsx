@@ -7,7 +7,7 @@ import ProfileCard from "../../components/su-area/member-profile/ProfileCard";
 import ProfileForm from "../../components/su-area/member-profile/ProfileForm";
 
 export default function SUProfilePage() {
-  const { token, user, login } = useAuth();
+  const { signedIn, user, login } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -29,8 +29,8 @@ export default function SUProfilePage() {
   });
 
   useEffect(() => {
-    if (token) fetchProfile();
-  }, [token]);
+    if (signedIn) fetchProfile();
+  }, [signedIn]);
 
   const fetchProfile = async () => {
     try {
@@ -110,7 +110,7 @@ export default function SUProfilePage() {
         updatedAt: updatedUser.updatedAt || prev.updatedAt,
       }));
 
-      if (login && updatedUser) login(token!, updatedUser);
+      if (login && updatedUser) login(updatedUser);
 
       setIsEditing(false);
     } catch (err: any) {

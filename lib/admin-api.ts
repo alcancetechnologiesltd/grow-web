@@ -85,12 +85,10 @@ export type UserPage = {
 
 async function call<T>(
   path: string,
-  token?: string | null,
   init: { method?: string; body?: unknown } = {},
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (init.body !== undefined) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(`/api/builder/${path}`, {
     method: init.method ?? "GET",
     headers,
@@ -107,11 +105,10 @@ async function call<T>(
   return data as T;
 }
 
-export const fetchOverview = (token?: string | null, days = 14) =>
-  call<Overview>(`admin/overview?days=${days}`, token);
+export const fetchOverview = (days = 14) =>
+  call<Overview>(`admin/overview?days=${days}`);
 
 export const fetchUsers = (
-  token: string | null | undefined,
   q: { search?: string; role?: string; page?: number; limit?: number },
 ) => {
   const params = new URLSearchParams();
@@ -119,15 +116,14 @@ export const fetchUsers = (
   if (q.role) params.set("role", q.role);
   params.set("page", String(q.page ?? 1));
   params.set("limit", String(q.limit ?? 25));
-  return call<UserPage>(`admin/users?${params}`, token);
+  return call<UserPage>(`admin/users?${params}`);
 };
 
 export const setUserRole = (
-  token: string | null | undefined,
   userId: string,
   role: string,
 ) =>
-  call<{ id: string; role: string }>(`admin/users/${userId}/role`, token, {
+  call<{ id: string; role: string }>(`admin/users/${userId}/role`, {
     method: "PATCH",
     body: { role },
   });

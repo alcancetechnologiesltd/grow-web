@@ -53,17 +53,17 @@ export default function StaffOverview({
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setLoading(true);
     setError(null);
     try {
-      setData(await fetchOverview(auth.token, days));
+      setData(await fetchOverview(days));
     } catch (err) {
       setError((err as Error).message);
     } finally {
       setLoading(false);
     }
-  }, [auth?.token, days]);
+  }, [auth?.signedIn, days]);
 
   useEffect(() => {
     load();

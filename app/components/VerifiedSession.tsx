@@ -30,14 +30,14 @@ export default function VerifiedSession({
   const auth = useAuth();
 
   useEffect(() => {
-    if (!user || !auth.token) return;
+    if (!user || !auth.signedIn) return;
     const cached = auth.user as Partial<VerifiedUser> | null;
     if (!cached || cached.id !== user.id || cached.role !== user.role) {
-      auth.login(auth.token, { ...(cached ?? {}), ...user });
+      auth.login({ ...(cached ?? {}), ...user });
     }
     // auth.login identity changes every render; keying on the values is enough
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, auth.token, auth.user]);
+  }, [user, auth.signedIn, auth.user]);
 
   return (
     <VerifiedUserContext.Provider value={user}>

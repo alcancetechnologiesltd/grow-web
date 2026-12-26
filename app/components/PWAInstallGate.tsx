@@ -52,7 +52,7 @@ const EXCLUDED_ROUTES = [
 ];
 
 export default function PWAInstallGate() {
-  const { user, token, authReady } = useAuth();
+  const { user, signedIn, authReady } = useAuth();
   const pathname = usePathname();
   const { isInstallSupported, triggerInstall } = usePWAInstall();
 
@@ -71,7 +71,7 @@ export default function PWAInstallGate() {
     }
 
     // User must be authenticated (once the stored session has been read)
-    if (!authReady || !user || !token) {
+    if (!authReady || !user || !signedIn) {
       return;
     }
 
@@ -102,7 +102,7 @@ export default function PWAInstallGate() {
     }, 2000); // 2 second delay after page load
 
     return () => clearTimeout(timer);
-  }, [authReady, user, token, pathname, isInstallSupported]);
+  }, [authReady, user, signedIn, pathname, isInstallSupported]);
 
   // Handle install button click
   const handleInstall = async () => {

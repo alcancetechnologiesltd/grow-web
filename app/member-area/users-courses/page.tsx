@@ -144,7 +144,7 @@ export default function MyCourses() {
   const searchId = useId();
   const filterId = useId();
 
-  const { token, authReady } = useAuth();
+  const { signedIn, authReady } = useAuth();
   const [courses, setCourses] = useState<OwnedCourse[]>([]);
   const [loading, setLoading] = useState(true);
   const [loaded, setLoaded] = useState(false);
@@ -154,7 +154,7 @@ export default function MyCourses() {
     async (isCurrent: () => boolean = () => true) => {
       // Wait for the stored session to be read before deciding.
       if (!authReady) return;
-      if (!token) {
+      if (!signedIn) {
         setLoading(false);
         return;
       }
@@ -163,7 +163,6 @@ export default function MyCourses() {
       try {
         const res = await fetch("/api/enrolments/my-enrolments", {
           method: "GET",
-          headers: { Authorization: `Bearer ${token}` },
         });
         // Global 401 handler will catch unauthorized responses
         if (!res.ok) throw new Error("We couldn't load your courses.");
@@ -179,7 +178,7 @@ export default function MyCourses() {
         if (isCurrent()) setLoading(false);
       }
     },
-    [token, authReady],
+    [signedIn, authReady],
   );
 
   useEffect(() => {
@@ -259,7 +258,7 @@ export default function MyCourses() {
         </div>
       </div>
 
-      {authReady && !token && (
+      {authReady && !signedIn && (
         <div className="p-4 bg-yellow-50 rounded border border-yellow-100 text-sm text-yellow-800">
           <p className="mb-2">Sign in to view your courses.</p>
           <a
@@ -411,7 +410,7 @@ export default function MyCourses() {
         })}
       </div>
 
-      {!loading && !error && token && filteredCourses.length === 0 && (
+      {!loading && !error && signedIn && filteredCourses.length === 0 && (
         <div className="text-center py-12">
           <BookOpen
             className="h-12 w-12 text-gray-400 mx-auto mb-4"

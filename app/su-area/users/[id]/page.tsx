@@ -33,7 +33,7 @@ export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [user, setUser] = useState<UserDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -43,13 +43,13 @@ export default function UserDetailPage() {
   const [grantNote, setGrantNote] = useState("");
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     try {
-      setUser(await fetchUserDetail(token, id));
+      setUser(await fetchUserDetail(id));
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [token, id]);
+  }, [signedIn, id]);
   useEffect(() => {
     load();
   }, [load]);
@@ -88,7 +88,7 @@ export default function UserDetailPage() {
       if (r === null) return;
       reason = r;
     }
-    run(action, () => userAction(token, user.id, action, reason), message);
+    run(action, () => userAction(user.id, action, reason), message);
   };
   const owned = new Set(user.enrolments.filter((e) => e.active).map((e) => e.courseId));
   const locked = !!user.auth?.lockedUntil && new Date(user.auth.lockedUntil) > new Date();
@@ -188,7 +188,7 @@ export default function UserDetailPage() {
                     const typed = window.prompt(`Delete ${who}'s account? Their email and name are removed, they lose access to every course, and their email-list record is erased. This can't be undone.\n\nType DELETE to confirm.`);
                     if (typed !== "DELETE") return;
                     run("delete", async () => {
-                      await deleteUserAccount(token, user.id);
+                      await deleteUserAccount(user.id);
                       router.push("/su-area/users");
                     }, "Account deleted.");
                   }}
@@ -244,7 +244,7 @@ export default function UserDetailPage() {
                           disabled={!!busy}
                           onClick={() => {
                             if (!window.confirm(`Issue a certificate for ${e.title} to ${who}? They get an email with it.${e.progress < 100 ? `\n\nThey have only done ${Math.round(e.progress)}% of the course.` : ""}`)) return;
-                            run(`cert-${e.courseId}`, () => issueCertificate(token, user.id, e.courseId), `Certificate issued for ${e.title}.`);
+                            run(`cert-${e.courseId}`, () => issueCertificate(user.id, e.courseId), `Certificate issued for ${e.title}.`);
                           }}
                         >
                           Issue certificate
@@ -257,13 +257,13 @@ export default function UserDetailPage() {
                           onClick={() => {
                             const reason = window.prompt(`Remove ${who}'s access to ${e.title}? Their progress is kept if you give it back.\n\nReason:`);
                             if (reason === null) return;
-                            run(`revoke-${e.courseId}`, () => revokeCourse(token, user.id, e.courseId, reason), `Access to ${e.title} removed.`);
+                            run(`revoke-${e.courseId}`, () => revokeCourse(user.id, e.courseId, reason), `Access to ${e.title} removed.`);
                           }}
                         >
                           Remove access
                         </button>
                       ) : (
-                        <button className={btn} disabled={!!busy} onClick={() => run(`grant-${e.courseId}`, () => grantCourse(token, user.id, e.courseId, "Restored"), `Access to ${e.title} restored.`)}>
+                        <button className={btn} disabled={!!busy} onClick={() => run(`grant-${e.courseId}`, () => grantCourse(user.id, e.courseId, "Restored"), `Access to ${e.title} restored.`)}>
                           Restore access
                         </button>
                       )}
@@ -283,7 +283,7 @@ export default function UserDetailPage() {
               const course = courses.find((c) => c.id === grantId);
               if (!course) return;
               if (!window.confirm(`Give ${who} ${course.title} without payment?`)) return;
-              run("grant", () => grantCourse(token, user.id, grantId, grantNote), `${who} now has ${course.title}.`).then(() => {
+              run("grant", () => grantCourse(user.id, grantId, grantNote), `${who} now has ${course.title}.`).then(() => {
                 setGrantId("");
                 setGrantNote("");
               });

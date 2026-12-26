@@ -240,7 +240,7 @@ function CoursesRow({
  */
 export default function MemberDashboard() {
   const auth = useAuth();
-  const token: string | null = auth.token;
+  const signedIn: boolean = auth.signedIn;
   const firstName =
     auth.user?.firstName || auth.user?.name?.split(" ")[0] || "there";
 
@@ -285,13 +285,12 @@ export default function MemberDashboard() {
 
   const loadEnrolments = useCallback(
     async (isCurrent: () => boolean = () => true) => {
-      if (!token) return;
+      if (!signedIn) return;
       setEnrolmentsLoading(true);
       setEnrolmentsError(null);
       try {
         const res = await fetch("/api/enrolments/my-enrolments", {
           method: "GET",
-          headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error("Failed to load your courses");
         const data = await res.json().catch(() => null);
@@ -302,7 +301,7 @@ export default function MemberDashboard() {
         if (isCurrent()) setEnrolmentsLoading(false);
       }
     },
-    [token],
+    [signedIn],
   );
 
   const loadCourses = useCallback(
@@ -310,7 +309,7 @@ export default function MemberDashboard() {
       setCoursesLoading(true);
       setCoursesError(null);
       try {
-        const res = await fetchCourses({ take: 12 }, token ?? undefined);
+        const res = await fetchCourses({ take: 12 });
         if (!isCurrent()) return;
         setCoursesList((res.items || []).filter((c: any) => c.published));
       } catch {
@@ -319,7 +318,7 @@ export default function MemberDashboard() {
         if (isCurrent()) setCoursesLoading(false);
       }
     },
-    [token],
+    [signedIn],
   );
 
   useEffect(() => {

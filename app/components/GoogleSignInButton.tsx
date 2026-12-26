@@ -83,12 +83,12 @@ export default function GoogleSignInButton({
           body: JSON.stringify({ credential }),
         });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json?.access_token) {
+        if (!res.ok || !json?.user) {
           const msg = json?.message || json?.error || "Google sign-in failed";
           throw new Error(Array.isArray(msg) ? msg.join(", ") : msg);
         }
         const { auth, router, onSignedIn } = latest.current;
-        auth.login(json.access_token, json.user);
+        auth.login(json.user);
         try {
           trackEvent(json.isNewUser ? "signup_success" : "login_success", {
             method: "google",

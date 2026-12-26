@@ -51,10 +51,10 @@ export default function EmailVerificationModal({
 
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
-        const token = json?.access_token || json?.accessToken || json?.token;
-        const user = json?.user || json?.data || null;
-        if (token) {
-          login(token, user);
+        // Signed in: the server set the session cookies and sent the profile.
+        const user = json?.user || null;
+        if (user) {
+          login(user);
 
           // Check for enrollment intent and redirect accordingly
           const redirectUrl = getPostAuthRedirect();

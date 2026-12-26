@@ -63,12 +63,10 @@ export type ListCoursesResponse = {
 /**
  * Fetch courses from the backend API
  * @param params - Query parameters for filtering and pagination
- * @param token - Optional authentication token
  * @returns Promise with the courses response
  */
 export async function fetchCourses(
-  params: ListCoursesParams = {},
-  token?: string
+  params: ListCoursesParams = {}
 ): Promise<ListCoursesResponse> {
   const queryParams = new URLSearchParams();
 
@@ -84,11 +82,6 @@ export async function fetchCourses(
   const headers: HeadersInit = {
     "Content-Type": "application/json",
   };
-
-  // If token is provided (client-side), forward it via Authorization header
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
 
   const response = await fetch(url, {
     method: "GET",
@@ -107,22 +100,16 @@ export async function fetchCourses(
  * Fetch a single course by id (the canonical reference; links use
  * /courses/<id>, not the slug)
  * @param id - The course id
- * @param token - Optional authentication token
  * @returns Promise with the course data
  */
 export async function fetchCourseById(
-  id: string,
-  token?: string
+  id: string
 ): Promise<Course> {
   const url = `${PROXY_BASE}/api/courses/${encodeURIComponent(id)}`;
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",
   };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
 
   const response = await fetch(url, {
     method: "GET",

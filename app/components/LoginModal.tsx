@@ -68,12 +68,10 @@ export default function LoginModal({
 
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
-        const token = json?.access_token || json?.accessToken || json?.token;
-        const user = json?.user || json?.data || null;
-
-        // Successful login with token
-        if (token) {
-          auth.login(token, user);
+        // Signed in: the server set the session cookies and sent the profile.
+        const user = json?.user || null;
+        if (user) {
+          auth.login(user);
           try {
             trackEvent("login_success", { method: "password" });
           } catch (err) {}
@@ -93,7 +91,7 @@ export default function LoginModal({
           return;
         }
 
-        // No token returned — backend may indicate email not verified
+        // No user returned — backend may indicate email not verified
         const msg = json?.message || json?.error || "Login failed";
         if (typeof msg === "string" && msg.includes("Email not verified")) {
           // Open verification page with email (and otp if provided)

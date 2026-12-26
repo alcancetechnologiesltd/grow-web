@@ -21,11 +21,11 @@ const BLOCKED: Record<NonNullable<InactiveLearner["blocked"]> | "ok", [string, s
  * reminders off.
  */
 export default function InactiveLearners({
-  token,
+  signedIn,
   courseId,
   days,
 }: {
-  token: string | null | undefined;
+  signedIn?: boolean;
   courseId: string;
   days: number;
 }) {
@@ -33,17 +33,17 @@ export default function InactiveLearners({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!token) return;
+    if (!signedIn) return;
     let live = true;
     setItems(null);
     setError(null);
-    fetchInactiveLearners(token, courseId, days)
+    fetchInactiveLearners(courseId, days)
       .then((r) => live && setItems(r.items))
       .catch((e) => live && setError((e as Error).message));
     return () => {
       live = false;
     };
-  }, [token, courseId, days]);
+  }, [signedIn, courseId, days]);
 
   if (error) {
     return <p role="alert" className="text-sm text-red-700">Couldn&apos;t load the learners: {error}</p>;

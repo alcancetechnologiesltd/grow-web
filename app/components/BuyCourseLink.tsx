@@ -24,7 +24,7 @@ export default function BuyCourseLink({
   children: React.ReactNode;
   ariaLabel?: string;
 }) {
-  const { token, openSignup } = useAuth();
+  const { signedIn, openSignup } = useAuth();
   return (
     <Link
       href={checkoutHref(courseId)}
@@ -33,7 +33,7 @@ export default function BuyCourseLink({
       data-ga-label={courseId}
       className={className}
       onClick={(e) => {
-        if (token) return;
+        if (signedIn) return;
         // Plain click while signed out: sign up first, then checkout.
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();

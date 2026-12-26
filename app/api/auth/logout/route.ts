@@ -1,58 +1,49 @@
 import { backendHeaders } from "@/lib/backend";
+import {
+  ACCESS_COOKIE,
+  appendSetCookies,
+  clearSessionHeaders,
+} from "@/lib/session-cookies";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
 
+/**
+ * Sign out: grow-be revokes the account's tokens (access and refresh, on
+ * every device), and every copy of the sign-in cookies is cleared, whatever
+ * grow-be answers. proxy.ts has already renewed an expired access token, so
+ * the revoke works for a session that was idle for a while too.
+ */
 export async function POST(req: Request) {
-  if (!API_KEY) {
-    return NextResponse.json(
-      { error: "Server misconfiguration: API_KEY missing" },
-      { status: 500 }
+  const clear = clearSessionHeaders(req.headers.get("host"));
+  const accessToken = (await cookies()).get(ACCESS_COOKIE)?.value;
+
+  if (!API_KEY || !accessToken) {
+    return appendSetCookies(
+      NextResponse.json({ message: "Logged out" }, { status: 200 }),
+      clear,
     );
   }
 
   try {
-    const headers: Record<string, string> = {
-      ...(await backendHeaders(req)),
-    };
-
-    // Get token from cookie for the logout request
-    const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
-    if (accessToken) {
-      headers["Authorization"] = `Bearer ${accessToken}`;
-    }
-
     const res = await fetch(`${API_BASE}/api/v1/auth/logout`, {
       method: "POST",
-      headers,
+      headers: await backendHeaders(req, {
+        Authorization: `Bearer ${accessToken}`,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
-
-    const text = await res.text();
-    const contentType = res.headers.get("content-type") || "application/json";
-
-    // Clear the access token cookie regardless of API response
-    const response = new NextResponse(text, {
-      status: res.status,
-      headers: { "Content-Type": contentType },
-    });
-
-    response.cookies.set("accessToken", "", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 0, // Expire immediately
-      path: "/",
-    });
-
-    return response;
-  } catch (err: any) {
+    if (!res.ok && res.status !== 401) {
+      console.error(`Logout: grow-be answered ${res.status}`);
+    }
+  } catch (err) {
     console.error("Proxy logout error", err);
-    return NextResponse.json(
-      { error: "Proxy request failed" },
-      { status: 502 }
-    );
   }
+  return appendSetCookies(
+    NextResponse.json({ message: "Logged out" }, { status: 200 }),
+    clear,
+  );
 }

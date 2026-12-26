@@ -72,7 +72,7 @@ function Checkout() {
       setCourse(c);
       // A code from a link (?code=LAUNCH20) is tried straight away.
       const linkCode = searchParams.get("code")?.trim();
-      const o = await getCourseOffer(c.id, auth?.token, linkCode || undefined);
+      const o = await getCourseOffer(c.id, linkCode || undefined);
       setOffer(o);
       if (o.coupon?.ok) setApplied(o.coupon.code);
     } catch (err) {
@@ -81,14 +81,14 @@ function Checkout() {
       setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [courseIdParam, slug, auth?.token, authReady]);
+  }, [courseIdParam, slug, auth?.signedIn, authReady]);
 
   const applyCode = async (e?: React.FormEvent) => {
     e?.preventDefault();
     if (!offer || !codeInput.trim()) return;
     setCodeBusy(true);
     try {
-      const o = await getCourseOffer(offer.courseId, auth?.token, codeInput.trim());
+      const o = await getCourseOffer(offer.courseId, codeInput.trim());
       setOffer(o);
       setApplied(o.coupon?.ok ? o.coupon.code : "");
     } catch (err) {
@@ -101,7 +101,7 @@ function Checkout() {
     if (!offer) return;
     setApplied("");
     setCodeInput("");
-    setOffer(await getCourseOffer(offer.courseId, auth?.token).catch(() => offer));
+    setOffer(await getCourseOffer(offer.courseId).catch(() => offer));
   };
   const couponOk = offer?.coupon?.ok ? offer.coupon : null;
 
@@ -133,7 +133,7 @@ function Checkout() {
 
   const handleBuy = async () => {
     if (!offer) return;
-    if (!auth?.token) {
+    if (!auth?.signedIn) {
       auth?.openLogin?.();
       return;
     }
@@ -146,7 +146,6 @@ function Checkout() {
       const res = await startCourseCheckout(
         offer.courseId,
         callback.toString(),
-        auth.token,
         gaIds(),
         applied || undefined,
       );
@@ -177,7 +176,7 @@ function Checkout() {
   const usd = offer?.usd ?? null;
   const buyLabel = !authReady
     ? "Buy course"
-    : !auth?.token
+    : !auth?.signedIn
       ? "Sign in to continue"
       : offer?.free
         ? "Start free course"

@@ -13,27 +13,27 @@ const fromLocal = (v: string) => (v ? new Date(`${v}:00+01:00`).toISOString() : 
 /** The announcement banner across the site, and maintenance mode. */
 export default function SiteSettingsPage() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [banner, setBanner] = useState<Banner | null>(null);
   const [maint, setMaint] = useState<Maintenance | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!token) return;
-    fetchSiteSettings(token)
+    if (!signedIn) return;
+    fetchSiteSettings()
       .then((s) => {
         setBanner(s.banner);
         setMaint(s.maintenance);
       })
       .catch((e) => setError((e as Error).message));
-  }, [token]);
+  }, [signedIn]);
 
   const save = async (body: { banner?: Partial<Banner>; maintenance?: Partial<Maintenance> }, msg: string) => {
     setError(null);
     setNotice(null);
     try {
-      const s = await saveSiteSettings(token, body);
+      const s = await saveSiteSettings(body);
       setBanner(s.banner);
       setMaint(s.maintenance);
       setNotice(msg);

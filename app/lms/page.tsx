@@ -37,16 +37,16 @@ export default function MyLearningPage() {
   const [starting, setStarting] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const authReady = auth.authReady;
   const load = useCallback(async () => {
     // Stay in the loading state until the session has been read.
-    if (!authReady || !token) return;
+    if (!authReady || !signedIn) return;
     setLoading(true);
     setLoadError(null);
     try {
       const [m, c] = await Promise.all([
-        fetchMyCourses(token),
+        fetchMyCourses(),
         fetch("/api/courses?skip=0&take=100", { cache: "no-store" }).then(
           async (r) => {
             if (!r.ok) throw new Error(`Request failed (${r.status})`);
@@ -62,7 +62,7 @@ export default function MyLearningPage() {
     } finally {
       setLoading(false);
     }
-  }, [token, authReady]);
+  }, [signedIn, authReady]);
 
   useEffect(() => {
     load();
@@ -78,7 +78,7 @@ export default function MyLearningPage() {
     setStarting(id);
     setError(null);
     try {
-      await enrolInFreeCourse(id, auth?.token);
+      await enrolInFreeCourse(id);
       router.push(courseHref(id));
     } catch (err) {
       setError((err as Error).message);

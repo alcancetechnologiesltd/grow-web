@@ -22,9 +22,8 @@ export default function PaymentSettings() {
   const headers = useCallback(
     (): Record<string, string> => ({
       "Content-Type": "application/json",
-      ...(auth?.token ? { Authorization: `Bearer ${auth.token}` } : {}),
     }),
-    [auth?.token],
+    [],
   );
 
   const load = useCallback(async () => {
@@ -45,8 +44,8 @@ export default function PaymentSettings() {
   }, [headers]);
 
   useEffect(() => {
-    if (auth?.token) load();
-  }, [auth?.token, load]);
+    if (auth?.signedIn) load();
+  }, [auth?.signedIn, load]);
 
   const save = async (value: number | null) => {
     setSaving(true);

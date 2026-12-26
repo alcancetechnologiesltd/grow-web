@@ -20,9 +20,9 @@ export default function Page() {
   useEffect(() => setExpired(sessionExpiredInUrl()), []);
 
   useEffect(() => {
-    if (!auth.token) return;
+    if (!auth.signedIn) return;
     // Just signed in, or arrived already signed in: go on, but only once the
-    // server accepts the token. A stale one would bounce straight back.
+    // server accepts the session. A stale one would bounce straight back.
     let cancelled = false;
     const go = () => {
       if (cancelled) return;
@@ -30,10 +30,7 @@ export default function Page() {
       clearEnrollmentIntent();
       router.replace(redirectUrl);
     };
-    fetch("/api/users/me", {
-      headers: { Authorization: `Bearer ${auth.token}` },
-      cache: "no-store",
-    })
+    fetch("/api/users/me", { cache: "no-store" })
       .then((res) => {
         // 401: the fetch watcher in Providers clears the session; stay here.
         if (res.status !== 401) go();
@@ -42,12 +39,12 @@ export default function Page() {
     return () => {
       cancelled = true;
     };
-  }, [auth.token, router]);
+  }, [auth.signedIn, router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-white p-4 text-gray-900">
       <div className="w-full max-w-md bg-white rounded-lg shadow-sm p-6">
-        {expired && !auth.token && (
+        {expired && !auth.signedIn && (
           <p role="status" className="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-900">
             Your session has ended. Please sign in again.
           </p>

@@ -33,7 +33,7 @@ const uptime = (s: number) =>
 /** Is everything working? Checks, server errors, and who gets alerts. */
 export default function HealthPage() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [report, setReport] = useState<HealthReport | null>(null);
   const [errors, setErrors] = useState<ErrorRow[] | null>(null);
   const [showResolved, setShowResolved] = useState(false);
@@ -45,11 +45,11 @@ export default function HealthPage() {
   const [open, setOpen] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     setLoading(true);
     setError(null);
     try {
-      const [h, e] = await Promise.all([fetchHealth(token), fetchErrors(token, { days: 7, includeResolved: showResolved })]);
+      const [h, e] = await Promise.all([fetchHealth(), fetchErrors({ days: 7, includeResolved: showResolved })]);
       setReport(h);
       setErrors(e.items);
     } catch (x) {
@@ -57,19 +57,19 @@ export default function HealthPage() {
     } finally {
       setLoading(false);
     }
-  }, [token, showResolved]);
+  }, [signedIn, showResolved]);
   useEffect(() => {
     load();
   }, [load]);
   useEffect(() => {
-    if (!token) return;
-    fetchAlertSettings(token)
+    if (!signedIn) return;
+    fetchAlertSettings()
       .then((a) => {
         setAlerts(a);
         setRecipients(a.recipients.join("\n"));
       })
       .catch(() => undefined);
-  }, [token]);
+  }, [signedIn]);
 
   const run = async (fn: () => Promise<unknown>, msg: string) => {
     setError(null);
@@ -158,7 +158,7 @@ export default function HealthPage() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     run(async () => {
-                      const r = await saveAlertSettings(token, {
+                      const r = await saveAlertSettings({
                         recipients: recipients.split(/[\s,;]+/).filter(Boolean),
                         digest: alerts.digest,
                         instant: alerts.instant,
@@ -192,7 +192,7 @@ export default function HealthPage() {
                       type="button"
                       className={btn}
                       onClick={() => run(async () => {
-                        const r = await sendDigestNow(token);
+                        const r = await sendDigestNow();
                         setNotice(`Digest sent to ${r.sentTo.join(", ")}.`);
                       }, "Digest sent.")}
                     >
@@ -233,7 +233,7 @@ export default function HealthPage() {
                         </p>
                       </button>
                       {!e.resolvedAt && (
-                        <button className={btn} onClick={() => run(async () => { await resolveError(token, e.id); await load(); }, "Marked as fixed. It comes back here if it happens again.")}>
+                        <button className={btn} onClick={() => run(async () => { await resolveError(e.id); await load(); }, "Marked as fixed. It comes back here if it happens again.")}>
                           Mark fixed
                         </button>
                       )}

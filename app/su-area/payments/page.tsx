@@ -38,7 +38,7 @@ export default function PaymentsPage() {
 /** Every payment, with re-check (missed confirmations) and refunds. */
 function Payments() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const initial = useSearchParams()?.get("q") ?? "";
   const [search, setSearch] = useState(initial);
   const [query, setQuery] = useState(initial);
@@ -51,19 +51,19 @@ function Payments() {
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     setError(null);
     try {
       const [list, sum] = await Promise.all([
-        fetchPayments(token, { search: query, status, page, limit: PAGE_SIZE }),
-        fetchPaymentSummary(token, 30),
+        fetchPayments({ search: query, status, page, limit: PAGE_SIZE }),
+        fetchPaymentSummary(30),
       ]);
       setData(list);
       setSummary(sum);
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [token, query, status, page]);
+  }, [signedIn, query, status, page]);
   useEffect(() => {
     load();
   }, [load]);
@@ -80,7 +80,7 @@ function Payments() {
     setError(null);
     setNotice(null);
     try {
-      const r = await recheckPayment(token, p.reference);
+      const r = await recheckPayment(p.reference);
       setNotice(
         r.status === "COMPLETE" && r.before !== "COMPLETE"
           ? `Confirmed: ${p.user.name || p.user.email} paid, and now has ${p.courseTitle ?? "the course"}.`
@@ -105,7 +105,7 @@ function Payments() {
     setError(null);
     setNotice(null);
     try {
-      await refundPayment(token, p.reference, reason);
+      await refundPayment(p.reference, reason);
       setNotice("Refund recorded and access removed.");
       await load();
     } catch (e) {

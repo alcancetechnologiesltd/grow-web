@@ -15,14 +15,14 @@ const noopSubscribe = () => () => {};
  * @returns {JSX.Element} The final CTA section
  */
 export default function FinalCTA() {
-  const { token } = useAuth();
+  const auth = useAuth();
   // Only show the signed-in link after hydration, so server HTML matches.
   const hydrated = useSyncExternalStore(
     noopSubscribe,
     () => true,
     () => false
   );
-  const signedIn = hydrated && !!token;
+  const signedIn = hydrated && auth.signedIn;
 
   return (
     <section

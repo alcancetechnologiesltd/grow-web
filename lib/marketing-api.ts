@@ -6,11 +6,10 @@
 
 async function request<T>(
   url: string,
-  init: { method?: string; body?: unknown; token?: string | null } = {},
+  init: { method?: string; body?: unknown } = {},
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (init.body !== undefined) headers["Content-Type"] = "application/json";
-  if (init.token) headers.Authorization = `Bearer ${init.token}`;
   const res = await fetch(url, {
     method: init.method ?? "GET",
     headers,
@@ -74,17 +73,15 @@ export type MyEmailPreference = {
   since: string | null;
 };
 
-export const myEmailPreference = (token?: string | null) =>
-  request<MyEmailPreference>("/api/marketing/me", { token });
+export const myEmailPreference = () =>
+  request<MyEmailPreference>("/api/marketing/me");
 
 export const setMyEmailPreference = (
   change: { marketing?: boolean; courseReminders?: boolean },
-  token?: string | null,
 ) =>
   request<MyEmailPreference>("/api/marketing/me", {
     method: "PUT",
     body: change,
-    token,
   });
 
 // ─── Course reminders (link at the bottom of every reminder) ─────────────
@@ -104,9 +101,8 @@ export const setReminders = (token: string, on: boolean) =>
 
 const admin = <T>(
   path: string,
-  token?: string | null,
   init: { method?: string; body?: unknown } = {},
-) => request<T>(`/api/builder/admin/email/${path}`, { ...init, token });
+) => request<T>(`/api/builder/admin/email/${path}`, init);
 
 export type EmailOverview = {
   subscribed: number;
@@ -179,8 +175,8 @@ export type Campaign = CampaignFields & {
   limits?: { perMinute: number; perDay: number };
 };
 
-export const fetchEmailOverview = (token?: string | null) =>
-  admin<EmailOverview>("overview", token);
+export const fetchEmailOverview = () =>
+  admin<EmailOverview>("overview");
 
 const qs = (q: Record<string, string | number | undefined>) => {
   const p = new URLSearchParams();
@@ -190,17 +186,14 @@ const qs = (q: Record<string, string | number | undefined>) => {
 };
 
 export const fetchSubscribers = (
-  token: string | null | undefined,
   q: { search?: string; status?: string; page?: number; limit?: number },
-) => admin<SubscriberPage>(`subscribers${qs(q)}`, token);
+) => admin<SubscriberPage>(`subscribers${qs(q)}`);
 
 /** The CSV as a file download. */
 export async function downloadSubscribersCsv(
-  token: string | null | undefined,
   q: { search?: string; status?: string },
 ) {
   const res = await fetch(`/api/builder/admin/email/subscribers/export${qs(q)}`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`Export failed (${res.status})`);
@@ -212,31 +205,28 @@ export async function downloadSubscribersCsv(
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-export const inviteSubscriber = (token: string | null | undefined, email: string) =>
-  admin<{ ok: true }>("subscribers", token, { method: "POST", body: { email } });
+export const inviteSubscriber = (email: string) =>
+  admin<{ ok: true }>("subscribers", { method: "POST", body: { email } });
 
-export const addAllAccounts = (token: string | null | undefined) =>
+export const addAllAccounts = () =>
   admin<{ checked: number; added: number; notified: number; skipped: number }>(
     "subscribers/add-accounts",
-    token,
     { method: "POST" },
   );
 
-export const adminUnsubscribe = (token: string | null | undefined, id: string) =>
-  admin<{ ok: true }>(`subscribers/${id}/unsubscribe`, token, { method: "POST" });
+export const adminUnsubscribe = (id: string) =>
+  admin<{ ok: true }>(`subscribers/${id}/unsubscribe`, { method: "POST" });
 
-export const deleteSubscriber = (token: string | null | undefined, id: string) =>
-  admin<{ ok: true }>(`subscribers/${id}`, token, { method: "DELETE" });
+export const deleteSubscriber = (id: string) =>
+  admin<{ ok: true }>(`subscribers/${id}`, { method: "DELETE" });
 
 export const audienceCount = (
-  token: string | null | undefined,
   audience: Audience,
   courseId?: string | null,
   days?: number | null,
 ) =>
   admin<{ count: number }>(
     `audience${qs({ audience, courseId: courseId ?? undefined, days: days ?? undefined })}`,
-    token,
   );
 
 export type InactiveLearner = {
@@ -255,56 +245,53 @@ export type InactiveLearner = {
 
 /** Learners who haven't finished a course and have gone quiet in it. */
 export const fetchInactiveLearners = (
-  token: string | null | undefined,
   courseId: string,
   days?: number | null,
 ) =>
   admin<{ days: number; total: number; reachable: number; items: InactiveLearner[] }>(
     `inactive-learners${qs({ courseId, days: days ?? undefined })}`,
-    token,
   );
 
 export const DEFAULT_INACTIVE_DAYS = 3;
 export const INACTIVE_DAY_OPTIONS = [1, 2, 3, 5, 7, 14, 30];
 
-export const fetchCampaigns = (token?: string | null) =>
-  admin<{ items: Campaign[] }>("campaigns", token);
+export const fetchCampaigns = () =>
+  admin<{ items: Campaign[] }>("campaigns");
 
-export const fetchCampaign = (token: string | null | undefined, id: string) =>
-  admin<Campaign>(`campaigns/${id}`, token);
+export const fetchCampaign = (id: string) =>
+  admin<Campaign>(`campaigns/${id}`);
 
-export const createCampaign = (token: string | null | undefined, body: Partial<CampaignFields>) =>
-  admin<Campaign>("campaigns", token, { method: "POST", body });
+export const createCampaign = (body: Partial<CampaignFields>) =>
+  admin<Campaign>("campaigns", { method: "POST", body });
 
 export const updateCampaign = (
-  token: string | null | undefined,
   id: string,
   body: Partial<CampaignFields>,
-) => admin<Campaign>(`campaigns/${id}`, token, { method: "PATCH", body });
+) => admin<Campaign>(`campaigns/${id}`, { method: "PATCH", body });
 
-export const deleteCampaign = (token: string | null | undefined, id: string) =>
-  admin<{ ok: true }>(`campaigns/${id}`, token, { method: "DELETE" });
+export const deleteCampaign = (id: string) =>
+  admin<{ ok: true }>(`campaigns/${id}`, { method: "DELETE" });
 
-export const duplicateCampaign = (token: string | null | undefined, id: string) =>
-  admin<Campaign>(`campaigns/${id}/duplicate`, token, { method: "POST" });
+export const duplicateCampaign = (id: string) =>
+  admin<Campaign>(`campaigns/${id}/duplicate`, { method: "POST" });
 
-export const previewCampaign = (token: string | null | undefined, body: Partial<CampaignFields>) =>
-  admin<{ html: string; subject: string }>("campaigns/preview", token, {
+export const previewCampaign = (body: Partial<CampaignFields>) =>
+  admin<{ html: string; subject: string }>("campaigns/preview", {
     method: "POST",
     body,
   });
 
-export const sendTestCampaign = (token: string | null | undefined, id: string, to?: string) =>
-  admin<{ ok: true; to: string }>(`campaigns/${id}/test`, token, {
+export const sendTestCampaign = (id: string, to?: string) =>
+  admin<{ ok: true; to: string }>(`campaigns/${id}/test`, {
     method: "POST",
     body: to ? { to } : {},
   });
 
-export const startCampaign = (token: string | null | undefined, id: string) =>
-  admin<Campaign>(`campaigns/${id}/send`, token, { method: "POST" });
+export const startCampaign = (id: string) =>
+  admin<Campaign>(`campaigns/${id}/send`, { method: "POST" });
 
-export const cancelCampaign = (token: string | null | undefined, id: string) =>
-  admin<Campaign>(`campaigns/${id}/cancel`, token, { method: "POST" });
+export const cancelCampaign = (id: string) =>
+  admin<Campaign>(`campaigns/${id}/cancel`, { method: "POST" });
 
 export const AUDIENCE_LABEL: Record<Audience, string> = {
   ALL: "Everyone subscribed",
@@ -342,19 +329,18 @@ export type AutoReminderState = {
   followUpGapDays: number;
 };
 
-export const fetchAutoReminders = (token?: string | null) =>
-  admin<AutoReminderState>("auto-reminders", token);
+export const fetchAutoReminders = () =>
+  admin<AutoReminderState>("auto-reminders");
 
 export const saveAutoReminders = (
-  token: string | null | undefined,
   body: Partial<AutoReminderSettings>,
-) => admin<AutoReminderState>("auto-reminders", token, { method: "PUT", body });
+) => admin<AutoReminderState>("auto-reminders", { method: "PUT", body });
 
-export const previewAutoReminders = (token?: string | null) =>
+export const previewAutoReminders = () =>
   admin<{
     due: number;
     courses: { courseId: string; title: string; inactive: number; due: number }[];
-  }>("auto-reminders/preview", token);
+  }>("auto-reminders/preview");
 
-export const runAutoReminders = (token?: string | null) =>
-  admin<AutoReminderRun>("auto-reminders/run", token, { method: "POST" });
+export const runAutoReminders = () =>
+  admin<AutoReminderRun>("auto-reminders/run", { method: "POST" });

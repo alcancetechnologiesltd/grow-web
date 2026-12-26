@@ -1,12 +1,15 @@
 import { backendHeaders } from "@/lib/backend";
+import { signInResponse } from "@/lib/session-cookies";
 import { NextResponse } from "next/server";
 
 const API_BASE = process.env.API_BASE_URL || "https://grow-api.alcance.ng";
 const API_KEY = process.env.API_KEY;
 
 /**
- * Sign in with Google. Forwards the Google ID token to grow-be, which logs the
- * user in (or creates the account) and returns our access token.
+ * Sign in with Google: forwards the Google ID token to grow-be, which logs
+ * the user in (or creates the account).
+ * Any token grow-be returns goes into the httpOnly sign-in cookies (see
+ * lib/session-cookies.ts) and is removed from the body the page gets.
  */
 export async function POST(req: Request) {
   if (!API_KEY) {
@@ -15,6 +18,7 @@ export async function POST(req: Request) {
       { status: 500 },
     );
   }
+
   const body = await req.json().catch(() => null);
   const credential = body?.credential;
   if (typeof credential !== "string" || !credential) {
@@ -27,33 +31,20 @@ export async function POST(req: Request) {
   try {
     const res = await fetch(`${API_BASE}/api/v1/auth/google`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...(await backendHeaders(req)) },
+      headers: {
+        "Content-Type": "application/json",
+        ...(await backendHeaders(req)),
+      },
       body: JSON.stringify({ credential }),
       cache: "no-store",
     });
     const text = await res.text();
-    const response = new NextResponse(text, {
-      status: res.status,
-      headers: {
-        "Content-Type": res.headers.get("content-type") || "application/json",
-      },
-    });
-    if (res.ok) {
-      let token: string | undefined;
-      try {
-        token = JSON.parse(text)?.access_token;
-      } catch {}
-      if (token) {
-        response.cookies.set("accessToken", token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "lax",
-          maxAge: 60 * 60 * 24 * 7,
-          path: "/",
-        });
-      }
-    }
-    return response;
+    return signInResponse(
+      res.status,
+      text,
+      res.headers.get("content-type") || "application/json",
+      req.headers.get("host"),
+    );
   } catch (err) {
     console.error("Proxy Google login error", err);
     return NextResponse.json({ error: "Proxy request failed" }, { status: 502 });

@@ -41,14 +41,14 @@ export default function AuditPage() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setError(null);
     try {
-      setData(await fetchAudit(auth.token, { action, page, limit: 50 }));
+      setData(await fetchAudit({ action, page, limit: 50 }));
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [auth?.token, action, page]);
+  }, [auth?.signedIn, action, page]);
   useEffect(() => {
     load();
   }, [load]);

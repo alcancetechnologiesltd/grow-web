@@ -81,10 +81,10 @@ function Sales() {
   const [data, setData] = useState<FunnelReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setData(null);
-    fetchFunnel(auth.token, days).then(setData).catch((e) => setError((e as Error).message));
-  }, [auth?.token, days]);
+    fetchFunnel(days).then(setData).catch((e) => setError((e as Error).message));
+  }, [auth?.signedIn, days]);
 
   if (error) return <Notice kind="error">{error}</Notice>;
   if (!data) return <Loading />;
@@ -166,19 +166,19 @@ function Learning() {
   const [detail, setDetail] = useState<CourseLearning | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (!auth?.token) return;
-    fetchLearning(auth.token)
+    if (!auth?.signedIn) return;
+    fetchLearning()
       .then((r) => {
         setRows(r.items);
         setCourseId((id) => id || r.items.find((i) => i.owners > 0)?.courseId || r.items[0]?.courseId || "");
       })
       .catch((e) => setError((e as Error).message));
-  }, [auth?.token]);
+  }, [auth?.signedIn]);
   useEffect(() => {
-    if (!auth?.token || !courseId) return;
+    if (!auth?.signedIn || !courseId) return;
     setDetail(null);
-    fetchCourseLearning(auth.token, courseId).then(setDetail).catch((e) => setError((e as Error).message));
-  }, [auth?.token, courseId]);
+    fetchCourseLearning(courseId).then(setDetail).catch((e) => setError((e as Error).message));
+  }, [auth?.signedIn, courseId]);
 
   if (error) return <Notice kind="error">{error}</Notice>;
   if (!rows) return <Loading />;
@@ -289,10 +289,10 @@ function SearchTab() {
   const [data, setData] = useState<SearchReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setData(null);
-    fetchSearchInsights(auth.token, days).then(setData).catch((e) => setError((e as Error).message));
-  }, [auth?.token, days]);
+    fetchSearchInsights(days).then(setData).catch((e) => setError((e as Error).message));
+  }, [auth?.signedIn, days]);
   if (error) return <Notice kind="error">{error}</Notice>;
   if (!data) return <Loading />;
   const max = Math.max(...data.top.map((t) => t.count), 0);

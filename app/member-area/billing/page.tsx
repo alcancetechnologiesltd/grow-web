@@ -30,14 +30,14 @@ export default function BillingPage() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setError(null);
     try {
-      setPayments((await getMyPayments(auth.token)).payments);
+      setPayments((await getMyPayments()).payments);
     } catch (err) {
       setError((err as Error).message);
     }
-  }, [auth?.token]);
+  }, [auth?.signedIn]);
 
   useEffect(() => {
     load();

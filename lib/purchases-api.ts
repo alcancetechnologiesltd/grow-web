@@ -63,12 +63,10 @@ export type VerifyResult = {
 async function call<T>(
   path: string,
   init: RequestInit = {},
-  token?: string | null,
 ): Promise<T> {
   const headers: Record<string, string> = {
     ...(init.body ? { "Content-Type": "application/json" } : {}),
   };
-  if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(`/api/purchases/${path}`, {
     ...init,
     headers,
@@ -88,14 +86,13 @@ async function call<T>(
   return data as T;
 }
 
-export const getCourseOffer = (courseId: string, token?: string | null, coupon?: string) =>
-  call<CourseOffer>(`courses/${courseId}${coupon ? `?coupon=${encodeURIComponent(coupon)}` : ""}`, {}, token);
-export const getMyPayments = (token?: string | null) =>
-  call<{ payments: Payment[] }>("me", {}, token);
+export const getCourseOffer = (courseId: string, coupon?: string) =>
+  call<CourseOffer>(`courses/${courseId}${coupon ? `?coupon=${encodeURIComponent(coupon)}` : ""}`);
+export const getMyPayments = () =>
+  call<{ payments: Payment[] }>("me");
 export const startCourseCheckout = (
   courseId: string,
   callbackUrl: string,
-  token?: string | null,
   /** GA4 browser ids, so grow-be can report the purchase to the same visitor. */
   ga?: { clientId?: string; sessionId?: string },
   coupon?: string,
@@ -112,24 +109,18 @@ export const startCourseCheckout = (
         ...(ga?.sessionId ? { gaSessionId: ga.sessionId } : {}),
       }),
     },
-    token,
   );
-export const verifyPayment = (reference: string, token?: string | null) =>
-  call<VerifyResult>(
-    "verify",
-    { method: "POST", body: JSON.stringify({ reference }) },
-    token,
-  );
+export const verifyPayment = (reference: string) =>
+  call<VerifyResult>("verify", {
+    method: "POST",
+    body: JSON.stringify({ reference }),
+  });
 
 /** Adds a free course to the learner's courses (paid ones are refused). */
-export async function enrolInFreeCourse(
-  courseId: string,
-  token?: string | null,
-) {
+export async function enrolInFreeCourse(courseId: string) {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
-  if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch("/api/enrolments/enrol", {
     method: "POST",
     headers,

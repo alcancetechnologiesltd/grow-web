@@ -23,7 +23,7 @@ const statusOf = (c: Coupon): [string, "good" | "warn" | "bad" | "muted"] => {
 /** Discount codes for course purchases. */
 export default function CouponsPage() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [items, setItems] = useState<Coupon[] | null>(null);
   const [courses, setCourses] = useState<{ id: string; title: string }[]>([]);
   const [form, setForm] = useState({ ...empty });
@@ -34,13 +34,13 @@ export default function CouponsPage() {
   const [uses, setUses] = useState<any[] | null>(null);
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     try {
-      setItems((await fetchCoupons(token)).items);
+      setItems((await fetchCoupons()).items);
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [token]);
+  }, [signedIn]);
   useEffect(() => {
     load();
   }, [load]);
@@ -51,10 +51,10 @@ export default function CouponsPage() {
       .catch(() => undefined);
   }, []);
   useEffect(() => {
-    if (!usesOf || !token) return;
+    if (!usesOf || !signedIn) return;
     setUses(null);
-    fetchRedemptions(token, usesOf).then((r) => setUses(r.items)).catch(() => setUses([]));
-  }, [usesOf, token]);
+    fetchRedemptions(usesOf).then((r) => setUses(r.items)).catch(() => setUses([]));
+  }, [usesOf, signedIn]);
 
   const courseName = (id: string) => courses.find((c) => c.id === id)?.title ?? "a course";
 
@@ -63,7 +63,7 @@ export default function CouponsPage() {
     setError(null);
     setNotice(null);
     try {
-      const c = await createCoupon(token, {
+      const c = await createCoupon({
         code: form.code,
         description: form.description || null,
         kind: form.kind,
@@ -195,7 +195,7 @@ export default function CouponsPage() {
                         </button>
                         <button className={btn} onClick={async () => {
                           try {
-                            await updateCoupon(token, c.id, { active: !c.active });
+                            await updateCoupon(c.id, { active: !c.active });
                             await load();
                           } catch (x) {
                             setError((x as Error).message);

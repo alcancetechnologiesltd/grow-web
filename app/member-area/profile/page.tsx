@@ -13,7 +13,7 @@ import ProfileForm from "../../components/member-area/member-profile/ProfileForm
  * @returns {JSX.Element} The profile management page.
  */
 export default function ProfilePage() {
-  const { token, user, login } = useAuth();
+  const { signedIn, user, login } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -37,10 +37,10 @@ export default function ProfilePage() {
 
   // Fetch user profile on component mount
   useEffect(() => {
-    if (token) {
+    if (signedIn) {
       fetchProfile();
     }
-  }, [token]);
+  }, [signedIn]);
 
   const fetchProfile = async () => {
     try {
@@ -136,7 +136,7 @@ export default function ProfilePage() {
 
       // Update auth context if user data changed
       if (login && updatedUser) {
-        login(token!, updatedUser);
+        login(updatedUser);
       }
 
       setIsEditing(false);

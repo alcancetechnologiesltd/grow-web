@@ -7,7 +7,7 @@ import ProfileCard from "../../components/tutor-area/member-profile/ProfileCard"
 import ProfileForm from "../../components/tutor-area/member-profile/ProfileForm";
 
 export default function ProfilePage() {
-  const { token, user, login } = useAuth();
+  const { signedIn, user, login } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -29,10 +29,10 @@ export default function ProfilePage() {
   });
 
   useEffect(() => {
-    if (token) {
+    if (signedIn) {
       fetchProfile();
     }
-  }, [token]);
+  }, [signedIn]);
 
   const fetchProfile = async () => {
     try {
@@ -119,7 +119,7 @@ export default function ProfilePage() {
       }));
 
       if (login && updatedUser) {
-        login(token!, updatedUser);
+        login(updatedUser);
       }
 
       setIsEditing(false);

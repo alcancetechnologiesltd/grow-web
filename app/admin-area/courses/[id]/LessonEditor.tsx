@@ -47,19 +47,19 @@ const blankQuestion = (): BuilderQuestion => ({
 
 export default function LessonEditor({
   lesson,
-  token,
+  signedIn,
   onChanged,
   onDeleted,
   onDirtyChange,
 }: {
   lesson: BuilderLesson;
-  token?: string | null;
+  signedIn?: boolean;
   onChanged: () => void;
   onDeleted: () => void;
   /** Told whenever the editor gains or loses unsaved changes. */
   onDirtyChange?: (dirty: boolean) => void;
 }) {
-  const api = builderApi(token);
+  const api = builderApi();
   const [title, setTitle] = useState(lesson.title);
   const [blocks, setBlocks] = useState<BuilderContent[]>(lesson.contents);
   const [blocksDirty, setBlocksDirty] = useState(false);
@@ -216,7 +216,7 @@ export default function LessonEditor({
             block={b}
             index={i}
             count={blocks.length}
-            token={token}
+            signedIn={signedIn}
             onChange={(patch) => updateBlock(i, patch)}
             onMove={(dir) => moveBlock(i, dir)}
             onRemove={() => removeBlock(i)}
@@ -342,7 +342,7 @@ function BlockCard({
   block,
   index,
   count,
-  token,
+  signedIn,
   onChange,
   onMove,
   onRemove,
@@ -351,7 +351,7 @@ function BlockCard({
   block: BuilderContent;
   index: number;
   count: number;
-  token?: string | null;
+  signedIn?: boolean;
   onChange: (patch: Partial<BuilderContent>) => void;
   onMove: (dir: -1 | 1) => void;
   onRemove: () => void;
@@ -376,7 +376,7 @@ function BlockCard({
     }
     setChecking(true);
     try {
-      const info = await builderApi(token).youtube(url);
+      const info = await builderApi().youtube(url);
       setYt(info);
       if (info.embeddable && info.title) onVideoTitle(info.title);
     } catch {

@@ -49,7 +49,7 @@ export default function LmsShell({
               >
                 Purchases
               </a>
-              {auth?.token && (
+              {auth?.signedIn && (
                 <button
                   type="button"
                   onClick={async () => {
@@ -72,7 +72,7 @@ export default function LmsShell({
               skeleton (pages wait for authReady before loading data), so
               there is no separate spinner here. The layout has already
               checked the sign-in cookie on the server. */}
-          {ready && !auth?.token ? (
+          {ready && !auth?.signedIn ? (
             <Centered>
               <p className="text-gray-700">Sign in to continue learning.</p>
               <a

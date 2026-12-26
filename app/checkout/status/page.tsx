@@ -45,12 +45,12 @@ function CheckoutStatus() {
       setState({ kind: "failed", message: "No payment reference was found." });
       return;
     }
-    if (!auth?.token) return; // wait for the session to load
+    if (!auth?.signedIn) return; // wait for the session to load
     ran.current = true;
 
     (async () => {
       try {
-        const res = await verifyPayment(reference, auth.token);
+        const res = await verifyPayment(reference);
         setCourseId(res.courseId);
         if (res.status === "confirmed" || res.status === "already_confirmed") {
           // Analytics: once per payment in this browser (GA4 also keeps one
@@ -84,7 +84,7 @@ function CheckoutStatus() {
         setState({ kind: "failed", message: (err as Error).message });
       }
     })();
-  }, [reference, auth?.token]);
+  }, [reference, auth?.signedIn]);
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
@@ -100,7 +100,7 @@ function CheckoutStatus() {
             <h1 className="mt-4 text-lg font-semibold text-gray-900">
               Confirming your payment…
             </h1>
-            {auth.authReady && !auth.token && (
+            {auth.authReady && !auth.signedIn && (
               <p className="mt-2 text-sm text-gray-600">
                 Sign in with the account you paid with to finish.{" "}
                 <button

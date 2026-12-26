@@ -18,11 +18,10 @@ import HeaderSearch from "./HeaderSearch";
  */
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { token, authReady, openLogin, openSignup, logout, isLoggingOut } =
+  const { signedIn, authReady, openLogin, openSignup, logout, isLoggingOut } =
     useAuth();
   const pathname = usePathname();
   const router = useRouter();
-  const signedIn = Boolean(token);
 
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMobileMenuOpen(false);

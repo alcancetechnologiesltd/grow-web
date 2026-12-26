@@ -13,7 +13,7 @@ export default function UnauthorizedPage() {
    * Provides helpful actions based on user's authentication status and role.
    */
   const router = useRouter();
-  const { user, token } = useAuth();
+  const { user, signedIn } = useAuth();
   const [defaultRoute, setDefaultRoute] = useState("/");
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function UnauthorizedPage() {
           </p>
         )}
 
-        {!token && (
+        {!signedIn && (
           <p className="text-sm text-gray-500 text-center mb-6">
             Please log in with an account that has the required permissions.
           </p>
@@ -69,7 +69,7 @@ export default function UnauthorizedPage() {
 
         {/* Actions */}
         <div className="space-y-3">
-          {token && user && (
+          {signedIn && user && (
             <button
               onClick={handleGoToDefaultArea}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#D84315] text-white rounded-lg font-medium hover:bg-[#C0392B] transition-colors"

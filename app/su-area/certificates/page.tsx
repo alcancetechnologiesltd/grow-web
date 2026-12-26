@@ -13,7 +13,7 @@ import { Loading, Notice, PageTitle, Pill, Stat, btn, btnDanger, field } from ".
  */
 export default function CertificatesAdminPage() {
   const auth = useAuth();
-  const token = auth?.token;
+  const signedIn = auth?.signedIn;
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
@@ -23,14 +23,14 @@ export default function CertificatesAdminPage() {
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!signedIn) return;
     setError(null);
     try {
-      setData(await fetchCertificates(token, { search: query, status, limit: 100 }));
+      setData(await fetchCertificates({ search: query, status, limit: 100 }));
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [token, query, status]);
+  }, [signedIn, query, status]);
   useEffect(() => {
     load();
   }, [load]);
@@ -111,7 +111,7 @@ export default function CertificatesAdminPage() {
                   </td>
                   <td className="py-3 text-right">
                     {c.status === "REVOKED" ? (
-                      <button className={btn} disabled={busy === c.id} onClick={() => run(c.id, () => reinstateCertificate(token, c.id), "Certificate reinstated.")}>Reinstate</button>
+                      <button className={btn} disabled={busy === c.id} onClick={() => run(c.id, () => reinstateCertificate(c.id), "Certificate reinstated.")}>Reinstate</button>
                     ) : (
                       <button
                         className={btnDanger}
@@ -119,7 +119,7 @@ export default function CertificatesAdminPage() {
                         onClick={() => {
                           const reason = window.prompt(`Revoke ${c.serial}? Its page will say it is no longer valid.\n\nReason:`);
                           if (reason === null) return;
-                          run(c.id, () => revokeCertificate(token, c.id, reason), "Certificate revoked.");
+                          run(c.id, () => revokeCertificate(c.id, reason), "Certificate revoked.");
                         }}
                       >
                         Revoke

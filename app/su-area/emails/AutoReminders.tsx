@@ -24,7 +24,7 @@ type Preview = Awaited<ReturnType<typeof previewAutoReminders>>;
  * Automatic course reminders: on/off, when they go out and the email. The
  * server runs them every morning; each run shows in the campaign list.
  */
-export default function AutoReminders({ token }: { token: string | null | undefined }) {
+export default function AutoReminders({ signedIn }: { signedIn?: boolean }) {
   const [state, setState] = useState<AutoReminderState | null>(null);
   const [form, setForm] = useState<AutoReminderSettings | null>(null);
   const [due, setDue] = useState<Preview | null>(null);
@@ -34,29 +34,29 @@ export default function AutoReminders({ token }: { token: string | null | undefi
   const [notice, setNotice] = useState<string | null>(null);
 
   const loadDue = useCallback(() => {
-    if (!token) return;
-    previewAutoReminders(token).then(setDue).catch(() => setDue(null));
-  }, [token]);
+    if (!signedIn) return;
+    previewAutoReminders().then(setDue).catch(() => setDue(null));
+  }, [signedIn]);
 
   useEffect(() => {
-    if (!token) return;
-    fetchAutoReminders(token)
+    if (!signedIn) return;
+    fetchAutoReminders()
       .then((s) => {
         setState(s);
         setForm(s.settings);
       })
       .catch((e) => setError((e as Error).message));
     loadDue();
-  }, [token, loadDue]);
+  }, [signedIn, loadDue]);
 
   const sampleCourse = due?.courses[0]?.title ?? "Your course";
 
   // Live preview of the email, with a real course name filled in.
   useEffect(() => {
-    if (!form || !token) return;
+    if (!form || !signedIn) return;
     const fill = (t: string) => t.replace(/\{\{\s*course\s*\}\}/gi, sampleCourse);
     const t = setTimeout(() => {
-      previewCampaign(token, {
+      previewCampaign({
         name: "auto-reminder",
         subject: fill(form.subject),
         preheader: fill(form.preheader),
@@ -69,7 +69,7 @@ export default function AutoReminders({ token }: { token: string | null | undefi
         .catch(() => undefined);
     }, 500);
     return () => clearTimeout(t);
-  }, [form, token, sampleCourse]);
+  }, [form, signedIn, sampleCourse]);
 
   const dirty = useMemo(
     () =>
@@ -89,7 +89,7 @@ export default function AutoReminders({ token }: { token: string | null | undefi
     setError(null);
     setNotice(null);
     try {
-      const s = await saveAutoReminders(token, change);
+      const s = await saveAutoReminders(change);
       setState(s);
       setForm((f) => (kind === "toggle" && f ? { ...f, enabled: s.settings.enabled } : s.settings));
       setNotice(
@@ -118,7 +118,7 @@ export default function AutoReminders({ token }: { token: string | null | undefi
     setError(null);
     setNotice(null);
     try {
-      const r = await runAutoReminders(token);
+      const r = await runAutoReminders();
       setState((s) => (s ? { ...s, lastRun: r } : s));
       setNotice(
         r.queued

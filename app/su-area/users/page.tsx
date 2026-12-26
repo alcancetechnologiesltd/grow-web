@@ -38,12 +38,12 @@ export default function SuUsersPage() {
   const [notice, setNotice] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!auth?.token) return;
+    if (!auth?.signedIn) return;
     setLoading(true);
     setError(null);
     try {
       setData(
-        await fetchUsers(auth.token, {
+        await fetchUsers({
           search: query,
           role,
           page,
@@ -55,7 +55,7 @@ export default function SuUsersPage() {
     } finally {
       setLoading(false);
     }
-  }, [auth?.token, query, role, page]);
+  }, [auth?.signedIn, query, role, page]);
 
   useEffect(() => {
     load();
@@ -86,7 +86,7 @@ export default function SuUsersPage() {
     setNotice(null);
     setError(null);
     try {
-      await setUserRole(auth?.token, u.id, next);
+      await setUserRole(u.id, next);
       setNotice(`${u.name || u.email} is now ${label}.`);
       await load();
     } catch (err) {

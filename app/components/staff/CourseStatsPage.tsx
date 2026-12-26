@@ -24,11 +24,11 @@ export default function CourseStatsPage({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!auth?.token) return;
-    fetchOverview(auth.token, 7)
+    if (!auth?.signedIn) return;
+    fetchOverview(7)
       .then(setData)
       .catch((err) => setError((err as Error).message));
-  }, [auth?.token]);
+  }, [auth?.signedIn]);
 
   return (
     <div className="space-y-6">

@@ -7,12 +7,7 @@ import {
   ReactNode,
   useEffect,
 } from "react";
-import {
-  clearAuthCookie,
-  readAuthCookie,
-  setAuthCookie,
-  tokenExpired,
-} from "../../lib/auth-cookie";
+import { hasSignedInCookie } from "../../lib/auth-cookie";
 import { setAnalyticsUser } from "../analytics/eventTracking";
 
 interface AuthContextType {
@@ -21,7 +16,12 @@ interface AuthContextType {
   showForgotPasswordModal: boolean;
   showEmailVerificationModal: boolean;
   verificationEmail: string;
-  token: string | null;
+  /**
+   * Whether a session probably exists (the server's `signedIn=1` cookie, or
+   * a sign-in on this page). The login token itself is httpOnly: page
+   * scripts never see it, and /api calls carry it automatically.
+   */
+  signedIn: boolean;
   user: any | null;
   /** True once the stored session has been read on the client. */
   authReady: boolean;
@@ -29,7 +29,7 @@ interface AuthContextType {
   openSignup: () => void;
   openForgotPassword: () => void;
   openEmailVerification: (email: string) => void;
-  login: (token: string, user?: any) => void;
+  login: (user?: any) => void;
   logout: () => Promise<void>;
   isLoggingOut: boolean;
   closeModals: () => void;
@@ -53,97 +53,114 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [verificationEmail, setVerificationEmail] = useState("");
   // Start signed out on both server and client so the first client render
   // matches the server HTML; the stored session is read after mount.
-  // `authReady` turns true once it has been read: until then, don't treat a
-  // missing token as "signed out" (no redirects, no sign-in buttons).
-  const [token, setToken] = useState<string | null>(null);
+  // `authReady` turns true once it has been read: until then, don't treat
+  // `signedIn: false` as "signed out" (no redirects, no sign-in buttons).
+  const [signedIn, setSignedIn] = useState(false);
   const [user, setUser] = useState<any | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const clearLocalSession = () => {
+    setSignedIn(false);
+    setUser(null);
+    try {
+      localStorage.removeItem("grow_auth");
+    } catch {
+      // ignore
+    }
+  };
+
+  const storeUser = (u: any | null) => {
+    try {
+      localStorage.setItem("grow_auth", JSON.stringify({ user: u || null }));
+    } catch (e) {
+      console.warn("Failed to persist auth", e);
+    }
+  };
+
+  // Load (or refresh) the profile from the server. The httpOnly cookie goes
+  // with the request; a 401 means there is no session any more.
+  const refreshProfile = () => {
+    let cancelled = false;
+    fetch("/api/users/me", { cache: "no-store" })
+      .then((res) => {
+        if (cancelled) return null;
+        if (res.status === 401) {
+          clearLocalSession();
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
+      .then((me) => {
+        if (cancelled || !me) return;
+        // grow-be answers { user: {...} }
+        const profile = me?.user ?? me?.data ?? me;
+        setSignedIn(true);
+        setUser(profile);
+        storeUser(profile);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  };
 
   useEffect(() => {
-    let storedToken: string | null = null;
     let storedUser: any | null = null;
+    let legacyToken = false;
     try {
       const stored = localStorage.getItem("grow_auth");
       const parsed = stored ? JSON.parse(stored) : null;
-      storedToken = parsed?.token || null;
       storedUser = parsed?.user || null;
+      // Older versions kept the login token here too: drop it.
+      if (parsed && "token" in parsed) {
+        legacyToken = true;
+        localStorage.setItem("grow_auth", JSON.stringify({ user: storedUser }));
+      }
     } catch (e) {
       console.warn("Failed to read auth from storage", e);
     }
-    // Signed in on the other alcance.ng site (hub/LMS): use the shared cookie.
-    if (!storedToken) storedToken = readAuthCookie();
-    // An expired token is dropped here: keeping it would send people back
-    // and forth between their dashboard and sign-in. (Revoked tokens are
-    // caught by the server check before any redirect; see the sign-in page
-    // and AppInitializationContext.)
-    if (storedToken && tokenExpired(storedToken)) {
-      storedToken = null;
+    const hinted = hasSignedInCookie();
+    if (!hinted) {
       storedUser = null;
       try {
         localStorage.removeItem("grow_auth");
       } catch {
         // ignore
       }
-      try {
-        clearAuthCookie();
-      } catch {
-        // ignore
-      }
     }
-    setToken(storedToken);
-    setUser(storedToken ? storedUser : null);
+    setSignedIn(hinted);
+    setUser(storedUser);
     setAuthReady(true);
+    // Refresh the profile from the server. A browser that signed in before
+    // the token moved to httpOnly cookies may not have the hint yet: ask
+    // once, and the server decides.
+    if (hinted || legacyToken) return refreshProfile();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  const login = (newToken: string, newUser?: any) => {
-    setToken(newToken);
-    if (newUser) setUser(newUser);
-    try {
-      localStorage.setItem(
-        "grow_auth",
-        JSON.stringify({ token: newToken, user: newUser || null })
-      );
-      try {
-        // Also set the cookie server routes forward to the API. It is shared
-        // across *.alcance.ng so the LMS sees the same login.
-        setAuthCookie(newToken);
-      } catch (e) {
-        // ignore cookie failures
-      }
-    } catch (e) {
-      console.warn("Failed to persist auth", e);
+  const login = (newUser?: any) => {
+    setSignedIn(true);
+    if (newUser) {
+      setUser(newUser);
+      storeUser(newUser);
+    } else {
+      // Signed in without a profile in the response: load it.
+      refreshProfile();
     }
   };
 
   const logout = async () => {
     setIsLoggingOut(true);
-    // Attempt server-side logout; ignore failures but still clear local state
+    // The server clears the session cookies (signs out of hub and LMS);
+    // ignore failures but still clear local state.
     try {
-      const headers: Record<string, string> = {};
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-
-      await fetch(`/api/auth/logout`, {
-        method: "POST",
-        headers,
-      });
+      await fetch(`/api/auth/logout`, { method: "POST" });
     } catch (e) {
       console.warn("Logout request failed", e);
     }
 
-    setToken(null);
-    setUser(null);
-    try {
-      localStorage.removeItem("grow_auth");
-      try {
-        // Clear the shared accessToken cookie (signs out of hub and LMS).
-        clearAuthCookie();
-      } catch (e) {
-        // ignore
-      }
-    } catch (e) {
-      console.warn("Failed to remove auth", e);
-    }
+    clearLocalSession();
     setIsLoggingOut(false);
   };
 
@@ -184,51 +201,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setVerificationEmail("");
   };
 
-  // Keep the shared cookie in sync (also upgrades older host-only cookies),
-  // and load the profile when we only have a token (e.g. arriving on the LMS).
-  useEffect(() => {
-    if (!token) return;
-    try {
-      setAuthCookie(token);
-    } catch {
-      // ignore
-    }
-    if (user) return;
-    let cancelled = false;
-    fetch("/api/users/me", { headers: { Authorization: `Bearer ${token}` } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((me) => {
-        if (cancelled || !me) return;
-        const profile = me?.data ?? me;
-        setUser(profile);
-        try {
-          localStorage.setItem(
-            "grow_auth",
-            JSON.stringify({ token, user: profile })
-          );
-        } catch {
-          // ignore
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [token, user]);
-
   // Analytics: tie hits to the signed-in account (id and role only), and
   // again when the visitor accepts analytics later in the session.
   useEffect(() => {
     const apply = () => {
       const u = user?.user ?? user;
-      setAnalyticsUser(token && u?.id ? { id: u.id, role: u.role } : null);
+      setAnalyticsUser(signedIn && u?.id ? { id: u.id, role: u.role } : null);
     };
     apply();
     window.addEventListener("ga_consent_change", apply);
     return () => window.removeEventListener("ga_consent_change", apply);
-  }, [token, user]);
+  }, [signedIn, user]);
 
-  // A same-origin API call that carried our token got a 401 (see
+  // A same-origin API call made while signed in got a 401 (see
   // Providers): the session is gone. Clear it, and on protected pages go to
   // sign in (detail.redirectTo, already pointing back to this page).
   useEffect(() => {
@@ -237,18 +222,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handler = (e: CustomEvent) => {
       const detail = (e.detail || {}) as { redirectTo?: string };
 
-      setToken(null);
-      setUser(null);
-      try {
-        localStorage.removeItem("grow_auth");
-      } catch {
-        // ignore
-      }
-      try {
-        clearAuthCookie();
-      } catch {
-        // ignore
-      }
+      // The server has already cleared the session cookies.
+      clearLocalSession();
 
       if (detail.redirectTo) {
         // replace: Back should not return to the page that failed
@@ -270,7 +245,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         showForgotPasswordModal,
         showEmailVerificationModal,
         verificationEmail,
-        token,
+        signedIn,
         user,
         authReady,
         openLogin,
