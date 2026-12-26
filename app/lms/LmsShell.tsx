@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from "react";
 import Link from "next/link";
-import { Loader2, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { HUB_URL } from "../../lib/lms";
 import BrandLogo from "../components/BrandLogo";
@@ -68,16 +68,11 @@ export default function LmsShell({
         </header>
 
         <main>
-          {!ready ? (
-            <Centered>
-              <p
-                className="inline-flex items-center gap-2 text-gray-600"
-                role="status"
-              >
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Loading…
-              </p>
-            </Centered>
-          ) : !auth?.token ? (
+          {/* Until the session has been read, the page renders its own
+              skeleton (pages wait for authReady before loading data), so
+              there is no separate spinner here. The layout has already
+              checked the sign-in cookie on the server. */}
+          {ready && !auth?.token ? (
             <Centered>
               <p className="text-gray-700">Sign in to continue learning.</p>
               <a

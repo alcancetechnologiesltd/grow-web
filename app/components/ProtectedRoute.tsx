@@ -37,6 +37,15 @@ export default function ProtectedRoute({
 
   const role: string | undefined = verified?.role ?? user?.role;
 
+  // Server-verified user whose role allows this path.
+  const serverAllowed =
+    !!verified?.role &&
+    (!requiredRoles?.length ||
+      requiredRoles.some(
+        (r) => r.toUpperCase() === verified.role.toUpperCase(),
+      )) &&
+    (!isProtectedRoute(pathname) || hasRouteAccess(verified.role, pathname));
+
   useEffect(() => {
     if (!isProtectedRoute(pathname)) {
       setState("allowed");
@@ -66,6 +75,11 @@ export default function ProtectedRoute({
   }, [pathname, role, token, authReady, requiredRoles, router]);
 
   if (state === "checking") {
+    // The server layout already checked this session and role for this
+    // page: render it while the client check finishes (the effect above
+    // still redirects if that check fails). Only when the server couldn't
+    // verify (grow-be unreachable) do we wait here.
+    if (serverAllowed) return <>{children}</>;
     return <AppLoadingScreen message="Verifying access..." />;
   }
   if (state === "denied") return null;
