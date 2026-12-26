@@ -23,6 +23,7 @@ import {
 import { useAuth } from "../../../contexts/AuthContext";
 import { useLmsBase } from "../../LmsShell";
 import ModuleCelebration from "../../components/ModuleCelebration";
+import { LessonPlayerSkeleton } from "../../components/Skeletons";
 import { Milestone } from "../../../../lib/share-progress";
 import YouTubePlayer, {
   PlaybackProgress,
@@ -315,13 +316,7 @@ function CoursePlayerPageInner() {
     );
   }
 
-  if (!course) {
-    return (
-      <div className="flex items-center justify-center gap-2 py-24 text-gray-600">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Loading course…
-      </div>
-    );
-  }
+  if (!course) return <LessonPlayerSkeleton />;
 
   const projectMode = !!course.project && search.get("project") === "1";
 
@@ -1415,7 +1410,7 @@ function RetryButton({ onClick }: { onClick: () => void }) {
 // Reads the URL query, so it renders inside Suspense (required for prerendering).
 export default function CoursePlayerPage(props: any) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<LessonPlayerSkeleton />}>
       <CoursePlayerPageInner {...props} />
     </Suspense>
   );

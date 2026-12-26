@@ -6,6 +6,8 @@
 // empty catalogue.
 import { Suspense } from "react";
 import CoursesClient from "./CoursesClient";
+import Header from "../components/Header";
+import { CatalogueSkeleton } from "./Skeletons";
 import type { Metadata } from "next";
 import { OG_DEFAULTS } from "@/lib/seo";
 import { getCategories, getCourses, getSearchIndex } from "@/lib/catalog";
@@ -29,7 +31,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function CoursesPage() {
+// The shell and skeleton go out first; the grid streams in when the data is
+// ready (still in the same HTML response).
+export default function CoursesPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50">
+          <Header />
+          <CatalogueSkeleton />
+        </div>
+      }
+    >
+      <CoursesData />
+    </Suspense>
+  );
+}
+
+async function CoursesData() {
   const [categories, courses, index] = await Promise.all([
     getCategories(),
     getCourses(),

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { BookOpen, Loader2, PlayCircle, ShoppingCart } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { useLmsBase } from "./LmsShell";
+import { MyLearningSkeleton } from "./components/Skeletons";
 import { fetchMyCourses, HUB_URL, MyCourse } from "../../lib/lms";
 import { coverUrl } from "../../lib/image";
 import {
@@ -57,9 +58,7 @@ export default function MyLearningPage() {
       setMine(m);
       setCatalog(c);
     } catch (err) {
-      setLoadError(
-        (err as Error).message || "Couldn't load your courses.",
-      );
+      setLoadError((err as Error).message || "Couldn't load your courses.");
     } finally {
       setLoading(false);
     }
@@ -117,10 +116,7 @@ export default function MyLearningPage() {
           </button>
         </div>
       ) : mine === null || loading ? (
-        <div className="mt-10 flex items-center gap-2 text-gray-600">
-          <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Loading your
-          courses…
-        </div>
+        <MyLearningSkeleton inPage />
       ) : (
         <>
           {mine.length > 0 && (
