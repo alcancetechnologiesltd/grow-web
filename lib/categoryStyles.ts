@@ -8,6 +8,12 @@ import {
   GraduationCap,
   Code,
   Sparkles,
+  Cloud,
+  AppWindow,
+  ShieldCheck,
+  Terminal,
+  Megaphone,
+  BarChart3,
 } from "lucide-react";
 
 type Style = {
@@ -53,6 +59,30 @@ const map: Record<string, Style> = {
     icon: Code,
     bgColor: "#E0F2FE",
     textColor: "#0369A1",
+  },
+  // Live category slugs added since the list above was written.
+  "ai-research": { icon: Search, bgColor: "#FFECB3", textColor: "#E65100" },
+  "ai-app-building": {
+    icon: AppWindow,
+    bgColor: "#FFCCBC",
+    textColor: "#BF360C",
+  },
+  programming: { icon: Terminal, bgColor: "#E0F2FE", textColor: "#0369A1" },
+  "cyber-security": {
+    icon: ShieldCheck,
+    bgColor: "#DCFCE7",
+    textColor: "#15803D",
+  },
+  "devops-cloud": { icon: Cloud, bgColor: "#E0F2FE", textColor: "#0369A1" },
+  "data-analytics": {
+    icon: BarChart3,
+    bgColor: "#EDE9FE",
+    textColor: "#6D28D9",
+  },
+  "digital-marketing": {
+    icon: Megaphone,
+    bgColor: "#FFE0B2",
+    textColor: "#D84315",
   },
 };
 
