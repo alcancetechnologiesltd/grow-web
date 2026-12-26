@@ -7,8 +7,16 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<EOF
 Usage: pnpm run deploy
 
-Builds locally, commits and pushes main, uploads the .next build (and the
+Checks that the working tree is clean and has no secrets, builds locally,
+pushes main if it is ahead of origin, uploads the .next build (and the
 runtime env file) to the server, then runs ./deploy.sh there.
+
+Clean tree guard: the script never commits for you. It refuses to deploy
+while tracked files have uncommitted changes or there are untracked files
+that are not ignored. Commit (or stash, or ignore) them first.
+
+Secret scan: pnpm run scan:secrets runs before the build; any finding stops
+the deploy (false positives go in .secret-scan-allowlist).
 
 Branch guard: only the main branch may deploy. The script aborts if your
 checked-out branch is not main.
@@ -26,7 +34,9 @@ Optional:
   RUN_TESTS=0       Skip pnpm test when a test script exists
   SYNC_ENV=0        Do not upload the runtime env file
   ENV_SOURCE        Runtime env file to upload as .env.local. Default: .env.local
-  SKIP_GIT_PUSH=1   Do not commit and push before deploy
+  SKIP_GIT_PUSH=1   Do not push before deploy
+  ALLOW_DIRTY=1     Deploy a build of a working tree with uncommitted or untracked
+                    changes (nothing is committed; the build will not match a commit)
 EOF
   exit 0
 fi
@@ -56,6 +66,7 @@ DEPLOY_BRANCH="${DEPLOY_BRANCH:-$EXPECTED_BRANCH}"
 RUN_LINT="${RUN_LINT:-0}"
 RUN_TESTS="${RUN_TESTS:-1}"
 SKIP_GIT_PUSH="${SKIP_GIT_PUSH:-0}"
+ALLOW_DIRTY="${ALLOW_DIRTY:-0}"
 SYNC_ENV="${SYNC_ENV:-1}"
 ENV_SOURCE="${ENV_SOURCE:-.env.local}"
 
@@ -77,6 +88,24 @@ for cmd in git pnpm ssh scp tar; do
     exit 1
   fi
 done
+
+# Never commit on the user's behalf: refuse a working tree with uncommitted
+# changes to tracked files or untracked files that are not ignored.
+dirty="$(git status --porcelain --untracked-files=all)"
+if [[ -n "$dirty" ]]; then
+  if [[ "$ALLOW_DIRTY" == "1" ]]; then
+    echo "Warning: ALLOW_DIRTY=1, deploying a working tree with uncommitted changes:" >&2
+    echo "$dirty" >&2
+  else
+    echo "Refusing to deploy: the working tree has uncommitted changes or untracked files:" >&2
+    echo "$dirty" >&2
+    echo "Commit what belongs in git, gitignore what does not, then run pnpm run deploy again." >&2
+    exit 1
+  fi
+fi
+
+echo "Scanning tracked files for secrets..."
+node scripts/scan-secrets.mjs
 
 echo "Installing dependencies locally..."
 pnpm install --frozen-lockfile
@@ -121,32 +150,20 @@ echo "Packaging .next build..."
 tar -czf "$build_artifact" --exclude=.next/cache .next "${pwa_files[@]}"
 
 if [[ "$SKIP_GIT_PUSH" != "1" ]]; then
-  if [[ -n "$(git status --porcelain)" ]]; then
-    echo "Changes to commit:"
-    git status --short
-
-    if [[ -z "${COMMIT_MESSAGE:-}" ]]; then
-      read -r -p "Enter commit message: " COMMIT_MESSAGE
-    fi
-
-    if [[ -z "$COMMIT_MESSAGE" ]]; then
-      echo "Commit message is required."
-      exit 1
-    fi
-
-    user="$(whoami)"
-    timestamp="$(date '+%Y-%m-%d %H:%M:%S')"
-    commit_msg="$user: $COMMIT_MESSAGE - $timestamp"
-
-    echo "Committing changes..."
-    git add -A
-    git commit -m "$commit_msg"
-  else
-    echo "No source changes to commit."
+  echo "Checking $CURRENT_BRANCH against origin..."
+  git fetch --quiet origin "$CURRENT_BRANCH"
+  ahead="$(git rev-list --count "origin/$CURRENT_BRANCH..HEAD")"
+  behind="$(git rev-list --count "HEAD..origin/$CURRENT_BRANCH")"
+  if [[ "$behind" != "0" ]]; then
+    echo "Refusing to deploy: $CURRENT_BRANCH is $behind commit(s) behind origin/$CURRENT_BRANCH. Pull first." >&2
+    exit 1
   fi
-
-  echo "Pushing $DEPLOY_BRANCH..."
-  git push origin "$DEPLOY_BRANCH"
+  if [[ "$ahead" != "0" ]]; then
+    echo "Pushing $CURRENT_BRANCH ($ahead commit(s) ahead of origin)..."
+    git push origin "$CURRENT_BRANCH"
+  else
+    echo "$CURRENT_BRANCH is up to date with origin; nothing to push."
+  fi
 fi
 
 if [[ "$SYNC_ENV" == "1" && -f "$ENV_SOURCE" ]]; then

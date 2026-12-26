@@ -40,3 +40,24 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Analytics
 
 This project supports Google Analytics (GA4). Analytics are disabled by default until the user grants consent. See `docs/analytics.md` for setup and verification instructions.
+
+## Secret scanning
+
+`pnpm run scan:secrets` scans every tracked file for high-confidence secret
+patterns (private keys, AWS keys, Paystack/Stripe `sk_live_`/`sk_test_` keys,
+Flutterwave secret keys, long literal values assigned to `*SECRET*`/`*KEY*`
+names, `x-api-key` and `Bearer` values, tracked `.env` files). It prints
+`file:line` and the pattern name, never the value, and exits 1 on a finding.
+False positives go in `.secret-scan-allowlist`, one per line with a reason.
+
+`pnpm run deploy` runs it before the build, and refuses to deploy while the
+working tree has uncommitted changes or untracked files that are not ignored.
+It never commits for you.
+
+To block secrets at commit time in your clone, install the repo hook (the
+global hooks dir passes through to it):
+
+```bash
+cp scripts/git-hooks/pre-commit "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+chmod +x "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+```

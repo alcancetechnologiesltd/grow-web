@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Repo pre-commit hook: block commits that stage a secret.
+# Not installed automatically. To use it in this clone:
+#   cp scripts/git-hooks/pre-commit "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+#   chmod +x "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+exec node scripts/scan-secrets.mjs --staged

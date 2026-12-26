@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "start": "next start -p 3002",
     "deploy": "bash scripts/deploy.sh",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
     "ship": "bash scripts/deploy.sh",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix"
