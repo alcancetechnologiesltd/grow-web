@@ -64,16 +64,9 @@ export default function InstructorsExpertise() {
         <div className="text-center">
           <a
             href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-              "Teaching on AlcanceNG"
+              "Teaching on AlcanceNG",
             )}`}
-            className="inline-flex items-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
-            style={{ borderColor: "#D84315", color: "#D84315" }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#FFF3E0";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "transparent";
-            }}
+            className="inline-flex items-center gap-2 rounded border-2 border-[#D84315] px-8 py-4 text-base font-medium text-[#D84315] transition-colors hover:bg-[#FFF3E0] focus:outline-none focus:ring-2 focus:ring-offset-2"
           >
             Teach on AlcanceNG
             <ArrowRight className="h-5 w-5" aria-hidden="true" />

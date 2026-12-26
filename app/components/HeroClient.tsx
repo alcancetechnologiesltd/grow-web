@@ -11,7 +11,7 @@ function useHydrated() {
   return useSyncExternalStore(
     noopSubscribe,
     () => true,
-    () => false
+    () => false,
   );
 }
 
@@ -25,7 +25,7 @@ export function HeroActions() {
         href={signedIn ? LMS_URL : "/courses"}
         data-ga-event="hero_cta_start_learning"
         data-ga-label={signedIn ? "Go to my courses" : "Browse courses"}
-        className="flex items-center justify-center rounded px-8 py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
+        className="flex items-center justify-center rounded px-8 py-3 sm:py-4 text-base font-medium text-white transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
         style={{ backgroundColor: "#D84315" }}
         onMouseEnter={(e) =>
           (e.currentTarget.style.backgroundColor = "#BF360C")
@@ -40,7 +40,7 @@ export function HeroActions() {
         href="/courses"
         data-ga-event="hero_cta_explore_paths"
         data-ga-label="Explore AI-powered skills"
-        className="flex items-center justify-center gap-2 rounded border-2 px-8 py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
+        className="flex items-center justify-center gap-2 rounded border-2 px-8 py-3 sm:py-4 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
         style={{ borderColor: "#D84315", color: "#D84315" }}
       >
         Explore AI-powered skills
