@@ -63,3 +63,11 @@ next-env.d.ts
 # deploy.sh staging
 /.deploy-stage.*
 /.next.previous
+
+# API client collections (Postman/Insomnia/etc.) can hold keys and tokens; keep them local
+auth.json
+users.json
+users-courses.json
+*_collection.json
+*.postman_collection.json
+*.postman_environment.json
