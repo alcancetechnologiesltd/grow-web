@@ -14,7 +14,6 @@ import {
 } from "../lib/seo";
 import SiteBanner from "./components/SiteBanner";
 import SkipLink from "./components/SkipLink";
-import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -104,7 +103,6 @@ export default function RootLayout({
           <InteractionTracker />
           <CookieConsent />
         </Providers>
-        <ServiceWorkerRegister />
       </body>
     </html>
   );
