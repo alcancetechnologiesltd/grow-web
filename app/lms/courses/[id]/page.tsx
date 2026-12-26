@@ -24,6 +24,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { useLmsBase } from "../../LmsShell";
 import ModuleCelebration from "../../components/ModuleCelebration";
 import { LessonPlayerSkeleton } from "../../components/Skeletons";
+import MobileLessonBar from "../../components/MobileLessonBar";
 import { Milestone } from "../../../../lib/share-progress";
 import YouTubePlayer, {
   PlaybackProgress,
@@ -134,7 +135,8 @@ function CoursePlayerPageInner() {
     });
     if (!courseStarted.current) {
       courseStarted.current = true;
-      if (!Object.values(completed).some(Boolean)) trackLearning("course_start");
+      if (!Object.values(completed).some(Boolean))
+        trackLearning("course_start");
     }
     trackLearning("lesson_start", { lesson_number: currentIndex + 1 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -167,9 +169,13 @@ function CoursePlayerPageInner() {
   };
 
   // Mobile lessons drawer: Escape closes it, focus moves in on open and back
-  // to the menu button on close.
+  // to the button that opened it (top menu or bottom bar) on close.
   const drawerCloseRef = useRef<HTMLButtonElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const openLessons = (e: React.MouseEvent<HTMLElement>) => {
+    openerRef.current = e.currentTarget;
+    setSidebarOpen(true);
+  };
   useEffect(() => {
     if (!sidebarOpen) return;
     drawerCloseRef.current?.focus();
@@ -177,7 +183,7 @@ function CoursePlayerPageInner() {
       if (e.key === "Escape") setSidebarOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    const menuButton = menuButtonRef.current;
+    const menuButton = openerRef.current;
     return () => {
       document.removeEventListener("keydown", onKey);
       // The drawer is gone by now; if focus went with it, return it to the
@@ -286,7 +292,9 @@ function CoursePlayerPageInner() {
       progress: progress !== undefined ? Math.round(progress) : undefined,
     });
     // Finishing the last open lesson of a module is worth celebrating.
-    const m = sortedModules.find((x) => x.lessons.some((l) => l.id === lessonId));
+    const m = sortedModules.find((x) =>
+      x.lessons.some((l) => l.id === lessonId),
+    );
     if (m && !moduleDone(m, completed) && moduleDone(m, next)) {
       trackLearning("module_complete", { module_title: m.title });
       setCelebration(milestoneFor(m.id, next));
@@ -461,9 +469,8 @@ function CoursePlayerPageInner() {
             </p>
           </div>
           <button
-            ref={menuButtonRef}
             type="button"
-            onClick={() => setSidebarOpen(true)}
+            onClick={openLessons}
             className="rounded border border-gray-300 p-2 lg:hidden"
             aria-label="Show lessons"
             aria-expanded={sidebarOpen}
@@ -569,7 +576,9 @@ function CoursePlayerPageInner() {
                 lesson={current.lesson}
                 isComplete={!!completed[current.lesson.id]}
                 token={auth?.token}
-                onCompleted={(progress) => markDone(current.lesson.id, progress)}
+                onCompleted={(progress) =>
+                  markDone(current.lesson.id, progress)
+                }
                 onQuizPassed={(quizId, result) =>
                   onQuizPassed(current.lesson.id, quizId, result)
                 }
@@ -617,6 +626,38 @@ function CoursePlayerPageInner() {
           ) : null}
         </section>
       </div>
+
+      {/* Room at the end of the page for the phone lesson bar. */}
+      <div aria-hidden="true" className="h-(--bottom-bar-h,5rem) lg:hidden" />
+
+      <MobileLessonBar
+        label={
+          projectMode
+            ? "Final project"
+            : `Lesson ${currentIndex + 1} of ${flat.length}`
+        }
+        progress={courseProgress}
+        lessonsOpen={sidebarOpen}
+        onLessons={openLessons}
+        onPrevious={
+          projectMode
+            ? flat.length > 0
+              ? () => goTo(flat.length - 1)
+              : undefined
+            : currentIndex > 0
+              ? () => goTo(currentIndex - 1)
+              : undefined
+        }
+        next={
+          projectMode
+            ? undefined
+            : currentIndex < flat.length - 1
+              ? { label: "Next", onClick: () => goTo(currentIndex + 1) }
+              : course.project
+                ? { label: "Project", onClick: goToProject }
+                : undefined
+        }
+      />
 
       {celebration && (
         <ModuleCelebration
