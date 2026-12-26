@@ -15,11 +15,12 @@ interface StatsGridProps {
 export function StatsGrid({ stats }: StatsGridProps) {
   return (
     <div
-      className={`grid grid-cols-1 gap-6 ${
+      className={
         stats.length === 3
-          ? "sm:grid-cols-3"
-          : "md:grid-cols-2 lg:grid-cols-4"
-      }`}
+          ? // Three stats: one compact row on phones too.
+            "grid grid-cols-3 gap-2 sm:gap-6"
+          : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
+      }
     >
       {stats.map((stat, index) => (
         <StatCard key={index} {...stat} />

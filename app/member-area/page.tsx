@@ -355,8 +355,10 @@ export default function MemberDashboard() {
             owned === 1 ? "" : "s"
           }.`;
 
+  // On phones (< sm) "Continue learning" moves to the top and the stats sit
+  // in one compact row; from sm up the order is unchanged.
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       <SectionShell
         state={enrolmentState}
         minHeight="96px"
@@ -371,6 +373,7 @@ export default function MemberDashboard() {
         minHeight="80px"
         onRetry={() => loadEnrolments()}
         errorMessage={enrolmentsError || undefined}
+        className="max-sm:p-2"
       >
         <StatsGrid stats={stats} />
       </SectionShell>
@@ -389,6 +392,7 @@ export default function MemberDashboard() {
         minHeight="220px"
         onRetry={() => loadEnrolments()}
         errorMessage={enrolmentsError || undefined}
+        className="max-sm:order-first"
       >
         <RecentCourses
           courses={enrolments.slice(0, 6).map((c) => ({
