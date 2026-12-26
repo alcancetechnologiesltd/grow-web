@@ -170,6 +170,9 @@ const pwaOptions = {
     "!**/*.md",
   ],
   runtimeCaching,
+  // Chunk URLs carry ?dpl=<deploymentId>; their names are content-hashed, so
+  // match precached files without it (otherwise the precache never hits).
+  ignoreURLParametersMatching: [/^dpl$/],
   // Precache the offline page (see the "pages" rule). Done here rather than
   // with next-pwa's `fallbacks`, which needs babel-loader to build its worker.
   // proxy.ts serves /offline on both hosts.
