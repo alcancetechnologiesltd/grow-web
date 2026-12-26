@@ -1,65 +1,66 @@
-"use client";
+import { apiKeyHeaders } from "../../lib/backend";
+import { HUB_URL } from "../../lib/lms";
+import SiteBannerClient, { type Banner } from "./SiteBannerClient";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+/** localStorage key holding the dismissed banner's version. */
+const DISMISS_KEY = "grow_banner_dismissed";
 
-type Banner = { message: string; linkUrl: string | null; linkLabel: string | null; tone: "info" | "promo" | "warning"; version: string };
+const API_BASE = (
+  process.env.API_BASE_URL || "https://grow-api.alcance.ng"
+).replace(/\/$/, "");
 
-const TONE = {
-  info: "bg-gray-900 text-white",
-  promo: "bg-[#D84315] text-white",
-  warning: "bg-amber-100 text-amber-950",
-};
-const KEY = "grow_banner_dismissed";
+/** The active banner, or null (none set, or grow-be didn't answer). */
+async function getBanner(): Promise<Banner | null> {
+  try {
+    // API key only and a timed cache: this runs for cached (ISR) pages too,
+    // so it must not read cookies or request headers.
+    const res = await fetch(`${API_BASE}/api/v1/site/status`, {
+      headers: apiKeyHeaders(),
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { banner?: Banner | null };
+    const b = data?.banner;
+    if (!b || typeof b.message !== "string" || !b.message) return null;
+    return { ...b, linkUrl: absoluteLink(b.linkUrl) };
+  } catch {
+    return null;
+  }
+}
 
 /**
- * The announcement banner set in Super admin › Site banner. Hidden inside
- * the admin areas, and once dismissed until the banner changes.
+ * Relative links point at the hub: on lms.alcance.ng a path like
+ * "/courses/x" would otherwise open a learning-site page that doesn't exist.
  */
-export default function SiteBanner() {
-  const pathname = usePathname() ?? "";
-  const [banner, setBanner] = useState<Banner | null>(null);
-  const [dismissed, setDismissed] = useState<string | null>(null);
+function absoluteLink(url: string | null | undefined): string | null {
+  if (!url) return null;
+  if (/^(https?:|mailto:|tel:)/i.test(url)) return url;
+  try {
+    return new URL(url, `${HUB_URL}/`).toString();
+  } catch {
+    return null;
+  }
+}
 
-  useEffect(() => {
-    try {
-      setDismissed(localStorage.getItem(KEY));
-    } catch {
-      /* private mode */
-    }
-    fetch("/api/site-status")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setBanner(d?.banner ?? null))
-      .catch(() => undefined);
-  }, []);
-
-  if (!banner || dismissed === banner.version) return null;
-  if (/^\/(su-area|admin-area|tutor-area|maintenance)/.test(pathname)) return null;
-
+/**
+ * The announcement banner set in Super admin › Site banner, rendered on the
+ * server so it is in the first paint and doesn't push the page down later.
+ */
+export default async function SiteBanner() {
+  const banner = await getBanner();
+  if (!banner) return null;
+  // Hides the banner before first paint for visitors who dismissed this
+  // version (the client component takes over after hydration).
+  const hideIfDismissed =
+    `try{if(localStorage.getItem(${JSON.stringify(DISMISS_KEY)})===${JSON.stringify(String(banner.version))}){var e=document.getElementById("site-banner");if(e)e.hidden=true}}catch(e){}`.replace(
+      /</g,
+      "\\u003c",
+    );
   return (
-    <div className={`relative px-10 py-2.5 text-center text-sm ${TONE[banner.tone] ?? TONE.info}`} role="region" aria-label="Announcement">
-      <span>{banner.message}</span>
-      {banner.linkUrl && (
-        <a href={banner.linkUrl} className="ml-2 font-semibold underline underline-offset-2 hover:no-underline">
-          {banner.linkLabel || "Learn more"}
-        </a>
-      )}
-      <button
-        type="button"
-        aria-label="Dismiss announcement"
-        onClick={() => {
-          setDismissed(banner.version);
-          try {
-            localStorage.setItem(KEY, banner.version);
-          } catch {
-            /* ignore */
-          }
-        }}
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 opacity-80 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-current"
-      >
-        <X className="h-4 w-4" aria-hidden />
-      </button>
-    </div>
+    <>
+      <SiteBannerClient banner={banner} dismissKey={DISMISS_KEY} />
+      <script dangerouslySetInnerHTML={{ __html: hideIfDismissed }} />
+    </>
   );
 }

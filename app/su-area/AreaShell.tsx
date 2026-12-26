@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Home,
   BookOpen,
@@ -34,20 +34,50 @@ interface MemberLayoutProps {
 }
 
 /** The sidebar, grouped so the tools are easy to find. */
-const navigation: { section?: string; name: string; href: string; icon: typeof Home }[] = [
+const navigation: {
+  section?: string;
+  name: string;
+  href: string;
+  icon: typeof Home;
+}[] = [
   { name: "Dashboard", href: "/su-area", icon: Home },
-  { section: "Learners", name: "User Management", href: "/su-area/users", icon: Users },
+  {
+    section: "Learners",
+    name: "User Management",
+    href: "/su-area/users",
+    icon: Users,
+  },
   { name: "Project reviews", href: "/su-area/reviews", icon: ClipboardCheck },
   { name: "Certificates", href: "/su-area/certificates", icon: Award },
-  { section: "Sales", name: "Payments", href: "/su-area/payments", icon: CreditCard },
+  {
+    section: "Sales",
+    name: "Payments",
+    href: "/su-area/payments",
+    icon: CreditCard,
+  },
   { name: "Coupons", href: "/su-area/coupons", icon: TicketPercent },
   { section: "Marketing", name: "Email", href: "/su-area/emails", icon: Mail },
   { name: "Site banner", href: "/su-area/site", icon: Megaphone },
-  { section: "Content", name: "Courses", href: "/su-area/courses", icon: BookOpen },
+  {
+    section: "Content",
+    name: "Courses",
+    href: "/su-area/courses",
+    icon: BookOpen,
+  },
   { name: "Content health", href: "/su-area/content", icon: FileWarning },
-  { section: "Numbers", name: "Analytics", href: "/su-area/analytics", icon: BarChart3 },
+  {
+    section: "Numbers",
+    name: "Analytics",
+    href: "/su-area/analytics",
+    icon: BarChart3,
+  },
   { name: "Insights", href: "/su-area/insights", icon: Lightbulb },
-  { section: "System", name: "System health", href: "/su-area/health", icon: Activity },
+  {
+    section: "System",
+    name: "System health",
+    href: "/su-area/health",
+    icon: Activity,
+  },
   { name: "Audit log", href: "/su-area/audit", icon: History },
   { name: "System Settings", href: "/su-area/settings", icon: Settings },
   { name: "Profile", href: "/su-area/profile", icon: User },
@@ -59,6 +89,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
    * Protected by RBAC - accessible to SUPERADMIN role only.
    */
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const auth = useAuth();
   const pathname = usePathname();
@@ -83,7 +114,9 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
   useEffect(() => {
     if (!sidebarOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSidebarOpen(false);
+      if (e.key !== "Escape") return;
+      setSidebarOpen(false);
+      menuButton.current?.focus();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -100,8 +133,8 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
         )}
 
         <div
-          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none lg:h-screen ${
-            sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-[transform,visibility] duration-300 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none lg:h-screen ${
+            sidebarOpen ? "translate-x-0" : "-translate-x-full max-lg:invisible"
           }`}
         >
           <div className="flex flex-col h-full overflow-y-auto">
@@ -127,32 +160,33 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
               {navigation.map((item) => {
                 const isActive =
                   pathname === item.href ||
-                  (item.href !== "/su-area" && pathname.startsWith(`${item.href}/`));
+                  (item.href !== "/su-area" &&
+                    pathname.startsWith(`${item.href}/`));
                 return (
                   <div key={item.name}>
-                  {item.section && (
-                    <p className="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                      {item.section}
-                    </p>
-                  )}
-                  <Link
-                    href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? "text-white"
-                        : "text-gray-700 hover:bg-gray-100"
-                    }`}
-                    style={
-                      isActive
-                        ? { backgroundColor: "var(--accent)" }
-                        : undefined
-                    }
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={() => setSidebarOpen(false)}
-                  >
-                    <item.icon className="h-5 w-5" />
-                    {item.name}
-                  </Link>
+                    {item.section && (
+                      <p className="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                        {item.section}
+                      </p>
+                    )}
+                    <Link
+                      href={item.href}
+                      className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? "text-white"
+                          : "text-gray-700 hover:bg-gray-100"
+                      }`}
+                      style={
+                        isActive
+                          ? { backgroundColor: "var(--accent)" }
+                          : undefined
+                      }
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setSidebarOpen(false)}
+                    >
+                      <item.icon className="h-5 w-5" />
+                      {item.name}
+                    </Link>
                   </div>
                 );
               })}
@@ -177,6 +211,7 @@ export default function SUMemberLayout({ children }: MemberLayoutProps) {
             <div className="flex items-center h-16 px-4 sm:px-6">
               <button
                 type="button"
+                ref={menuButton}
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={sidebarOpen}

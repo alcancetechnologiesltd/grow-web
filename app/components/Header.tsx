@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -24,7 +24,21 @@ export default function Header() {
   const router = useRouter();
   const signedIn = Boolean(token);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMobileMenuOpen(false);
+
+  // Escape closes the mobile menu and puts focus back on its button.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      // The search box handles its own Escape first (closing suggestions).
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      setMobileMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen]);
 
   const handleSignOut = async () => {
     closeMenu();
@@ -45,7 +59,11 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
       <div className="mx-auto flex h-18 max-w-335 items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="Grow with AlcanceNG home" className="shrink-0">
+        <Link
+          href="/"
+          aria-label="Grow with AlcanceNG home"
+          className="shrink-0"
+        >
           <BrandLogo />
         </Link>
 
@@ -54,7 +72,10 @@ export default function Header() {
         </div>
 
         <nav aria-label="Main" className="flex items-center gap-3">
-          <Link href="/courses" className={`hidden md:block ${navLink(onCourses)}`}>
+          <Link
+            href="/courses"
+            className={`hidden md:block ${navLink(onCourses)}`}
+          >
             Courses
           </Link>
           {!authReady ? (
@@ -104,6 +125,7 @@ export default function Header() {
             </>
           )}
           <button
+            ref={menuButton}
             type="button"
             className="rounded p-2 text-gray-700 hover:text-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 md:hidden"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -111,13 +133,20 @@ export default function Header() {
             aria-controls="mobile-menu"
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </nav>
       </div>
 
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="border-t border-gray-200 bg-white md:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-gray-200 bg-white md:hidden"
+        >
           <div className="mx-auto max-w-335 space-y-4 px-4 py-4 sm:px-6">
             {searchForm("mobile-search")}
             <nav aria-label="Mobile" className="flex flex-col">

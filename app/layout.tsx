@@ -13,6 +13,8 @@ import {
   SITE_URL,
 } from "../lib/seo";
 import SiteBanner from "./components/SiteBanner";
+import SkipLink from "./components/SkipLink";
+import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -90,13 +92,19 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
+        <SkipLink />
         <GtmNoScript />
         <Providers>
           <SiteBanner />
-          {children}
+          {/* Skip link target. Pages render their own header, so this sits
+              above it; SkipLink moves on to the page's <main> when there is one. */}
+          <div id="main-content" tabIndex={-1}>
+            {children}
+          </div>
           <InteractionTracker />
           <CookieConsent />
         </Providers>
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
