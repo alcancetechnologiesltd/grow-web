@@ -7,6 +7,7 @@
  *
  * Pattern: Next.js Intent-Preserving Auth Redirect for Enrollment
  */
+import { safeRedirect } from "./auth-redirect";
 
 const INTENT_KEY = "postAuthRedirect";
 
@@ -18,7 +19,7 @@ export function storeEnrollmentIntent(courseId: string): void {
   if (typeof window === "undefined") return;
 
   const checkoutUrl = `/courses/checkout?courseId=${encodeURIComponent(
-    courseId
+    courseId,
   )}`;
 
   try {
@@ -68,6 +69,8 @@ export function hasEnrollmentIntent(): boolean {
 /**
  * Get the redirect URL to use after successful authentication.
  * Priority order:
+ * Both are checked with safeRedirect (lib/auth-redirect): only this site,
+ * grow.alcance.ng or lms.alcance.ng.
  * 1. Redirect query parameter (from 401 unauthorized redirects)
  * 2. Enrollment intent from sessionStorage (from course enrollment flow)
  * 3. Default redirect (typically /member-area)
@@ -75,44 +78,23 @@ export function hasEnrollmentIntent(): boolean {
  * @param defaultRedirect - The default URL to redirect to if no intent exists (default: "/dashboard", which redirects by role)
  * @returns The URL to redirect to after authentication
  */
-/**
- * Only follow redirects to our own pages: relative paths, or https URLs on
- * alcance.ng (e.g. the LMS). Anything else could send users to another site.
- */
-export function isSafeRedirect(target: string): boolean {
-  if (target.startsWith("/") && !target.startsWith("//")) return true;
-  try {
-    const url = new URL(target);
-    return (
-      url.protocol === "https:" &&
-      (url.hostname === "alcance.ng" || url.hostname.endsWith(".alcance.ng"))
-    );
-  } catch {
-    return false;
-  }
-}
-
 export function getPostAuthRedirect(
   // /dashboard redirects on the server to the user's own area by role.
-  defaultRedirect: string = "/dashboard"
+  defaultRedirect: string = "/dashboard",
 ): string {
   // Check for redirect query parameter first (highest priority)
   if (typeof window !== "undefined") {
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const redirectParam = urlParams.get("redirect");
-      if (redirectParam && isSafeRedirect(redirectParam)) {
-        return redirectParam;
-      }
+      const redirectParam = safeRedirect(urlParams.get("redirect"));
+      if (redirectParam) return redirectParam;
     } catch (error) {
       console.warn("Failed to parse redirect query parameter:", error);
     }
   }
 
   // Check for enrollment intent (second priority)
-  const intent = getEnrollmentIntent();
-  const redirectUrl = intent || defaultRedirect;
-  return redirectUrl;
+  return safeRedirect(getEnrollmentIntent()) || defaultRedirect;
 }
 
 /**
@@ -128,10 +110,10 @@ export function handleEnrollmentClick(
   courseId: string,
   isAuthenticated: boolean,
   onAuthenticated: (checkoutUrl: string) => void,
-  onNeedsAuth: () => void
+  onNeedsAuth: () => void,
 ): void {
   const checkoutUrl = `/courses/checkout?courseId=${encodeURIComponent(
-    courseId
+    courseId,
   )}`;
 
   if (isAuthenticated) {
@@ -153,7 +135,7 @@ export function handleEnrollmentClick(
  */
 export function getSignupUrlWithIntent(courseId: string): string {
   const checkoutUrl = `/courses/checkout?courseId=${encodeURIComponent(
-    courseId
+    courseId,
   )}`;
   return `/auth/signup?next=${encodeURIComponent(checkoutUrl)}`;
 }
@@ -167,7 +149,7 @@ export function getSignupUrlWithIntent(courseId: string): string {
  */
 export function getLoginUrlWithIntent(courseId: string): string {
   const checkoutUrl = `/courses/checkout?courseId=${encodeURIComponent(
-    courseId
+    courseId,
   )}`;
   return `/auth/login?next=${encodeURIComponent(checkoutUrl)}`;
 }
