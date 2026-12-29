@@ -10,6 +10,9 @@ import {
 } from "../../lib/enrollment-intent";
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
+
+/** False when Google sign-in isn't configured: the button renders nothing. */
+export const GOOGLE_SIGN_IN_ENABLED = Boolean(CLIENT_ID);
 const GSI_SRC = "https://accounts.google.com/gsi/client";
 
 type GsiCredential = { credential?: string };

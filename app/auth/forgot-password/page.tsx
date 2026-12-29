@@ -13,7 +13,7 @@ function PageInner() {
   if (!link) return null;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white p-4 text-gray-900">
+    <div className="min-h-screen flex items-start justify-center pt-8 sm:items-center bg-white p-4 text-gray-900">
       <div className="w-full max-w-md bg-white rounded-lg shadow-sm p-6">
         <ForgotPasswordModal
           onClose={() => router.push("/auth/login")}

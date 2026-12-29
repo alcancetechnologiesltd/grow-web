@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
-import GoogleSignInButton from "./GoogleSignInButton";
+import GoogleSignInButton, {
+  GOOGLE_SIGN_IN_ENABLED,
+} from "./GoogleSignInButton";
+import EmailOption from "./EmailOption";
 import { useAuth } from "../contexts/AuthContext";
 import {
   sanitizeString,
@@ -37,6 +40,9 @@ export default function SignupModal(props: SignupModalProps) {
   // Course news: ticked by default; unticking it opts the account out.
   const [wantsNews, setWantsNews] = useState(true);
   const [error, setError] = useState("");
+  // Google comes first; the email form opens on request (or straight away
+  // when Google sign-in isn't configured).
+  const [showEmailForm, setShowEmailForm] = useState(!GOOGLE_SIGN_IN_ENABLED);
 
   const { openEmailVerification } = useAuth();
 
@@ -140,124 +146,17 @@ export default function SignupModal(props: SignupModalProps) {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <div className="mb-2 rounded-lg bg-red-50 p-2 text-sm text-red-600">
-            {error}
-          </div>
-        )}
-        {/* Name Input */}
-        <div>
-          <label
-            htmlFor="signup-name"
-            className="mb-1 block text-sm font-medium text-gray-700"
-          >
-            Full Name
-          </label>
-          <div className="relative">
-            <User
-              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
-              aria-hidden="true"
-            />
-            <input
-              id="signup-name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your full name"
-              required
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
-            />
-          </div>
-        </div>
-
-        {/* Email Input */}
-        <div>
-          <label
-            htmlFor="signup-email"
-            className="mb-1 block text-sm font-medium text-gray-700"
-          >
-            Email
-          </label>
-          <div className="relative">
-            <Mail
-              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
-              aria-hidden="true"
-            />
-            <input
-              id="signup-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              required
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
-            />
-          </div>
-        </div>
-
-        {/* Password Input */}
-        <div>
-          <label
-            htmlFor="signup-password"
-            className="mb-1 block text-sm font-medium text-gray-700"
-          >
-            Password
-          </label>
-          <div className="relative">
-            <Lock
-              className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
-              aria-hidden="true"
-            />
-            <input
-              id="signup-password"
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create a password"
-              required
-              minLength={8}
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 focus:outline-none"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-            >
-              {showPassword ? (
-                <EyeOff className="h-5 w-5" />
-              ) : (
-                <Eye className="h-5 w-5" />
-              )}
-            </button>
-          </div>
-          <p className="mt-1 text-xs text-gray-500">
-            Must be at least 8 characters
-          </p>
-        </div>
-
-        {/* Terms Checkbox */}
-        <div className="flex items-start">
-          <input
-            id="terms"
-            type="checkbox"
-            checked={agreedToTerms}
-            onChange={(e) => setAgreedToTerms(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-[#D84315] focus:ring-2 focus:ring-[#D84315]"
-          />
-          <label htmlFor="terms" className="ml-2 text-sm text-gray-600">
-            I agree to the{" "}
+      {/* Google first */}
+      {GOOGLE_SIGN_IN_ENABLED && (
+        <>
+          <GoogleSignInButton text="signup_with" />
+          <p className="mt-3 text-center text-xs text-gray-500">
+            By continuing, you agree to the{" "}
             <a
               href="/terms"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#D84315] hover:text-[#BF360C] hover:underline"
-              onClick={() => {
-                try {
-                  trackEvent("open_terms", {});
-                } catch (err) {}
-              }}
+              className="font-medium text-[#D84315] hover:underline"
             >
               Terms of Service
             </a>{" "}
@@ -266,55 +165,190 @@ export default function SignupModal(props: SignupModalProps) {
               href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#D84315] hover:text-[#BF360C] hover:underline"
-              onClick={() => {
-                try {
-                  trackEvent("open_privacy", {});
-                } catch (err) {}
-              }}
+              className="font-medium text-[#D84315] hover:underline"
             >
               Privacy Policy
             </a>
-          </label>
-        </div>
+            . We&apos;ll email you new courses, learning tips and offers; you can
+            unsubscribe from any email or in your settings.
+          </p>
+        </>
+      )}
 
-        {/* Course news: ticked by default; untick to opt out */}
-        <div className="flex items-start">
-          <input
-            id="signup-news"
-            type="checkbox"
-            checked={wantsNews}
-            onChange={(e) => setWantsNews(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-[#D84315] focus:ring-2 focus:ring-[#D84315]"
-          />
-          <label htmlFor="signup-news" className="ml-2 text-sm text-gray-600">
-            Send me course news and offers (you can unsubscribe any time)
-          </label>
-        </div>
+      <EmailOption
+        open={showEmailForm}
+        showDivider={GOOGLE_SIGN_IN_ENABLED}
+        onOpen={() => {
+          try {
+            trackButtonClick("signup_use_email", "Continue with email");
+          } catch (err) {}
+          setShowEmailForm(true);
+        }}
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {error && (
+            <div className="mb-2 rounded-lg bg-red-50 p-2 text-sm text-red-600">
+              {error}
+            </div>
+          )}
+          {/* Name Input */}
+          <div>
+            <label
+              htmlFor="signup-name"
+              className="mb-1 block text-sm font-medium text-gray-700"
+            >
+              Full Name
+            </label>
+            <div className="relative">
+              <User
+                className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+                aria-hidden="true"
+              />
+              <input
+                id="signup-name"
+                autoFocus={GOOGLE_SIGN_IN_ENABLED}
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your full name"
+                required
+                className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              />
+            </div>
+          </div>
 
-        {/* Submit Button */}
-        <button
-          type="submit"
-          disabled={isLoading || !agreedToTerms}
-          className="w-full rounded-lg bg-[#D84315] py-3 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isLoading ? "Creating Account..." : "Sign Up"}
-        </button>
-      </form>
+          {/* Email Input */}
+          <div>
+            <label
+              htmlFor="signup-email"
+              className="mb-1 block text-sm font-medium text-gray-700"
+            >
+              Email
+            </label>
+            <div className="relative">
+              <Mail
+                className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+                aria-hidden="true"
+              />
+              <input
+                id="signup-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                required
+                className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              />
+            </div>
+          </div>
 
-      {/* Divider */}
-      <div className="my-6 flex items-center">
-        <div className="flex-1 border-t border-gray-300"></div>
-        <span className="px-4 text-sm text-gray-500">or</span>
-        <div className="flex-1 border-t border-gray-300"></div>
-      </div>
+          {/* Password Input */}
+          <div>
+            <label
+              htmlFor="signup-password"
+              className="mb-1 block text-sm font-medium text-gray-700"
+            >
+              Password
+            </label>
+            <div className="relative">
+              <Lock
+                className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+                aria-hidden="true"
+              />
+              <input
+                id="signup-password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Create a password"
+                required
+                minLength={8}
+                className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 text-sm text-black focus:border-[#D84315] focus:outline-none focus:ring-2 focus:ring-[#D84315]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 focus:outline-none"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-5 w-5" />
+                ) : (
+                  <Eye className="h-5 w-5" />
+                )}
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-gray-500">
+              Must be at least 8 characters
+            </p>
+          </div>
 
-      {/* Social Signup */}
-      <GoogleSignInButton text="signup_with" />
-      <p className="mt-3 text-center text-xs text-gray-500">
-        We&apos;ll email you new courses, learning tips and offers. You can
-        unsubscribe from any email or in your settings.
-      </p>
+          {/* Terms Checkbox */}
+          <div className="flex items-start">
+            <input
+              id="terms"
+              type="checkbox"
+              checked={agreedToTerms}
+              onChange={(e) => setAgreedToTerms(e.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-gray-300 text-[#D84315] focus:ring-2 focus:ring-[#D84315]"
+            />
+            <label htmlFor="terms" className="ml-2 text-sm text-gray-600">
+              I agree to the{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#D84315] hover:text-[#BF360C] hover:underline"
+                onClick={() => {
+                  try {
+                    trackEvent("open_terms", {});
+                  } catch (err) {}
+                }}
+              >
+                Terms of Service
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#D84315] hover:text-[#BF360C] hover:underline"
+                onClick={() => {
+                  try {
+                    trackEvent("open_privacy", {});
+                  } catch (err) {}
+                }}
+              >
+                Privacy Policy
+              </a>
+            </label>
+          </div>
+
+          {/* Course news: ticked by default; untick to opt out */}
+          <div className="flex items-start">
+            <input
+              id="signup-news"
+              type="checkbox"
+              checked={wantsNews}
+              onChange={(e) => setWantsNews(e.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-gray-300 text-[#D84315] focus:ring-2 focus:ring-[#D84315]"
+            />
+            <label htmlFor="signup-news" className="ml-2 text-sm text-gray-600">
+              Send me course news and offers (you can unsubscribe any time)
+            </label>
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            disabled={isLoading || !agreedToTerms}
+            className="w-full rounded-lg bg-[#D84315] py-3 text-sm font-bold text-white transition-colors hover:bg-[#BF360C] focus:outline-none focus:ring-2 focus:ring-[#D84315] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? "Creating Account..." : "Sign Up"}
+          </button>
+        </form>
+      </EmailOption>
+
 
       {/* Login Link */}
       <div className="mt-6 text-center text-sm text-gray-600">

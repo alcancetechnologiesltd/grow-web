@@ -42,7 +42,7 @@ export default function Page() {
   }, [auth.signedIn, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white p-4 text-gray-900">
+    <div className="min-h-screen flex items-start justify-center pt-8 sm:items-center bg-white p-4 text-gray-900">
       <div className="w-full max-w-md bg-white rounded-lg shadow-sm p-6">
         {expired && !auth.signedIn && (
           <p role="status" className="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-900">
