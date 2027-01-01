@@ -111,7 +111,7 @@ export const userAction = (id: string, action: UserAction, reason?: string) =>
   opsCall<{ ok: true }>(`admin/users/${id}/${action}`, { method: "POST", body: reason ? { reason } : {} });
 
 export const grantCourse = (id: string, courseId: string, note?: string) =>
-  opsCall<{ ok: true }>(`admin/users/${id}/courses`, { method: "POST", body: { courseId, note } });
+  opsCall<{ ok: true; emailed?: boolean | null }>(`admin/users/${id}/courses`, { method: "POST", body: { courseId, note } });
 
 export const revokeCourse = (id: string, courseId: string, reason?: string) =>
   opsCall<{ ok: true }>(`admin/users/${id}/courses/${courseId}/revoke`, { method: "POST", body: { reason } });

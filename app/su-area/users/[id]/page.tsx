@@ -60,13 +60,13 @@ export default function UserDetailPage() {
       .catch(() => undefined);
   }, []);
 
-  const run = async (key: string, fn: () => Promise<unknown>, message: string) => {
+  const run = async (key: string, fn: () => Promise<unknown>, message: string | ((result: unknown) => string)) => {
     setBusy(key);
     setError(null);
     setNotice(null);
     try {
-      await fn();
-      setNotice(message);
+      const result = await fn();
+      setNotice(typeof message === "string" ? message : message(result));
       await load();
     } catch (e) {
       setError((e as Error).message);
@@ -80,6 +80,12 @@ export default function UserDetailPage() {
   }
 
   const who = user.name || user.auth?.email || "this person";
+  const granted = (text: string) => (result: unknown) => {
+    const { emailed } = (result ?? {}) as { emailed?: boolean | null };
+    if (emailed === true) return `${text} We've emailed them.`;
+    if (emailed === false) return `${text} The email to them didn't send, so please let them know yourself.`;
+    return text;
+  };
   const act = (action: UserAction, message: string, confirmText?: string, askReason?: string) => {
     if (confirmText && !window.confirm(confirmText)) return;
     let reason: string | undefined;
@@ -263,7 +269,7 @@ export default function UserDetailPage() {
                           Remove access
                         </button>
                       ) : (
-                        <button className={btn} disabled={!!busy} onClick={() => run(`grant-${e.courseId}`, () => grantCourse(user.id, e.courseId, "Restored"), `Access to ${e.title} restored.`)}>
+                        <button className={btn} disabled={!!busy} onClick={() => run(`grant-${e.courseId}`, () => grantCourse(user.id, e.courseId, "Restored"), granted(`Access to ${e.title} restored.`))}>
                           Restore access
                         </button>
                       )}
@@ -282,8 +288,8 @@ export default function UserDetailPage() {
               ev.preventDefault();
               const course = courses.find((c) => c.id === grantId);
               if (!course) return;
-              if (!window.confirm(`Give ${who} ${course.title} without payment?`)) return;
-              run("grant", () => grantCourse(user.id, grantId, grantNote), `${who} now has ${course.title}.`).then(() => {
+              if (!window.confirm(`Give ${who} ${course.title} without payment? They'll get an email about it.`)) return;
+              run("grant", () => grantCourse(user.id, grantId, grantNote), granted(`${who} now has ${course.title}.`)).then(() => {
                 setGrantId("");
                 setGrantNote("");
               });
