@@ -134,11 +134,10 @@ if [[ -n "$STAGE" ]]; then
   fi
   rm -rf "$STAGE"
 fi
-if "$PM2_BIN" describe "$APP_NAME" >/dev/null 2>&1; then
-  PORT="$APP_PORT" "$PM2_BIN" restart "$APP_NAME" --update-env
-else
-  PORT="$APP_PORT" "$PM2_BIN" start "$PNPM_BIN" --name "$APP_NAME" -- start
-fi
+# Run node directly, not through pnpm: if the app crashes, PM2 must see the
+# process exit so it can restart it (a pnpm wrapper can stay "online").
+"$PM2_BIN" delete "$APP_NAME" >/dev/null 2>&1 || true
+PORT="$APP_PORT" "$PM2_BIN" start node_modules/next/dist/bin/next --name "$APP_NAME" --exp-backoff-restart-delay 1000 -- start -p "$APP_PORT"
 "$PM2_BIN" save
 rm -rf .next.previous
 

@@ -136,7 +136,7 @@ What the server-side `deploy.sh` does:
 3. Copies the uploaded env to `.env.local`.
 4. `pnpm install --frozen-lockfile`, falling back to `pnpm install`, while the old build is still serving.
 5. Unpacks into `.deploy-stage.XXXXXX` next to the live build (it never deletes `.next` under a running server), and copies old `/_next/static` chunks newer than 14 days into the new build.
-6. Swaps `.next` in one move, replaces the service worker files, `pm2 restart grow-web --update-env` (or `pm2 start pnpm --name grow-web -- start` the first time), `pm2 save`, then deletes `.next.previous`.
+6. Swaps `.next` in one move, replaces the service worker files, `pm2 delete grow-web` and `pm2 start node_modules/next/dist/bin/next --name grow-web -- start -p 3002` (not through pnpm, so PM2 sees a crash and restarts it), `pm2 save`, then deletes `.next.previous`.
 
 ### 3.2 Server pnpm and the minimum release age
 
